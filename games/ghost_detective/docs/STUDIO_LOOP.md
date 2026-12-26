@@ -25,6 +25,8 @@ Write every document in short, plain English sentences. The owner reads them all
   mystery that links the cases.
 - Version 1.0 scope: 1 tutorial case + 5 cases of 30–40 minutes each. Cases are data, not code.
 - Audience: family-friendly. Spooky, never gory or frightening.
+  **Target ages are 13+ only (owner, 2026-12-26).** No under-13 age group is ticked in Play Console.
+  The detective is a teen or adult. Art and store pictures must not look made for small children.
 - Platform: Android first. Engine: Unity 6000.3.30f1, 2D.
 - **No energy timers. No forced Match-3. No ad in the middle of play. No ad in the tutorial.**
 - Ads are balanced: optional rewarded ads for points or hints, at most one forced ad between cases,
@@ -63,8 +65,6 @@ Write every document in short, plain English sentences. The owner reads them all
 - The owner's research is in `01_RESEARCH.md` Part A. It is **not verified** and has no install numbers.
 
 Open questions for the owner (put them in the Owner inbox at the right gate, with facts and your advice):
-- Does the target audience include children under 13? This decides whether Google's Families policy
-  applies to ads and data. Current advice: family-friendly content, aimed at 13+.
 - The final game name.
 
 ## 3. Where things are
