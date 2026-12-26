@@ -2,7 +2,7 @@
   "title": "Ghost Detective progress",
   "game": "Ghost Detective (working title)",
   "tagline": "Cozy-spooky 2D ghost detective game for Android",
-  "updated": "2026-12-27 00:40",
+  "updated": "2026-12-27 01:30",
   "now": "Night shift. The plan for a large game is accepted: 12 story cases plus about 900 smaller files and puzzles. The game design is being updated and the story bible is being written. The art test is running in Claude 3D Builds.",
   "phases": [
     {
@@ -123,8 +123,15 @@
           "id": "D7",
           "title": "Update the game design: playtest fixes and the large-game plan",
           "role": "Game designer",
+          "state": "review",
+          "note": "Design is now version 2 with 12 case-writing rules. A second paper playtest is checking the new example."
+        },
+        {
+          "id": "T2",
+          "title": "Second paper playtest (new example case)",
+          "role": "Player",
           "state": "doing",
-          "note": "No card may give the answer away. Wrong answers need tempting evidence. Every case must need each tool."
+          "note": "Checks that each tool is now needed and answers cannot be guessed."
         }
       ]
     },
@@ -134,7 +141,15 @@
       "goal": "How the code is organised, and every task small enough for one sitting.",
       "gate": "",
       "state": "todo",
-      "tasks": []
+      "tasks": [
+        {
+          "id": "A0",
+          "title": "Compare Unity and Flutter for this game on this PC",
+          "role": "Lead engineer",
+          "state": "todo",
+          "note": "Owner asked. A small real test of each before any architecture. Owner decides."
+        }
+      ]
     },
     {
       "n": 3,
@@ -272,6 +287,7 @@
     "Nothing counts as done without evidence."
   ],
   "log": [
+    "27 Dec: Game design updated to version 2. Second paper playtest started. Engine comparison added.",
     "27 Dec: Large-game content plan accepted. 7 new questions for the owner.",
     "27 Dec: Paper playtest found 3 serious faults in the example case. A fix task was added.",
     "26 Dec: Game design and services plan checked and accepted. Paper playtest started.",
