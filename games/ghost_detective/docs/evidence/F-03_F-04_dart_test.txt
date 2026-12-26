@@ -1,0 +1,62 @@
+$ dart analyze
+Analyzing case_core...
+No issues found!
+
+$ dart test -r expanded
+00:00 +0: loading test\basics_test.dart
+00:00 +0: test\basics_test.dart: Area there and back
+00:00 +1: test\condition_test.dart: every kind hasItem: false, then true
+00:00 +2: test\condition_test.dart: every kind hasItem: false, then true
+00:00 +3: test\condition_test.dart: every kind hasItem: false, then true
+00:00 +4: test\ids_test.dart: every id of the table of 03, 2.2 is known
+00:00 +5: test\condition_test.dart: every kind hasItem: JSON there and back
+00:00 +6: test\json_reader_test.dart: reads nested objects and lists
+00:00 +7: test\json_reader_test.dart: reads nested objects and lists
+00:00 +8: test\json_reader_test.dart: reads nested objects and lists
+00:00 +9: test\json_reader_test.dart: reads nested objects and lists
+00:00 +10: test\json_reader_test.dart: reads nested objects and lists
+00:00 +11: test\json_reader_test.dart: reads nested objects and lists
+00:00 +12: test\json_reader_test.dart: reads nested objects and lists
+00:00 +13: test\json_reader_test.dart: reads nested objects and lists
+00:00 +14: test\json_reader_test.dart: reads nested objects and lists
+00:00 +15: test\json_reader_test.dart: reads nested objects and lists
+00:00 +16: test\json_reader_test.dart: reads nested objects and lists
+00:00 +17: test\json_reader_test.dart: reads nested objects and lists
+00:00 +18: test\json_reader_test.dart: reads nested objects and lists
+00:00 +19: test\json_reader_test.dart: reads nested objects and lists
+00:00 +20: test\json_reader_test.dart: reads nested objects and lists
+00:00 +21: test\json_reader_test.dart: reads nested objects and lists
+00:00 +22: test\json_reader_test.dart: reads nested objects and lists
+00:00 +23: test\json_reader_test.dart: reads nested objects and lists
+00:00 +24: test\json_reader_test.dart: reads nested objects and lists
+00:00 +25: test\json_reader_test.dart: reads nested objects and lists
+00:00 +26: test\json_reader_test.dart: reads nested objects and lists
+00:00 +27: test\json_reader_test.dart: reads nested objects and lists
+00:00 +28: test\json_reader_test.dart: reads nested objects and lists
+00:00 +29: test\condition_test.dart: every kind chapterOpen: false, then true
+00:00 +30: test\json_reader_test.dart: a missing field names file and place
+00:00 +31: test\condition_test.dart: every kind chapterOpen: JSON there and back
+00:00 +32: test\json_reader_test.dart: a wrong type names file and place
+00:00 +33: test\json_reader_test.dart: a wrong type names file and place
+00:00 +34: test\condition_test.dart: every kind finishedAtAddress: JSON there and back
+00:00 +35: test\json_reader_test.dart: an unknown key names file and place
+00:00 +36: test\condition_test.dart: every kind hasEquipment: false, then true
+00:00 +37: test\json_reader_test.dart: text that is not JSON names the file
+00:00 +38: test\condition_test.dart: every kind hasEquipment: JSON there and back
+00:00 +39: test\json_reader_test.dart: an empty list or map may be missing or null
+00:00 +40: test\json_reader_test.dart: an empty list or map may be missing or null
+00:00 +41: test\condition_test.dart: every kind switchIs: both positions, and JSON there and back
+00:00 +42: test\condition_test.dart: every kind switchIs: both positions, and JSON there and back
+00:00 +43: test\json_reader_test.dart: optional fields: missing and null give null
+00:00 +44: test\condition_test.dart: AND needs every part
+00:00 +45: test\json_reader_test.dart: a required field that is null is an error
+00:00 +46: test\condition_test.dart: OR needs one part
+00:00 +47: test\json_reader_test.dart: numbers and truth values
+00:00 +48: test\condition_test.dart: empty: {} is always; an empty AND holds, an empty OR does not
+00:00 +49: test\json_reader_test.dart: enums are read by name
+00:00 +50: test\condition_test.dart: nested AND and OR there and back
+00:00 +51: test\condition_test.dart: there is no NOT
+00:00 +52: test\condition_test.dart: errors name file and place
+00:00 +53: test\condition_test.dart: only switches can turn from true to false a switch can
+00:00 +54: test\condition_test.dart: only switches can turn from true to false nothing else can, in random trees of all other kinds
+00:00 +55: All tests passed!

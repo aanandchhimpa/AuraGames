@@ -17,12 +17,16 @@ Recordings/
 .dart_tool/
 .gradle/
 local.properties
+.flutter-plugins-dependencies
+*.iml
 
 # Build output
 /games/*/builds/
 /games/*/unity/[Bb]uild/
 /games/*/unity/[Bb]uilds/
 /games/*/app/build/
+**/build/
+**/builds/
 *.apk
 *.aab
 
@@ -39,6 +43,8 @@ keystore.properties
 key.properties
 google-services.json
 *.env
+**/service_ids.local.json
+play_games.properties
 
 # OS
 Thumbs.db

@@ -1,0 +1,43 @@
+$ git check-ignore -v <path>
+.gitignore:28:**/build/	games/ghost_detective/app/build/x
+.gitignore:28:**/build/	games/ghost_detective/studio/build/x
+.gitignore:29:**/builds/	games/ghost_detective/builds/a.apk
+.gitignore:46:**/service_ids.local.json	games/ghost_detective/app/config/service_ids.local.json
+.gitignore:43:key.properties	games/ghost_detective/app/android/key.properties
+.gitignore:28:**/build/	games/ghost_detective/packages/case_core/build/x
+.gitignore:29:**/builds/	games/ghost_detective/builds/logs/run.log
+.gitignore:47:play_games.properties	games/ghost_detective/app/android/play_games.properties
+.gitignore:20:.flutter-plugins-dependencies	games/ghost_detective/app/.flutter-plugins-dependencies
+.gitignore:21:*.iml	games/ghost_detective/app/ghost_app.iml
+
+# Must NOT be ignored (exit 1 = not ignored)
+shared/library/x.png exit 1
+games/ghost_detective/packages/case_core/pubspec.lock exit 1
+games/ghost_detective/app/config/service_ids.example.json exit 1
+
+$ git check-attr filter text eol -- <path>
+a.webp: filter: lfs
+a.webp: text: unset
+a.webp: eol: unspecified
+a.stl: filter: lfs
+a.stl: text: unset
+a.stl: eol: unspecified
+a.dart: filter: unspecified
+a.dart: text: set
+a.dart: eol: lf
+a.yaml: filter: unspecified
+a.yaml: text: set
+a.yaml: eol: lf
+a.frag: filter: unspecified
+a.frag: text: set
+a.frag: eol: lf
+a.sh: filter: unspecified
+a.sh: text: set
+a.sh: eol: lf
+
+$ git status --short (before commit)
+ M .gitattributes
+ M .gitignore
+ M README.md
+ M games/ghost_detective/README.md
+?? games/ghost_detective/docs/evidence/

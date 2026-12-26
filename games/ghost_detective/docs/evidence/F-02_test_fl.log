@@ -1,0 +1,119 @@
+== two callers never run together
+start 5628
+end 5628
+start 5671
+end 5671
+PASS  both callers exit 0
+PASS  both commands ran
+PASS  they did not overlap
+PASS  lock removed afterwards
+== a dead owner is replaced
+stale lock of other: apk dev, taking over
+time: 0 s (waited 0 s)
+lowest free memory: 4000 MB
+log: /tmp/tmp.DGPK9jfFWc/builds/logs/20261226_231337_next_test_5698.log
+result: exit 0 - All tests passed!
+PASS  exit 0
+PASS  says it takes over
+PASS  command ran
+PASS  lock removed afterwards
+== a dead owner with several callers waiting: still one at a time
+start 5810
+end 5810
+start 5850
+end 5850
+start 5878
+end 5878
+PASS  all three exit 0
+PASS  all three ran
+PASS  they did not overlap
+PASS  lock removed afterwards
+== the lock is removed after an error
+Some tests failed.
+time: 0 s (waited 0 s)
+lowest free memory: 4000 MB
+log: /tmp/tmp.DGPK9jfFWc/builds/logs/20261226_231346_err_test_5905.log
+result: exit 3 - Some tests failed.
+PASS  exit code of the command is kept
+PASS  result line shows the failure
+PASS  lock removed afterwards
+== the lock is removed when the script is stopped
+PASS  exit 143
+PASS  lock removed afterwards
+== the lock is removed after Ctrl-C (INT)
+PASS  exit 130
+PASS  the command was stopped too
+PASS  lock removed afterwards
+== killed hard: the lock stays while the command still runs
+PASS  the script is gone
+PASS  the command still runs
+busy: the lock is held by hard: test 
+PASS  a second caller exits 75
+PASS  the second command did not run
+PASS  the memory sampler has ended
+stale lock of hard: test , taking over
+time: 0 s (waited 0 s)
+lowest free memory: 4000 MB
+log: /tmp/tmp.DGPK9jfFWc/builds/logs/20261226_231413_third_test_6109.log
+result: exit 0 - All tests passed!
+PASS  after the command ends, the lock is taken over
+PASS  no overlap
+PASS  lock removed afterwards
+== a test build needs ADS_MODE test
+PASS  no ids file: refused with 65
+PASS  example file with test: builds
+fl.sh: a test build needs ADS_MODE "test" in config/service_ids.local.json. No build started.
+PASS  local file with live: apk refused
+PASS  local file with live: aab refused
+PASS  local file with live: nothing ran
+PASS  local file with live: no lock left
+PASS  local file with live: store still builds
+== a build without a file fails
+All tests passed!
+time: 0 s (waited 0 s)
+lowest free memory: 4000 MB
+log: /tmp/tmp.DGPK9jfFWc/builds/logs/20261226_231417_n_apk_6246.log
+result: exit 70 - no build file at /tmp/tmp.DGPK9jfFWc/app/build/app/outputs/flutter-apk/app-release.apk
+PASS  exit 70, although an older file was there
+PASS  the result line says why
+PASS  lock removed afterwards
+== busy gives code 75
+busy: the lock is held by other: apk dev
+PASS  exit 75
+PASS  names the owner
+PASS  command did not run
+PASS  the lock of the other is still there
+== no build while Unity works or memory is low
+busy: Unity is working (/tmp/tmp.DGPK9jfFWc/unity-lock exists). No build started.
+PASS  Unity lock: apk exits 75
+PASS  Unity lock: build did not run
+PASS  Unity lock: it is left alone
+PASS  Unity lock: own lock removed
+PASS  Unity lock: tests still run
+busy: only 900 MB of memory is free, a build needs 1228 MB. No build started.
+PASS  low memory: aab exits 75
+PASS  low memory: build did not run
+PASS  low memory: own lock removed
+== the commands, the log and the report
+build: /tmp/tmp.DGPK9jfFWc/builds/ghost_dev_0.apk
+time: 0 s (waited 0 s)
+lowest free memory: 4000 MB
+log: /tmp/tmp.DGPK9jfFWc/builds/logs/20261226_231423_r_apk_6368.log
+result: exit 0 - All tests passed!
+args build apk --release --dart-define=SERVICES=fake --target-platform android-arm64
+args build appbundle --release --dart-define=SERVICES=plugin
+args test --concurrency=1 test/a_test.dart
+args test --concurrency=1 tool/shots/shots_test.dart --dart-define=SHOTS_SCENE=room_uv_old
+PASS  apk dev
+PASS  aab store, all processor types
+PASS  test with a path
+PASS  shots of one scene
+PASS  copies the builds
+PASS  prints the time
+PASS  prints the lowest free memory
+PASS  prints the result line
+PASS  writes logs to builds/logs
+PASS  a wrong call exits 64
+PASS  a wrong call leaves no lock
+
+test_fl: 61 passed, 0 failed

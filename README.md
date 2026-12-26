@@ -30,4 +30,4 @@ AuraGames/
 ## Games
 | Game | Folder | Engine | Status |
 |---|---|---|---|
-| Ghost Detective (working title) | `games/ghost_detective` | Unity 2D | Research |
+| Ghost Detective (working title) | `games/ghost_detective` | Flutter | Foundations |
