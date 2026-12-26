@@ -2,7 +2,7 @@
   "title": "Ghost Detective progress",
   "game": "Ghost Detective (working title)",
   "tagline": "Cozy-spooky 2D ghost detective game for Android",
-  "updated": "2026-12-27 02:50",
+  "updated": "2026-12-27 03:10",
   "now": "Night shift. Engine is now Flutter. Game design is version 2.1 and gets a third paper playtest. The story bible and the 3D art test were cut off by the network and are restarted.",
   "phases": [
     {
@@ -123,8 +123,8 @@
           "id": "D7",
           "title": "Update the game design: playtest fixes and the large-game plan",
           "role": "Game designer",
-          "state": "review",
-          "note": "Design version 2.1. Third paper playtest is checking it."
+          "state": "done",
+          "note": "Design version 2.1 accepted: 15 case-writing rules, checked by three paper playtests (AI players, not real people)."
         },
         {
           "id": "T2",
@@ -137,8 +137,15 @@
           "id": "T3",
           "title": "Third paper playtest (design 2.1)",
           "role": "Player",
+          "state": "done",
+          "note": "Each question now has one fair answer. Four smaller points noted for the case writers."
+        },
+        {
+          "id": "D8",
+          "title": "Services plan rewritten for Flutter",
+          "role": "Lead engineer",
           "state": "doing",
-          "note": ""
+          "note": "Ads, purchase, Play Games and cloud save with Flutter packages."
         }
       ]
     },
@@ -302,6 +309,7 @@
     "Engine: Flutter. Art: Claude 3D Builds and code-drawn, no Blender."
   ],
   "log": [
+    "27 Dec: Third paper playtest passed. Game design 2.1 accepted.",
     "27 Dec: Owner chose Flutter instead of Unity, and no Blender for this game.",
     "27 Dec: Second paper playtest done. The example case goes back to the designer once more.",
     "27 Dec: Game design updated to version 2. Second paper playtest started. Engine comparison added.",
