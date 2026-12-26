@@ -2,7 +2,7 @@
   "title": "Ghost Detective progress",
   "game": "Ghost Detective (working title)",
   "tagline": "Cozy-spooky 2D ghost detective game for Android",
-  "updated": "2026-12-27 02:30",
+  "updated": "2026-12-27 02:50",
   "now": "Night shift. Engine is now Flutter. Game design is version 2.1 and gets a third paper playtest. The story bible and the 3D art test were cut off by the network and are restarted.",
   "phases": [
     {
@@ -88,14 +88,14 @@
           "id": "D3",
           "title": "Story bible and the cases",
           "role": "Writer",
-          "state": "doing",
-          "note": "Starts after D1."
+          "state": "review",
+          "note": "Written: detective Nora Quill, town Wrenfold, 12 story cases, the seven-beats mystery. Partly checked."
         },
         {
           "id": "D4",
           "title": "Points economy with numbers",
           "role": "Game designer",
-          "state": "todo",
+          "state": "doing",
           "note": "Starts after D1."
         },
         {
@@ -123,8 +123,8 @@
           "id": "D7",
           "title": "Update the game design: playtest fixes and the large-game plan",
           "role": "Game designer",
-          "state": "doing",
-          "note": "Second fix round after playtest 2 (design version 2.1)."
+          "state": "review",
+          "note": "Design version 2.1. Third paper playtest is checking it."
         },
         {
           "id": "T2",
@@ -132,6 +132,13 @@
           "role": "Player",
           "state": "done",
           "note": "Each tool is now needed. Found one question with two fair answers and a date that can be misread."
+        },
+        {
+          "id": "T3",
+          "title": "Third paper playtest (design 2.1)",
+          "role": "Player",
+          "state": "doing",
+          "note": ""
         }
       ]
     },
