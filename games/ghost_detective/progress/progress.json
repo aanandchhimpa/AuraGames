@@ -2,7 +2,7 @@
   "title": "Ghost Detective progress",
   "game": "Ghost Detective (working title)",
   "tagline": "Cozy-spooky 2D ghost detective game for Android",
-  "updated": "2026-12-27 03:50",
+  "updated": "2026-12-27 04:10",
   "now": "Night shift. Engine is now Flutter. Game design is version 2.1 and gets a third paper playtest. The story bible and the 3D art test were cut off by the network and are restarted.",
   "phases": [
     {
@@ -95,15 +95,15 @@
           "id": "D4",
           "title": "Points economy with numbers",
           "role": "Game designer",
-          "state": "doing",
-          "note": "Starts after D1."
+          "state": "done",
+          "note": "Accepted. About 10 points a minute everywhere; hints cost about 6% of income; one final ad list."
         },
         {
           "id": "D5",
-          "title": "UI style guide",
-          "role": "UI designer",
-          "state": "todo",
-          "note": "Starts after the art test."
+          "title": "Full case plans: tutorial, story case 1, six house files",
+          "role": "Writer",
+          "state": "doing",
+          "note": ""
         },
         {
           "id": "D6",
@@ -304,6 +304,20 @@
       "advice": "Flutter + Flame. It fits this PC and this kind of game. Not measured yet.",
       "when": "Before any code",
       "answer": "Flutter (with Flame where needed)."
+    },
+    {
+      "n": 14,
+      "q": "Reward ad on the results screen: at most 5 a day? Hide point ads once a player owns everything?",
+      "advice": "Yes to both.",
+      "when": "Morning",
+      "answer": ""
+    },
+    {
+      "n": 15,
+      "q": "Ad income will be very low at first (a rough guess, nothing verified). Acceptable for the first release?",
+      "advice": "Yes. Good ratings first.",
+      "when": "Morning",
+      "answer": ""
     }
   ],
   "rules": [
@@ -316,6 +330,7 @@
     "Engine: Flutter. Art: Claude 3D Builds and code-drawn, no Blender."
   ],
   "log": [
+    "27 Dec: Points economy accepted. Full case plans started.",
     "27 Dec: 3D Builds art test finished: shapes are good, the look is not game art yet. Code-drawn version started.",
     "27 Dec: Story bible accepted. Architecture and phase plan started.",
     "27 Dec: Third paper playtest passed. Game design 2.1 accepted.",
