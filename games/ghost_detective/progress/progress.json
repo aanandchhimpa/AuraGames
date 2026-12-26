@@ -254,14 +254,14 @@
       "q": "The final name. \"Ghost Detective\" was already used by another company.",
       "advice": "Pick from 5 checked names when they are ready.",
       "when": "At Gate 1",
-      "answer": ""
+      "answer": "Placeholder for now: working title 'Lampwisp' (search check only). No code uses the title, so you can change it any time before the store page."
     },
     {
       "n": 2,
       "q": "A studio website for the app-ads.txt file that AdMob needs.",
       "advice": "A free GitHub Pages site is enough.",
       "when": "Before release",
-      "answer": ""
+      "answer": "Placeholder for now: a free GitHub Pages site, made only when ads are added (Phase 5). You will need to create it then."
     },
     {
       "n": 5,
@@ -275,35 +275,35 @@
       "q": "The full game needs a long time: about 1,230 hours of art alone (estimate). Is 'large, but later' right?",
       "advice": "Yes, but build and test chapter 1 first.",
       "when": "Morning",
-      "answer": ""
+      "answer": "Director's choice for now: Yes, but build and test chapter 1 first. You can change this."
     },
     {
       "n": 7,
       "q": "The plan gives about 5.5 months (164 hours) of play, not 6. Enough?",
       "advice": "Yes. More files would make it longer, not better.",
       "when": "Morning",
-      "answer": ""
+      "answer": "Director's choice for now: Yes. More files would make it longer, not better. You can change this."
     },
     {
       "n": 8,
       "q": "Players see the same 48 houses about 7-8 times each, with a new person, light and objects each time. OK?",
       "advice": "Yes. It is the only way with in-house art.",
       "when": "Morning",
-      "answer": ""
+      "answer": "Director's choice for now: Yes. It is the only way with in-house art. You can change this."
     },
     {
       "n": 9,
       "q": "Memory glass as a fourth tool from chapter 4?",
       "advice": "Yes.",
       "when": "Morning",
-      "answer": ""
+      "answer": "Director's choice for now: Yes. You can change this."
     },
     {
       "n": 10,
       "q": "English only at first, or Hindi too?",
       "advice": "English first.",
       "when": "Morning",
-      "answer": ""
+      "answer": "Director's choice for now: English first. You can change this."
     },
     {
       "n": 11,
@@ -317,7 +317,7 @@
       "q": "One forced ad after a house file or longer case, never within 20 minutes of the last one. OK?",
       "advice": "Yes.",
       "when": "Morning",
-      "answer": ""
+      "answer": "Director's choice for now: Yes. You can change this."
     },
     {
       "n": 13,
@@ -331,14 +331,14 @@
       "q": "Reward ad on the results screen: at most 5 a day? Hide point ads once a player owns everything?",
       "advice": "Yes to both.",
       "when": "Morning",
-      "answer": ""
+      "answer": "Director's choice for now: Yes to both. You can change this."
     },
     {
       "n": 15,
       "q": "Ad income will be very low at first (a rough guess, nothing verified). Acceptable for the first release?",
       "advice": "Yes. Good ratings first.",
       "when": "Morning",
-      "answer": ""
+      "answer": "Director's choice for now: Yes. Good ratings first. You can change this."
     }
   ],
   "rules": [
@@ -352,6 +352,7 @@
     "Content is built in batches: about 50 hours of play first, then 100, 200, 300 and 500. One batch is finished and tested before the next starts."
   ],
   "log": [
+    "27 Dec: Owner said to plan open questions myself or use placeholders. Name and website use placeholders; the rest follow my advice until you change them.",
     "27 Dec: Independent reader found 5 serious faults in the first two cases. They are being fixed.",
     "27 Dec: Owner rule: build content batch by batch, starting with about 50 hours of play.",
     "27 Dec: Architecture and phase plan accepted. Case plans written and in test. First code started.",
