@@ -100,8 +100,41 @@ Four key rules were re-checked by the Director on Google's own pages. The rest m
 - Not yet proven: that this PC can render the rooms, and that the result looks like a real game.
   Task R6 tests one room. Task R7 researches the style and technique first.
 
-### B4. How top games work, and UI style
-Waiting for `research/R3_game_teardowns.md`.
+### B4. How top games work, and UI style (from `research/R3_game_teardowns.md`)
+The researcher looked at store screenshots and video frames of Ghost Case, Adventure Escape Mysteries and
+An Elmwood Trail. No game was installed or played, so sound, animation and feel are unknown. Hint windows,
+tutorials and forced-ad places were mostly **not seen**.
+
+**Patterns to copy**
+1. Reach the story in about 2 taps. One short "how to play" card, then story panels.
+2. Show the item's name on every pickup.
+3. Inventory always on screen. The map is one tap away.
+4. The map is a real object (a paper with photos of places). We add "cleared" and "clues left" marks,
+   which no rival was seen to have.
+5. A deduction screen: suspect board, connect two clues, put events in order. This is what makes the
+   player feel like a detective, and it is where our ghost tools must feed in.
+6. A home base (office) with tools, used between places.
+7. Many puzzle types, with the clues drawn into the rooms. Codes change on each new game.
+8. Hints nudge first and do not give the answer away.
+9. Puzzle screens have reset, "how it works", hint, and skip with its price shown.
+10. A clear reward and a full ending for every case.
+
+**Mistakes to avoid**
+1. Waiting keys (Adventure Escape: one key per chapter, a new key every 3 hours). An energy timer in another shape.
+2. Several long ads for one hint, or ads after the player paid to remove ads.
+3. Tiny objects that lead to random tapping.
+4. Dialogue that is too long or interrupts too often.
+5. A story that never finishes.
+
+**UI facts seen**
+- Ghost Case and Adventure Escape are landscape. An Elmwood Trail is portrait and looks like a phone app on purpose.
+- Ghost Case: flat comic art with thick outlines, bright flat rooms, about 15 small inventory slots in a
+  bottom row, small round black buttons. The Director confirmed this on the store page (2026-12-26).
+- No goal line or journal was seen in Ghost Case or Adventure Escape. A visible current goal is an easy win.
+
+**Warning:** Ghost Case is very close to our idea (detective, restless ghosts, a murder case, a map, comic
+art, a hero in a hat and long coat). We copy patterns only. Our look, hero and name must be clearly different.
+Reviewers call Ghost Case short: 37 minutes with solutions, 80 minutes blind.
 
 ### B5. Art direction
 Waiting for `research/R7_art_direction.md` and the art test (R6).
