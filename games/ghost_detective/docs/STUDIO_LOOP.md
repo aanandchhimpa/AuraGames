@@ -155,7 +155,11 @@ must be earned by thinking or effort. Scenes must be bright and readable.
    same step. Add one line to the iteration log.
    Then update the owner's progress page: edit `progress/progress.json`, run `progress/build.py`, and
    update the artifact (steps in `progress/README.md`). Do this every time a task or phase changes state.
-7. **Save.** Commit. Merge a feature branch into `main` only when verified, push `main`, delete the
+7. **Save.** Commit after every verified task. **When a phase is completed, always commit and push
+   before starting the next phase** (owner's rule, 2026-12-27), and check these documents are current
+   first: `03_ARCHITECTURE.md` (how the code is built), `04_PHASE_PLAN.md` (phases, tasks, status),
+   `11_FEATURES.md` (every feature of the game, with its state: planned, building, done, cut) and
+   `STATUS.md`. A phase is not complete while one of them is out of date. Merge a feature branch into `main` only when verified, push `main`, delete the
    merged branch. Never force-push. Never commit keystores, passwords, real ad or Play ids, or builds.
 8. **Continue or stop.** If there is more work that does not need the owner, schedule the next
    iteration. End the loop if a gate is waiting, if the same task has failed twice, or if you need
