@@ -1,6 +1,6 @@
 # Status
 
-**Phase:** 0 Research
+**Phase:** 1 Design (Phase 0 research is done except the art test R6, which waits for free memory)
 **Gate:** none waiting
 **Last updated:** 2026-12-26 (iteration 1: Phase 0 research started)
 
@@ -25,6 +25,11 @@ Questions only the owner can answer. The owner writes the answer in the last col
 | R6 | Art test at zero cost: one tutorial room, 8 items, the detective and one ghost, made in Blender and judged at phone size. Also model 2–3 props in Claude 3D Builds and compare them with the Blender ones. Record hours, memory use and render time. Output `research/R6_art_test.md` and images in `assets/art_test/` | Artist + UI reviewer | todo | |
 | R7 | Art direction research: style, Blender technique, characters at zero cost, free CC0 packs, screen shape. Output `research/R7_art_direction.md` | Art director | done | Director read the full file. Checked on 2026-12-26: graphics chip is Intel UHD 620 (local); Blender 5.0 API changes (release notes page); Agent A method (developer article). The style, shader and light values are untested proposals: R6 decides. |
 | R5 | Director writes `01_RESEARCH.md` Part B from R1–R7 | Director | doing | B1–B5 written. B5 is a proposal until R6 passes. |
+| D1 | `02_GAME_DESIGN.md`: full game design (core loop, ghost tools and deduction, hints, points, screens, tutorial) | Game designer | doing | |
+| D2 | `08_SERVICES.md`: Play Games, AdMob, consent, billing plan; and 5 original name ideas with search checks in `research/D2_names.md` | Designer (services) | doing | |
+| D3 | `05_STORY_BIBLE.md` and `06_CASES.md` (after D1) | Writer | todo | |
+| D4 | `07_ECONOMY.md` with numbers and a first-week example (after D1) | Game designer | todo | |
+| D5 | `09_UI_STYLE.md` (after R6) | UI designer | todo | |
 
 States: todo, doing, review, done, blocked.
 
@@ -40,3 +45,4 @@ One line per loop iteration, newest first: date, what was done, what was verifie
 - 2026-12-26, iteration 2 (cont.): R3 verified and done. Part B section B4 written. R7 still running. R6 waits for free memory.
 - 2026-12-26: owner requires everything to be original: no copying, no copyright or branding risk. Added as a fixed rule in STUDIO_LOOP.md section 2.
 - 2026-12-26, iteration 2 (cont.): R7 verified and done. Part B section B5 written. R6 still waits: Unity from another session is running, 0.7 GB free.
+- 2026-12-26, iteration 2 (cont.): Phase 1 started. D1 (game design) and D2 (services plan and names) assigned.
