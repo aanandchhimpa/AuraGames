@@ -23,7 +23,18 @@ Write every document in short, plain English sentences. The owner reads them all
   rooms, finds clues, uses ghost tools (EMF meter, UV light, spirit radio), solves puzzles, works out
   who the ghost is and what it needs, and helps it find peace. One recurring detective, one bigger
   mystery that links the cases.
-- Version 1.0 scope: 1 tutorial case + 5 cases of 30–40 minutes each. Cases are data, not code.
+- Version 1.0 scope (owner, 2026-12-26): a **full, large release**. A player who plays about 1 hour a day
+  must have new, non-repeating things to do for about 6 months, with no content update needed in that
+  time. The owner compares it with AuraLink's 640+ puzzles. Hand-made story cases alone cannot fill this
+  (about 180 hours), so the design must add a content system that scales from data: many shorter case
+  files and puzzles built from rules and checked by a solver, on top of the hand-made story cases.
+  Every level must feel different. Cases are data, not code. `10_CONTENT_SCALE.md` holds the plan.
+- Approved design rules (owner, 2026-12-26): no failed endings; the tutorial is the haunted office;
+  "remove ads" gives the optional rewards free; hint levels 2-3 and skips become free after patient play.
+- The owner allowed work to continue past Gate 1 during the night of 2026-12-26 without waiting. The owner
+  reviews the design afterwards, and anything they reject is changed. Later gates still stop the loop.
+- Do not ask the owner to close the car game. Check memory each iteration and use Unity or Blender only
+  when they are free.
 - Audience: family-friendly. Spooky, never gory or frightening.
   **Target ages are 13+ only (owner, 2026-12-26).** No under-13 age group is ticked in Play Console.
   The detective is a teen or adult. Art and store pictures must not look made for small children.

@@ -2,8 +2,8 @@
   "title": "Ghost Detective progress",
   "game": "Ghost Detective (working title)",
   "tagline": "Cozy-spooky 2D ghost detective game for Android",
-  "updated": "2026-12-26 22:35",
-  "now": "Design is under way, and the art test has started in Claude 3D Builds: a detective office room with the three ghost tools.",
+  "updated": "2026-12-26 23:10",
+  "now": "Night shift. The game design and services plan are written and being checked. A plan for 6 months of non-repeating play is being designed. The art test is running in Claude 3D Builds.",
   "phases": [
     {
       "n": 0,
@@ -74,15 +74,15 @@
           "id": "D1",
           "title": "Game design document",
           "role": "Game designer",
-          "state": "doing",
-          "note": "Main effort: ghost tools that drive real deduction."
+          "state": "review",
+          "note": "Written. Waiting for the director to read and check it."
         },
         {
           "id": "D2",
           "title": "Services plan (Play Games, ads, billing) and name ideas",
           "role": "Designer",
-          "state": "doing",
-          "note": "15 original names with search checks, ranked to the 5 safest."
+          "state": "review",
+          "note": "Written. Waiting for the director to read and check it."
         },
         {
           "id": "D3",
@@ -104,6 +104,13 @@
           "role": "UI designer",
           "state": "todo",
           "note": "Starts after the art test."
+        },
+        {
+          "id": "D6",
+          "title": "Content plan for 6 months of play",
+          "role": "Game designer",
+          "state": "doing",
+          "note": "How to give about 180 hours of new, non-repeating play with zero budget."
         }
       ]
     },
@@ -169,7 +176,7 @@
       "q": "First release: tutorial + 5 cases, or tutorial + 1 to 2 cases and add more as updates?",
       "advice": "The smaller release. Less work before we learn if players like it.",
       "when": "At Gate 1",
-      "answer": ""
+      "answer": "A full large release: about 6 months of play at 1 hour a day, nothing repeated."
     },
     {
       "n": 4,
@@ -195,12 +202,14 @@
   ],
   "rules": [
     "Zero budget: no paid artists, packs or subscriptions.",
+    "Full large release: about 6 months of play at 1 hour a day, nothing repeated.",
     "Everything is original: no copying, names checked before use.",
     "Target ages 13+ only. Family-friendly content.",
     "No energy timers, no ad during play, no ad in the tutorial.",
     "Nothing counts as done without evidence."
   ],
   "log": [
+    "26 Dec: Owner asked for a full large release (6 months of play) and allowed night work past the design approval.",
     "26 Dec: Art test started in Claude 3D Builds (owner's instruction).",
     "26 Dec: Owner decided the game targets ages 13+ only.",
     "26 Dec: Design phase started (game design, services plan, names).",
