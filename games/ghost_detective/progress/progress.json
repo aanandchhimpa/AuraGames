@@ -2,7 +2,7 @@
   "title": "Ghost Detective progress",
   "game": "Ghost Detective (working title)",
   "tagline": "Cozy-spooky 2D ghost detective game for Android",
-  "updated": "2026-12-27 01:30",
+  "updated": "2026-12-27 01:50",
   "now": "Night shift. The plan for a large game is accepted: 12 story cases plus about 900 smaller files and puzzles. The game design is being updated and the story bible is being written. The art test is running in Claude 3D Builds.",
   "phases": [
     {
@@ -123,15 +123,15 @@
           "id": "D7",
           "title": "Update the game design: playtest fixes and the large-game plan",
           "role": "Game designer",
-          "state": "review",
-          "note": "Design is now version 2 with 12 case-writing rules. A second paper playtest is checking the new example."
+          "state": "doing",
+          "note": "Second fix round after playtest 2 (design version 2.1)."
         },
         {
           "id": "T2",
           "title": "Second paper playtest (new example case)",
           "role": "Player",
-          "state": "doing",
-          "note": "Checks that each tool is now needed and answers cannot be guessed."
+          "state": "done",
+          "note": "Each tool is now needed. Found one question with two fair answers and a date that can be misread."
         }
       ]
     },
@@ -276,6 +276,13 @@
       "advice": "Yes.",
       "when": "Morning",
       "answer": ""
+    },
+    {
+      "n": 13,
+      "q": "Engine: switch to Flutter + Flame, or keep Unity?",
+      "advice": "Flutter + Flame. It fits this PC and this kind of game. Not measured yet.",
+      "when": "Before any code",
+      "answer": ""
     }
   ],
   "rules": [
@@ -287,6 +294,7 @@
     "Nothing counts as done without evidence."
   ],
   "log": [
+    "27 Dec: Second paper playtest done. The example case goes back to the designer once more.",
     "27 Dec: Game design updated to version 2. Second paper playtest started. Engine comparison added.",
     "27 Dec: Large-game content plan accepted. 7 new questions for the owner.",
     "27 Dec: Paper playtest found 3 serious faults in the example case. A fix task was added.",
