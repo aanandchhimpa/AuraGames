@@ -102,8 +102,8 @@
           "id": "D5",
           "title": "Full case plans: tutorial, story case 1, six house files",
           "role": "Writer",
-          "state": "review",
-          "note": "Written: tutorial The Quiet Clerk, story case 1 The Soup Prize, six house-file seeds. An independent reader is testing them now."
+          "state": "doing",
+          "note": "Being fixed after the independent test (version 2)."
         },
         {
           "id": "D6",
@@ -151,8 +151,8 @@
           "id": "T4",
           "title": "Second reader tests the tutorial and story case 1",
           "role": "Player",
-          "state": "doing",
-          "note": ""
+          "state": "done",
+          "note": "Found 5 serious and 19 medium faults, for example a good proof that the game refused. Both endings were judged moving."
         }
       ]
     },
@@ -352,6 +352,7 @@
     "Content is built in batches: about 50 hours of play first, then 100, 200, 300 and 500. One batch is finished and tested before the next starts."
   ],
   "log": [
+    "27 Dec: Independent reader found 5 serious faults in the first two cases. They are being fixed.",
     "27 Dec: Owner rule: build content batch by batch, starting with about 50 hours of play.",
     "27 Dec: Architecture and phase plan accepted. Case plans written and in test. First code started.",
     "27 Dec: Art test passed: the code-drawn office room looks like a real game room. This is now the art method.",
