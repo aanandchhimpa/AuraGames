@@ -1,0 +1,80 @@
+== two callers never run together
+start 2556
+end 2556
+start 2611
+end 2611
+PASS  both callers exit 0
+PASS  both commands ran
+PASS  they did not overlap
+PASS  lock removed afterwards
+== a dead owner is replaced
+stale lock of other: apk dev, taking over
+time: 1 s (waited 3 s)
+lowest free memory: 4000 MB
+log: /tmp/tmp.YRVjsEtMOz/builds/logs/20261226_230232_next_test_2645.log
+result: exit 0 - All tests passed!
+PASS  exit 0
+PASS  says it takes over
+PASS  command ran
+PASS  lock removed afterwards
+== a dead owner with several callers waiting: still one at a time
+start 2762
+end 2762
+start 2802
+end 2802
+start 2835
+end 2835
+PASS  all three exit 0
+PASS  all three ran
+PASS  they did not overlap
+PASS  lock removed afterwards
+== the lock is removed after an error
+Some tests failed.
+time: 1 s (waited 0 s)
+lowest free memory: 4000 MB
+log: /tmp/tmp.YRVjsEtMOz/builds/logs/20261226_230303_err_test_2863.log
+result: exit 3 - Some tests failed.
+PASS  exit code of the command is kept
+PASS  result line shows the failure
+PASS  lock removed afterwards
+== the lock is removed when the script is stopped
+PASS  exit 143
+PASS  lock removed afterwards
+== busy gives code 75
+busy: the lock is held by other: apk dev
+PASS  exit 75
+PASS  names the owner
+PASS  command did not run
+PASS  the lock of the other is still there
+== no build while Unity works or memory is low
+busy: Unity is working (/tmp/tmp.YRVjsEtMOz/unity-lock exists). No build started.
+PASS  Unity lock: apk exits 75
+PASS  Unity lock: build did not run
+PASS  Unity lock: it is left alone
+PASS  Unity lock: own lock removed
+PASS  Unity lock: tests still run
+busy: only 900 MB of memory is free, a build needs 1228 MB. No build started.
+PASS  low memory: aab exits 75
+PASS  low memory: build did not run
+PASS  low memory: own lock removed
+== the commands, the log and the report
+time: 1 s (waited 0 s)
+lowest free memory: 4000 MB
+log: /tmp/tmp.YRVjsEtMOz/builds/logs/20261226_230351_r_apk_3048.log
+result: exit 0 - All tests passed!
+args build apk --release --dart-define=SERVICES=fake --target-platform android-arm64
+args build appbundle --release --dart-define=SERVICES=plugin
+args test --concurrency=1 test/a_test.dart
+args test --concurrency=1 tool/shots/shots_test.dart --dart-define=SHOTS_SCENE=room_uv_old
+PASS  apk dev
+PASS  aab store, all processor types
+PASS  test with a path
+PASS  shots of one scene
+PASS  prints the time
+PASS  prints the lowest free memory
+PASS  prints the result line
+PASS  writes logs to builds/logs
+PASS  a wrong call exits 64
+PASS  a wrong call leaves no lock
+
+test_fl: 39 passed, 0 failed
