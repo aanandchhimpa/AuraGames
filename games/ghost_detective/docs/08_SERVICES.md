@@ -195,7 +195,7 @@ The list and names are in `02_GAME_DESIGN.md` section 11.7 (30 titles). They pay
 | First hour | At least 4 that everyone gets (Google now ties this to Quests [V]). `02` numbers 1–5 |
 | Play Games points | Max 2,000 total, max 200 each, multiples of 5 [V]. [OC] proposal: 1–5: 10 each; 6–14: 20; 15–24: 35; 25–30: 50. Total 880. The rest is for later |
 | Incremental | Counting goals: 13, 17, 23, 24. Use `setSteps` with the total, so sending twice is safe (added in `games_services` 5.3.0 [V: plugin changelog]) |
-| Hidden | Story spoilers only. The designer marks them |
+| Hidden | Story spoilers only. The designer marks them. **Still open:** `02` section 11.7 marks none yet |
 | Icons | 512x512 PNG each, drawn by us [R2 §4] |
 | Number 25 | Only if the owner says yes to the Memory glass (`02`) |
 
@@ -269,7 +269,7 @@ Everything has its own fixed id, so two copies join without paying twice.
 - Cover text: "Chapter 3 · 212 files · 41 h". Picture: our own drawing.
 - "Erase progress" asks twice, raises `resetCount` and says the cloud backup is reset too.
 
-**`02` screen 29 ("Save conflict", player chooses)** is not needed with this merge. The designer should remove it.
+**`02` screen 29 ("Save conflict", player chooses)** is not needed with this merge. **Done:** `02` version 2.2 removed it (`02` section 13.1).
 
 ### 2.4 Fully offline
 
@@ -570,5 +570,6 @@ All accepting of terms is done by the owner.
 - Owner: is a public contact email fine?
 - Owner: is Android Auto Backup of the progress file fine (it goes to the player's own Google Drive)?
 - Owner: the economy questions are in `07` section 12.3.
-- Designer: remove `02` screen 29; mark hidden achievements.
+- Designer: remove `02` screen 29. **Done** (`02` version 2.2).
+- Designer: mark the hidden achievements in `02` section 11.7. **Still open.**
 - Later, not in 1.0: mediation, analytics, crash reporting, Level Up programme.

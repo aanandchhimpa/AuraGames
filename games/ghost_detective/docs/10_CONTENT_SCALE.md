@@ -1,8 +1,10 @@
 # Content scale: how the game reaches six months of play
 
-Version 1.1, 2026-12-27. Written by the Game Designer. Version 1 was 2026-12-26.
+Version 1.2, 2026-12-27. Written by the Game Designer. Version 1 was 2026-12-26.
 
 **New in version 1.1:** section 11, "Batches". It says what is built first and what 200, 300 and 500 hours would need. Nothing else has changed.
+
+**New in version 1.2:** sections 1–10 now say that art is drawn by code, not built in Blender. Old art hours are marked. The room picture size and the download sum follow `03_ARCHITECTURE.md`, section 8.3. Section 11 has not changed.
 
 **How to read this document**
 - `STUDIO_LOOP.md` section 2 is fixed. This document follows it.
@@ -28,7 +30,7 @@ Version 1.1, 2026-12-27. Written by the Game Designer. Version 1 was 2026-12-26.
 ### 1.1 Why story cases are not enough
 
 - 180 hours is 10,800 minutes. A story case is about 37 minutes (02, section 3.2). 10,800 ÷ 37 = **about 290 cases**.
-- One case needs 5–7 rooms. If every room was new, this would be about 1,750 rooms. At 10–25 hours for each room, that is 17,500–43,750 hours of art. It is impossible.
+- One case needs 5–7 rooms. If every room was new, this would be about 1,750 rooms. At 10–25 hours for each room, that is 17,500–43,750 hours of art (old guess, made for Blender; to be measured in task F-36). It is impossible.
 
 ### 1.2 What we can build instead
 
@@ -65,7 +67,7 @@ Not counted: menus, decorating the office, replays, and reading old files. We do
 ### 1.4 What each type costs
 
 Two different costs:
-- **Art** is counted in hours. These are human-scale estimates (from `R4_art_options.md` and the director). The AI team may be faster. The art test R6 gives the first real number.
+- **Art** is drawn by code: Python scripts write SVG, which is baked to WebP. It is counted in hours. **All art hours in sections 1–10 are old guesses, made for Blender; to be measured in task F-36.** They came from `R4_art_options.md` and the director, on a human scale.
 - **Writing** is counted in words. For an AI team, typing words is cheap. **Checking** them is not.
 
 | Content | New words shown or used, each | Words, total | New art, each | How it is checked |
@@ -81,10 +83,10 @@ Two different costs:
 | Second-hand object | 200 | 2,400 | 1 object, 1 close-up | Full hand test |
 | Big board step | 250 | 3,000 | None | Full hand test |
 | House history (section 3.2) | 300 | 14,400 | None | Writer and second reader |
-| **Total** | | **about 282,000 words** | about 1,230 hours of art (section 4.6) | |
+| **Total** | | **about 282,000 words** | about 1,230 hours of art (section 4.6; old guess, made for Blender; to be measured in task F-36) | |
 
 282,000 words is about the length of three novels. The real bottlenecks are therefore:
-1. **Art time on one shared PC.** At 25 hours a week, 1,230 hours is about 49 weeks.
+1. **Art time on one shared PC.** At 25 hours a week, 1,230 hours is about 49 weeks (old guess, made for Blender; to be measured in task F-36).
 2. **Human play time.** To play everything once takes about 164 hours for one person. No solver can say if a case is touching or boring.
 3. **Quality of writing** over hundreds of small stories.
 
@@ -366,15 +368,15 @@ The generator does: placing clues, strips, prints, station noises, times and dat
 
 | Item | Number (SV) |
 |---|---|
-| **Base rooms built in Blender** | **45** |
+| **Base rooms drawn by code** | **45** |
 | – Office rooms | 3 |
 | – Special rooms, one for each story case | 12 |
 | – Kit rooms (parlour, kitchen, bedroom, attic, cellar, shop, workshop, stairs...) | 24 |
 | – Shared town places (station, churchyard, market, records room, post office, landing) | 6 |
 | **Dressed rooms made from the kit rooms** | 120 (24 × 5 dressings) |
 | **Different full room pictures** | **141** (120 + 3 + 12 + 6) |
-| Light moods for each | 3 (evening, night with lamps, early morning) |
-| Large furniture and props | 120. At most half from CC0 packs, always with our material and line. |
+| Light moods for each | 3 (evening, night with lamps, early morning), made in the app from one picture (03, section 3.3) |
+| Large furniture and props | 120, all drawn by our scripts in one line and colour style |
 | Evidence objects | 240, each with 3 states (normal, marked with a name or letters, broken or mended) |
 | Close-up views with free places for clues | 60 |
 | Ghosts | 10 bodies × 36 signs (hat, tool, hair, flower), 3 poses |
@@ -389,7 +391,7 @@ A kit room is an empty room with fixed places for things: 3 large places, 4 medi
 - the mirror side (left and right exchanged);
 - the age: about 1900, 1930, 1960 or today.
 
-Two rooms with the same shell must differ in at least 4 of these 5 points. A script builds the scene, and Blender renders it as a complete picture. So shadows and lines are correct.
+Two rooms with the same shell must differ in at least 4 of these 5 points. A Python script draws the whole scene as SVG, with its lines and shadows. The art bake turns it into one complete WebP picture. Claude 3D Builds may be used only as a shape reference. No AI image generators.
 
 ### 4.3 How rooms become addresses
 
@@ -427,13 +429,15 @@ At least 4 of these:
 
 ### 4.6 Art cost
 
-| Work | Count × hours (SV) | Hours |
+**Every hour number in this section is an old guess, made for Blender; to be measured in task F-36.** The counts are still right.
+
+| Work | Count × hours (old guess, Blender) | Hours (old guess, Blender) |
 |---|---|---|
 | Office rooms (the first are slow) | 3 × 20 | 60 |
 | Special rooms | 12 × 15 | 180 |
 | Kit rooms with places for things | 24 × 12 | 288 |
 | Shared places | 6 × 12 | 72 |
-| Dressings: choose, render, check | 120 × 1 | 120 |
+| Dressings: choose, bake, check | 120 × 1 | 120 |
 | Furniture and props | 120 × 0.75 | 90 |
 | Evidence objects | 240 × 0.5 | 120 |
 | Close-ups | 60 × 2.5 | 150 |
@@ -441,9 +445,24 @@ At least 4 of these:
 | Story pictures | | 48 |
 | **Total** | | **1,228** |
 
-141 rooms made one by one would cost 1,410–3,525 hours. With the kit, the same rooms cost about 720 hours (the first five lines). UI, icon and store pictures are not included.
+141 rooms made one by one would cost 1,410–3,525 hours. With the kit, the same rooms cost about 720 hours (the first five lines). All these numbers are an old guess, made for Blender; to be measured in task F-36. UI, icon and store pictures are not included.
 
-**Phone storage:** one room picture is about 1.2 MB (R7). 141 pictures are about 170 MB, before patches, close-ups and sprites. The architect must plan this early. If it is too much: load by chapter, render some rooms smaller, or store fewer light moods. Light moods should be made with colour and light layers in the game, not as 3 full pictures. This is not tested.
+**Phone storage:** one room picture is planned at about **0.4 MB** (03, section 8.3; the test picture had 0.22–0.43 MB). 141 pictures are **about 56 MB**, before patches, close-ups and sprites.
+
+| Download part (03, section 8.3; start values) | MB |
+|---|---|
+| Flutter engine, code, plugins | 30 |
+| Room pictures: 141 × 0.4 MB | 56 |
+| Swap and state patches: 141 × 6 × 25 KB | 21 |
+| Close-ups: 60 × 0.25 MB | 15 |
+| Evidence objects: 240 × 3 states × 20 KB | 14 |
+| UV traces, ghosts, story pictures, office, UI | 24 |
+| Sound | 15 |
+| Data and text | 5 |
+| Fonts | 2 |
+| **Total: 30 + 56 + 21 + 15 + 14 + 24 + 15 + 5 + 2** | **about 182** |
+
+The aim is under 200 MB, and the build stops at 250 MB. So the total is close to the limit. All content goes into the first install. Light moods are colour and light layers in the game, not 3 full pictures. If we pass 200 MB, 03 gives the order of cuts. Task K-56 measures the real size of chapter 1.
 
 ---
 
@@ -536,7 +555,7 @@ The same finger movement for the 400th time is boring, even if the case is new. 
 | 3 | Small texts feel like forms | High | One special human detail in every seed. No seed without it. |
 | 4 | AI writing repeats itself: same names, same letters, same last words | High | Text check for repeated phrases. Name list without doubles. A second reader for every chapter. |
 | 5 | The solver says "fair", the player says "unclear" | Medium | AI reader for every file, human sample |
-| 6 | Too much art for one weak PC | High | Measure the first 3 rooms. Then calculate again. |
+| 6 | Too much art for one weak PC | High | Measure in task F-36 and on the first 3 rooms. Then calculate again. |
 | 7 | Nobody tests 164 hours | High | All story, cold and odd files by a human. At least 10% of house files and parcels, about 10 hours. If more than 1 of 10 is bad, the whole group goes back. |
 | 8 | We work for many months before we know if players like the heart of the game | High | Paper test before code. Then chapter 1 completely, with a gate, before chapters 2–12. |
 | 9 | A story case is clearly better than a house file, and players feel the difference | Certain | Do not hide it. Call them "files", show the length, and let the story be the highlight. |
@@ -654,7 +673,7 @@ P4 and P5 decide if six months is possible. They need about 3 hours from each pe
 
 ### 8.4 Architecture (`03_ARCHITECTURE.md`, `04_PHASE_PLAN.md`)
 
-1. **The generator, solver, similarity gate and lazy robots are a separate studio tool.** They should run without Unity, because this PC can run only one Unity process. They are not in the app.
+1. **The generator, solver, similarity gate and lazy robots are a separate studio tool.** They are plain Dart and run without Flutter (03, section 1), so they do not need a Flutter build. They are not in the app.
 2. The tool must be repeatable: same seed, same settings, same case.
 3. A case that has been released has a fixed id. A later fix must not break saved games.
 4. The odd rules are switches in the data. No code for a single case.
@@ -696,7 +715,7 @@ P4 and P5 decide if six months is possible. They need about 3 hours from each pe
 
 ### 10.1 For the owner
 
-1. **Time or date?** The full amount needs a long time before release. Our first estimate for art alone is about 1,230 hours. Is "large, but later" right for you? My advice: yes, but only after chapter 1 has been tested by real people.
+1. **Time or date?** The full amount needs a long time before release. Our first estimate for art alone is about 1,230 hours (old guess, made for Blender; to be measured in task F-36). Is "large, but later" right for you? My advice: yes, but only after chapter 1 has been tested by real people.
 2. **5½ months, not 6.** Is about 164 hours for an average player enough? My advice: yes. More files would make the game longer, not better.
 3. **You will see the same houses again**, about 7–8 times each, always with another person, another light and other objects. Is this OK?
 4. **Memory glass** as a fourth tool in chapter 4: yes or no? My advice: yes. Without it, the middle months are weaker.
@@ -708,7 +727,7 @@ P4 and P5 decide if six months is possible. They need about 3 hours from each pe
 
 1. Can paper tests P1–P6 be done before the generator is built? P4 and P5 decide the whole plan.
 2. May I plan a gate after chapter 1 is complete, before chapters 2–12?
-3. After R6: what is the real time for one room? If a kit room takes more than about 20 hours, the plan must be cut or changed.
+3. After task F-36: what is the real time for one room? If a kit room takes more than about 20 hours (old guess, made for Blender; to be measured in task F-36), the plan must be cut or changed.
 4. Who reads 300 seeds with fresh eyes? The writer must not check their own work.
 5. Should the loop's Player agent "Riya, 10" be changed? Our audience is 13+.
 6. `02_GAME_DESIGN.md` needs the changes in 8.1. Should they be made before or after the owner reads this document?
