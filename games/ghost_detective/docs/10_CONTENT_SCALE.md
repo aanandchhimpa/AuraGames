@@ -1,10 +1,12 @@
 # Content scale: how the game reaches six months of play
 
-Version 1.2, 2026-12-27. Written by the Game Designer. Version 1 was 2026-12-26.
+Version 1.3, 2026-12-27. Written by the Game Designer. Version 1 was 2026-12-26.
 
 **New in version 1.1:** section 11, "Batches". It says what is built first and what 200, 300 and 500 hours would need. Nothing else has changed.
 
 **New in version 1.2:** sections 1–10 now say that art is drawn by code, not built in Blender. Old art hours are marked. The room picture size and the download sum follow `03_ARCHITECTURE.md`, section 8.3. Section 11 has not changed.
+
+**New in version 1.3:** old notes in 7.4, 8, 10.2, 11.2 and 11.6 now agree with 02, 03, 07 and 08. No amount of content has changed.
 
 **How to read this document**
 - `STUDIO_LOOP.md` section 2 is fixed. This document follows it.
@@ -598,13 +600,15 @@ P4 and P5 decide if six months is possible. They need about 3 hours from each pe
 1. **Is six months possible?** Nearly. About 5½ months for an average player, by our own estimate. No update is needed in this time.
 2. **Is it "never repeated"?** The people, the texts and the answers: yes, never repeated. The rooms: seen about 7–8 times, with changes. The case ideas: each about twice.
 3. **What is the trade?** A large game takes much longer before the first player sees it. The research says small new games usually stay small, and that hours do not replace story quality. The money risk is zero, but the time risk is large.
-4. **My recommendation:** accept the numbers in the first column as the goal. Build **one complete chapter first** (tutorial, story case 1, 20 house files, 25 parcels, about 27 cabinet puzzles). Test it with real people. Build the other eleven only after that. This does not change the size of the release. It only protects it.
+4. **My recommendation:** accept the numbers in the first column as the goal. Build **one complete chapter first** (tutorial, story case 1, 20 house files, 2 odd files, 25 parcels, about 27 cabinet puzzles). Test it with real people. Build the other eleven only after that. This does not change the size of the release. It only protects it.
 
 ---
 
 ## 8. Effect on the other documents
 
-### 8.1 `02_GAME_DESIGN.md`: every section that must change
+### 8.1 `02_GAME_DESIGN.md`: every section that had to change
+
+**All done** in 02, versions 2 to 2.3. The table stays as a record. Where a number here is different, 02 and 07 are right.
 
 | Section | Change |
 |---|---|
@@ -656,8 +660,8 @@ P4 and P5 decide if six months is possible. They need about 3 hours from each pe
 
 1. **Points per minute must be about equal in all layers.** If parcels pay best, players will grind parcels.
 2. About 930 paying items come in. Hints, 12 objects and 60 decorations go out. Plan the full six months, not only the first week.
-3. The rule "one case pays for 3 answers" is for story cases. A house file should pay for about 1.
-4. **Forced ad.** Fixed rule: at most one between cases. With short files this would still be too many. My proposal: only after story, cold, odd or house files, never after parcels, cabinet puzzles or letters, and at least 20 active minutes after the last full-screen ad (SV). At 1 hour a day this is about 2 a day. `08_SERVICES.md` now says 10 minutes. One number must be chosen.
+3. The rule "one case pays for 3 answers" is for story cases. A house file pays for about 1.5 (07, section 3.1).
+4. **Forced ad.** Fixed rule: at most one between cases. With short files this would still be too many. So it comes only after story, cold, odd or house files, never after parcels, cabinet puzzles or letters, and at least **20 active minutes** after the last full-screen ad (SV). At 1 hour a day this is about 1.6 a day. **Done:** 02, 07 and 08 all use 20 minutes. 07, section 5 is the only list.
 5. No layer is sold. Nothing opens for points except decorations and second-hand objects.
 
 ### 8.3 Story (`05_STORY_BIBLE.md`, `06_CASES.md`)
@@ -679,13 +683,13 @@ P4 and P5 decide if six months is possible. They need about 3 hours from each pe
 4. The odd rules are switches in the data. No code for a single case.
 5. App size and loading by chapter. Check Google's current size limits before the design is fixed. I did not check them.
 6. **"No update needed" and offline play:** all content must be in the first installation, or be fetched once by itself. The player must not meet a missing chapter.
-7. The save holds 900+ finished items, several open files, and opened hints. `08_SERVICES.md` expects under 50 KB for 6 cases. This must be calculated again. Finished files should be stored in a very small form.
+7. The save holds 900+ finished items, several open files, and opened hints. **Done:** 03, section 9.2 calculates about 91 KB normally and 370 KB at worst. Finished files are stored in a very small form.
 8. Text: about 282,000 words. The language decision must come before the text system. Each further language multiplies the work and the checking.
 9. The room picture system: base picture, swap patches, light layers, places for objects. Test it with one kit room before 24 are built.
 
 ### 8.5 Services and UI
 
-- `08_SERVICES.md`: achievement list for 12 chapters (now about 15, made for 6 cases), points per achievement, ad spacing, save size, cover text of the save.
+- `08_SERVICES.md`: **done** in version 2 and 2.1. It has the 30 achievements of 02 with their points, the ad gap of 20 minutes, the save size and the cover text of the save.
 - `09_UI_STYLE.md`: the desk with 6 files, town map with 48 houses that are large enough to tap (one street at a time), and a case shelf for 300 files.
 
 ---
@@ -729,8 +733,8 @@ P4 and P5 decide if six months is possible. They need about 3 hours from each pe
 2. May I plan a gate after chapter 1 is complete, before chapters 2–12?
 3. After task F-36: what is the real time for one room? If a kit room takes more than about 20 hours (old guess, made for Blender; to be measured in task F-36), the plan must be cut or changed.
 4. Who reads 300 seeds with fresh eyes? The writer must not check their own work.
-5. Should the loop's Player agent "Riya, 10" be changed? Our audience is 13+.
-6. `02_GAME_DESIGN.md` needs the changes in 8.1. Should they be made before or after the owner reads this document?
+5. **Done:** the loop's Player agent is now "Riya, 13". All playtest personas are 13 or older.
+6. **Done:** `02_GAME_DESIGN.md` has the changes in 8.1.
 7. Who checks the "unchecked" games in section 9, and Google's limits for app size and achievements?
 
 ---
@@ -830,7 +834,7 @@ Each batch holds whole parts of 4 chapters, because each part of the big mystery
 | Art | about 600 hours. This is half of all art in today's plan, because the first batch pays for the office, the ghost kit and the shared places. |
 | Words | about 97,000 |
 | House histories still to write | 22 of 30 |
-| Letters to make | 72. 52 are counted. The other 20 are for slow players. |
+| Letters to make | 72. A normal player needs 52, one for each day. A slow player needs about 71 days, so we make 20 more. K-29 makes the first 14. The other 58 need a task (04, section 13). |
 | Puzzle types | 9 of 16 |
 
 The art hours were estimated for a human who works in Blender. We now draw by code. So the real number can be very different, in both directions.
@@ -945,9 +949,11 @@ BT4, BT6 and BT12 need real people. AI players do not get bored, so they cannot 
 | Special and shared rooms | 18 | 24 | 36 | **54** |
 | Different room pictures | 141 | about 187 | about 279 | **about 417** |
 | Words | 282,000 | about 375,000 | about 561,000 | **about 840,000** |
-| Art hours, human scale | 1,230 | about 1,600 | about 2,400 | **about 3,600** |
+| Art hours, human scale (**old guess, made for Blender; to be measured in task F-36**) | 1,230 | about 1,600 | about 2,400 | **about 3,600** |
 | Hours to play everything once | 164 | 218 | 328 | **491** |
 | Download, by the table in 03, section 8.3 | 182 MB | about 227 MB | about 317 MB | **about 452 MB** |
+
+All art hours in this section are an old guess, made for Blender; to be measured in task F-36.
 
 **What 500 hours means, compared with today's plan**
 - **24 more** story cases, 480 more house files, 72 more cold files, 48 more odd files, 600 more parcels and 648 more cabinet puzzles.

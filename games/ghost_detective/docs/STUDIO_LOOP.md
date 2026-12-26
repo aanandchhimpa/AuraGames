@@ -38,7 +38,7 @@ Write every document in short, plain English sentences. The owner reads them all
 - Audience: family-friendly. Spooky, never gory or frightening.
   **Target ages are 13+ only (owner, 2026-12-26).** No under-13 age group is ticked in Play Console.
   The detective is a teen or adult. Art and store pictures must not look made for small children.
-- Platform: Android first. **Engine: Flutter (Dart), with Flame only where a game loop helps** (owner,
+- Platform: Android first. **Engine: Flutter (Dart), no Flame in version 1.0** (owner,
   2026-12-27, replacing Unity). Reasons: smaller download, faster start and lower battery use on the
   player's phone for a game of still pictures and menus; the owner's AuraLink already ships with Flutter,
   Firebase and the `games_services` Play Games plugin (`D:\games\games\auralink\app`), so reuse its setup.

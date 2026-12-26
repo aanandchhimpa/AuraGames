@@ -1,10 +1,12 @@
 # 08: Services plan (Play Games, ads, consent, billing, release)
 
-Version 2, for **Flutter**. Date: 2026-12-26. For the engineers. This is a plan, not legal advice.
+Version 2.1, for **Flutter**. Date: 2026-12-27. For the engineers. This is a plan, not legal advice.
+
+**Changes in version 2.1:** the save is a folder with several files, with the sizes of 03, section 9 (2.3). `audioplayers` is in the package list and the smoke test (6.1, 1.2). No Flame in 1.0.
 
 ## 0. What changed from version 1
 
-The owner changed the engine from Unity to **Flutter (Dart), with Flame only where needed** (`STUDIO_LOOP.md` section 2). The economy (`07_ECONOMY.md`) is now accepted, and its section 12.1 changes are applied here.
+The owner changed the engine from Unity to **Flutter (Dart)** (`STUDIO_LOOP.md` section 2). Version 1.0 does not use Flame (03, section 3.1). The economy (`07_ECONOMY.md`) is now accepted, and its section 12.1 changes are applied here.
 
 | Changed | Version 1 | Version 2 |
 |---|---|---|
@@ -59,11 +61,12 @@ No Firebase, no server, no accounts of our own, no leaderboards. [OC]
 
 ### 1.2 Smoke test (do it early, not at the end)
 
-Make an empty Flutter app with `games_services`, `google_mobile_ads`, `in_app_purchase`, `path_provider` and an empty Kotlin channel. Run **one Gradle build at a time** (PC limit).
+Make an empty Flutter app with `games_services`, `google_mobile_ads`, `in_app_purchase`, `path_provider`, `audioplayers` and an empty Kotlin channel. Run **one Gradle build at a time** (PC limit).
 
 - [ ] `flutter build appbundle --release` succeeds.
 - [ ] `flutter build apk --release --split-per-abi` succeeds, and the app starts on a real phone.
 - [ ] A test rewarded ad, a test interstitial and the debug EEA consent form show.
+- [ ] A short sound plays on the phone with `audioplayers`, also after a test ad was closed.
 - [ ] 16 KB check passes for every native library (section 7).
 - [ ] `pubspec.lock` has `in_app_purchase_android` 0.5.5 or newer.
 - [ ] Write down the APK and AAB sizes. This is our size baseline.
@@ -230,9 +233,13 @@ Google's native API does support manual merging [V: [saved games guide](https://
 
 **Fallback (option B):** always load, merge with the local save, then upload. Each phone keeps its own full save, so lost cloud data returns when that phone syncs again. It is lost only if that phone is gone first.
 
-**Auto Backup (C):** on by default [V]. Add backup rules so that **only the progress file** is backed up, not the purchase cache. Store the file in the app support folder. Test one restore.
+**Auto Backup (C):** on by default [V]. Add backup rules so that **the whole save folder `saves/`** is backed up, with all its files, and nothing else. `store.json` (the purchase cache) and `settings.json` stay out. Test one restore.
 
-**What is in the save** (one JSON file, one slot; the form of `07` section 10)
+**The save is a folder with several files** (03, section 9.1): `core.json`, `done_01.json` to `done_12.json`, and one `open/<id>.json` for each open case. Cloud save and Auto Backup both cover the whole folder of the player.
+
+**How the files travel to Saved Games** (03, sections 9.2 and 9.4): all files are joined into one JSON file and compressed. This goes into **one slot**, `progress`. After a merge, the result is split into the files again.
+
+**What is in the save** (all files together; the form of `07` section 10)
 
 Everything has its own fixed id, so two copies join without paying twice.
 
@@ -240,7 +247,7 @@ Everything has its own fixed id, so two copies join without paying twice.
 |---|---|---|
 | Format version, `resetCount` | numbers | Higher `resetCount` wins completely. Never overwrite a newer format |
 | Finished files and small items (900+) | short form: id, paid parts, seals and puzzles, A2 mark | Keep all ids and all paid marks |
-| Open files (several) | full state: room, cards, items, random codes, paid parts, progress number | Finished beats open. Else higher progress number. Never mix one file's state from two phones. Paid marks and opened hints are kept from both |
+| Open files (several) | full state: room, cards, items, puzzle states, paid parts, progress number | Finished beats open. Else higher progress number. Never mix one file's state from two phones. Paid marks and opened hints are kept from both |
 | Spent | ids with the price paid: hints, skips, goods, colour sets | Keep all. Charged once |
 | Forgiven debt | number | Higher value, then raise it if the balance would be below 0 |
 | Patience clocks | per open goal: active seconds, different tries | Higher seconds. All tries |
@@ -254,8 +261,8 @@ Everything has its own fixed id, so two copies join without paying twice.
 - **The balance is calculated:** earned − spent + forgiven debt. It is not stored as one number. All amounts are in `07`.
 - **Clock moved back** (`07` section 9): if the phone's date is earlier than the saved date, the saved date becomes today. No letter now; the next comes tomorrow. A2 and A3 counts are not reset. No message.
 - Settings stay on the phone. "Remove ads" comes from Google Play only.
-- **Size:** my estimate is under 150 KB for 930 items, spend list and several open files [NV]. A test builds a worst-case save and fails above 500 KB. Limit 3 MB.
-- **Another Google account** on the same phone: one local file per player id. Guest progress goes to the first account only.
+- **Size** (03, section 9.2; calculated, not measured): normally about **91 KB**, at worst about **370 KB**, before compression. A test fails above 500 KB. The Saved Games limit is 3 MB, so the worst case **fits**: it is about 12% of the limit. It is also far below the 25 MB of Auto Backup.
+- **Another Google account** on the same phone: one local save folder per player id. Guest progress goes to the first account only.
 - Broken cloud data: ignore it, keep local, do not upload over it until it is understood.
 
 **When to save and upload** [OC]
@@ -450,10 +457,11 @@ After buying: "Ads removed. Thank you!" No countdown, no pressure.
 | [`in_app_purchase_android`](https://pub.dev/packages/in_app_purchase_android/changelog) | comes with it | 0.5.5, 2026-10-19 [V] | **Play Billing 9.1.0** [V] | 0.5.0 used Billing 8.0.0. Check the lock file |
 | [`games_services`](https://pub.dev/packages/games_services) | Sign-in, achievements | **5.3.0** (the version in AuraLink [V]). Latest 5.4.2, 2026-12-06 [V] | Play Games SDK 21.0.0 [V]; Google's newest is 22.1.0 [V: Google Maven] | No conflict merge (2.3). Does not initialise the SDK. Needs Flutter 3.44+ [V] |
 | [`path_provider`](https://pub.dev/packages/path_provider) | Save folder | 2.1.7, 2026-12-17 [V] | - | Needs Flutter 3.47+ [V] |
-| [`flame`](https://pub.dev/packages/flame) | Only if a scene needs a game loop | 1.38.2, 2026-08-27 [V] | - | - |
+| [`audioplayers`](https://pub.dev/packages/audioplayers) | Sound (03, section 10.5) | 6.8.1 is on this PC. **Version and licence: to verify** in the smoke test | To verify | AuraLink ships with it (03, section 10.5). Build with our other plugins [NV] |
 
 - Why 5.3.0: it works on this account today. 5.4.x mainly adds friends features [V: changelog], which we do not use.
 - **Billing minimum:** Billing 7 ended on 2026-08-31 (extension to 2026-11-01). Version 8 is accepted until 2027-08-31, version 9 until 2028-08-31 [V: [deprecation FAQ](https://developer.android.com/google/play/billing/deprecation-faq)]. We meet it.
+- Flame is not used in 1.0 (03, section 3.1).
 - Firebase is not used. If ever needed: `firebase_auth` 7.2.0 and `cloud_firestore` 7.3.0, both 2026-12-14 [V].
 
 ### 6.2 Android facts for release
@@ -568,7 +576,7 @@ All accepting of terms is done by the owner.
 
 **Open questions**
 - Owner: is a public contact email fine?
-- Owner: is Android Auto Backup of the progress file fine (it goes to the player's own Google Drive)?
+- Owner: is Android Auto Backup of the save folder fine (it goes to the player's own Google Drive)?
 - Owner: the economy questions are in `07` section 12.3.
 - Designer: remove `02` screen 29. **Done** (`02` version 2.2).
 - Designer: mark the hidden achievements in `02` section 11.7. **Still open.**

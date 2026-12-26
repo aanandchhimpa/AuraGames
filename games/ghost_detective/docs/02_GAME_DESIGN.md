@@ -1,6 +1,11 @@
 # Game design
 
-Version 2.3, 2026-12-27. Written by the Game Designer. Version 1 was 2026-12-26.
+Version 2.4, 2026-12-27. Written by the Game Designer. Version 1 was 2026-12-26.
+
+**Changes in version 2.4** (contradictions between the documents, decided by the director)
+- 10.2 and 17.2: puzzle codes are fixed in version 1.0. Hints may be fixed text. Changing codes are a "Later" idea (17.4).
+- 9.3 and 9.4: a Farewell can be with a living person (story case 9).
+- 13.1: the settings have a vibration switch. 13.2: the right column needs 1016 px.
 
 **Changes in version 2.3** (numbers and wording only, from `07_ECONOMY.md` section 12.2)
 - 9.5, 10.2–10.5, 11.1, 11.3, 11.6, 14.1, 14.2 and 14.4 now show the amounts, prices and limits of 07. If the two ever differ, 07 is right.
@@ -1125,9 +1130,13 @@ It is an interactive scene, not a film. There is no timer.
 
 The same shared gesture does not come back within the next 12 files (start value).
 
+**A Farewell with a living person.** Some cases have no ghost, for example story case 9. Then the goodbye is with the living client.
+- **What changes on screen:** the living person is in the room, not a ghost. There is no mint light and no fading. The beliefs are the person's own. After a wrong card the person looks down and says why it does not help.
+- **What stays:** the steps and the number of beliefs for this form, the cards as answers, the choice, the gesture and the kind truth. The player still earns it with proofs from the case, and it still cannot fail.
+
 ### 9.4 Outcomes
 
-Every ghost finds peace. **There is no failed ending** (decided by the owner). But the endings differ:
+Every ghost finds peace. **There is no failed ending** (decided by the owner). But the endings differ. In a case without a ghost, the living client finds peace, with the same outcomes (9.3):
 
 | Outcome | How to get it | What is different | Where |
 |---|---|---|---|
@@ -1186,9 +1195,9 @@ A hint exists for every goal, puzzle, finding, pane and Farewell belief. The hin
 - "Files" are story, cold, odd and house files. "Small content" is parcels, cabinet puzzles, second-hand objects and board steps.
 - Levels open in order. So a **full answer** (Level 2 and 3) costs 110 points in a file and 55 in small content. In the tutorial all hints are free.
 - An opened hint is **saved forever**. It never costs again, also after a new phone with cloud save.
-- A hint about a random or changing code reads the real code of this player. It is never fixed text.
+- **Puzzle codes are fixed for each case in version 1.0** (03, section 5.7). So a hint may be fixed text, written with the case. A reader can check every hint.
 - Level 3 also explains **why**. The player should learn for the next time.
-- **Hints for files are made from the solver's reasons.** Level 1 is the place of the next useful card. Level 2 is the rule that connects two cards. Level 3 is the answer with the reasons. So a hint can never be wrong or show an old code. A person reads a sample of the texts.
+- **Hints for files are made from the solver's reasons.** Level 1 is the place of the next useful card. Level 2 is the rule that connects two cards. Level 3 is the answer with the reasons. So a hint always fits the solution. A person reads a sample of the texts.
 
 ### 10.3 Patience is free (decided by the owner)
 
@@ -1487,7 +1496,7 @@ T2, T3, P4 and P5 are the most important. T2 and T3 test the heart of the game. 
 | 25 | Catalogue | Spend points | Objects, prices in points |
 | 26 | Workbench | Practise | Tools, handbook, 5 practice objects |
 | 27 | Shop page | One purchase | "Remove ads", exactly what it does, price, Restore |
-| 28 | Settings | Comfort | Sound, music, text size, comfort options, left-handed, language, Play Games, cloud save, privacy options, privacy policy, credits |
+| 28 | Settings | Comfort | Sound, music, vibration (on / off), text size, comfort options, left-handed, language, Play Games, cloud save, privacy options, privacy policy, credits |
 | 30 | Achievements | Google's own screen | Opened from Settings and the office |
 | 31 | Town map | See the town grow | One street at a time, houses with warm windows, story marks |
 | 32 | Desk | Choose the next file | Up to 6 house files, plus cold and odd files. Each shows address, one line and length. |
@@ -1512,7 +1521,7 @@ Landscape. The middle of the picture stays free (R7: middle 1600 px). Large butt
 
 **Tool bag.** The game may get a fourth tool in chapter 4, and four tools do not fit in the column. So there is one tool bag button from the start. A tap opens the tools as large pictures. The last used tool stays in the column and needs only one tap. With two tools in the hands, both are shown on one split button. This layout never changes later, so the player does not have to learn it twice.
 
-Left: five elements of 150 px with gaps of 20 px need 830 px of 1080. Right: six elements need 1000 px. `09_UI_STYLE.md` section 5.1 checked both. They fit. The right side is tight. New parts for old tools (filter, second wand, aerial) are small switches inside the tool view.
+Left: five elements of 150 px with gaps of 20 px need 830 px of 1080. Right: Settings, the 4 bag slots and Hint need 1016 px. `09_UI_STYLE.md` section 5.1 checked both. They fit. The right side is tight. New parts for old tools (filter, second wand, aerial) are small switches inside the tool view.
 
 ### 13.3 Flow
 
@@ -1768,7 +1777,7 @@ More about risks 9–15: 10, section 7.1. If we must cut, the order is in 10, se
 **Open for the director**
 1. Who runs the third paper test, with the example of version 2.1? The players must not know the older versions. The test sheet must show the open answers after each refusal (7.5).
 2. Can P2–P6 be done before the generator is built?
-3. Codes that change in each new game: Ghost Case does this. I propose fixed codes in the release, because a changing clue needs text drawn on top of pictures. Is this OK?
+3. **Closed. Decided by the director (2026-12-27):** puzzle codes are fixed for each case in version 1.0, and hints may be fixed text. Reason: this is simpler, it can be tested, and a reader can check every hint. Codes that change for each player are in the Later list (17.4).
 4. The forced ad starts after the tap on "Back to the office". R2 allows the order results, ad, menu. Please read the Google page again before release, to be sure that this moment is safe.
 5. The side columns and the tool bag (13.2) must be tested on a 16:9 phone.
 6. Is a 7th file allowed on the desk? I say: the desk never holds more than 6 house files. When 4 are finished, 4 new ones come. 10, section 2.2 can also be read as "6 new ones".
@@ -1810,7 +1819,7 @@ The full list is in 10, section 9. A researcher must check all lines with * befo
 - Voice acting
 - A tool to make cases for players
 - Tablet layout with journal and room side by side
-- Changing codes in a new game
+- Codes that change for each player or each new game. Hints must then read the real code of this player.
 
 ---
 

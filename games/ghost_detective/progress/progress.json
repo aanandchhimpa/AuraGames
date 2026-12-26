@@ -167,6 +167,13 @@
           "role": "Designer",
           "state": "done",
           "note": "Accepted. \"House-Call Case\" look: enamel signs, leather, paper, brass. Proof picture checked. Nora's portrait must be redrawn older."
+        },
+        {
+          "id": "D10",
+          "title": "Make all design documents agree with each other",
+          "role": "Game designer",
+          "state": "done",
+          "note": "An editor found 15 contradictions; all decided and applied. The features table is rebuilt with a batch column."
         }
       ]
     },
@@ -380,6 +387,7 @@
     "Content is built in batches: about 50 hours of play first, then 100, 200, 300 and 500. One batch is finished and tested before the next starts."
   ],
   "log": [
+    "27 Dec: Documents cleaned: old engine and art notes removed, 15 contradictions settled, download estimate now about 182 MB.",
     "27 Dec: Batch plan accepted. Batch 1 is the tutorial and chapters 1-4, about 53 hours of play.",
     "27 Dec: UI style document accepted, with a rendered picture of the real buttons, cards and hint window.",
     "27 Dec: First code merged (build script with lock, core rules package, conditions). Reviewed by a separate agent; tests pass.",

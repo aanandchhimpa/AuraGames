@@ -830,9 +830,9 @@ One fact, no blame: "If it was Rufus, why is his apron silent?" At least 5 diffe
 1. **Memory glass:** case 4 and board step 4 are built on it. If the owner says no, step 4 can use an old hotel photo and the dust shape of the sofa.
 2. **Tutorial rule:** Alma's apron and Jory's cap must be measurable and silent in the tutorial, and measurable again in chapter 12. The save must keep this card.
 3. **The red mitten** lies on Nora's desk in the office from chapter 1. It never goes to a case before chapter 12, because it would answer there. If a player tries to measure it early, Nora says: "That's mine. I'm not haunted." This is honest, and a clue. Is this fair enough? Please ask the paper testers.
-4. **Law 6** (a ghost reaches only the place where it is) must go into the in-game handbook before chapter 6. 02, section 6.2 does not have it yet.
+4. **Law 6** (a ghost reaches only the place where it is) must go into the in-game handbook before chapter 6. **Done:** 02, section 6.2 has it from chapter 1.
 5. **Daily letters** need a second greeting after case 9.
-6. **Rule check with 02:** case 9 has no ghost, so "every ghost finds peace" and the usual three beliefs do not apply. The Farewell is with a living man. The design must allow this.
+6. **Rule check with 02:** case 9 has no ghost, so "every ghost finds peace" and the usual three beliefs do not apply. The Farewell is with a living man. The design must allow this. **Done:** 02, sections 9.3 and 9.4 allow it. The beliefs are then Walter's own.
 7. **Case 12 shows two ghosts in two places.** This needs 2 new ghost pictures and one two-person ending picture. Two versions, because of the choice.
 8. **Names:** who does the search for the names in section 9? I did not search any.
 9. **The titles** of the cases and the game are not checked. In the store, "Lampwisp" (D2) fits the story well: a small lamp, a small light.

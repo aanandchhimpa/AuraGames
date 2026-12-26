@@ -1,6 +1,6 @@
 # Phase plan and status
 
-Version 1, 2026-12-26. Written by the Lead Engineer. No code exists yet.
+Version 1, 2026-12-26. Written by the Lead Engineer. Updated 2026-12-27: code exists. Tasks F-01 to F-04 are done.
 
 **How to read this plan**
 - The phases and gates come from `STUDIO_LOOP.md` section 6. The engine is Flutter. The structure is in `03_ARCHITECTURE.md` (called "03").
@@ -586,3 +586,15 @@ If a chapter needs 30–35 tasks (section 9), chapters 13–36 need about 720–
 - **Phase 6** says "Phases 4 and 5 are done". Points 6.1–6.5 are now done for each batch. Gate 4 (the owner plays the whole game) stays at the end, before the release.
 - **Phase 7:** the batches do not decide the release date. The fixed decision is a full release with about 6 months of play. **Only the owner can decide to publish earlier.**
 - The question after chapters 3 and 6 ("do new players still want one more file?") stays.
+
+---
+
+## 13. Notes from the document clean-up (2026-12-27)
+
+This section only adds. No task or state above has changed.
+
+| Note | For | What |
+|---|---|---|
+| N-1 | F-26 | The smoke test must include `audioplayers` (08, sections 1.2 and 6.1). Check its version and licence, and write them into 08, section 6.1 and 03, section 10.5. |
+| N-2 | New task needed, Writer, after K-29 | **Letters 15–72.** Batch 1 needs 72 letters (10, section 11.2). K-29 makes 14, so 58 have no task. Make them during milestones 4.1–4.3. They must be ready before BM-1b. Done means: all pass the rule check. |
+| N-3 | New tasks needed, Writer, later | **Letters 73–200.** 128 letters for batches 2 and 3a also have no task. Plan them with BM-2 and BM-3a. Milestone 4.12 checks all 200. |
