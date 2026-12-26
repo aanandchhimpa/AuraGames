@@ -3,7 +3,7 @@
   "game": "Ghost Detective (working title)",
   "tagline": "Cozy-spooky 2D ghost detective game for Android",
   "updated": "2026-12-27 05:20",
-  "now": "Night shift. Engine is now Flutter. Game design is version 2.1 and gets a third paper playtest. The story bible and the 3D art test were cut off by the network and are restarted.",
+  "now": "First code is merged. The case data model is being written, and the UI style document is in progress.",
   "phases": [
     {
       "n": 0,
@@ -195,8 +195,15 @@
           "id": "F-01..04",
           "title": "First code: repo clean-up, build lock, core package, conditions",
           "role": "Developer",
+          "state": "done",
+          "note": "Merged after independent review and fixes. 61 build-script checks and 55 rules tests pass."
+        },
+        {
+          "id": "F-05..06",
+          "title": "Case data model: rooms, cards, readings, findings, lantern panes, whole case file",
+          "role": "Developer",
           "state": "doing",
-          "note": "Review found 1 serious and 3 medium points in the build script; no bugs in the rules code. Being fixed."
+          "note": "On its own branch. A different agent reviews it before merge."
         },
         {
           "id": "B1",
@@ -366,6 +373,7 @@
     "Content is built in batches: about 50 hours of play first, then 100, 200, 300 and 500. One batch is finished and tested before the next starts."
   ],
   "log": [
+    "27 Dec: First code merged (build script with lock, core rules package, conditions). Reviewed by a separate agent; tests pass.",
     "27 Dec: Case plans accepted. Code review done; fixes in progress. UI style started.",
     "27 Dec: First code written and tested; in review. Fixed cases passed a fresh reader with small fixes left.",
     "27 Dec: Owner said to plan open questions myself or use placeholders. Name and website use placeholders; the rest follow my advice until you change them.",
