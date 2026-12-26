@@ -1,10 +1,19 @@
 # Game design
 
-Version 1, 2026-12-26. Written by the Game Designer for Gate 1.
+Version 2, 2026-12-27. Written by the Game Designer. Version 1 was 2026-12-26.
+
+**What changed in version 2**
+1. **Case-writing rules are new** (7.8). The paper playtest (`research/T1_paper_playtest.md`) showed that the old example could be solved from one paper, that wrong answers were not tempting, and that the EMF meter was not needed. The rules and the automatic checks (16.4) now prevent this.
+2. **The worked example is rewritten** (7.7). It has a table that proves that it follows the rules.
+3. **The two table stamps and the zero reading have exact meanings** (7.3, 6.2). Hard words have plain labels (6.8).
+4. **The game is much larger**: 12 chapters, 12 story cases and more than 900 smaller things to solve. The full plan is in `10_CONTENT_SCALE.md`. This document gives the short version and points to it.
+5. **Decided by the owner** (no longer open): 13+ only, no failed endings, the haunted office as tutorial, "remove ads" gives all optional rewards free, hint levels 2–3 and skips are free after patience.
+6. New ad rule for short files (14.1), new screens (13.1), one tool bag button (13.2), new data fields (16.1), new risks (17.1).
 
 **How to read this document**
 - The fixed decisions are in `STUDIO_LOOP.md` section 2. This document does not change them.
-- Nothing here has been played. Numbers marked **(start value)** are guesses to test. Point amounts are set later in `07_ECONOMY.md`.
+- `10_CONTENT_SCALE.md` is called "10" here. When it holds the detail, this document only gives a summary.
+- No real person has played this yet. Numbers marked **(start value)** are guesses to test. All amounts, hours and play times are start values, even where the mark is missing. Point amounts are set later in `07_ECONOMY.md`.
 - Names of people, tools and objects are **working names**. No name has been checked for trademarks yet.
 - Where I am not sure that something is fun, I say so. The tests are listed in section 12.4.
 
@@ -18,9 +27,11 @@ Three tools answer three different questions:
 | UV light | What did **hands** do here, and in which order? | Why they did it |
 | Spirit radio | What does the ghost **remember**? | Whether the memory is true |
 
-A ghost never lies, but it can be wrong. When the ghost's memory and the physical traces do not fit, the player has found the reason why the ghost stays. The player proves the truth, then gives that truth to the ghost. This is how the case ends.
+A ghost never lies, but it can be wrong about one thing. When the ghost's memory and the physical traces do not fit, the player has found what the ghost does not know. The player proves the truth, then gives that truth to the ghost. This is how the case ends.
 
 So the tools make the deduction, and the deduction makes the ending.
+
+**The size:** 12 hand-made story cases, one for each chapter. Around them are 300 shorter case files, 300 parcels and 320 single puzzles. All use the same tools and the same way of thinking.
 
 ---
 
@@ -35,6 +46,8 @@ So the tools make the deduction, and the deduction makes the ending.
 7. **Different 3:** the case ends when you help the ghost, using exactly what you proved.
 8. The player should feel: "I worked that out myself, and it mattered to someone."
 
+**Audience:** ages **13 and older only** (decided). The detective is a teen or an adult. Death is quiet and in the past. Nothing should look made for small children. Text must still be easy for a 13 year old who reads English as a second language.
+
 ### Pillars
 
 Test every later decision against these. If an idea breaks a pillar, change the idea.
@@ -47,13 +60,13 @@ Test every later decision against these. If an idea breaks a pillar, change the 
 | P4 | **Every answer needs proof** | Can the player pass by guessing? If yes, add proof. |
 | P5 | **Never lost, never locked** | Can the player see the goal, the unfinished rooms and a free hint right now? |
 | P6 | **Respect the player's time and eyes** | No waiting, no ad in play, no tiny objects, no dark screens. |
-| P7 | **A few deep systems, many cases** | Can a new case use this with new data and art only? |
+| P7 | **A few deep systems, many cases** | "Many" means more than 900 things to solve. Ask two questions. Can a new case use this with new data and art only? **And is it new for the player, not only new data?** |
 
 ---
 
 ## 2. The first 5 minutes, tap by tap
 
-Assumption: the tutorial case happens in **the detective's own new office**. The detective has just rented it, and it is haunted. This saves art, because the office is used in every case. It also gives the office a memory. The writer decides the story details.
+**Decided by the owner:** the tutorial case happens in **the detective's own new office**. The detective has just rented it, and it is haunted. This saves art, because the office is used all the time. It also gives the office a memory. The writer decides the story details.
 
 | Time | Screen | What the player taps | What the player learns |
 |---|---|---|---|
@@ -71,7 +84,7 @@ Assumption: the tutorial case happens in **the detective's own new office**. The
 | 2:20 | A paper strip prints even teeth. The handbook opens on "House hum: ordinary electricity". | Close | Not every signal is a ghost |
 | 2:40 | Goal: "Is there anything under the hum?" The wall switch can be tapped. | Switch, then measure the lamp again | **The first real idea:** remove the false source, then measure again |
 | 3:05 | The hum is gone. The needle still rises. The strip shows slow, round waves in groups of two. | - | Something not electrical holds this lamp |
-| 3:20 | The strip becomes a card. The game asks: "What shape is this?" Two pictures: Hum or Longing. | Longing | I interpret the reading, not the game |
+| 3:20 | The strip becomes a card. The game asks: "What shape is this?" Two pictures: Hum, or Longing. Under Longing is the plain label "misses it". | Longing | I interpret the reading, not the game |
 | 3:35 | The strip is stamped. A soft mint light appears behind the coat stand, and fades. | - | Good work brings the ghost closer |
 | 3:50 | Goal: "What does it want with this lamp?" A door to the back room is now open. The map button appears. | Door | Rooms, map |
 | 4:10 | The back room. Eight things to tap. Free play begins. | Anything | I am free now |
@@ -94,7 +107,9 @@ Rules for these 5 minutes:
 4. **Compare:** put the reading next to another card. They match, or they conflict.
 5. A finding is written. It opens a new question, a new place or a new thing to ask the ghost.
 
-### 3.2 One case: 30–40 minutes
+### 3.2 One case
+
+#### Story case: 30–40 minutes
 
 | Part | About | What happens | What the ghost does |
 |---|---|---|---|
@@ -108,19 +123,51 @@ Rules for these 5 minutes:
 
 Total: about 37 minutes for a player who is thinking. It has 5 natural stopping points.
 
+#### The shorter forms
+
+Shorter files use less of the same loop. The full table is in 10, section 2.5.
+
+| Form | Minutes | What it has | Where it is played |
+|---|---|---|---|
+| **Story case** | 30–40 | Everything above | 5–7 rooms |
+| **House file** | about 18 | 3 lantern panes, 3–4 findings, 1–2 puzzles, a short goodbye | 2–3 rooms of one address |
+| **Cold file** | about 30 | Hard. 3 panes, 2 or more ghosts, 2 beliefs in the goodbye. It closes the story of a house. | 4–5 rooms |
+| **Odd file** | about 25 | One special rule that breaks a habit. 1–3 panes. | 2–4 rooms |
+| **Parcel** | about 6 | 3–5 objects in a box, one question, 1 pane, a closing line | Workbench, no rooms |
+| **Cabinet puzzle** | about 4 | One puzzle, no case | Locked cabinet |
+| **Daily letter** | about 1 | One reading, one question | Letter box |
+
+A house file in time:
+
+| Part | About | What happens |
+|---|---|---|
+| The call | 1 min | Two or three lines, then the first room |
+| Look and measure | 7 min | 2–3 rooms, all open early. First finding. Pane 1. |
+| Deeper | 6 min | One puzzle, questions to the ghost, the conflict. Panes 2 and 3. |
+| Goodbye and small results | 4 min | One belief, one gesture, one new page for the house |
+
 ### 3.3 Across cases
 
-1. Return to the office. Put the ghost's keepsake on the shelf.
-2. Read the thank-you letter. Look at the strange seven-beat strip on the big board (section 11.4).
-3. Use points for a decoration or a second-hand object with its own small mystery.
-4. Open the next case file. It is open as soon as the last case is finished.
+1. Return to the office. After a story case, put the ghost's keepsake on the shelf.
+2. Read the thank-you letter. After a story case, look at the strange seven-beat strip on the big board (section 11.4).
+3. **When a story case is finished, two things open at once:** the next story case, and the files of this chapter. So the story never waits for side files.
+4. Choose from the desk. **Up to 6 house files** lie there. When 4 are finished, the empty places are filled with new files. There is no clock.
+5. An odd file arrives after every 10 finished house files. A cold file opens when all 5 house files of an address are finished (for 36 of the 48 addresses).
+6. Parcels and cabinet puzzles of the open chapters are always free to choose.
+7. Use points for a decoration or a second-hand object with its own small mystery.
+
+**Chapters.** The game has 12 chapters. A chapter has 1 story case and, on average, 20 house files, 3 cold files, 2 odd files, 25 parcels and about 27 cabinet puzzles. The first cold files come in chapter 3. See 10, sections 2.2 and 2.3.
+
+**How long is it?** Our estimate is about 164 hours, or about 5½ months at 1 hour a day for an average player. Fast players finish sooner. This is an estimate, not a promise (10, section 1.3).
 
 ### 3.4 How the player always knows the goal
 
+- **Length label:** every file shows its length before it opens: **short (6 min), evening (18 min), long (30+ min)**. An odd file has the label "evening or longer".
 - **Goal line:** one short sentence at the top. It shows for 4 seconds when it changes, then becomes a small paper tab. Tap the tab to see it again.
 - **Journal, first page:** the main goal and up to 3 open questions, for example "Who used the lamp last?"
 - **Open questions are not orders.** The goal says what we need to know. It does not say which object to tap.
 - When the player returns after more than 6 hours, a short "Last time" card shows 3 lines and the current goal.
+- **Several files can be open at once.** Each one keeps its own place and its own "Last time" card. The large **Continue** button in the office opens the file that was played last. Other open files have a paper clip on the desk.
 
 ---
 
@@ -128,15 +175,21 @@ Total: about 37 minutes for a player who is thinking. It has 5 natural stopping 
 
 ### 4.1 Size of a case
 
-| | Tutorial | Normal case |
-|---|---|---|
-| Rooms and places | 3 | 5–7 |
-| Tappable things in a room | 5–8 | 6–8, never more |
-| Close-up views | 4–5 | 8–12 |
-| Items that go in the bag | 3–4 | 6–10 |
-| Evidence cards (with readings) | 10–12 | 18–24 |
-| Puzzles | 2–3 | 5–6 |
-| Findings | 3 | 6–8 |
+| | Tutorial | Story case | House file | Cold file | Odd file | Parcel |
+|---|---|---|---|---|---|---|
+| Rooms and places | 3 | 5–7 | 2–3 | 4–5 | 2–4 | 0 |
+| Tappable things in a room | 5–8 | 6–8, never more | 6–8 | 6–8 | 6–8 | 3–5 objects |
+| Close-up views | 4–5 | 8–12 | 2–4 | 5–8 | 2–6 | 3–5 |
+| Items that go in the bag | 3–4 | 6–10 | 1–3 | 4–6 | 1–4 | 0 |
+| Evidence cards (with readings) | 10–12 | 18–24 | 9–13 | 16–22 | 10–18 | 4–7 |
+| Puzzles | 2–3 | 5–6 | 1–2 | 3 | 1–3 | 0–1 |
+| Findings | 3 | 6–8 | 3–4 | 6–8 | 3–6 | 1–2 |
+| Lantern panes | 3 | 3 | 3 | 3 | 1–3 | 1 |
+| Beliefs in the goodbye | 2 | 3 | 1 | 2 | 1–2 | a closing line |
+
+The close-up and bag numbers for files are new start values. The other numbers come from 10, section 2.5.
+
+**The same address comes back.** The town has 48 addresses. A player sees each one about 7–8 times, always with another person, another time and other objects. We say this openly and use it: the player learns the life of a house. What must change on each visit is in 10, section 4.5.
 
 ### 4.2 Moving
 
@@ -168,9 +221,19 @@ Total: about 37 minutes for a player who is thinking. It has 5 natural stopping 
 - The tools work in close-ups. Fine UV traces are only in close-ups.
 - A close-up holds at most 5 tappable things.
 
-### 4.5 The map
+### 4.5 The maps
 
-The map is a folded paper plan with small house drawings. Each room shows one mark:
+There are two maps. The **town map** is above the **house map**. The map button in a room opens the house map. One tap on its corner opens the town map. During a file, the town map only shows where we are. A tap there never leaves the file by accident.
+
+**Town map**
+- 8 streets, 48 addresses. It shows one street at a time, so that every house is large enough to tap.
+- New streets open with the story cases of chapters 1–8.
+- A dark house has no finished file. **One window becomes warm for each finished file.** At the end the town is bright.
+- A tap on a house shows its history page (11.5) and its open files.
+
+**House map**
+
+The house map is a folded paper plan with small drawings. Each room shows one mark:
 
 | Mark | Shape (not only colour) | Meaning |
 |---|---|---|
@@ -185,7 +248,7 @@ The map is a folded paper plan with small house drawings. Each room shows one ma
 
 ### 4.6 Short backtracking
 
-1. A case opens in steps: 3 rooms, then 2, then 1 or 2. The player never has all rooms open with nothing known.
+1. **Story and cold files** open in steps: 3 rooms, then 2, then 1 or 2. The player never has all rooms open with nothing known. House and odd files are small. They may open all rooms at once, or keep one closed.
 2. An item is used at most one map tap away from where it is found.
 3. When a finding changes an old room, the map mark of that room changes at once.
 4. A room is needed again only if **the room or the player's knowledge has changed**. Never "go back to pick up what you did not need before".
@@ -211,16 +274,20 @@ The map is a folded paper plan with small house drawings. Each room shows one ma
 
 ### 6.1 Common rules
 
-1. Tap a tool on the left side. The room enters **tool view**. Tap the tool again to put it away.
+1. Tap the tool on the left side. The room enters **tool view**. Tap the tool again to put it away. All tools are in one **tool bag** button. The last used tool is always beside it (13.2).
 2. The player can switch tools at any time. There is no battery and no limit on use.
-3. From Case 2, the player can **hold two tools** at once.
+3. From chapter 2, the player can **hold two tools** at once.
 4. Each reading is saved as a **raw card**: a strip, a photo or a radio line. The game never changes it.
 5. The player adds the **interpretation** with stamps. Stamps can be changed at any time.
 6. The handbook explains what each shape means. The player never has to remember it.
-7. A result of **nothing** is also a card, if the object matters. Silence is evidence.
+7. A result of **nothing** is also a card, if the object matters. Silence is evidence. Its exact meaning is in 6.2.
 8. Every drag has a tap version. See section 15.
+9. **Quick stamps.** After about 15 correct readings of a simple strip shape (start value), the notebook offers this stamp in one tap. After chapter 2, holding still takes less time. The player can turn quick stamps off. Mixed strips, strange feelings and new skills are never automatic, because there the player still thinks (10, section 5.3).
 
-**The cover test (pillar P1).** For every reading in a case, the writer fills in this sentence: "This reading tells us ___. A careless player will think ___. To know the truth, they must compare it with ___." If the second or third part is empty, the reading is a beep. Change it or remove it.
+**The cover test (pillar P1).** For every reading in a case, this sentence must be complete: "This reading tells us ___. A careless player will think ___. To know the truth, they must compare it with ___." If the second or third part is empty, the reading is a beep. Change it or remove it.
+
+- For story cases, the writer fills in the sentence.
+- For files, the generator fills in the three fields `says`, `careless` and `compare`, and a person reads them.
 
 At least two thirds of the readings in a case must pass the full test. The others may be simple warm-ups.
 
@@ -239,15 +306,27 @@ At least two thirds of the readings in a case must pass the full test. The other
 |---|---|---|
 | **Even, square teeth** | House hum. Ordinary electricity. Not a ghost. | Tutorial |
 | **Height** | How strong the tie is, 0–5 | Tutorial |
-| **Shape** | What the ghost feels about this thing | Tutorial: Longing. Case 1: Promise, Fear. Case 2: Guilt. |
-| **Beats in one group** (2 to 6) | Which ghost. Each ghost keeps the same number everywhere. | Seen in the tutorial, needed from Case 1 |
+| **Shape** | What the ghost feels about this thing | Tutorial: Longing. Chapter 1: Promise, Fear. Chapter 2: Guilt. |
+| **Beats in one group** (2 to 6) | Which ghost. Each ghost keeps the same number everywhere. | Seen in the tutorial, needed from chapter 1 |
 
-| Feeling | Shape in the strip | Easy memory help |
-|---|---|---|
-| Longing | Slow, round hills | Breathing |
-| Promise | Climbs like stairs, then stops at the top | A thing not finished |
-| Fear | Thin, sharp needles close together | Shaking |
-| Guilt | Starts high, then sinks to nothing | A head going down |
+| Feeling | Plain label in the game | Shape in the strip | Easy memory help |
+|---|---|---|---|
+| Longing | **misses it** | Slow, round hills | Breathing |
+| Promise | **must finish** | Climbs like stairs, then stops at the top | A thing not finished |
+| Fear | **afraid** | Thin, sharp needles close together | Shaking |
+| Guilt | **blames itself** | Starts high, then sinks to nothing | A head going down |
+
+- **One ghost can feel different things about different objects.** It can miss a ring and blame itself about a lamp. The beats stay the same.
+- **The strongest strip in the case shows why the ghost stays.** The handbook says this. A strong Promise means unfinished work. A strong Guilt means that the ghost blames itself.
+
+**What a zero means.** The handbook has this rule from chapter 1:
+
+> A ghost always keeps a small pulse on a thing that it **owned and used every day**. If such a thing is silent, its owner is not the ghost.
+
+- So a zero is strong evidence **against one person**. It needs a card that shows two facts: whose thing it was, and that it was used every day.
+- When the player has found these facts, the name on the strip card changes, for example from "A coat" to "Tobin's everyday coat".
+- A zero on a borrowed, new or unknown thing proves nothing. The game says: "Silent. But was it really worn every day?"
+- A pulse does **not** prove the owner. A ghost can care about another person's thing.
 
 A drawing of a mixed strip:
 
@@ -279,6 +358,14 @@ Both together:         the round hills ride on top of the square teeth
 | E5 | **Rings on the plan.** Measure from three rooms. Each reading draws a ring on the floor plan: a high needle gives a small ring, a low needle gives a large one. The rings cross at one place. | There is a space behind that wall. |
 | E6 | **Test an idea.** Put the letter next to the photo and measure again. The feeling changes from Fear to Longing. | My idea about this pair was right. |
 | E7 | **Ask, then measure.** Ask the radio a question. One object in the room answers with a pulse. | The ghost means this object, not that one. |
+
+**The second wand (chapter 8)** measures two things at once.
+
+| # | Use | What the player must think |
+|---|---|---|
+| E8 | **Together.** Two things pulse at the same moment. | They belong to one memory. |
+| E9 | **In turn.** One answers after the other. | One thing led to the other. In which order? |
+| E10 | **Against each other.** One rises while the other sinks. | The ghost must choose between them. Why? |
 
 ### 6.3 UV light: "What did hands do here?"
 
@@ -326,6 +413,14 @@ Both together:         the round hills ride on top of the square teeth
 | U6 | **The mended thing.** A broken cup, glued three times | This was loved, not thrown at someone |
 | U7 | **The path.** Old footprints stop at a bookshelf | People walked through here. When, and how many times? |
 
+**The light filters (chapter 6)** separate ink, glue and soap. Each has its own **pattern**, not only its own colour.
+
+| # | Use | What the player must think |
+|---|---|---|
+| U8 | **Ink only.** Two texts lie on top of each other. | Which text was first, and who wrote over it? |
+| U9 | **Glue only.** A photo was changed in the album. | What was here before? |
+| U10 | **Soap only.** One place was washed again and again. | What could this person not stop cleaning, and why? |
+
 ### 6.4 Spirit radio: "What does the ghost remember?"
 
 The radio does two jobs: **listen** and **ask**.
@@ -351,13 +446,17 @@ The radio does two jobs: **listen** and **ask**.
 | Question | Unlocks | Example answer |
 |---|---|---|
 | **Whose is this?** | Tutorial | "...not mine... he forgot it..." |
-| **What happened?** | Case 1 | "...I waited... the door never opened..." |
-| **When was it?** | Case 2 | "...the bells... seven..." |
+| **What happened?** | Chapter 1 | "...I waited... the door never opened..." |
+| **When was it?** | Chapter 2 | "...the bells... seven..." |
 
 3. A good question gives a radio card. A question about a thing the ghost does not know gives "...I never saw this..." This is also information.
 4. The ghost answers **3 questions**, then it gets quiet. It listens again when the player finds a new card **or** walks to another room. There is no clock. This stops the player from asking everything about everything, and it can never block the case.
+5. **From chapter 7, the player can also put a finding in the slot**, not only a card. The ghost then answers to a conclusion. This is a wider form of use R2.
+6. The ghost **never says its own name**. The case file says when asking opens: from the start, or after pane 1. The writer uses this so that one question cannot give away pane 1.
 
 **The most important rule:** the ghost tells what it **believes**. It never lies on purpose, but it can be wrong. The handbook says this on its first radio page. The tutorial proves it.
+
+**It is wrong about one thing only.** The CONFLICT on the table shows which one. Everything else it says is true, and the player can use it as proof. What it says about itself and its own things is always true. In a case with two ghosts, each ghost can be wrong about one thing. Why it is wrong comes from one of 8 "gaps" (9.2).
 
 **The skill to learn**
 - Beginner: find the voice and make it clear.
@@ -382,9 +481,17 @@ The radio does two jobs: **listen** and **ask**.
 | R6 | **Where is it clearest?** Take the radio through three rooms | This is where it happened |
 | R7 | **The question it avoids.** The line stops at one name | This name matters. Look for its traces. |
 
+**The long aerial (chapter 10)** reaches two ghosts at once.
+
+| # | Use | What the player must think |
+|---|---|---|
+| R8 | **Same question, two answers.** | Where do the two memories differ? |
+| R9 | **Two halves.** Each ghost knows only one part of the event. | How do the halves fit? |
+| R10 | **Only one knows.** One ghost answers, the other never saw it. | Who was in the room, and who was not? |
+
 ### 6.5 How the tools work together
 
-**The three kinds of answer:** EMF gives a **bond**, UV gives an **act**, the radio gives a **memory**. One tool alone can never prove an answer in the deduction (section 7.4).
+**The three kinds of answer:** EMF gives a **bond**, UV gives an **act**, the radio gives a **memory**. One tool alone can never prove an answer in the deduction (section 7.4). And in every case, each main tool is really needed for at least one answer (rule CR5 in 7.8).
 
 | Combination | Example | What it gives |
 |---|---|---|
@@ -393,30 +500,74 @@ The radio does two jobs: **listen** and **ask**.
 | EMF + radio | Ask about "the key". Of three keys, only one gives a pulse. | Which object the ghost means |
 | UV + ordinary clue | A diary says "I burned the letter." UV shows the ink on the blotter below. | The text can be read after all |
 | EMF + UV together | The UV lamp makes its own hum in the EMF strip. | A fair trap. Put the lamp away before you measure. |
-| All three | Bond: Guilt about the lamp. Memory: "It went out." Act: another hand filled it. | The full worked example is in 7.7 |
+| All three | Bond: Guilt about the lamp. Memory: "It went dark." Act: another hand lit it again. | The full worked example is in 7.7 |
 
-### 6.6 How the tools stay fresh across cases
+### 6.6 How the tools stay fresh across the 12 chapters
 
-| Case | New in EMF | New in UV | New in radio | Main combination |
+This is a summary. The full schedule, with weeks and case shapes, is in 10, section 5.2.
+
+| Ch. | New for the tools | New kind of case |
+|---|---|---|
+| Tutorial | Hum, Longing. Fresh and old layer, lost writing. One voice, "Whose is this?" | Memory against a trace |
+| 1 | Promise, Fear, counting beats, zero as proof, comparing hands, "What happened?" | Whose ghost? / The order of an evening |
+| 2 | Guilt, two tools at once, rings on the plan, bells, "When was it?" | The hidden place |
+| 3 | Mixed strips, paths, what the ghost does not know | The missing object |
+| 4 | **Memory glass** (waits for the owner's yes, see 6.7) | One room, two dates |
+| 5 | Two ghosts, the cleaned place | Two lives in one house |
+| 6 | **Light filters** | The moved thing |
+| 7 | Ask the radio about a finding | The client is wrong |
+| 8 | **Second wand** | The unfinished task |
+| 9 | Proving that something is absent | Nobody is here |
+| 10 | **Long aerial** | Two witnesses |
+| 11 | Cards from several addresses | The long walk |
+| 12 | The changing beats of the linking mystery | All kinds, mixed, without a label |
+
+- All equipment is earned in story cases. None is sold.
+- **Rule for story and cold files:** at least 2 different uses of each main tool. Each **story case** also has at least one use that no earlier story case had.
+- **Rule for house and odd files:** one clear key trick. The similarity gate (16.4) keeps the same idea far apart.
+- There are 33 tricks: E1–E7, U1–U7, R1–R7 (21), and 12 from the new equipment.
+
+### 6.7 More tools
+
+| Idea | What it does | For | Against | Status |
 |---|---|---|---|---|
-| Tutorial | Hum, Longing | Fresh and old, lost writing | One voice, "Whose is this?" | Memory against a trace |
-| 1 | Promise, Fear, counting beats | Which hand was last, compare hands | "What happened?", joining pieces | Silence as proof (E3) |
-| 2 | Guilt, rings on the plan | The missing object | "When was it?", bells | Two tools at once, ask then measure |
-| 3 | Mixed strips you cannot switch off | The path | What the ghost does not know | Optional new tool (6.7) |
-| 4 | Two ghosts | The cleaned place | Two voices | Sorting two lives |
-| 5 | The seven beats (11.4) | Everything together | The question it avoids | Everything together |
-
-This table is a proposal. The writer may change it. **Rule:** a normal case has at least 2 different uses of each tool, and at least one use that no earlier case had.
-
-### 6.7 More tools later (optional, for the owner to decide)
-
-| Idea | What it does | For | Against | My advice |
-|---|---|---|---|---|
-| **Memory glass** | A framed glass plate. The player drags it over the room and sees the same place at one past moment. What is different? | A new question: "What was here before?" Uses our picture-patch method (R7, 4.6), so the art cost is small. | "Look at the past" exists in other games in many forms. Our frame and rules must be our own. | **Yes, from Case 3** |
+| **Memory glass** | A framed glass plate. The player drags it over the room and sees the same place at one past moment. What is different? | A new question: "What was here before?" It can show the second age of an address, so art is used twice. | "Look at the past" exists in other games in many forms. Our frame and rules must be our own. | **In the plan from chapter 4. It waits for the owner's yes.** |
 | **Draught candle** | A flame that leans when air moves | Finds hidden doors. Cozy look. | Overlaps with the EMF rings. Little deduction. | Later, maybe |
 | Thermometer | Finds cold places | Well known | Only "walk until the number changes". A standard tool in ghost-hunting games. | **No** |
 
-The game is complete without any of them.
+**Three uses of the Memory glass**
+
+| # | Use | What the player must think |
+|---|---|---|
+| M-1 | **What has moved?** | Who moved it, and why? |
+| M-2 | **Which day is this?** A calendar, flowers or snow can be seen in the glass. | Which dated paper fits this moment? |
+| M-3 | **Two ages of one room.** A door is now a wall. | Which story belongs to which time? |
+
+The Memory glass is **its own kind of proof** (7.4). If the owner says no, chapter 4 keeps its case shape "One room, two dates", with old photos and UV layers instead. The middle of the game is then weaker, and three tricks are missing.
+
+### 6.8 Plain words and icons
+
+A 13 year old must understand every word on a card. The feeling names stay, but the game always shows the plain label with them.
+
+| Word in this document | What the game shows | Icon idea (shape, not only colour) |
+|---|---|---|
+| Longing | Longing: **misses it** | Round hills |
+| Promise | Promise: **must finish** | Stairs |
+| Fear | Fear: **afraid** | Needles |
+| Guilt | Guilt: **blames itself** | A line that sinks |
+| Source | **Kind of proof** | One icon on every card, see below |
+| MATCH | MATCH: **these fit together** | Two closed rings |
+| CONFLICT | CONFLICT: **these cannot both be true** | A broken ring |
+
+| Kind of proof | Icon |
+|---|---|
+| Things and papers | A sheet of paper |
+| Meter (EMF) | A needle |
+| Light (UV) | A ring with rays |
+| Radio | A wave with gaps |
+| Memory glass (from chapter 4) | An empty frame |
+
+A finding shows the icons of all kinds it was made from. The lantern shows two empty icon places, so the player **sees** that two different kinds are needed.
 
 ---
 
@@ -430,13 +581,14 @@ An open book on a desk. Five bookmarks:
 |---|---|
 | **Case** | Goal, open questions, short story so far (3–6 lines, written automatically) |
 | **People** | 3–6 people. Photo or silhouette, name, and facts the player has found. The player can cross someone out in pencil, freely. |
-| **Evidence** | All cards: objects, papers, strips, UV photos, radio lines. Filter by room or by kind. |
+| **Evidence** | All cards: objects, papers, strips, UV photos, radio lines. Filter by room or by kind of proof. Each card has its icon (6.8). |
 | **Findings** | What the player has concluded |
 | **Handbook** | Strip shapes, UV signs, radio waves, and what each tool cannot tell |
 
 - A card shows a large picture, a name, the room, and one or two facts. A tap opens it.
 - A card that has no more use gets a small folded corner and moves to the end. So the table does not get crowded.
-- Radio cards have the headline **"The ghost believes:"**. Papers have **"Written:"**. UV photos have **"Trace:"**. This keeps belief and fact apart.
+- Radio cards have the headline **"The ghost believes:"**. Papers have **"Written:"** and their day. UV photos have **"Trace:"**. This keeps belief and fact apart.
+- **A newer view replaces the older one.** A clean strip replaces the strip with hum. The UV photo of a page replaces the card of the "empty" page. The old view stays on the back of the card. So nobody has to ask if "empty" and "written" are a match or a conflict.
 
 ### 7.2 Step 1: read the card
 
@@ -445,36 +597,55 @@ The player stamps a strip with a feeling and a number of beats. The game does no
 ### 7.3 Step 2: the table (compare two cards)
 
 1. The table has two places. The player puts one card on each.
-2. The player chooses one of two brass stamps:
-   - **MATCH:** the same person, the same time or the same thing.
-   - **CONFLICT:** both cannot be true.
+2. The player chooses one of two brass stamps.
 3. If it is right, a **finding** is written in one clear sentence. A finding is a new card. It can go on the table again.
+
+**Exact meaning of the stamps**
+
+| Stamp | Meaning | Good example | Not an example |
+|---|---|---|---|
+| **MATCH** | Both cards can be true. They share the same person, thing or time. **Together they tell us something new.** | A glove with a patched thumb + a print with a patched thumb. New: whose hand it was. | Two UV photos, only because both are UV photos |
+| **CONFLICT** | Both cards speak about the **same thing at the same time**, and they say different things. **Both cannot be true.** | "The boat never came" + "Landed 11.40, all safe" | "Dark at ten" + "bright at eleven". Different times, so both can be true. |
+
+**When both stamps are accepted.** Sometimes a careful person can defend either stamp. Example: the plan says "Thursday: Nell", and the trace shows that Ivo did the work. It is the same lamp (MATCH), but plan and act differ (CONFLICT). The writer or the solver marks such a pair as **both**. Both stamps then give the same finding.
+- The main CONFLICT of a case never accepts both stamps. It must be clean.
+- Not more than 1 of 4 findings in a case may be a "both" pair (start value).
+
+**What the game says**
 
 | Result | What the game says |
 |---|---|
 | Right | The finding, a stamp sound, points |
 | Right pair, wrong stamp | "These two belong on the same table. But do they agree?" |
+| **True, but nothing new** (the letters N.M. on the punch and the name on the duty sheet) | "Yes, that fits. I knew that already." It is not a mistake. |
+| **Seems to fit, but is false** (an empty line in the log + "the boat never came") | A special line that shows the weak point: "An empty line does not prove that nothing happened. Look at this page again." It is not a mistake. |
+| **These two answer a lantern question** | "This is more than a note. Take these two to the lantern." It does not say to which answer. |
 | One card is good, the other not | "This one matters. It needs a different partner." Only for the first try with this card, so it cannot be used to search. |
-| No link | "I see no link between these." Free. No penalty. |
+| No link | "I see no link between these." Many different lines, so that it does not feel empty. Free. No penalty. |
 
 - **CONFLICT is the most important moment in the game.** The table lamp flickers, and the ghost reacts in the room.
-- Good player thinking that we did not plan: the writer lists every logical pair for a finding, not only one. Testers must report each "but this should also work".
+- Good player thinking that we did not plan: for a story case the writer, and for a file the solver, lists every logical pair for a finding, not only one. A pair that a player could defend is accepted (10, S7). Testers must report each "but this should also work".
 
-### 7.4 Step 3: the case lantern (the three answers)
+### 7.4 Step 3: the case lantern (the answers)
 
-The case has a brass lantern with three glass panes. All three are dark at the start.
+The case has a brass lantern with glass panes. All panes are dark at the start. Story cases, house files and cold files have **3 panes**. Odd files have **1–3**. Parcels have **1**.
 
-| Pane | Question | Opens when |
+| Pane | Usual question | Opens when |
 |---|---|---|
 | 1 | **Who is the ghost?** | The evidence for it can be found in open rooms and the player has at least one valid proof |
-| 2 | **What happened, and why does it stay?** | Pane 1 is lit |
+| 2 | **What happened, and why does it stay?** | Pane 1 is lit. If the answer needs the ghost's word about the event, the main CONFLICT must be found too. |
 | 3 | **What does it need?** | Pane 2 is lit |
 
+**The questions depend on the case shape.** For example, "Nobody is here" asks: Is there a ghost? What makes the signs? What does the client need? See 10, section 5.2.
+
 To light a pane:
-1. Choose an answer from 3–6 choices. The choices are people or short sentences.
+1. Choose an answer from 3–6 choices. The choices are people or short sentences. Choices of a closed pane are never shown.
 2. Put **two proofs** under it. A proof is a card or a finding.
-3. The two proofs together must cover **at least two different sources**: ordinary clue, EMF, UV or radio. A finding counts for every source it was made from.
-4. Press **Light it**.
+3. The two proofs together must cover **at least two different kinds of proof**: things and papers, meter, light, radio, or Memory glass. A finding counts for every kind it was made from.
+4. The two proofs together must **rule out every other answer**. This is what "valid proof" means in all our documents (10, S3).
+5. Press **Light it**.
+
+If the two proofs are the two halves of one finding, the game folds them into that finding. One place is free again, and the player adds one more proof.
 
 A small spark appears at the pane when the player has everything that is needed. So nobody tries to solve a pane too early without knowing it.
 
@@ -485,105 +656,214 @@ The lit lantern is then used in the ending. It is the light that leads the ghost
 | What was wrong | What happens |
 |---|---|
 | Wrong answer | The pane stays dark. The detective names a fact **against this answer**: "If it was the captain, why is his own coat silent?" The card is shown. |
-| Right answer, weak proof | "I think so too. But this card does not prove it." The good proof stays in place. |
-| Both proofs from one source | "Both come from the ghost's own memory. I need something it could not get wrong." |
+| Right answer, weak proof | "I think so too. But someone could still say it was Tobin." The line always names **one answer that is still possible**. The good proof stays in place. |
+| Both proofs of one kind | "Both are meter strips. Bring one other kind of proof." The missing icon place blinks. **This does not count as a try.** |
 | The same try again | Not possible. The game remembers it. |
 
 - There is no game over, no lost life, no waiting and no lost points.
-- **But thinking matters.** A pane that is lit at the first try gives the **Clear Mind** mark. All three marks give a seal on the results screen and bonus points.
+- **But thinking matters.** If all panes are lit at the first try, the player gets the **Clear Mind** seal on the results screen and bonus points.
 - After a wrong try, the detective always gives something to think about. A wrong try is a small lesson, not a wall.
 
 ### 7.6 Why it is fair, and why guessing does not work
 
 1. Guessing is slow. With 20 cards there are 190 possible pairs of proof. The feedback makes this shorter, so a stubborn player can still get through by trying. That is acceptable: they lose the Clear Mind mark, not the story. After each wrong answer they must open the card that speaks against it before they can try again.
-2. Every pane has at least **3 valid proof pairs**. If one card is in all of them, it must be on the main path, so nobody can miss it.
-3. Every wrong answer has at least one card that clearly speaks against it.
-4. No answer needs knowledge from outside the game.
-5. No answer depends on a face, a colour alone or a sound alone.
-6. A finding never says more than its two cards say. The last step belongs to the player.
-7. **Reader test:** a tester gets only the card texts on paper. If they cannot find the answers, the case is not fair. This test costs nothing and comes before any art.
+2. Every pane has at least **3 valid proof pairs**. A parcel needs at least **2**, because it has few cards. "Valid" is defined in 7.4. If one card is in all of them, it must be on the main path, so nobody can miss it.
+3. The solver makes the list of valid pairs for all files. For story cases, the writer makes it and the solver checks it.
+4. Every wrong answer has at least one card that clearly speaks against it, **and** one that honestly points to it (CR3).
+5. No answer needs knowledge from outside the game.
+6. No answer depends on a face, a colour alone or a sound alone.
+7. A finding never says more than its two cards say. The last step belongs to the player.
+8. **Reader test:** a tester gets only the card texts on paper. If they cannot find the answers, the case is not fair. This test costs nothing and comes before any art.
 
 ### 7.7 Worked example: "The Lamp at the Ferry House"
 
-This mini-case is invented for this document. It has 2 rooms. It shows every step. It is not a planned case.
+This mini-case is invented for this document. It has 2 rooms and uses skills up to chapter 2. It shows every step. It is not a planned case. It has 19 cards, about as many as a story case, because it must show everything. A real house file with 2 rooms has 9–13 cards.
 
-**The call.** A new tenant has bought an old ferry house. Every night the old oil lamp in the window burns, and nobody lights it.
+**The call.** A letter from the new tenant (card C0): "Every night at dusk the old oil lamp in the window burns. There is no oil in it, and no smoke. It looks as if somebody still has work to do. People here say that **one of the three workers died on the night of the great fog, a Thursday, before sunrise**. Nobody remembers who."
 
-**What really happened (the player does not know this).** Nell Marrow sold the tickets. On foggy nights she also kept the window lamp burning, so that the boat could find the landing. One foggy Thursday she had a high fever. She fell asleep and died before morning. In her last minutes she saw the lamp go dark. She believes that the boat was lost because of her. But Ivo, the young helper, had come in, filled the lamp and lit it again. The boat landed safely.
+**What really happened (the player does not know this).** Nell Marrow sold the tickets. Six nights a week she also lit the window lamp, so that the boat could find the landing. On the foggy Thursday she had a high fever, but she came to work. She lit the lamp. At ten she closed her eyes. When she looked again, the lamp was dark. She was too weak to stand, and she died before sunrise. She believes that the boat was lost because of her. But Ivo, the young helper, came in and lit the lamp again. At 11.40 the boat landed safely. On Friday Ivo locked the house. Tobin, the ferryman, went up the river to tell Nell's sister, and left his coat behind.
 
-**People:** Nell Marrow (tickets), Tobin Ashe (ferryman), Ivo Penn (helper).
+**The gap** (9.2): the ghost was gone before the important thing happened. **The one wrong belief:** "The boat was lost."
+
+**People:** Ivo Penn (helper), Nell Marrow (tickets), Tobin Ashe (ferryman).
 
 **Room 1, waiting room:** window lamp, wall light with switch, coat on a hook, notice board, tool shelf.
-**Room 2, ticket office:** desk with a locked drawer, ticket punch, landing log.
+**Room 2, ticket office:** duty sheet, ticket punch, pay book, letter rack, locked drawer.
 
-**Ordinary clues**
+#### The cards
 
-| Card | Where | It says |
-|---|---|---|
-| C1 Duty sheet | Room 2, wall | Lamp, Monday to Saturday: N. Marrow. Lamp, Sunday: I. Penn. Boat: T. Ashe. |
-| C2 Notice | Room 1, board | "Thursday. Thick fog. The last boat is late. Keep the lamp burning. The house is closed from Friday." |
-| C3 Ticket punch | Room 2, desk | A worn brass punch with the letters N.M. |
-| C4 Ferry coat | Room 1, hook | A heavy coat with the letters T.A. |
-| C5 Work glove | Room 1, tool shelf | Large, with a patch on the thumb and the letters I.P. |
-| C6 Landing log | Room 2 | Water has damaged the last page. The line for Thursday looks empty. |
-| C7 Doctor's note | Room 2, locked drawer | "N. Marrow. High fever since noon. She died in her chair before morning, in her sleep." |
+**Group 1: Room 1** (8 cards, with C0 already known)
 
-**Puzzle:** the drawer has a 3-number lock. The clue is on the wall: three ticket prices are circled on the old price list. The player reads them in the order of the three boat stops on the poster next to it.
-
-**Readings**
-
-| Card | What the player does | Result | A careless player thinks |
+| Card | Kind | What it says or shows | A careless player thinks |
 |---|---|---|---|
-| M1 Lamp, first try | Holds the wand at the lamp | Height 5. Square teeth with something on top. | "Strong ghost here!" |
-| M2 Lamp, second try | Switches off the wall light, measures again | Height 4. Shape **Guilt**, **3 beats**. | - |
-| M3 Punch | Measures the punch | Height 2. Shape **Longing**, **3 beats**. | "Weak, so not important" |
-| M4 Coat | Measures the coat | **0.** Silent. | "The meter does not work here" |
-| M5 Glove | Measures the glove | **0.** Silent. | - |
-| V1 Lamp handle | Light on the handle, holds still 2 seconds | Old, small, pale prints. **On top:** one large, brighter print with a patch on the thumb, in lamp oil. It also covers the filler cap. | Sees only the large print |
-| V2 Landing log | Light on the Thursday line | Lost ink: "LANDED 11.40. ALL SAFE. T.A." | Does not check, because the line is "empty" |
-| W1 Radio, Room 1 | Finds 3 pieces and joins them | "I fell asleep... the lamp went out... the boat never came." | Writes it down as a fact |
+| C2 Notice | Paper | "**Friday.** The house is closed. We have no ferryman. No boats." | "The ferryman died!" |
+| C4 Ferry coat | Thing | The letters T.A. Both elbows are thin. **Worn every day.** | "He never came back for it" |
+| C5 Work glove | Thing | Large. The letters I.P. A sewn patch on the thumb. | - |
+| M2 Lamp | Meter | First try: height 5, square teeth with something round on top. The player switches off the wall light and measures again: height 4, **Guilt (blames itself)**, **3 beats**. The clean strip replaces the first one. | "Strong ghost here!" |
+| M4 Coat | Meter | **0.** Silent. | "The meter does not work here" |
+| M5 Glove | Meter | Height 2, **Longing (misses it)**, **3 beats** | "So the ghost is Ivo" |
+| V1 Lamp key | Light | Hold still for 2 seconds. Below: small, pale prints. **On top:** one large print with a patch on the thumb. Over this print lies lamp smoke. So the lamp burned for hours **after** this hand. | "Ivo did something bad to the lamp" |
+| W1 Voice, Room 1 | Radio | 3 pieces to join: "Fog... so much fog... I cannot see the landing..." | "The ferryman was lost in the fog" |
 
-**Table**
+After the first finding, the office door opens by itself.
+
+**Group 2: Room 2** (8 cards)
+
+| Card | Kind | What it says or shows | A careless player thinks |
+|---|---|---|---|
+| C1 Duty sheet | Paper | "Week of the fog. Lamp, Monday to Saturday: N. Marrow. Lamp, Sunday: I. Penn. Boat: T. Ashe. **Last boat is due at 10.30.**" | - |
+| C3 Ticket punch | Thing | A worn brass punch with the letters N.M. | - |
+| C6 Landing log | Paper | From the locked drawer. Water has damaged the last page. The lines for Thursday and Friday look empty. | "No boat came" |
+| C7 Doctor's note | Paper | "**Thursday, noon.** Seen at the ferry house. High fever. The patient must sleep and must not work tonight." No name. | - |
+| C8 Pay book | Paper | "**Saturday.** Paid to I. Penn. Signed: I. Penn." | - |
+| C9 Note from the mill | Paper | "**Thursday, eleven at night.** I can see your lamp from the mill. It is very bright. Good work." | "It never went out" |
+| M3 Punch | Meter | Height 2, **Longing (misses it)**, **3 beats** | "This proves that it is Nell" |
+| V2 Landing log | Light | Lost ink: "**THURSDAY 11.40. LANDED. ALL SAFE. T.A.**" and "**FRIDAY 8.00. LOCKED UP. I.P.**" This photo replaces C6. | Does not check, because the page is "empty" |
+
+**Puzzle:** the drawer has a 3-number lock. Three ticket prices are circled on the old price list on the wall. The player reads them in the order of the three boat stops on the poster next to it.
+
+**Group 3: after pane 1** (2 cards). In this case, asking the ghost opens when pane 1 is lit.
+
+| Card | Kind | The question | The answer | A careless player thinks |
+|---|---|---|---|---|
+| W2 The lamp | Radio | Lamp + "What happened?" | "I lit it myself. I sat alone beside it until the clock struck ten. I closed my eyes. Then it was dark." | "And it stayed dark" |
+| W3 The boat | Radio | Duty sheet or log + "What happened?" | "I waited and waited. The boat never came." | Writes it down as a fact |
+
+#### The table
 
 | Finding | Cards | Stamp | Text |
 |---|---|---|---|
-| F1 | C1 + C2 | MATCH (same day) | On the foggy Thursday, the lamp was Nell's job. |
-| F2 | M2 + M3 | MATCH (3 beats) | The ghost of the lamp also loved the ticket punch. |
-| F3 | V1 + C5 | MATCH (same patch) | Ivo was the last person to fill and touch the lamp. |
-| F4 | W1 + V2 | **CONFLICT** | The ghost believes the boat was lost. The boat landed safely. |
-| F5 | W1 + F3 | **CONFLICT** | The lamp went out, but it did not stay out. Ivo lit it again. |
+| F1 | C4 + M4 | MATCH (same coat) | Tobin wore this coat every day, and it is silent. |
+| F2 | M2 + M3, or M2 + M5 | MATCH (3 beats) | The ghost that blames itself about the lamp also misses other things here. |
+| F3 | V1 + C5 | MATCH (same patch) | Ivo was the last person to touch the lamp key. After that, the lamp burned for hours. |
+| F4 | W3 + V2 | **CONFLICT** (only this stamp) | The ghost believes that the boat never came. It landed at 11.40. |
+| F5 | W2 + C7 | MATCH (same day, same person) | The sick patient was the lamp keeper, who fell asleep at ten. |
+| F6 | C1 + F3 | **Both stamps** | Ivo lit the lamp on a night that was not his. |
 
-**Pane 1: Who is the ghost?** Nell / Tobin / Ivo
-- Answer: **Nell.** Proof A: **F2** (EMF: the ghost is tied to the punch with the letters N.M.). Proof B: **F1** (papers: the lamp was her job that night). Different sources. The pane lights up.
-- Also accepted: W1 with F1 ("I fell asleep" and whose job it was), and C7 with F2.
-- If the player says Tobin: "If this is Tobin, why is his own coat silent?" (M4)
-- If the player says Ivo: "His glove is silent too. And the hand under his is smaller." (M5, V1)
+| Pair without a finding | Reply |
+|---|---|
+| C3 + C1, C4 + C1, C5 + C1 (name letters), C3 + M3, C5 + M5, M3 + M5 | "Yes, that fits. I knew that already." |
+| C6 + W3 (seems to fit, but is false) | "An empty line does not prove that nothing happened. Look at this page again." |
+| W2 + C9, or W2 + V1, or W2 + F3 | "This is more than a note. Take these two to the lantern." |
 
-**Pane 2: What happened, and why does it stay?**
-- a) She had a fever, fell asleep on duty and died. She blames herself.
-- b) She drowned while looking for the boat.
-- c) She was hurt when the lamp broke.
-- Answer: **a.** Proofs: **C7** (paper) and **M2** (EMF: Guilt about the lamp). Also accepted: C7 with W1, C7 with F2. C7 is in all pairs, so its drawer is on the main path.
-- If b: "The doctor found her in her chair." (C7)
-- If c: "The lamp has no crack and no glue. I looked at it under the light." (V1)
+#### Pane 1: Who is the ghost? Ivo / Nell / Tobin
 
-**Pane 3: What does it need?**
-- a) To know that the boat came home.
-- b) To give the lamp job to someone else.
-- c) To hear that Ivo is sorry.
-- Answer: **a.** Proofs: **F4** (radio and UV) with **F1** (papers). Also accepted: F4 with F5, and V2 with F5.
-- If b: "The lamp is not her wish. It is her guilt." (M2)
-- If c: "What should Ivo be sorry for? His was the last hand on the lamp." (F3)
+- Answer: **Nell.** Tobin is ruled out by **M4** or **F1**: his everyday coat is silent. Ivo is ruled out by **C8** or **V2**: he was alive on Friday and Saturday.
+- **Valid pairs (4):** M4 + C8, M4 + V2, F1 + C8, F1 + V2. The coat strip is in all of them, so it is on the main path.
+- If the player says Tobin: "If this is Tobin, why is his everyday coat silent?" (M4)
+- If the player says Ivo: "Ivo signed the pay book on Saturday. A ghost does not collect its pay." (C8)
+- **Weak proof, C3 + M3** (the punch): "The ghost misses this punch. But it misses the glove too. Someone could still say it was Tobin." A pulse shows care, not a name.
 
-**The Farewell** (steps are explained in section 9.3)
-1. **Call:** the player sets the scene. Wall light off, punch on the counter, log open. Nell appears at the window in the pose "lost".
+#### Pane 2: What happened to the lamp that night?
+
+It opens when pane 1 is lit **and** F4 is found. Then the player knows the one thing that the ghost has wrong, and can trust the rest.
+
+- a) The lamp burned from dusk until morning and never went out.
+- b) The lamp went out before the boat was due, and nobody lit it again.
+- c) The lamp went out before the boat was due, and another hand lit it again.
+- Answer: **c.** W2 rules out a: it was dark after ten. C9 rules out b: it was bright at eleven. V1 also rules out b together with W2: the ghost sat alone with the lamp until ten, so the hand on top came **later**, and then the lamp burned for hours.
+- **Valid pairs (8):** W2 or F5, together with C9, V1, F3 or F6. The memory W2 is in all of them, so it is on the main path.
+- If a: "The ghost saw it go dark. Why should it be wrong about this too?" (W2)
+- If b: "The miller saw a bright lamp at eleven." (C9)
+- **Weak proof, C9 + V1:** "Ivo may only have turned it higher. Someone could still say that it never went out."
+
+#### Pane 3: What does the ghost need?
+
+- a) To have the lost boat found.
+- b) To know that the boat came home.
+- c) To finish the last night of work.
+- Answer: **b.** V2 rules out a: the boat was never lost. M2 rules out c: unfinished work gives Promise, but the strongest strip here is Guilt.
+- **Valid pairs (4):** M2 or F2, together with V2 or F4. The lamp strip is in all of them, so it is on the main path.
+- If a: "The boat is not lost. Tobin wrote it down himself." (V2)
+- If c: "This is not a promise. Look at the shape. It blames itself." (M2)
+- **Weak proof, W3 + V2:** the game folds them into F4 and asks for one more proof. If the second proof does not help: "This is good news for the ghost. But someone could still say that it only wants to finish its work. What does it feel at the lamp?"
+
+#### The goodbye (steps are explained in section 9.3)
+1. **Call:** the player sets the scene. Wall light off, punch on the counter, log open. Nell appears at the window in the pose "lost". The first voice (W1) plays again. Now we understand it: she was looking for the boat from this window.
 2. **Listen and answer:**
    - Nell: "The lamp went out." The player gives **F3**: the patched hand that lit it again.
    - Nell: "The boat never came." The player gives **V2** and moves the UV light over the empty line. The words appear, and she reads them herself.
-   - Nell: "Why did nobody tell me?" The player gives **C7**. She was already gone. Nobody could.
-3. **Let go:** the player puts a finger on the wick key and turns it down slowly, together with her. The lamp goes dark. The window stays bright, because it is morning.
+   - Nell: "Why did nobody tell me?" The player gives **C7**. She was very ill, and she was gone before the boat news could reach her.
+3. **Let go:** the player puts a finger on the lamp key and turns it down slowly, together with her. The lamp goes dark. The window stays bright, because it is morning.
 
-**Why this shows the idea works.** The needle alone says "lamp". UV alone says "Ivo". The radio alone says "the boat was lost". Each tool alone leads to a wrong story. Only together do they tell the true one.
+**The thank-you letter** explains the last open thread: Tobin had gone up the river that Friday to tell Nell's sister. That is why there was no ferryman.
+
+#### Proof that the example follows the rules
+
+**1. What each pane needs**
+
+| Pane | Kinds of proof that are always needed | Valid pairs left without EMF | Without UV | Without radio | Lazy guess that fails |
+|---|---|---|---|---|---|
+| 1 Who? | **EMF**, and one of paper or UV | **0** (Tobin stays possible) | 2 | 4 | "The brightest hand on the lamp is the ghost": **Ivo, wrong.** "No ferryman on Friday": **Tobin, wrong.** |
+| 2 What happened? | **Radio**, and one of paper or UV | 8 | 2 (W2 or F5, with C9) | **0** (it may never have gone out) | "Believe the ghost": **b, wrong.** "Believe the miller": **a, wrong.** |
+| 3 What does it need? | **EMF and UV** | **0** (c stays possible) | **0** (a stays possible) | 2 | "Believe the ghost": **a, wrong.** "Believe the letter C0": **c, wrong.** |
+
+Each column has at least one zero. So EMF, UV and radio are all needed (CR5). The table counts proofs only. Without UV or radio, F4 is also missing, so pane 2 would not even open.
+
+**2. Every wrong answer is tempting and fair (CR3)**
+
+| Wrong answer | Honestly points to it | Clears it |
+|---|---|---|
+| Tobin | C2, W1 | M4, F1 |
+| Ivo | M5, V1 | C8, V2 |
+| It never went out | C9 | W2 |
+| Nobody lit it again | W2 | C9, or V1 with W2 |
+| Have the lost boat found | W3, C6 | V2 |
+| Finish the last night of work | C0, C1 | M2 |
+
+**3. The other rules**
+
+| Rule | How the example follows it |
+|---|---|
+| CR1 | The doctor's note has no name and no death. The call tells of a death but no name. No other card tells of a death. |
+| CR2 | Each card, finding and single kind of proof rules out at most one of the two wrong answers in a pane. |
+| CR4 | No "she". The answers speak about the lamp and the boat. Two answers in pane 3 are about the boat. The right answers are second, third and second. |
+| CR6 | Ivo's print answers pane 2 and is used in the goodbye. The glove is in F2 and F3. The first voice W1 is explained in the goodbye, and the notice in the last letter. |
+| CR7 | One pair accepts both stamps (F6). The main CONFLICT does not. The false pair C6 + W3 has its own line. |
+| CR8 | The only zero, the coat, rules out Tobin. |
+| CR9 | C1, C2, C7, C8, C9 and V2 all have a day or a week. C1, C9 and V2 have hours. |
+| CR10 | Pane 2 uses the ghost's word, so it waits for F4. |
+| CR11 | Groups of 8, 8 and 2 cards. The first finding comes in Room 1. |
+
+**Why this shows the idea works.** The needle alone says "lamp and glove". UV alone says "Ivo". The radio alone says "the boat was lost". Each tool alone leads to a wrong story. Only together do they tell the true one.
+
+**Limit.** This table was checked by hand. Nobody has played the new version yet. The paper test must be done again (12.4).
+
+### 7.8 Case-writing rules
+
+These rules are **binding** for the tutorial and for every story case, file and parcel. They come from the faults in the paper playtest. The checks are in 16.4. S1–S9 are the solver checks in 10, section 3.5.
+
+| # | Rule | Why | Compared with S1–S9 |
+|---|---|---|---|
+| **CR1** | **No card names the ghost together with the event.** No single card may show who the ghost is (name, first letters, photo) and also the death or the key event. | One doctor's note solved two questions | New. S4 does not see this, because it looks at one pane at a time. |
+| **CR2** | **No card, no finding and no kind of proof answers a pane alone.** If two cards together answer a pane, they are not a finding. The table sends the player to the lantern. | The last step belongs to the player | Stricter than S4. S4 speaks about cards and sources. We add findings. |
+| **CR3** | **Every wrong answer is tempting and fair.** At least one card honestly points to it. At least one card clears it. Both can be found before the pane can be lit. The tempting card must be a true result of what happened. | Wrong answers without support are easy to skip | Stricter than S2. S2 asks only for the card against it. |
+| **CR4** | **Answers do not leak.** See the list below. | "She..." gave away question 1 | New |
+| **CR5** | **Every main tool is needed.** For each main tool there is at least one pane that cannot be lit without it. See below. | The meter was never needed | New. Stricter than S3 and S4. |
+| **CR6** | **No loose thread.** Every strong clue is used in a finding, in a valid proof or in the goodbye. Every false lead is explained before the file closes. | The helper's print led nowhere | New |
+| **CR7** | **The stamps are clean.** Every pair follows the meanings in 7.3. Each pair that seems to fit but is false has its own helpful line. | Some pairs fitted both stamps | Stricter than S7. We also need the lists "both", "nothing new" and "seems to fit". |
+| **CR8** | **A zero has a job.** Each zero card clears a person by the rule in 6.2, or it is a listed false lead with a clearing card. If it does neither, remove it. | Players did not know what a zero is for | New |
+| **CR9** | **Time is written down.** Every paper that is used for order, age or "who was still alive" shows a day, and an hour if the hour matters. | The doctor's note had no day | New |
+| **CR10** | **Trust is clear.** If a proof uses the ghost's word about the event, the pane opens only after the main CONFLICT is found. The ghost's word about itself is always true. | Players must know which memory they can use | Follows 10, section 3.4. New as a check. |
+| **CR11** | **Cards come in small groups.** At most 8 new cards before something is solved (start value). | 15 cards at once were too many | New |
+| **CR12** | **Simple words.** A card has at most about 30 words (start value). Hard words have the plain labels of 6.8. | Hard words for a 13 year old | New |
+
+**CR4 in detail**
+1. No "he", "she" or name of the ghost in the answers of panes 2 and 3. Write "the ghost" or speak about the thing.
+2. All answers of one pane have about the same length and the same form.
+3. No answer repeats a card word for word.
+4. In the pane about the ghost's need, at least two answers speak about the subject of its false belief. So the radio card alone does not choose the answer.
+5. Answers of closed panes are hidden.
+6. The order of the answers is mixed. The right answer has no fixed place.
+
+**CR5 in detail: how it is checked**
+1. The case file lists its **main tools**. Story cases and cold files: EMF, UV and radio. House files: at least two. Odd files and parcels: at least one. New equipment may be listed too.
+2. For each main tool, the solver removes all cards of this tool and **all findings made with them**.
+3. It counts the valid proof pairs again, for each pane.
+4. In at least one pane the number must now be **zero**. If every pane can still be lit, the tool is decoration and the case is refused.
+5. It does not need to be a different pane for each tool.
+
+**CR6 in detail: a "strong clue"** is a strip of height 3 or more, a UV print with a personal sign, any radio card about the event, or anything behind a lock. A weaker card may be only a false lead, but then its explanation must come before the end.
 
 ---
 
@@ -593,22 +873,34 @@ This mini-case is invented for this document. It has 2 rooms. It shows every ste
 
 All are made from data: a layout, a solution, a clue place and a difficulty. No sliding-tile puzzles and no tilting of the phone, because players hate them.
 
-| # | Family | What the finger does | Example (ours) | Easy → hard |
-|---|---|---|---|---|
-| 1 | **Number and letter locks** | Turn wheels | Ticket prices in the order of the boat stops (7.7) | 3 wheels, one clue → 4 wheels, two clues must be combined |
-| 2 | **Symbol locks** | Turn rings with pictures | Four flowers in the order in which they bloom in a garden diary | Order is shown → order must be worked out |
-| 3 | **Put in order** | Drag cards onto a line | Five photos of one tree in different years | 4 cards → 6 cards with one trap |
-| 4 | **Torn and broken things** | Drag and turn pieces | A torn letter. The back holds a drawing that helps. | 6 pieces → 12 pieces from two letters |
-| 5 | **Circuits** | Tap switches and turn joints | Switch off only the cellar circuit, but keep the cellar light on | 1 circuit → 3 circuits that share parts |
-| 6 | **Scales** | Put weights on two sides | Which of 5 tea tins is heavier, because something is hidden inside? | 3 tins → 5 tins and only 3 weighings |
-| 7 | **Overlay** | Lay a clear sheet on a picture, turn and move it | An embroidery pattern laid on the garden plan marks one window | Move only → move, turn and flip |
-| 8 | **Codes** | Turn a letter wheel, type letters | A baker's price code: each letter of a word stands for a number | Key is given → key must be found |
-| 9 | **Compare** | Slide one picture over another | Which of 4 keys made this mark in the wax? | 4 clear shapes → 6 close shapes |
-| 10 | **Who was where** | Put small tokens in places | Five guests, five rooms, four true statements | 3 tokens → 5 tokens and one false statement |
-| 11 | **Linked levers** | Pull levers, watch parts | A stage curtain: each rope also moves its neighbour | 3 levers → 5 levers |
-| 12 | **Rings on the plan** | Measure in rooms, read the plan | Find the closed-up room (use E5) | One clear signal → a hum in one room must be removed first |
+There are **16 types**: 12 families and 4 types that use our own tools. The column "Ch." shows when a type first appears as a file or cabinet puzzle (10, section 5.2). The tutorial already uses an easy torn note.
 
-First release: build families 1, 3, 4, 5, 7, 9, 10 and 12. Add the others with later cases. A normal case uses 5–6 puzzles from at least 4 families.
+| # | Family | Ch. | What the finger does | Example (ours) | Easy → hard |
+|---|---|---|---|---|---|
+| 1 | **Number and letter locks** | 1 | Turn wheels | Ticket prices in the order of the boat stops (7.7) | 3 wheels, one clue → 4 wheels, two clues must be combined |
+| 2 | **Symbol locks** | 4 | Turn rings with pictures | Four flowers in the order in which they bloom in a garden diary | Order is shown → order must be worked out |
+| 3 | **Put in order** | 2 | Drag cards onto a line | Five photos of one tree in different years | 4 cards → 6 cards with one trap |
+| 4 | **Torn and broken things** | 1 | Drag and turn pieces | A torn letter. The back holds a drawing that helps. | 6 pieces → 12 pieces from two letters |
+| 5 | **Circuits** | 1 | Tap switches and turn joints | Switch off only the cellar circuit, but keep the cellar light on | 1 circuit → 3 circuits that share parts |
+| 6 | **Scales** | 7 | Put weights on two sides | Which of 5 tea tins is heavier, because something is hidden inside? | 3 tins → 5 tins and only 3 weighings |
+| 7 | **Overlay** | 3 | Lay a clear sheet on a picture, turn and move it | An embroidery pattern laid on the garden plan marks one window | Move only → move, turn and flip |
+| 8 | **Codes** | 8 | Turn a letter wheel, type letters | A baker's price code: each letter of a word stands for a number | Key is given → key must be found |
+| 9 | **Compare** | 1 | Slide one picture over another | Which of 4 keys made this mark in the wax? | 4 clear shapes → 6 close shapes |
+| 10 | **Who was where** | 3 | Put small tokens in places | Five guests, five rooms, four true statements | 3 tokens → 5 tokens and one false statement |
+| 11 | **Linked levers** | 9 | Pull levers, watch parts | A stage curtain: each rope also moves its neighbour | 3 levers → 5 levers |
+| 12 | **Rings on the plan** | 2 | Measure in rooms, read the plan | Find the closed-up room (use E5) | One clear signal → a hum in one room must be removed first |
+| 13 | **Hum hunt** (new) | 5 | Tap wires on and off | Find which wires to switch off, so that only the ghost's pulse is left | 4 wires → 8 wires that share a switch |
+| 14 | **Layers** (new) | 6 | Drag hands into an order | Five hands touched one door. Look at what covers what. | 3 hands → 6 hands and one wipe mark |
+| 15 | **Wave ends** (new) | 10 | Join voice pieces | Pieces from two speakers become two messages | 4 pieces → 8 pieces |
+| 16 | **Small table logic** (new) | 11 | Place cards, cross out | Six cards, three possible stories, cross out two | 4 cards → 7 cards |
+
+The sizes for types 13–16 are first ideas (start values).
+
+**All 16 types are needed for the release.** Chapter 1 needs only types 1, 4, 5 and 9, so we can build them step by step. Two rules:
+- A story case uses 5–6 puzzles from at least 4 families that are already open. It may show a family earlier than the table, in an easy form.
+- A house file uses 1–2, a cold file 3, an odd file 1–3, a parcel 0–1.
+
+**Twists.** Each type has about 5 twists. A twist is a **new rule**, not only more pieces. Example for circuits: "one wire changes its state each time you tap its neighbour." With 16 types this gives about 80 different rules, with about 4 boards for each rule. This makes the 320 puzzles of the locked cabinet (10, section 3.10). All of them are optional and have a skip.
 
 ### 8.2 Difficulty
 
@@ -617,6 +909,12 @@ First release: build families 1, 3, 4, 5, 7, 9, 10 and 12. Add the others with l
 | Easy | about 1 minute | Tutorial, first part of a case |
 | Medium | 2–3 minutes | Middle of a case |
 | Hard | 4–5 minutes | At most one per case |
+
+**Difficulty of whole files.** Each file has a difficulty from **1 to 10**. The solver works it out from the length of the thinking chain, the number of people, false leads, valid proof pairs and new skills (10, section 3.7).
+- The difficulty moves in **waves**. In each group of 6 files there are 2 easy, 3 normal and 1 hard file.
+- The average rises slowly, from about 2 in chapter 1 to about 7 in chapter 12.
+- After each new skill, the next few files are easier.
+- The player does not see the number. The desk shows only the length.
 
 ### 8.3 Fairness rules
 
@@ -661,6 +959,8 @@ The ghost's look follows what the player knows. This is a reward that cannot be 
 - No sudden scares. A ghost always fades in for at least 1 second.
 - Between rooms, the ghost sometimes shows where it likes to be. This is mood and also a soft clue.
 
+**Shorter version for house files:** Traces at the start, Outline when pane 1 is lit, and Clear when pane 2 is lit. At peace comes in the goodbye. There is no Glow stage. Parcels show no ghost, only a small change in the object. In a "Nobody is here" file, the signs stop when their real cause is found.
+
 ### 9.2 Five reasons to stay
 
 These are the "knots". They keep the cases different. Each case uses a different one first.
@@ -672,6 +972,21 @@ These are the "knots". They keep the cases different. Each case uses a different
 | Hidden secret | is afraid it will be found, or never found | Bringing it to light, or keeping it safe |
 | Missed goodbye | waited for a person | Bringing the last words |
 | Guarding | protects a thing or a person | Proving that they are safe now |
+
+**Eight gaps: why the ghost is wrong.** Every case also has one of these (10, section 3.4). So the ghost is wrong for a good reason.
+
+| # | Gap |
+|---|---|
+| G1 | It was gone before the important thing happened |
+| G2 | It saw only one half of the event |
+| G3 | Somebody told it something false |
+| G4 | It mistook one person for another |
+| G5 | It has the wrong day or hour |
+| G6 | A message never reached it |
+| G7 | It takes the blame for another person's act |
+| G8 | An object was exchanged, and it does not know |
+
+**Not every ghost is sad.** At least one third of the files are funny, proud, stubborn or silly (start value). A ghost may only want to win an old argument about soup. Three hundred sad goodbyes would make the player numb.
 
 ### 9.3 The Farewell (3–5 minutes)
 
@@ -689,39 +1004,56 @@ It is an interactive scene, not a film. There is no timer.
 - After two wrong cards for one belief, the right **kind** of card gets a soft edge, for example all UV photos.
 - The three beliefs come from the deduction. A player who understood the case will find them easy. This is on purpose. The thinking was before. Now it should feel good.
 
+**Shorter versions**
+
+| Form | Beliefs | Steps | About |
+|---|---|---|---|
+| Story case | 3 | All 5. Its own gesture. | 3–5 min |
+| Cold file | 2 | All 5 | 3 min |
+| Odd file | 1–2 | Depends on its special rule | 1–3 min |
+| House file | 1 | Listen, Answer, Let go. One of about 20 shared gestures. | 1–2 min |
+| Parcel | 0 | A closing line. The object changes a little. | 10 seconds |
+
+The same shared gesture does not come back within the next 12 files (start value).
+
 ### 9.4 Outcomes
 
-Every ghost finds peace. We do not punish the player with a sad ending. But the endings differ:
+Every ghost finds peace. **There is no failed ending** (decided by the owner). But the endings differ:
 
-| Outcome | How to get it | What is different |
-|---|---|---|
-| **Peace** | Finish the Farewell | The full ending: farewell, results, letter from the client |
-| **Deep peace** | Also find the **kind truth** of the case | One more picture and a second letter. The keepsake is complete. |
+| Outcome | How to get it | What is different | Where |
+|---|---|---|---|
+| **Peace** | Finish the Farewell | The full ending: farewell, results, letter from the client | All files with a goodbye |
+| **Deep peace** | Also find the **kind truth** of the case | One more picture and a second letter. The keepsake is complete. In a cold file: one more page in the house history, no new picture. | Story and cold files only |
 
-- **The kind truth** is one hidden fact that nobody asks for. It is not needed to solve the case. It explains something lovely or sad. It needs 2 optional cards and one optional finding. In the example it would be Ivo's own reason to come that night.
-- **The choice about kindness.** Example: "Tell her everything" or "Tell her only that the boat came home." Both are right. The choice changes the ghost's last words, one line in the client's letter and one note in the detective's diary. No choice gives more points.
+- **The kind truth** is one hidden fact that nobody asks for. It is not needed to solve the case. It explains something lovely or sad. It needs 2 optional cards and one optional finding. In the example 7.7 it would be the patch on the glove: Nell had sewn it for Ivo, and he came that night to look after her.
+- **The choice about kindness** is also only in story and cold files. Example: "Tell her everything" or "Tell her only that the boat came home." Both are right. The choice changes the ghost's last words, one line in the client's letter and one note in the detective's diary. No choice gives more points. House and odd files skip step 4.
 - The player can replay only the Farewell from the case file, to see the other choice. The kind truth can also be found later. The case file keeps all progress.
 
 ### 9.5 Results screen
 
+**Large results screen (story and cold files)**
 - The case file closes with a stamp. A large **Case closed**.
-- Three seals. Each one shows how it was earned:
+- Seals. Each one shows how it was earned:
 
-| Seal | For |
-|---|---|
-| **Sharp Eye** | All evidence found |
-| **Clear Mind** | All three panes lit at the first try, without a Level 3 hint on a pane |
-| **Kind Heart** | The kind truth found |
+| Seal | For | Story, cold | House, odd | Parcel |
+|---|---|---|---|---|
+| **Sharp Eye** | All evidence found | Yes | - | - |
+| **Clear Mind** | All panes lit at the first try, without a Level 3 hint on a pane | Yes | Yes | - |
+| **Kind Heart** | The kind truth found | Yes | - | - |
 
 - Points, listed one by one, so the player sees why.
 - The keepsake with one sentence.
-- No time, no ranking and no "you are slower than others".
+- No time, no ranking and no "you are slower than others". Nothing is locked behind seals.
 - One optional rewarded ad (section 14).
 - One button: **Back to the office**. There is **no "Next case" button here**. This keeps the ad away from the start of a case.
 
+**Small results screen (house and odd files):** one stamp, the Clear Mind seal, the points, and one new line for the house history. One optional rewarded ad. One button: **Back to the office**. It takes about 15 seconds.
+
+**Parcels, cabinet puzzles and letters:** a small paper note with the points, on the same screen. No ad of any kind.
+
 ### 9.6 Hook to the next case
 
-In the office, after the letter, one small thing happens: the phone rings, a new file slides under the door, or the big board gets a new strip. It takes less than 15 seconds. The current case is always fully finished. The hook is about the next story, never a missing end.
+**Only after story cases.** In the office, after the letter, one small thing happens: the phone rings, a new file slides under the door, or the big board gets a new strip. It takes less than 15 seconds. The current case is always fully finished. The hook is about the next story, never a missing end.
 
 ---
 
@@ -736,32 +1068,33 @@ A hint exists for every goal, puzzle, finding, pane and Farewell belief. The hin
 | Level | What it does | Example: the lock in 7.7 | Example: pane 1 in 7.7 | Cost |
 |---|---|---|---|---|
 | 0 Look | "Show what I can tap" | Outlines for 2 seconds | - | Always free |
-| **1 Nudge** | Where to look, or which tool | "The price list on the wall has marks." | "Which object belonged to a person, and answered the meter?" | **Always free** |
-| **2 Rule** | How the thing works | "Three prices are circled. The poster shows the order of the stops." | "Compare the beats of the lamp and the punch. Then ask whose punch it is." | Points, or one rewarded ad, or patience |
-| **3 Answer** | The full answer with the reason | "4, 7, 2: landing, island, mill." | "It is Nell. F2 and F1 prove it." | More points, or one rewarded ad, or patience |
+| **1 Nudge** | Where to look, or which tool | "The price list on the wall has marks." | "One thing here was worn every day, and it is silent." | **Always free** |
+| **2 Rule** | How the thing works | "Three prices are circled. The poster shows the order of the stops." | "A ghost keeps a pulse on its own everyday things. Whose thing is silent? Then look who was still alive after Friday." | Points, or one rewarded ad, or patience |
+| **3 Answer** | The full answer with the reason | "4, 7, 2: landing, island, mill." | "It is Nell. The silent coat rules out Tobin. The pay book rules out Ivo." | More points, or one rewarded ad, or patience |
 
 - Levels open in order.
 - An opened hint is **saved forever**. It never costs again, also after a new phone with cloud save.
 - A hint about a random or changing code reads the real code of this player. It is never fixed text.
 - Level 3 also explains **why**. The player should learn for the next time.
+- **Hints for files are made from the solver's reasons.** Level 1 is the place of the next useful card. Level 2 is the rule that connects two cards. Level 3 is the answer with the reasons. So a hint can never be wrong or show an old code. A person reads a sample of the texts.
 
-### 10.3 Patience is free
+### 10.3 Patience is free (decided by the owner)
 
-Nobody ever has to pay or watch an ad. Two ways are always open:
+Nobody ever has to pay or watch an ad. Two ways are always open. Short content has shorter times, because 10 minutes is longer than a whole parcel.
 
-| Hint | Becomes free after (start values) |
-|---|---|
-| Level 2 | 4 active minutes on this goal, **or** 3 different honest tries |
-| Level 3 | 10 active minutes on this goal, **or** 6 different honest tries |
+| Hint (all start values) | Story and cold files | House files, odd files, parcels, cabinet puzzles, second-hand objects |
+|---|---|---|
+| Level 2 is free after | 4 active minutes on this goal, **or** 3 different honest tries | 2 active minutes on this goal, **or** 3 different honest tries |
+| Level 3 is free after | 10 active minutes on this goal, **or** 6 different honest tries | 5 active minutes on this goal, **or** 6 different honest tries |
 
 - "Active" means that the game is open and the player does things. It is not a waiting timer. The player keeps playing.
 - The button shows it honestly: "Free soon. Keep trying."
-- A player who finishes one case also earns enough points for at least 3 Level 3 hints (rule for `07_ECONOMY.md`).
+- A player who finishes one **story case** also earns enough points for at least 3 Level 3 hints. A **house file** pays for about 1 (rule for `07_ECONOMY.md`).
 
 ### 10.4 Skip
 
 - Only puzzles can be skipped, not panes. A Level 3 hint already gives the answer to a pane.
-- Costs more than a Level 3 hint. Free under the same rule as Level 3.
+- Costs more than a Level 3 hint. **Free with patience** under the same rule as Level 3 (decided by the owner).
 - No ad for a skip. This keeps the number of ad buttons low.
 
 ### 10.5 The rewarded ad
@@ -796,9 +1129,19 @@ Working name: points. There is only one currency. It cannot be bought with money
 | Puzzle solved without a skip | Medium | We pay for effort |
 | Case finished, seals | Large | We pay for finishing |
 | Evidence cards | Small | We pay for care |
-| Reading of the day (11.6) | Small | A reason to return |
+| Letter of the day (11.6) | Small | A reason to return |
 | Second-hand mysteries (11.3) | Medium, once each | |
 | Optional ad on the results screen | Small, fixed | |
+
+**Each layer has its own total, but points for one minute are about equal in all layers.** If parcels paid best, players would only play parcels.
+
+| Layer | Points in total |
+|---|---|
+| Story case | Largest |
+| Cold file, odd file | Large |
+| House file | Medium |
+| Parcel, cabinet puzzle | Small |
+| Letter | Very small |
 
 | Sinks | Size |
 |---|---|
@@ -806,7 +1149,7 @@ Working name: points. There is only one currency. It cannot be bought with money
 | Second-hand objects for the office | Medium |
 | Decorations: lamps, wallpaper, rugs, frames | Small to large |
 
-**Balance rule:** playing one case gives much more than one day of ads. Ads are help, never the main income.
+**Balance rules:** playing one story case gives much more than one day of ads. Ads are help, never the main income. `07_ECONOMY.md` must plan all six months, because about 930 items pay points. No case and no puzzle opens for points.
 
 ### 11.2 The office
 
@@ -814,48 +1157,57 @@ The office is the home screen. It is a room, not a menu. The player taps real th
 
 | Thing in the room | Opens |
 |---|---|
-| Desk with the open file, large **Continue** button | Current case |
-| Case shelf | Case select. Finished files show their stamps and seals. |
-| Keepsake shelf | One keepsake for each ghost, with a short memory |
+| Desk with up to 6 files, large **Continue** button | Choose a house, cold or odd file. Continue opens the last file. |
+| Case shelf | Story cases and all finished files, by chapter, with stamps and seals |
+| Parcel table with the workbench | Parcels. Also practice with the tools and the handbook. |
+| Locked cabinet | Single puzzles |
+| Town map on the wall | Streets, houses, house histories |
+| Register of names | One line with the last words of every ghost |
+| Keepsake shelf | Keepsakes, each with a short memory |
 | Big board | The linking mystery |
-| Letter box | Reading of the day, letters |
-| Workbench | Practise with the tools, handbook |
+| Letter box | Letter of the day, thank-you letters |
 | Catalogue | Second-hand objects and decorations |
+
+These are 10 things. A new one appears only when its content opens, so the first office is quiet. If 10 are too many for one picture, the parcel table, cabinet and register stand in the back room. The office has 3 rooms.
 
 ### 11.3 Decorations that mean something
 
-- **Keepsakes** are earned, never bought. They show whom you helped.
+- **Keepsakes** are earned, never bought. They show whom you helped. 1 from the tutorial, 12 from story cases and 36 smaller ones from cold files.
 - **Second-hand objects** are bought with points: an old clock, a doll's house, a sewing box. Each one has a **tiny mystery**: 1 strip, 1 UV photo or 1 radio line, and one question with two proofs. It takes 3–4 minutes. The reward is a one-page story, and the object then changes a little, for example the clock starts to tick.
 - This makes a sink that is also **content**. It uses the same systems, and needs one object, one close-up and about 200 words.
-- First release: 4 of them. If this is too much work, cut to 2, not to zero.
-- **Simple decorations** change the look only: wallpaper, lamp, rug. They never give power.
-- The office remembers. A solved case changes a small detail, for example a new photo or a flower.
+- For release: **12 of them**, one for each chapter.
+- **Simple decorations** change the look only: wallpaper, lamp, rug. They never give power. About 60 (start value), most made by changing colours and patterns. Some appear only after a chapter.
+- The office remembers. A solved story case changes a small detail, for example a new photo or a flower.
 
 ### 11.4 The linking mystery
 
-- In every case, there is **one thing that gives a strip with seven beats.** Ghosts in our cases have 2 to 6 beats. Nobody has seven.
+- In every story case, there is **one thing that gives a strip with seven beats.** Ghosts in our cases have 2 to 6 beats. Nobody has seven.
 - The seven-beat strip has nothing to do with the case. The detective notes it, and it goes to the big board.
 - The player can find the tools' origin, the last tenant and the seven beats on this board. It uses the same table: MATCH and CONFLICT between cards **from different cases**.
-- The board grows slowly: 1 strip and 1 question per case. In Case 5 it becomes the main case.
-- The writer decides who or what it is. Design needs: (a) it is discovered **with a tool skill**, not told in a film, (b) each case gives one real answer, not only new questions, (c) version 1.0 finishes it.
-- If only the tutorial and 1–2 cases are released first, the board must still give one satisfying answer at the end of the last released case.
+- The board grows slowly, in **12 steps**: 1 strip and 1 question for each story case.
+- It has **three parts of 4 cases**. Each part ends with a real answer: after case 4, after case 8 and after case 12. In chapter 12 the beats begin to change, and the mystery becomes the main case. It ends there.
+- The writer decides who or what it is. Design needs: (a) it is discovered **with a tool skill**, not told in a film, (b) each case gives one real answer, not only new questions, (c) the release finishes it.
+- Side files are never needed for the board.
 
 ### 11.5 Collectibles
 
-- **Kind truths:** one per case (9.4).
-- **Handbook notes:** when a player reads a strip shape correctly 5 times without help, the handbook page gets a note by the detective, with a drawing. It is a mastery reward. It costs no art except the drawing.
+- **Kind truths:** 48 in total: 12 in story cases and 36 in cold files (9.4).
+- **House histories:** each finished file writes one page about its house. After 5 house files the house is complete, and the player sees how its lives touched each other. In 36 houses this opens the cold file.
+- **Register of names:** one line with the last words of every ghost. A quiet book to read again.
+- **Handbook notes:** when a player reads a strip shape correctly 5 times without help, the handbook page gets a note by the detective, with a drawing. It is a mastery reward. New skills in later chapters add new pages. After about 15 correct readings, the quick stamp opens (6.1).
 - We do not hide small random objects in rooms. That would be pixel hunting. (Ghost Case has hidden owls. We do something else.)
+- We never ask "collect 50 of these".
 
-### 11.6 Daily reward: the reading of the day
+### 11.6 Daily reward: the letter of the day
 
-- One letter in the letter box each day. It has one strip, trace or wave, and one question: "What is this?" It takes 20–40 seconds.
+- One letter in the letter box each day. It has one strip, trace or wave, and one question: "What is this?" It takes up to 1 minute.
 - Right or wrong, the player gets the same fixed small reward. A right answer also adds progress to the handbook notes. It shows the explanation.
 - **Missed days are kept:** up to 3 letters wait. There is no streak, no calendar and no "you will lose".
-- The questions are made from data by a generator, so they are nearly free to produce.
+- There is a **fixed set of 200 letters**, made and checked in the studio. After that, old letters come back and are **marked as old**.
 
 ### 11.7 Achievements
 
-Rules from Google: at least 10, at least 4 that every player can reach in the first hour, each with its own icon. We plan 20.
+Rules from Google: at least 10, at least 4 that every player can reach in the first hour, each with its own icon. We plan about **30** (start value), spread over all chapters. The final list and points are in `08_SERVICES.md`, which still has the older, shorter list and must be updated.
 
 | # | Working title | Earned by | First hour? |
 |---|---|---|---|
@@ -865,7 +1217,7 @@ Rules from Google: at least 10, at least 4 that every player can reach in the fi
 | 4 | First Light | Light the first lantern pane | **Yes** |
 | 5 | Second Layer | Find an old UV trace by holding still | **Yes** |
 | 6 | Good Listener | Join 5 radio messages | |
-| 7 | Case Closed | Finish Case 1 | |
+| 7 | Case Closed | Finish story case 1 | |
 | 8 | Silence Speaks | Use a zero reading as proof | |
 | 9 | Clear Mind | Earn the Clear Mind seal | |
 | 10 | Sharp Eye | Earn the Sharp Eye seal | |
@@ -873,16 +1225,26 @@ Rules from Google: at least 10, at least 4 that every player can reach in the fi
 | 12 | Three Seals | Earn all three seals in one case | |
 | 13 | Steady Hand | Print 25 clean strips | |
 | 14 | By the Book | Earn all handbook notes for one tool | |
-| 15 | Crossing Rings | Find a hidden place with rings on the plan | |
-| 16 | Own Two Feet | Finish a case without a Level 2 or 3 hint | |
+| 15 | Crossing Rings | Find a hidden place with rings on the plan (**chapter 2**) | |
+| 16 | Own Two Feet | Finish a story case without a Level 2 or 3 hint | |
 | 17 | Second-Hand Stories | Solve 2 second-hand mysteries | |
 | 18 | Another Way to Say It | See both choices of one Farewell | |
-| 19 | Seven Beats | Put the first two seven-beat strips together on the big board | |
-| 20 | The Whole Street | Finish all cases | |
+| 19 | Seven Beats | Put the first two seven-beat strips together on the big board (chapter 2) | |
+| 20 | The Whole Street | Finish all 12 **story cases**. Side files are not needed. | |
+| 21 | One Warm House | Finish all 5 house files of one address | |
+| 22 | The Whole House | Finish a cold file (chapter 3 or later) | |
+| 23 | Return to Sender | Finish 10 parcels | |
+| 24 | Open Cabinet | Solve one cabinet puzzle of 8 different types | |
+| 25 | Then and Now | Use the Memory glass for a proof (chapter 4, **only if the owner says yes**) | |
+| 26 | Two Voices | Sort the things of two ghosts correctly (chapter 5) | |
+| 27 | What Is Under the Ink | Use a light filter for a proof (chapter 6) | |
+| 28 | They Answer Together | Prove a connection with the second wand (chapter 8) | |
+| 29 | Only the Wind | Prove that nobody is here (chapter 9) | |
+| 30 | Two Memories | Find where two witnesses differ (chapter 10) | |
 
 - No achievement for watching ads, for spending or for coming back many days in a row.
-- The last one is hidden until all cases exist, or is written for the number of released cases. Every achievement must be possible in the released version.
-- Check: tutorial plus the start of Case 1 is under one hour, so numbers 1–5 fit. Number 5 must be **required** in the tutorial.
+- Every achievement must be possible in the released version. None needs all 900 items.
+- Check: the tutorial plus the start of story case 1 is under one hour, so numbers 1–5 fit. Number 5 must be **required** in the tutorial.
 
 ---
 
@@ -890,10 +1252,11 @@ Rules from Google: at least 10, at least 4 that every player can reach in the fi
 
 ### 12.1 Frame
 
-- Place: the detective's new office, the back room and the stairs. 3 rooms.
+- **Decided by the owner:** the tutorial is the haunted office. Place: the detective's new office, the back room and the stairs. 3 rooms.
 - Length: 15–20 minutes. It is a real, complete small story with a real ending.
 - No ads at all: no interstitial and no rewarded buttons. Hints are all free here.
 - The ghost is friendly. It becomes the first keepsake.
+- The case-writing rules (7.8) also count here. The first proof of pane 1 is already in place, but the player must still choose the second one.
 
 ### 12.2 Teaching order
 
@@ -909,10 +1272,10 @@ One new thing at a time. Each new thing is used once with help, once alone, and 
 | 6 | Free search | 8 things in the back room | None |
 | 7 | First puzzle, puzzle buttons | A torn note (family 4, 6 pieces) | "How it works" opens once |
 | 8 | UV: fresh and old layer | A paper with a lost line. Holding still is necessary. | One line: "There is something under it. Keep the light still." |
-| 9 | Table: MATCH | The strip of the lamp and the strip of a second object. Same beats. | The first card is already on the table |
+| 9 | Table: MATCH | The strip of the lamp and the strip of a second object. Same beats. The stamp shows its plain words: "these fit together". | The first card is already on the table |
 | 10 | Pane 1 with two proofs | Who is it? 3 choices | The first proof is already in place |
 | 11 | Radio: find the voice, ask "Whose is this?" | One voice with 2 pieces, then one question | Arrows at the dial |
-| 12 | **Table: CONFLICT** | The ghost's belief against the lost line | **No help.** This is the big moment. |
+| 12 | **Table: CONFLICT** | The ghost's belief against the lost line. The stamp shows: "these cannot both be true". | **No help.** This is the big moment. |
 | 13 | Panes 2 and 3 | Alone | Hint button glows once |
 | 14 | The Farewell | 2 beliefs, not 3 | The ghost's words are very clear |
 | 15 | Results, office, keepsake, first purchase | The first simple decoration is a gift | - |
@@ -922,7 +1285,7 @@ One new thing at a time. Each new thing is used once with help, once alone, and 
 1. A high needle is not always a ghost.
 2. The UV light needs patience.
 3. The ghost can be wrong.
-4. An answer needs two proofs from different sources.
+4. An answer needs two proofs of different kinds.
 5. Hints are safe and start free.
 6. I helped someone, and I want to open the next file.
 
@@ -930,18 +1293,31 @@ One new thing at a time. Each new thing is used once with help, once alone, and 
 
 All tests can be done before final art, with paper, simple pictures or the grey version of the tutorial.
 
+**What is done:** T2 and T3 were tried once on paper with **AI-acted players** (`research/T1_paper_playtest.md`). It found logic holes in the old example. It does not show that real people have fun. The new example in 7.7 must be tested again, first by AI players who have not seen it, then by real people of 13 and older.
+
 | # | Doubt | Cheapest test | If it fails |
 |---|---|---|---|
 | T1 | Can people tell the strip shapes apart on a small phone? | Show 8 strips at phone size to 5 people. Goal: 7 of 8 right with the handbook. | Fewer shapes (3), larger strips |
-| T2 | Is "two proofs from different sources" clear, or annoying? | Paper cards of the example in 7.7. Watch 5 people. | One proof in the tutorial and Case 1, two later |
+| T2 | Is "two proofs of different kinds" clear, or annoying? | Paper cards of the example in 7.7. Watch 5 people. | One proof in the tutorial and story case 1, two later |
 | T3 | Is MATCH / CONFLICT real thinking, or trying all pairs? | Count wrong pairs in the paper test. More than 5 per finding means guessing. | Show only the cards of one open question |
 | T4 | Do players find the old UV layer without anger? | Grey room, measure the time until they hold still | Shorter time, stronger shimmer |
 | T5 | Is joining radio pieces fun or a chore? | Tutorial has 2 pieces only. Ask "again?" afterwards. | Pieces join by themselves. Keep only tuning and asking. |
 | T6 | Is holding the wand still nice on a cheap phone? | Owner's phone, 10 strips | Tap to place the wand. No holding. |
 | T7 | Is the limit of 3 questions felt as unfair? | Ask after the tutorial | Remove the limit. Count unneeded questions for no reward or loss. |
-| T8 | Is a case really 30–40 minutes? | Time the grey version with 3 new players | Add or remove one room |
+| T8 | Is a story case really 30–40 minutes, and a house file about 18? | Time the grey version with 3 new players | Add or remove one room |
+| T9 | Do players accept that a pulse is **not** a proof of the owner? (Pane 1 in 7.7 refuses the punch.) | In the paper test, ask: "Was this refusal fair?" | Say the rule earlier, in the tutorial |
 
-T2 and T3 are the most important. They test the heart of the game and need only paper. **I advise doing them before any code.**
+**Tests for the large plan** (full table in 10, section 7.2; P1 there is T2 and T3 here)
+
+| # | Doubt | Cheapest test | If it fails |
+|---|---|---|---|
+| P2 | Can we make files by the rules? | Write 12 house files by hand. All must pass S1–S4. | Change the rules |
+| P3 | Do built files feel worse than hand-made ones? | 5 people play 3 of each, mixed | More hand-written parts, fewer files |
+| P4 | Do files feel the same? | 10 files over several days. "Were any two the same case?" | More distance, or fewer files |
+| P5 | Is the tenth file still interesting? | Ask "One more?" after file 3, 6 and 10 | The amount is wrong. The owner must decide. |
+| P6 | Can a lazy player win? | "Solve it without reading." | Better false leads |
+
+T2, T3, P4 and P5 are the most important. T2 and T3 test the heart of the game. P4 and P5 decide if six months is possible. They need only paper. **I advise doing them before the generator is built.**
 
 ---
 
@@ -955,8 +1331,8 @@ T2 and T3 are the most important. They test the heart of the game and need only 
 | 2 | Title | Start | Logo, large Play, Settings |
 | 3 | Story picture | Tell the story | Picture, 1–2 lines, Next, Skip |
 | 4 | Office (home) | Base | Section 11.2, Continue, points |
-| 5 | Case shelf (case select) | Choose or replay | Files with name, stamp, seals. The next file is open. "New case is being written" for later ones. |
-| 6 | Case file | Start or continue one case | Client letter, Start / Continue, Replay Farewell, Restart (asks twice) |
+| 5 | Case shelf | Look back, replay, story cases | Chapters as shelves. Filters for about 300 files: street, kind, seal missing. Story cases stand in front. The next one is open. |
+| 6 | Case file | Start or continue one case | Client letter, length label, Start / Continue, Replay Farewell (story and cold), Restart (asks twice) |
 | 7 | Room | Explore | Picture, side columns, goal tab (13.2) |
 | 8 | Close-up | Detail | Picture, Back |
 | 9 | Item view | Examine and combine | Large item, turn, Back |
@@ -966,21 +1342,30 @@ T2 and T3 are the most important. They test the heart of the game and need only 
 | 13 | Compare view | Two traces | Two photos, turn ring, "Same" / "Not the same" |
 | 14 | Journal | Know what I know | 5 tabs (7.1), button to the table and the lantern |
 | 15 | Table | Compare cards | Two places, cards, MATCH, CONFLICT |
-| 16 | Case lantern | The three answers | Three panes, choices, two proof places, Light it |
-| 17 | Map | Move, see marks | Paper plan, rooms, marks, ring view for E5 |
+| 16 | Case lantern | The answers | 1–3 panes, choices, two proof places with icon places, Light it |
+| 17 | House map | Move, see marks | Paper plan, rooms, marks, ring view for E5, corner to the town map |
 | 18 | Dialogue | Calls, letters, thoughts | Small portrait or object, name, max. 2 lines, Next, Skip, text history |
 | 19 | Puzzle | Solve | Puzzle, buttons from 8.4 |
 | 20 | Hint | Help | Question, levels 0–3, price, ad button, "Free soon" |
 | 21 | Farewell | The ending | Ghost, belief, cards, lantern, gesture |
-| 22 | Results | Reward | Section 9.5 |
-| 23 | Big board | Linking mystery | Strips, photos, table for these cards |
-| 24 | Letter box | Reading of the day | Up to 3 letters |
+| 22 | Results, large and small | Reward | Section 9.5 |
+| 23 | Big board | Linking mystery | Strips, photos, table for these cards, 12 steps in 3 parts |
+| 24 | Letter box | Letter of the day | Up to 3 letters |
 | 25 | Catalogue | Spend points | Objects, prices in points |
-| 26 | Workbench | Practise | 3 tools, handbook, 5 practice objects |
+| 26 | Workbench | Practise | Tools, handbook, 5 practice objects |
 | 27 | Shop page | One purchase | "Remove ads", exactly what it does, price, Restore |
 | 28 | Settings | Comfort | Sound, music, text size, comfort options, left-handed, language, Play Games, cloud save, privacy options, privacy policy, credits |
 | 29 | Save conflict | Phone and cloud differ | Two cards with case, play time and date. The player chooses. |
 | 30 | Achievements | Google's own screen | Opened from Settings and the office |
+| 31 | Town map | See the town grow | One street at a time, houses with warm windows, story marks |
+| 32 | Desk | Choose the next file | Up to 6 house files, plus cold and odd files. Each shows address, one line and length. |
+| 33 | Parcel table | Solve a parcel | Box, 3–5 objects, tools, one pane |
+| 34 | Locked cabinet | Choose a single puzzle | Drawers by puzzle type, boards, solved marks |
+| 35 | Register of names | Read again | Name, house, last words |
+| 36 | House history | Know one house | 5 pages, years, people, mark for the cold file |
+| 37 | Tool view: Memory glass | See one past moment | Framed plate, shutter (only if the owner says yes) |
+
+Filters, second wand and long aerial are parts inside screens 10, 11 and 12. They need no new screens.
 
 ### 13.2 The room screen
 
@@ -988,22 +1373,28 @@ Landscape. The middle of the picture stays free (R7: middle 1600 px). Large butt
 
 | Place | Elements |
 |---|---|
-| Left column, top to bottom | Journal, Map, EMF, UV, Radio, Back (only when needed) |
+| Left column, top to bottom | Journal, Map, **Tool bag**, last used tool, Back (only when needed) |
 | Right column, top to bottom | Settings, 4 bag slots, Hint |
 | Top middle | Goal tab. It opens for 4 seconds when the goal changes. |
 | At the side of the picture | Room arrows, inside the edge |
 
-Six elements of 150 px with gaps of 20 px need 1000 px of 1080. It fits, but it is tight. `09_UI_STYLE.md` must check this with a real picture. If a fourth tool is added, the tools go into one bag button that opens.
+**Tool bag.** The game may get a fourth tool in chapter 4, and four tools do not fit in the column. So there is one tool bag button from the start. A tap opens the tools as large pictures. The last used tool stays in the column and needs only one tap. With two tools in the hands, both are shown on one split button. This layout never changes later, so the player does not have to learn it twice.
+
+Left: five elements of 150 px with gaps of 20 px need 830 px of 1080. Right: six elements need 1000 px. The right side fits, but it is tight. `09_UI_STYLE.md` must check both with a real picture. New parts for old tools (filter, second wand, aerial) are small switches inside the tool view.
 
 ### 13.3 Flow
 
 ```
 Privacy (if needed) -> Title -> [first time: story -> tutorial case] -> Office
 Office -> Case shelf -> Case file -> Room
+Office -> Desk or Town map -> Case file -> Room
 Room <-> Close-up / Item / Tool / Map / Puzzle / Hint / Dialogue
 Room <-> Journal <-> Table <-> Case lantern
-Case lantern (3 panes lit) -> Farewell -> Results -> [one ad, if allowed] -> Office
-Office <-> Big board / Letter box / Workbench / Catalogue / Settings / Shop page
+Case lantern (all panes lit) -> Farewell -> Results -> [one ad, if allowed] -> Office
+Office <-> Parcel table -> one pane -> closing line -> Parcel table        [never an ad]
+Office <-> Locked cabinet -> Puzzle -> Locked cabinet                       [never an ad]
+Town map <-> House history
+Office <-> Big board / Letter box / Workbench / Register / Catalogue / Settings / Shop page
 ```
 
 The Android Back button closes the top screen. In a room it goes to the pause menu. It never quits without asking, and it never shows an ad.
@@ -1014,19 +1405,28 @@ The Android Back button closes the top screen. In a room it goes to the pause me
 
 ### 14.1 The one forced ad
 
-- It can appear at **one place only:** after the results screen, when the player leaves it with **Back to the office**, and before the office opens.
-- Never after the tutorial case. Never when a case is replayed. Never two ads in a row: if the player watched the rewarded ad on the results screen, the forced ad is skipped.
-- If the ad is not already loaded, there is no ad. The player never waits for one.
-- Leaving a case early, for example with the Back button, never shows an ad.
+It can appear at **one place only:** after the results screen, when the player leaves it with **Back to the office**, and before the office opens. **All** of these must be true:
+
+| Rule | |
+|---|---|
+| Kind of file | After a **story, cold, odd or house file**. **Never** after a parcel, a cabinet puzzle or a letter. |
+| Tutorial | Never |
+| Distance | At least **20 active minutes** since the last full-screen ad of any kind, also a rewarded one (start value, the owner must confirm). "Active" is the same as in 10.3. The count continues after the game was closed. |
+| Replays | Never after a replay |
+| Loading | If the ad is not already loaded, there is no ad. The player never waits for one. |
+| Leaving early | Leaving a case early, for example with the Back button, never shows an ad |
+
+So a player who watched the rewarded ad on the results screen never gets a forced ad right after it.
 
 ### 14.2 Rewarded ads (all optional)
 
 | # | Place | Button text | Fixed reward | Limit |
 |---|---|---|---|---|
 | A1 | Hint screen, Level 2 or 3 | "Watch 1 ad: open this hint" | Exactly this hint level | One ad per level |
-| A2 | Results screen | "Watch 1 ad: +N points" | Fixed N, shown on the button | Once per case |
+| A2 | Results screen of a **story, cold, odd or house file** | "Watch 1 ad: +N points" | Fixed N for each kind of file, shown on the button | Once per file, not on replays |
 | A3 | Letter box | "Watch 1 ad: +N points" | Fixed N | Once per day |
 
+- **A2 never appears** after parcels, cabinet puzzles or letters, and never in the tutorial.
 - No other places. No ad button in a room, in the journal, at the lantern or in the Farewell.
 - Saying no is one tap. There is no second question.
 - No random rewards.
@@ -1038,14 +1438,17 @@ One product: **Remove ads**. One time, forever, restored on a new phone.
 | | Before | After purchase |
 |---|---|---|
 | Forced ad after results | Yes | **Gone** |
-| A1, A2, A3 | Watch an ad, get the reward | **My proposal:** the same button gives the same reward **without an ad**, with the same limits |
+| A1, A2, A3 | Watch an ad, get the reward | The same button gives the same reward **without an ad**, with the same limits (**decided by the owner**) |
 | Cases, story, tools, endings | All | All. Nothing is sold separately. |
 
-Why: a known complaint is "I paid and I still see ads for hints". With this proposal, a buyer never sees an ad again. The simpler choice is that only the forced ad goes away and the optional ads stay. The owner decides (section 17.2). The shop page must say clearly which one it is.
+Why: a known complaint is "I paid and I still see ads for hints". A buyer never sees an ad again. The shop page says this clearly in one sentence.
 
 ### 14.4 An honest note about income
 
-With the tutorial and 1–2 cases, a player sees **at most 1 or 2 forced ads in total**. The early release will earn very little. Its job is to learn whether players finish and like the game. I do not advise more ads to fix this.
+- A player who plays 1 hour a day will see **about 2 forced ads a day** with the 20-minute rule. This is an estimate from the length of the files. Players may finish faster or stop.
+- We do not know how much this earns. We need real numbers from a test.
+- `08_SERVICES.md` still says 10 minutes. It must be changed to the number that the owner confirms.
+- I do not advise more ads. A game for six months lives from players who stay.
 
 ---
 
@@ -1054,16 +1457,17 @@ With the tutorial and 1–2 cases, a player sees **at most 1 or 2 forced ads in 
 | Need | What we do |
 |---|---|
 | Weak eyesight | 3 text sizes. The smallest is 40 px of 1080. All papers have a "plain text" button. |
-| Colour blindness | Nothing depends on colour alone. UV traces have a hatched pattern and a bright edge. Ghost traces have a moving, wavy edge. EMF uses shapes. MATCH and CONFLICT have different stamp shapes. Map marks have different shapes. |
+| Colour blindness | Nothing depends on colour alone. UV traces have a hatched pattern and a bright edge. Each light filter has its own **pattern**: lines for ink, dots for glue, waves for soap. Ghost traces have a moving, wavy edge. EMF uses shapes. MATCH and CONFLICT have different stamp shapes. Map marks and proof icons have different shapes. |
+| Hard words | Plain labels and icons for feelings, stamps and kinds of proof (6.8) |
 | No hearing, or phone on silent | All radio words and background sounds are shown as text and small pictures. No clue is sound only. |
-| Shaky hands | "Easy hands": tap to place the wand, the light or the dial. No holding. Wider tuning. Larger touch areas. |
+| Shaky or tired hands | "Easy hands": tap to place the wand, the light or the dial. No holding. Wider tuning. Larger touch areas. **Quick stamps** (6.1) save many small movements over the months. |
 | Left-handed | Swaps the two side columns, and the wand and the light point to the other side of the finger. |
 | One hand | Everything works with taps only. Landscape with one hand is still not easy. We say this honestly. |
 | Sensitive to light or fear | "Calm mode": no flicker, no shaking, softer ghost sounds, slower fades |
 | Slow readers | Text never moves on by itself. Text history in every dialogue. |
 | Skippers | Skip on all story text. The goal and the cards still hold every fact that is needed. |
 | Time pressure | **There is none in the game.** |
-| Short sessions | The game saves after **every** action. The player returns to the exact room, tool and puzzle state. "Last time" card after a long break. |
+| Short sessions | The game saves after **every** action. The player returns to the exact room, tool and puzzle state, also with several open files. "Last time" card after a long break. Parcels and cabinet puzzles are made for a few minutes. |
 | Phone call or low battery | Saved already. Nothing to do. |
 
 The UV view and night rooms are never dark. The rule from R7 is an average brightness of at least 40.
@@ -1072,63 +1476,105 @@ The UV view and night rooms are never dark. The rule from R7 is an average brigh
 
 ## 16. Data model sketch
 
-This is for the writer and for the architect. It is not code. One case is one file, plus pictures and text tables.
+This is for the writer and for the architect. It is not code. One case is one file, plus pictures and text tables. Story cases are written by hand. Other files come from the studio generator, which starts from a hand-written seed (10, section 3). The phone never makes cases. It only gets the finished, checked list.
 
 ### 16.1 What a case file contains
 
 | Part | Fields the writer fills in |
 |---|---|
-| **Case** | id, title, client letter, palette, knot (9.2), number of ghosts, beats of each ghost, keepsake, hook text |
-| **Truth** | The true story in 10 lines. What the ghost believes. The difference. Not shown to players. |
+| **Case** | id (never changes after release), **kind** (tutorial, story, house, cold, odd, parcel), title, client letter, palette, knot and gap (9.2), number of ghosts, beats of each ghost, keepsake, hook text (story only) |
+| **Place in the game** | chapter, address, **age** of the house, **light mood**, opens when, length label |
+| **Variety** (studio use) | seed id, case shape, key trick, difficulty 1–10, mood (sad, funny, proud...), goodbye gesture, key object |
+| **Main tools** | list for rule CR5 |
+| **Odd-rule switches** | for odd files: which normal rules are changed. Switches in the data, never code for one case. |
+| **Asking opens** | from the start, or after pane 1 |
+| **Truth** | The true story in 10 lines (3–6 events with time and place). What the ghost saw. What the ghost believes. The one difference. Not shown to players. |
 | **People** | id, name, role, picture type (photo, silhouette, painting), facts with the card that reveals each one |
-| **Rooms** | id, name, base picture, place on the map, neighbours, opens when, circuits |
+| **Rooms** | id, name, base picture, place on the map, neighbours, opens when, circuits, **swap groups** (which furniture and state patches are on) |
 | **Hotspots** | id, room or close-up, area, kind (4.3), text, needs, gives, picture change, active when |
 | **Items** | id, name, picture, examine text, combines with, used at, leaves the bag when |
-| **Cards** | id, name, picture, kind (object, paper, strip, UV photo, radio line), source, text, room, optional yes/no |
+| **Cards** | id, name, picture, kind (object, paper, strip, UV photo, radio line), **kind of proof**, text, **day and hour**, room, group (CR11), replaces which card, names the ghost yes/no, tells the event yes/no (both for CR1), optional yes/no |
 | **EMF sources** | position, height, feeling, ghost (gives the beats), hum circuit, changes when |
 | **UV traces** | close-up or room, layer (fresh, old), form, who, picture, frame area, active when |
 | **Radio messages** | rooms, dial position, pieces with wave ends, right order, background sounds |
 | **Radio answers** | card + question → text and radio card. Standard texts for all other cards. |
-| **Puzzles** | family, layout, solution, clue cards, difficulty, gives, "how it works" text |
-| **Findings** | id, all valid card pairs, MATCH or CONFLICT, text, what it changes |
-| **Panes** | question, answers, right answer, valid proof pairs, one line and one card **against** each wrong answer |
+| **Puzzles** | family, twist, layout, solution, clue cards, difficulty, gives, "how it works" text |
+| **Findings** | id, all valid card pairs, MATCH, CONFLICT or both, text, what it changes |
+| **Other pairs** | "nothing new" pairs, "seems to fit" pairs with their line, "take it to the lantern" pairs |
+| **Panes** | question, opens when, answers, right answer, valid proof pairs. For each wrong answer: one line, the card **for** it and the card **against** it. |
 | **Goals** | id, text, active when, done when, three hint texts, stage of the ghost |
-| **Farewell** | scene setup, beliefs, right cards, texts for wrong cards, choice, gesture, last words |
+| **Farewell** | scene setup, beliefs (0–3), right cards, texts for wrong cards, choice (story and cold), gesture, last words |
 | **Endings** | results text, letter for each choice, extra letter for the kind truth |
-| **Seven beats** | which object, which strip, big board question |
+| **Seven beats** | story cases only: which object, which strip, big board question |
+| **House page** | one page for the house history, line for the register of names, explanation of each false lead |
+
+**Other data files:** address (street, rooms, ages, history page), parcel (objects, question, one pane), cabinet board (type, twist, layout, solution), letter (reading, question, answer), second-hand object, board step.
 
 ### 16.2 Conditions
 
-"Active when", "needs" and "opens when" use one simple list of facts: has item, has card, has finding, pane lit, puzzle solved, switch is on, room visited. They can be combined with AND and OR. No scripts.
+"Active when", "needs" and "opens when" use one simple list of facts: has item, has card, has finding, pane lit, puzzle solved, switch is on, room visited, file finished, chapter open, number of finished files at this address, has equipment. They can be combined with AND and OR. No scripts.
 
 ### 16.3 One example entry
 
 ```
 trace  V1
-  place:    closeup_lamp_handle
+  place:    closeup_lamp_key
   layers:   old   = small_prints (person: nell)
-            fresh = large_print_patch (person: ivo), covers: small_prints, filler_cap
-  gives:    card V1  "Trace: two hands on the lamp"
-  says:     Ivo's hand was the last one
-  careless: only one person used this lamp
-  compare:  C5 (glove)
+            fresh = large_print_patch (person: ivo), covers: small_prints
+            top   = lamp_smoke, covers: large_print_patch
+  gives:    card V1  "Trace: two hands on the lamp key"
+  says:     Ivo's hand was the last one, and the lamp burned for hours after it
+  careless: Ivo did something bad to the lamp
+  compare:  C5 (glove), W2 (the ghost sat alone until ten)
 ```
 
 The fields `says`, `careless` and `compare` are the cover test from 6.1. They are required for every reading.
 
 ### 16.4 Automatic checks for each case
 
-The build must stop with a clear message if one of these fails:
+The build must stop with a clear message if one of these fails. S1–S9 are explained in 10, section 3.5.
+
+**A. General checks**
 1. A simulated player can finish the case from start to end.
-2. A simulated player who does things in random order never gets stuck.
-3. Every pane has at least 3 valid proof pairs, and all of them can be reached before the pane. A card that is in all pairs cannot be missed.
-4. Every proof pair covers at least two sources.
-5. Every wrong answer has a line and a card against it.
+2. A simulated player who does things in random order never gets stuck (S6).
+3. Every pane has at least 3 valid proof pairs (parcels: 2), and all of them can be reached before the pane. A card that is in all pairs cannot be missed (S3).
+4. Every proof pair covers at least two kinds of proof (S3).
+5. Every wrong answer has a line and a card against it (S2).
 6. Every goal, puzzle, finding, pane and belief has three hint texts.
 7. No room has more than 8 tappable things. No area is smaller than 150×150 px.
 8. Every item has a use or is a card.
 9. Every reading has its cover test filled in.
 10. No missing text and no missing picture.
+
+**B. Solver checks**
+
+11. **S1:** with all cards, exactly one story is left.
+12. **S4:** no single card and no single kind of proof answers a pane.
+13. **S5:** a careful player never has to guess.
+14. **S7:** each pair of cards has a known result. Every pair that can be defended is accepted.
+15. **S8:** each puzzle has one solution, or all solutions are accepted. Its clue can be reached first.
+16. **S9:** the lazy robots fail. Over a chapter, none is right more than about 40% of the time (start value).
+
+**C. Checks for the case-writing rules (7.8)**
+
+| # | Rule | What the check does |
+|---|---|---|
+| 17 | CR1 | Refuses a card that has both marks: "names the ghost" and "tells the event" |
+| 18 | CR2 | S4 again, now for every finding alone |
+| 19 | CR3 | Every wrong answer has a card **for** it. This card can be reached before the pane can be lit, and it comes from a true event. |
+| 20 | CR4 | Refuses "he", "she" and the ghost's name in panes 2 and 3. Warns if one answer is more than about 40% longer than another (start value), or shares a long phrase with a card. Checks that two answers of the "need" pane share the subject of the false belief. Over a chapter, each answer place is right about equally often. |
+| 21 | CR5 | **Removes one main tool with all its cards and findings, and counts valid pairs again. At least one pane must have zero.** Repeats for each main tool. |
+| 22 | CR6 | Lists every strong clue that is in no finding, no valid pair and no goodbye. The list must be empty. Every false lead has an explanation text. |
+| 23 | CR7 | The main CONFLICT accepts one stamp only. At most 1 of 4 findings accepts both. A pair of a belief card and an old view, or two cards that agree on something false, must have its own line. |
+| 24 | CR8 | Every zero card clears a person (with an "owned and used every day" card) or is a listed false lead |
+| 25 | CR9 | Every paper in a proof about order, age or "still alive" has a day |
+| 26 | CR10 | If a proof uses the ghost's word about the event, the pane waits for the main CONFLICT |
+| 27 | CR11 | No group has more than 8 new cards |
+| 28 | CR12 | Card length, and a list of hard words without a plain label |
+
+The computer cannot fully check meaning. So checks 17, 19, 20 and 22 also need a reader. An **AI reader** who sees only the card texts must solve every case (10, section 3.5). A person reads all story, cold and odd files, and at least 10% of house files and parcels.
+
+**D. The similarity gate** compares each new file with all other files. For example: the same shape with the same key trick is at least 60 house files apart, and the same shape never comes twice in a row. The full list is in 10, section 3.8. If the gate says no, the file is changed or removed.
 
 ---
 
@@ -1139,30 +1585,50 @@ The build must stop with a clear message if one of these fails:
 | # | Risk | How bad | What we do |
 |---|---|---|---|
 | 1 | The deduction is too hard for casual players | High | Paper tests T2 and T3 before code. Strong tutorial. Free Level 1 hints. |
-| 2 | The deduction is too easy, and feels like a form to fill in | High | Same tests. Good players should make at least one wrong assumption per case. |
+| 2 | The deduction is too easy, and feels like a form to fill in | High | **The first paper test found this fault.** Rules CR1–CR5 and a new paper test. Good players should make at least one wrong assumption per case. |
 | 3 | Writing quality. Every reading needs a double meaning. | High | Truth sheet and cover test for each case. Reader test on paper. |
-| 4 | Too many systems for a small team | High | Build order: rooms, EMF, UV, table, lantern, radio, Farewell. Families in 8.1 step by step. First things to cut: second-hand objects to 2, joining radio pieces, compare view as a free tool. |
-| 5 | Three tools on every object becomes a routine | Medium | One sweep covers a whole room. Radio has 3 questions. Different uses per case (6.6). |
-| 6 | A logical answer is not accepted | Medium | All valid pairs are listed. Testers report "this should work too". |
+| 4 | Too many systems for a small team | High | Build order: rooms, EMF, UV, table, lantern, radio, Farewell. Then **one complete chapter** before chapters 2–12. |
+| 5 | Three tools on every object becomes a routine | Medium | One sweep covers a whole room. Radio has 3 questions. New skills in every chapter (6.6). Quick stamps. |
+| 6 | A logical answer is not accepted | Medium | The solver lists all valid pairs. A refusal always names an answer that is still possible. Testers report "this should work too". |
 | 7 | It looks too close to Ghost Case | Medium | Section 17.3, and the picture comparison in the art test |
 | 8 | UV needs extra pictures (old and fresh layer) | Medium | At most 5 UV places per case, mostly in close-ups |
-| 9 | The first release is short | Medium | Say it honestly in the store. A full ending in every case. |
+| 9 | **The player sees the machine.** After 60 files the pattern is known: strip, print, conflict, goodbye. | **Very high. The biggest risk.** | 12 case shapes, new equipment, similarity gate, odd files. Tests P4 and P5. |
+| 10 | **Hundreds of sad goodbyes become numb** | High | At least one third light or funny ghosts. Parcels have no goodbye scene. |
+| 11 | Small texts feel like forms, or AI writing repeats itself | High | One special human detail in every seed. Check for repeated phrases. A second reader. |
+| 12 | The solver says "fair", the player says "unclear" | Medium | AI reader for every file, human sample |
+| 13 | Too much art for one weak PC (about 1,230 hours, first estimate) | High | Measure the first 3 rooms. Then calculate again. |
+| 14 | Nobody tests 164 hours | High | Human play of all story, cold and odd files, and a sample of the rest |
+| 15 | Many months of work before we know if players like it | High | Paper tests, then chapter 1 with a gate |
+| 16 | The case rules (7.8) make each case harder to write | Medium | Write 12 files by hand first (P2). If a rule refuses too many good cases, we discuss the rule. |
 
-### 17.2 Open questions
+More about risks 9–15: 10, section 7.1. If we must cut, the order is in 10, section 7.3. Story cases, odd files and testing are never cut.
 
-**For the owner**
-1. "Remove ads": should buyers also get the optional rewards **without** ads (my advice: yes), or does only the forced ad go away?
-2. Is it right that hints become free after patient play, even if this means fewer ad views? My advice: yes. It protects the rating.
-3. Is the haunted office as tutorial case OK? It saves art and starts fast.
-4. The "Memory glass" as a fourth tool from Case 3: yes, no, or decide after the first release?
-5. Every ghost finds peace. There is no sad or failed ending. Is that OK?
+### 17.2 Decisions and open questions
 
-**For the director**
-1. Can the paper test (T2, T3) be done before Phase 2? It is cheap and tests the heart of the game.
-2. Who can be real testers? AI players can check logic, but not whether a finger movement feels good.
-3. Codes that change in each new game: Ghost Case does this. I propose fixed codes in the first release, because a changing clue needs text drawn on top of pictures. Is this OK?
+**Decided by the owner (2026-12-26)**
+1. Ages 13+ only.
+2. No failed endings. Every ghost finds peace.
+3. The haunted office is the tutorial.
+4. "Remove ads" also gives all optional rewards without ads.
+5. Hint levels 2–3 and skips become free with patience.
+6. The release is large, for about 6 months of play.
+
+**Open for the owner** (questions 1 and 3–7 are explained in 10, section 10.1)
+1. **Memory glass** as a fourth tool from chapter 4: yes or no? My advice: yes. This is now urgent, because chapter 4 is built around it.
+2. **Forced ads:** never within **20 active minutes** of the last full-screen ad. Is this number OK? My advice: yes.
+3. A large release needs a long time. Is "large, but later" right, with chapter 1 tested first?
+4. Our estimate is about 5½ months, not 6. Is this enough?
+5. Players see the same houses about 7–8 times, always with another person. Is this OK?
+6. Languages: English only at first? My advice: yes.
+7. Can you find 5 real people (13+) for the paper tests?
+
+**Open for the director**
+1. Who runs the second paper test of 7.7? The players must not know the first version.
+2. Can P2–P6 be done before the generator is built?
+3. Codes that change in each new game: Ghost Case does this. I propose fixed codes in the release, because a changing clue needs text drawn on top of pictures. Is this OK?
 4. The forced ad starts after the tap on "Back to the office". R2 allows the order results, ad, menu. Please read the Google page again before release, to be sure that this moment is safe.
-5. The side columns are tight (13.2). The UI document must test them on a 16:9 phone.
+5. The side columns and the tool bag (13.2) must be tested on a 16:9 phone.
+6. Is a 7th file allowed on the desk? I say: the desk never holds more than 6 house files. When 4 are finished, 4 new ones come. 10, section 2.2 can also be read as "6 new ones".
 
 ### 17.3 Where we are close to another game, and how we differ
 
@@ -1172,23 +1638,30 @@ The parts about Ghost Case, Elmwood, Echoes and Adventure Escape come from our r
 |---|---|---|
 | Detective helps restless ghosts, map, office | Ghost Case | Our tools make the evidence. The ghost is a witness who can be wrong. The office is a haunted home, not a police station. The map shows clue marks. |
 | Comparing two cards on a table | Elmwood ("connect the clues"), Echoes (case board) | Ours needs a decision: MATCH or CONFLICT. Most pairs are tool readings. No photo wall with red string on this screen. |
-| Three answers for a case | Duck Detective* and other deduction games* where you fill words into a sentence | We have no sentences with gaps. The player chooses an answer and must support it with two proofs from different sources. |
+| Three answers for a case | Duck Detective* and other deduction games* where you fill words into a sentence | We have no sentences with gaps. The player chooses an answer and must support it with two proofs of different kinds. |
 | Giving a card to a character | Courtroom games* where you show proof against a lie | Our ghost does not lie, and we do not attack it. The proof comforts. |
 | EMF, UV, radio | Ghost-hunting games* where tools name a ghost type from a list | We have no ghost types and no list to tick. The tools are about one person's life. |
 | Final scene with the ghost | Ghost Case (ritual with good and bad ending) | No ritual, no wrong move that ruins the end. Three beliefs, three answers, one gesture. |
 | Hint levels and paid skip | Elmwood, Adventure Escape | Level 1 always free, all levels free with patience, hints saved forever |
 | Hidden extras | Ghost Case (owls) | A hidden **truth**, found by thinking, not a hidden object |
-| Looking into the past (Memory glass, optional) | Several games* | Must be checked for closeness before we build it |
+| Looking into the past (Memory glass) | Several games* | Must be checked for closeness before we draw it: name, frame, and how it moves |
+| Many small logic cases | Daily murder-logic puzzles* | No grid of suspect, weapon and room. The player makes the evidence with tools. |
+| Built case files | Detective games with generated cities* | Ours are built in the studio, start from a writer's seed, and are fixed and checked |
+| Single puzzles beside a story | Puzzle adventure series* | Our puzzles are locks and things left by the dead. Four types come from our own tools. |
+| A town that becomes bright | Restoration and decoration games* | No stars or money. A window becomes warm because a person was helped. |
+| Objects in a parcel | Mail-order mystery boxes and repair games* | Tool readings and one proof. No repairing. |
+
+The full list is in 10, section 9. A researcher must check all lines with * before we build.
 
 **Visual warning:** red string on a cork board is a cliché. R7 suggests red string on the map. I advise no red string on the table or the big board. Use brass stamps and glass panes. They are our own signs.
 
 ### 17.4 Later (out of scope now)
 
-- Memory glass and draught candle
+- Draught candle
 - More second-hand mysteries, seasonal letters
-- A hard mode: no "clues left" marks, no spark at the lantern
-- A case with a false client
-- A case where the ghost does not know that it is dead (needs careful writing for our audience)
+- A hard mode for replays: no "clues left" marks, no spark at the lantern
+- A case where the client lies on purpose. (In chapter 7 the client is **wrong**, not lying. That is in the plan.)
+- A case where the ghost does not know that it is dead (needs careful writing for ages 13+)
 - Player's own notes with free text
 - Photo mode for the office
 - Voice acting
@@ -1206,10 +1679,10 @@ The parts about Ghost Case, Elmwood, Echoes and Adventure Escape come from our r
 |---|---|---|
 | 1 | Energy timers | None. The radio's 3 questions reset by moving or finding, not by a clock. |
 | 2 | Forced Match-3 | None. All puzzles belong to the place and the case. |
-| 3 | Home screen full of events | The office has 7 quiet things. No events, no timers, no red dots except a letter flag. |
+| 3 | Home screen full of events | The office has at most 10 quiet things, and they appear one by one. No events, no timers, no red dots except a letter flag. |
 | 4 | Visible AI art | Art is R6 and R7's job. The design avoids what looks cheap: large faces, walking people, groups. **Not solved by design alone.** |
 | 5 | Rigged drops, useless hints | No random rewards. Hints have three clear levels, and Level 3 gives the full answer and the reason. |
-| 6 | Bad ads | One place for a forced ad. One ad per reward. "No" is one tap. Ads in play: never. |
+| 6 | Bad ads | One place for a forced ad, only after longer files, never within 20 active minutes of the last one. One ad per reward. "No" is one tap. Ads in play: never. |
 | 7 | Dark scenes, tiny objects | Brightness rule also for UV. 150 px areas. Close-ups for small clues. "Show what I can tap". |
 | 8 | Accidental taps | Buttons in side columns, gaps, arrows inside the edge. No ad or shop button in rooms. |
 | 9 | No sign of finished rooms | Four map marks (4.5) |
@@ -1220,21 +1693,21 @@ The parts about Ghost Case, Elmwood, Echoes and Adventure Escape come from our r
 
 | Mistake | How this design avoids it |
 |---|---|
-| Waiting keys for chapters | The next case opens when the last one is finished. Always. |
-| Several long ads for one hint, ads after paying | One ad, one level. Proposal: buyers never see an ad. |
+| Waiting keys for chapters | The next story case opens when the last one is finished. Always. No clock for side files. |
+| Several long ads for one hint, ads after paying | One ad, one level. Buyers never see an ad (decided). |
 | Tiny objects, random tapping | See 7 and 9 above |
 | Dialogue too long or too often | At most 2 lines at once. Skip. History. The ghost speaks in short pieces. |
-| A story that never finishes | Every case has a full ending. The linking mystery ends in version 1.0. |
+| A story that never finishes | Every case has a full ending. The linking mystery has three real answers and ends in chapter 12, in the first release. |
 | Short or sudden ending | The Farewell, results, letter, keepsake and a changed office |
-| Unclear clues | Card texts, handbook, fairness rules, reader test |
-| Tools are a gimmick | Cover test, two sources, conflict between memory and trace |
+| Unclear clues | Card texts, handbook, exact meaning of the stamps, fairness rules, reader test |
+| Tools are a gimmick | Cover test, two kinds of proof, conflict between memory and trace. **CR5: a case is refused if one main tool is not needed.** |
 
 ### 18.3 The owner's earlier complaint: "too shallow"
 
 | Problem in earlier games | Answer here |
 |---|---|
 | Rewards without effort | Most points come from findings, panes and puzzles. Nothing is collected by only tapping, except small points for cards. |
-| No variety | 21 tool uses, 12 puzzle families, 5 knots. Each case must bring something new. |
+| No variety | 33 tool uses, 16 puzzle types with about 80 rules, 12 case shapes, 8 gaps, 5 knots. **Honest limit:** each case idea appears about twice in six months, with other people (10, section 3.8). |
 | Weak endings | The player plays the ending with their own proofs |
 | No skill to learn | Each tool has four skill steps. The handbook notes show the progress. |
 | No choices that matter | Which question to ask, which proof to use, what to tell the ghost |
@@ -1244,9 +1717,30 @@ The parts about Ghost Case, Elmwood, Echoes and Adventure Escape come from our r
 | Decision | Kept? |
 |---|---|
 | No energy, no Match-3, no ad in play, no ad in the tutorial | Yes |
-| Next case opens by finishing the story | Yes |
-| 3 hint levels, first free, saved | Yes. Levels 2 and 3 also become free with patience (question 2 for the owner). |
-| One purchase: remove ads | Yes |
-| Tutorial + 5 cases for 1.0 | Yes. All systems also work with the tutorial and 1 case. |
+| At most one forced ad between cases | Yes, and stricter (14.1) |
+| Next case opens by finishing the story | Yes. Side files are never needed. |
+| 3 hint levels, first free, saved | Yes. Levels 2 and 3 and skips are also free with patience. |
+| One purchase: remove ads, with free optional rewards | Yes |
+| Large release for about 6 months | **Nearly.** Our estimate is about 5½ months for an average player. |
+| Ages 13+ only | Yes |
+| No failed endings, haunted office tutorial | Yes |
 | Works without sign-in | Yes |
-| Zero budget, original | Yes. Names must still be checked. |
+| Zero budget, original | Yes. Names must still be checked, and the lines with * in 17.3. |
+
+### 18.5 Faults from the paper playtest
+
+| Fault | Answer in version 2 |
+|---|---|
+| The doctor's note solved two questions | CR1, CR2. The note has no name and no death now. |
+| Wrong answers were not tempting, and "She" was a leak | CR3, CR4. Every wrong answer in 7.7 has a card for it. |
+| Question 3 repeated the radio card | CR4. Two answers are about the boat, and the ghost's belief leads to the wrong one. |
+| The EMF meter was not needed | CR5. Panes 1 and 3 cannot be lit without it. |
+| Pairs that fit both stamps, or fit but are false | 7.3 and CR7 |
+| "Source" was not understood | Icons, "kind of proof", and no lost try (6.8, 7.5) |
+| Zero readings had no use | 6.2 and CR8. The silent coat rules out Tobin. |
+| Ivo's print was a loose thread | CR6. It is part of pane 2. |
+| The doctor's note had no day | CR9 |
+| Hard words | 6.8 and CR12 |
+| Too many cards at once | CR11. Three groups. |
+
+**Not proven yet:** that real people enjoy this version, that the new pane 1 feels fair (T9), and that file number 100 is still interesting (P5).
