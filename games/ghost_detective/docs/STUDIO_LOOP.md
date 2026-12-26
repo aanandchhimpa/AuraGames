@@ -38,7 +38,15 @@ Write every document in short, plain English sentences. The owner reads them all
 - Audience: family-friendly. Spooky, never gory or frightening.
   **Target ages are 13+ only (owner, 2026-12-26).** No under-13 age group is ticked in Play Console.
   The detective is a teen or adult. Art and store pictures must not look made for small children.
-- Platform: Android first. Engine: Unity 6000.3.30f1, 2D.
+- Platform: Android first. **Engine: Flutter (Dart), with Flame only where a game loop helps** (owner,
+  2026-12-27, replacing Unity). Reasons: smaller download, faster start and lower battery use on the
+  player's phone for a game of still pictures and menus; the owner's AuraLink already ships with Flutter,
+  Firebase and the `games_services` Play Games plugin (`D:\games\games\auralink\app`), so reuse its setup.
+  Flutter 3.47 is installed. Wherever this file still says Unity, GameKit or batch mode, read: Flutter,
+  `flutter test`, golden screenshot tests, and one Gradle build at a time. GameKit is not used.
+- Art tools (owner, 2026-12-27): **do not use Blender for this game**; it belongs to the car game and the
+  PC has little memory. Use Claude 3D Builds for solid shapes and draw the final look in code (vector and
+  canvas art, shaders). Other free tools may be used if needed and if they cost nothing.
 - **No energy timers. No forced Match-3. No ad in the middle of play. No ad in the tutorial.**
 - Ads are balanced: optional rewarded ads for points or hints, at most one forced ad between cases,
   a one-time "remove ads" purchase. The next case always opens by finishing the story, never by an ad.

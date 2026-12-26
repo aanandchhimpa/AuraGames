@@ -1,6 +1,12 @@
 # Game design
 
-Version 2, 2026-12-27. Written by the Game Designer. Version 1 was 2026-12-26.
+Version 2.1, 2026-12-27. Written by the Game Designer. Version 1 was 2026-12-26.
+
+**What changed in version 2.1** (after the second paper playtest, `research/T2_paper_playtest.md`)
+1. **The worked example is repaired** (7.7). Pane 2 has only one fair answer now. The night of the death is exact. Three cards without a job are gone. 16 cards, not 19.
+2. **The lantern shows what is still open** when a proof is refused (7.5). It does not say if the chosen answer is right.
+3. **Three new case-writing rules** (7.8): one meaning for each key sentence (CR13), a job for every card (CR14), and an answer to the pair that most people offer (CR15). CR3 and CR9 are stricter. New checks in 16.4.
+4. Beats are shown only when a case needs them (6.2). Players can pin cards (7.1).
 
 **What changed in version 2**
 1. **Case-writing rules are new** (7.8). The paper playtest (`research/T1_paper_playtest.md`) showed that the old example could be solved from one paper, that wrong answers were not tempting, and that the EMF meter was not needed. The rules and the automatic checks (16.4) now prevent this.
@@ -307,7 +313,7 @@ At least two thirds of the readings in a case must pass the full test. The other
 | **Even, square teeth** | House hum. Ordinary electricity. Not a ghost. | Tutorial |
 | **Height** | How strong the tie is, 0–5 | Tutorial |
 | **Shape** | What the ghost feels about this thing | Tutorial: Longing. Chapter 1: Promise, Fear. Chapter 2: Guilt. |
-| **Beats in one group** (2 to 6) | Which ghost. Each ghost keeps the same number everywhere. | Seen in the tutorial, needed from chapter 1 |
+| **Beats in one group** (2 to 6) | Which ghost. Each ghost keeps the same number everywhere. | Used in the tutorial, then in every case that needs it |
 
 | Feeling | Plain label in the game | Shape in the strip | Easy memory help |
 |---|---|---|---|
@@ -319,6 +325,8 @@ At least two thirds of the readings in a case must pass the full test. The other
 - **One ghost can feel different things about different objects.** It can miss a ring and blame itself about a lamp. The beats stay the same.
 - **The strongest strip in the case shows why the ghost stays.** The handbook says this. A strong Promise means unfinished work. A strong Guilt means that the ghost blames itself.
 
+**Beats only when they matter.** If no finding, answer or board step of a file needs the beats, its strips show no number, and the game does not ask for it. This keeps the player's head free. Cases that teach beats (chapter 1), cases with two ghosts and the seven-beat strips always show them.
+
 **What a zero means.** The handbook has this rule from chapter 1:
 
 > A ghost always keeps a small pulse on a thing that it **owned and used every day**. If such a thing is silent, its owner is not the ghost.
@@ -327,6 +335,7 @@ At least two thirds of the readings in a case must pass the full test. The other
 - When the player has found these facts, the name on the strip card changes, for example from "A coat" to "Tobin's everyday coat".
 - A zero on a borrowed, new or unknown thing proves nothing. The game says: "Silent. But was it really worn every day?"
 - A pulse does **not** prove the owner. A ghost can care about another person's thing.
+- The handbook shows both rules side by side with two pictures: **"A silent everyday thing crosses its owner out. A pulse crosses nobody out."**
 
 A drawing of a mixed strip:
 
@@ -586,13 +595,14 @@ An open book on a desk. Five bookmarks:
 | **Handbook** | Strip shapes, UV signs, radio waves, and what each tool cannot tell |
 
 - A card shows a large picture, a name, the room, and one or two facts. A tap opens it.
+- **Pin:** the player can pin up to 4 cards (start value). Pinned cards always lie at the edge of the table and the lantern.
 - A card that has no more use gets a small folded corner and moves to the end. So the table does not get crowded.
 - Radio cards have the headline **"The ghost believes:"**. Papers have **"Written:"** and their day. UV photos have **"Trace:"**. This keeps belief and fact apart.
 - **A newer view replaces the older one.** A clean strip replaces the strip with hum. The UV photo of a page replaces the card of the "empty" page. The old view stays on the back of the card. So nobody has to ask if "empty" and "written" are a match or a conflict.
 
 ### 7.2 Step 1: read the card
 
-The player stamps a strip with a feeling and a number of beats. The game does not say at once if the stamp is right. If a wrong stamp matters later, the detective says: "Let me look at this strip again." The game points to the card, not to the mistake.
+The player stamps a strip with a feeling, and with a number of beats if the case uses them. The game does not say at once if the stamp is right. If a wrong stamp matters later, the detective says: "Let me look at this strip again." The game points to the card, not to the mistake.
 
 ### 7.3 Step 2: the table (compare two cards)
 
@@ -607,6 +617,8 @@ The player stamps a strip with a feeling and a number of beats. The game does no
 | **MATCH** | Both cards can be true. They share the same person, thing or time. **Together they tell us something new.** | A glove with a patched thumb + a print with a patched thumb. New: whose hand it was. | Two UV photos, only because both are UV photos |
 | **CONFLICT** | Both cards speak about the **same thing at the same time**, and they say different things. **Both cannot be true.** | "The boat never came" + "Landed 11.40, all safe" | "Dark at ten" + "bright at eleven". Different times, so both can be true. |
 
+The first time the table opens, the handbook shows one picture example of each stamp. It also says: "**Only different is not a conflict.** A coat and a glove are different. They do not disagree."
+
 **When both stamps are accepted.** Sometimes a careful person can defend either stamp. Example: the plan says "Thursday: Nell", and the trace shows that Ivo did the work. It is the same lamp (MATCH), but plan and act differ (CONFLICT). The writer or the solver marks such a pair as **both**. Both stamps then give the same finding.
 - The main CONFLICT of a case never accepts both stamps. It must be clean.
 - Not more than 1 of 4 findings in a case may be a "both" pair (start value).
@@ -617,7 +629,7 @@ The player stamps a strip with a feeling and a number of beats. The game does no
 |---|---|
 | Right | The finding, a stamp sound, points |
 | Right pair, wrong stamp | "These two belong on the same table. But do they agree?" |
-| **True, but nothing new** (the letters N.M. on the punch and the name on the duty sheet) | "Yes, that fits. I knew that already." It is not a mistake. |
+| **True, but nothing new** (the letters I.P. on the glove and the name on the duty sheet) | "Yes, that fits. I knew that already." It is not a mistake. |
 | **Seems to fit, but is false** (an empty line in the log + "the boat never came") | A special line that shows the weak point: "An empty line does not prove that nothing happened. Look at this page again." It is not a mistake. |
 | **These two answer a lantern question** | "This is more than a note. Take these two to the lantern." It does not say to which answer. |
 | One card is good, the other not | "This one matters. It needs a different partner." Only for the first try with this card, so it cannot be used to search. |
@@ -642,31 +654,51 @@ To light a pane:
 1. Choose an answer from 3–6 choices. The choices are people or short sentences. Choices of a closed pane are never shown.
 2. Put **two proofs** under it. A proof is a card or a finding.
 3. The two proofs together must cover **at least two different kinds of proof**: things and papers, meter, light, radio, or Memory glass. A finding counts for every kind it was made from.
-4. The two proofs together must **rule out every other answer**. This is what "valid proof" means in all our documents (10, S3).
+4. The two proofs together must **cross out every other answer**. This is what "valid proof" means in all our documents (10, S3).
 5. Press **Light it**.
 
 If the two proofs are the two halves of one finding, the game folds them into that finding. One place is free again, and the player adds one more proof.
+
+If the proofs are not enough, the lantern shows which answers are still open (7.5). The facts of the call are always known and need no proof place.
 
 A small spark appears at the pane when the player has everything that is needed. So nobody tries to solve a pane too early without knowing it.
 
 The lit lantern is then used in the ending. It is the light that leads the ghost (section 9).
 
-### 7.5 Wrong answers
+### 7.5 When a pane stays dark: what is still open
 
-| What was wrong | What happens |
-|---|---|
-| Wrong answer | The pane stays dark. The detective names a fact **against this answer**: "If it was the captain, why is his own coat silent?" The card is shown. |
-| Right answer, weak proof | "I think so too. But someone could still say it was Tobin." The line always names **one answer that is still possible**. The good proof stays in place. |
-| Both proofs of one kind | "Both are meter strips. Bring one other kind of proof." The missing icon place blinks. **This does not count as a try.** |
-| The same try again | Not possible. The game remembers it. |
+**The main idea.** A proof works by **crossing out**. Two cards that fit the answer are not enough, if they also fit another answer. The game must show this, and not only say "no".
+
+**What the player sees after "Light it"**
+1. Each answer is a small glass plate below the pane.
+2. The game checks the two proofs together. A plate that they cross out gets a chalk line. A small picture of the card that did it hangs on the plate.
+3. Plates that are not crossed out stay clear. The line says: **"Your proofs leave open: Nell, Tobin."**
+4. Under each proof place is a short note: "crosses out: Ivo" or "crosses out: nobody yet".
+5. The detective gives **one reason** for the weaker card: "The ghost misses this glove. So might a friend."
+6. Both cards stay in place. The player changes one and tries again at once. When a card is removed, its chalk lines go away.
+
+**Why this does not give the answer away**
+- The chosen answer stays in the list like all other open answers. The game does **not** say "I think so too". So it does not tell if the chosen answer is right.
+- The plates change only after "Light it", never while the player moves cards. So nobody can find the answer by dragging cards and watching.
+- The game says what the player's own cards show. It never says which card is missing.
+
+| What happened | What the game does | Does it count as a try? |
+|---|---|---|
+| The proofs leave more than one answer open | Shows the open plates and one reason | **The first time in each pane: no.** After that: yes. |
+| The proofs cross out the chosen answer itself | "This card speaks against Tobin himself." The card is shown. | Yes |
+| Both proofs of one kind | "Both are meter strips. Bring one other kind of proof." The missing icon place blinks. | No |
+| The two proofs are the halves of one finding | They fold into the finding. The open plates are shown. "Add one more proof." | No |
+| The same try again | Not possible. The game remembers it. | No |
+
+**After the second refusal in one pane,** the detective asks a question about one wrong answer that is still open: "What do we know about Tobin's own things?" If the player has chosen a wrong answer, the question is about this one. This is a small free help. It can tell a careful player a little about the chosen answer. We accept that, because the player is stuck.
 
 - There is no game over, no lost life, no waiting and no lost points.
-- **But thinking matters.** If all panes are lit at the first try, the player gets the **Clear Mind** seal on the results screen and bonus points.
-- After a wrong try, the detective always gives something to think about. A wrong try is a small lesson, not a wall.
+- **But thinking matters.** If no pane needed a counted try before it was lit, the player gets the **Clear Mind** seal on the results screen and bonus points.
+- After each refusal, the player knows more than before. A wrong try is a small lesson, not a wall.
 
 ### 7.6 Why it is fair, and why guessing does not work
 
-1. Guessing is slow. With 20 cards there are 190 possible pairs of proof. The feedback makes this shorter, so a stubborn player can still get through by trying. That is acceptable: they lose the Clear Mind mark, not the story. After each wrong answer they must open the card that speaks against it before they can try again.
+1. Guessing is slow. With 20 cards there are 190 possible pairs of proof. The feedback makes this shorter, so a stubborn player can still get through by trying. That is acceptable: they lose the Clear Mind mark, not the story. The open plates (7.5) appear only after "Light it", and each counted try is remembered.
 2. Every pane has at least **3 valid proof pairs**. A parcel needs at least **2**, because it has few cards. "Valid" is defined in 7.4. If one card is in all of them, it must be on the main path, so nobody can miss it.
 3. The solver makes the list of valid pairs for all files. For story cases, the writer makes it and the solver checks it.
 4. Every wrong answer has at least one card that clearly speaks against it, **and** one that honestly points to it (CR3).
@@ -677,113 +709,132 @@ The lit lantern is then used in the ending. It is the light that leads the ghost
 
 ### 7.7 Worked example: "The Lamp at the Ferry House"
 
-This mini-case is invented for this document. It has 2 rooms and uses skills up to chapter 2. It shows every step. It is not a planned case. It has 19 cards, about as many as a story case, because it must show everything. A real house file with 2 rooms has 9–13 cards.
+This mini-case is invented for this document. It has 2 rooms and uses skills up to chapter 2. It shows every step. It is not a planned case. It has 16 cards. A real house file with 2 rooms has 9–13 cards.
 
-**The call.** A letter from the new tenant (card C0): "Every night at dusk the old oil lamp in the window burns. There is no oil in it, and no smoke. It looks as if somebody still has work to do. People here say that **one of the three workers died on the night of the great fog, a Thursday, before sunrise**. Nobody remembers who."
+*Changed in 2.1:* the ticket punch (C3, M3) and the doctor's note (C7) are gone, because no answer needed them. The numbers of the other cards stay the same.
 
-**What really happened (the player does not know this).** Nell Marrow sold the tickets. Six nights a week she also lit the window lamp, so that the boat could find the landing. On the foggy Thursday she had a high fever, but she came to work. She lit the lamp. At ten she closed her eyes. When she looked again, the lamp was dark. She was too weak to stand, and she died before sunrise. She believes that the boat was lost because of her. But Ivo, the young helper, came in and lit the lamp again. At 11.40 the boat landed safely. On Friday Ivo locked the house. Tobin, the ferryman, went up the river to tell Nell's sister, and left his coat behind.
+**The call.** A letter from the new tenant (card C0): "The old oil lamp in the window burns every night, from dusk until half past ten. There is no oil in it, and no smoke. It looks as if somebody still has work to do. One of the three workers died here **in the night from Thursday to Friday**, the night of the great fog, before the sun came up on Friday. Nobody remembers who. **No living hand has lit this lamp since that night.**"
+
+The call is known from the start. It is always part of the thinking, so it does not need a proof place.
+
+**What really happened (the player does not know this).** Nell Marrow sold the tickets. Six nights a week she also lit the window lamp, so that the boat could find the landing. On the foggy Thursday she was very ill, but she came to work. She lit the lamp and sat beside it until ten. Then she slept. At half past ten she woke, and the flame was out. She was too weak to stand. She waited for the boat, and she died soon after. She believes that the boat was lost because of her. But before eleven Ivo, the young helper, came in. He thought that she was asleep, and he lit the lamp again. At 11.40 the boat landed safely. On Friday Ivo locked the house. Tobin, the ferryman, went up the river to tell Nell's sister, and left his coat behind.
 
 **The gap** (9.2): the ghost was gone before the important thing happened. **The one wrong belief:** "The boat was lost."
 
 **People:** Ivo Penn (helper), Nell Marrow (tickets), Tobin Ashe (ferryman).
 
 **Room 1, waiting room:** window lamp, wall light with switch, coat on a hook, notice board, tool shelf.
-**Room 2, ticket office:** duty sheet, ticket punch, pay book, letter rack, locked drawer.
+**Room 2, ticket office:** duty sheet, pay book, letter rack, price list, poster, locked drawer.
 
-#### The cards
+#### The cards and their jobs
 
-**Group 1: Room 1** (8 cards, with C0 already known)
+**Group 1: Room 1** (8 cards)
 
-| Card | Kind | What it says or shows | A careless player thinks |
-|---|---|---|---|
-| C2 Notice | Paper | "**Friday.** The house is closed. We have no ferryman. No boats." | "The ferryman died!" |
-| C4 Ferry coat | Thing | The letters T.A. Both elbows are thin. **Worn every day.** | "He never came back for it" |
-| C5 Work glove | Thing | Large. The letters I.P. A sewn patch on the thumb. | - |
-| M2 Lamp | Meter | First try: height 5, square teeth with something round on top. The player switches off the wall light and measures again: height 4, **Guilt (blames itself)**, **3 beats**. The clean strip replaces the first one. | "Strong ghost here!" |
-| M4 Coat | Meter | **0.** Silent. | "The meter does not work here" |
-| M5 Glove | Meter | Height 2, **Longing (misses it)**, **3 beats** | "So the ghost is Ivo" |
-| V1 Lamp key | Light | Hold still for 2 seconds. Below: small, pale prints. **On top:** one large print with a patch on the thumb. Over this print lies lamp smoke. So the lamp burned for hours **after** this hand. | "Ivo did something bad to the lamp" |
-| W1 Voice, Room 1 | Radio | 3 pieces to join: "Fog... so much fog... I cannot see the landing..." | "The ferryman was lost in the fog" |
+| Card | Kind | What it says or shows | A careless player thinks | Its job |
+|---|---|---|---|---|
+| C2 Notice | Paper | "**Friday.** The house is closed. We have no ferryman. No boats." | "The ferryman died!" | Points to Tobin |
+| C4 Ferry coat | Thing | The letters T.A. Both elbows are thin. **Worn every day.** | "He never came back for it" | F1 |
+| C5 Work glove | Thing | Large. The letters I.P. A sewn patch on the thumb. | - | F3 |
+| M2 Lamp | Meter | First try: height 5, square teeth with something round on top. The player switches off the wall light and measures again: height 4, **Guilt (blames itself)**. The clean strip replaces the first one. | "Strong ghost here!" | Pane 3, F2 |
+| M4 Coat | Meter | **0.** Silent. | "The meter does not work here" | Pane 1, F1 |
+| M5 Glove | Meter | Height 2, **Longing (misses it)** | "So the ghost is Ivo" | Points to Ivo |
+| V1 Lamp key | Light | Hold still for 2 seconds. Below: small, pale prints. **On top:** one large print with a patch on the thumb. Over this print lies lamp smoke. So the lamp burned for hours **after** this hand. | "Ivo did something bad to the lamp" | Pane 2, F3 |
+| W1 Voice, Room 1 | Radio | 3 pieces to join: "Fog... so much fog... I cannot see the landing..." | "The ferryman was lost in the fog" | Points to Tobin, goodbye |
 
 After the first finding, the office door opens by itself.
 
-**Group 2: Room 2** (8 cards)
+**Group 2: Room 2** (5 cards)
 
-| Card | Kind | What it says or shows | A careless player thinks |
-|---|---|---|---|
-| C1 Duty sheet | Paper | "Week of the fog. Lamp, Monday to Saturday: N. Marrow. Lamp, Sunday: I. Penn. Boat: T. Ashe. **Last boat is due at 10.30.**" | - |
-| C3 Ticket punch | Thing | A worn brass punch with the letters N.M. | - |
-| C6 Landing log | Paper | From the locked drawer. Water has damaged the last page. The lines for Thursday and Friday look empty. | "No boat came" |
-| C7 Doctor's note | Paper | "**Thursday, noon.** Seen at the ferry house. High fever. The patient must sleep and must not work tonight." No name. | - |
-| C8 Pay book | Paper | "**Saturday.** Paid to I. Penn. Signed: I. Penn." | - |
-| C9 Note from the mill | Paper | "**Thursday, eleven at night.** I can see your lamp from the mill. It is very bright. Good work." | "It never went out" |
-| M3 Punch | Meter | Height 2, **Longing (misses it)**, **3 beats** | "This proves that it is Nell" |
-| V2 Landing log | Light | Lost ink: "**THURSDAY 11.40. LANDED. ALL SAFE. T.A.**" and "**FRIDAY 8.00. LOCKED UP. I.P.**" This photo replaces C6. | Does not check, because the page is "empty" |
+| Card | Kind | What it says or shows | A careless player thinks | Its job |
+|---|---|---|---|---|
+| C1 Duty sheet | Paper | "Week of the fog. Lamp, Monday to Saturday: N. Marrow. Lamp, Sunday: I. Penn. Boat: T. Ashe." | "Then it is Nell, finished" | F2, points to pane 3 answer c |
+| C6 Landing log | Paper | From the locked drawer. Water has damaged the last page. The lines for Thursday and Friday look empty. | "No boat came" | Hides V2 |
+| C8 Pay book | Paper | "**Saturday,** two days after the fog. Paid to I. Penn. Signed: I. Penn." | - | Pane 1 |
+| C9 Note from the mill | Paper | "**Thursday, eleven at night.** I can see your lamp from the mill. It is very bright. Good work." | "It never went out" | Pane 2 |
+| V2 Landing log | Light | Lost ink: "**THURSDAY, 11.40 AT NIGHT. LANDED. ALL SAFE. T.A.**" and "**FRIDAY, 8 IN THE MORNING. LOCKED UP. I.P.**" This photo replaces C6. | Does not check, because the page is "empty" | Panes 1 and 3, F4 |
 
 **Puzzle:** the drawer has a 3-number lock. Three ticket prices are circled on the old price list on the wall. The player reads them in the order of the three boat stops on the poster next to it.
 
 **Group 3: after pane 1** (2 cards). In this case, asking the ghost opens when pane 1 is lit.
 
-| Card | Kind | The question | The answer | A careless player thinks |
-|---|---|---|---|---|
-| W2 The lamp | Radio | Lamp + "What happened?" | "I lit it myself. I sat alone beside it until the clock struck ten. I closed my eyes. Then it was dark." | "And it stayed dark" |
-| W3 The boat | Radio | Duty sheet or log + "What happened?" | "I waited and waited. The boat never came." | Writes it down as a fact |
+| Card | Kind | The question | The answer | A careless player thinks | Its job |
+|---|---|---|---|---|---|
+| W2 The lamp | Radio | Lamp + "What happened?" | "I was ill. I lit the lamp and sat alone beside it until ten. Then I slept. I woke at half past ten. **The flame was out.**" | "And it stayed dark" | Pane 2 |
+| W3 The boat | Radio | Duty sheet or log + "What happened?" | "I waited and waited. The boat never came." | Writes it down as a fact | F4 |
+
+**Beats:** this case has one ghost, and no answer needs the beats. So the strips here do not show a number, and the game does not ask for it (6.2).
 
 #### The table
 
 | Finding | Cards | Stamp | Text |
 |---|---|---|---|
-| F1 | C4 + M4 | MATCH (same coat) | Tobin wore this coat every day, and it is silent. |
-| F2 | M2 + M3, or M2 + M5 | MATCH (3 beats) | The ghost that blames itself about the lamp also misses other things here. |
+| F1 | C4 + M4 | **Both stamps** (same coat / worn, but silent) | Tobin wore this coat every day, and it is silent. |
+| F2 | C1 + M2 | MATCH (same lamp) | The ghost blames itself about the lamp. On Thursday, the lamp was Nell's job. |
 | F3 | V1 + C5 | MATCH (same patch) | Ivo was the last person to touch the lamp key. After that, the lamp burned for hours. |
 | F4 | W3 + V2 | **CONFLICT** (only this stamp) | The ghost believes that the boat never came. It landed at 11.40. |
-| F5 | W2 + C7 | MATCH (same day, same person) | The sick patient was the lamp keeper, who fell asleep at ten. |
-| F6 | C1 + F3 | **Both stamps** | Ivo lit the lamp on a night that was not his. |
+
+F2 says two true things. It does **not** say that the ghost is Nell. A helper can also blame himself about a lamp.
 
 | Pair without a finding | Reply |
 |---|---|
-| C3 + C1, C4 + C1, C5 + C1 (name letters), C3 + M3, C5 + M5, M3 + M5 | "Yes, that fits. I knew that already." |
+| C4 + C1, C5 + C1 (name letters), C5 + M5 (same glove), C8 + V2 (Ivo), C9 + V1 (lamp) | "Yes, that fits. I knew that already." |
+| C1 + F3 (Ivo's hand on Nell's night) | "Yes. Ivo helped on a night that was not his." |
+| C2 + V2 (no ferryman / Tobin landed) | "Look at the days. One is Thursday night. The other is Friday." |
 | C6 + W3 (seems to fit, but is false) | "An empty line does not prove that nothing happened. Look at this page again." |
-| W2 + C9, or W2 + V1, or W2 + F3 | "This is more than a note. Take these two to the lantern." |
+| W2 + C9, W2 + V1, W2 + F3 | "This is more than a note. Take these two to the lantern." |
 
 #### Pane 1: Who is the ghost? Ivo / Nell / Tobin
 
-- Answer: **Nell.** Tobin is ruled out by **M4** or **F1**: his everyday coat is silent. Ivo is ruled out by **C8** or **V2**: he was alive on Friday and Saturday.
+- Answer: **Nell.** Tobin is crossed out by **M4** or **F1**: his everyday coat is silent. Ivo is crossed out by **C8** or **V2**: he was alive on Friday and Saturday.
 - **Valid pairs (4):** M4 + C8, M4 + V2, F1 + C8, F1 + V2. The coat strip is in all of them, so it is on the main path.
-- If the player says Tobin: "If this is Tobin, why is his everyday coat silent?" (M4)
-- If the player says Ivo: "Ivo signed the pay book on Saturday. A ghost does not collect its pay." (C8)
-- **Weak proof, C3 + M3** (the punch): "The ghost misses this punch. But it misses the glove too. Someone could still say it was Tobin." A pulse shows care, not a name.
 
-#### Pane 2: What happened to the lamp that night?
+What the lantern shows for proofs that people will really offer:
 
-It opens when pane 1 is lit **and** F4 is found. Then the player knows the one thing that the ghost has wrong, and can trust the rest.
+| Proofs | Crossed out | Still open | The detective says |
+|---|---|---|---|
+| C1 + M2 (= F2, one place is free again) | nobody | Ivo, Nell, Tobin | "Blaming yourself about a lamp is a feeling. A friend can have it too. This crosses out nobody yet." |
+| C5 + M5 | nobody | Ivo, Nell, Tobin | "The ghost misses this glove. So might a friend. This crosses out nobody yet." |
+| C2 + W1 | nobody | Ivo, Nell, Tobin | "No ferryman on Friday. He may be dead, or only away. This crosses out nobody yet." |
+| C1 + V2 | Ivo | Nell, Tobin | "Ivo locked up on Friday. But Tobin landed at 11.40 at night. The sun was not up yet." |
 
-- a) The lamp burned from dusk until morning and never went out.
-- b) The lamp went out before the boat was due, and nobody lit it again.
-- c) The lamp went out before the boat was due, and another hand lit it again.
-- Answer: **c.** W2 rules out a: it was dark after ten. C9 rules out b: it was bright at eleven. V1 also rules out b together with W2: the ghost sat alone with the lamp until ten, so the hand on top came **later**, and then the lamp burned for hours.
-- **Valid pairs (8):** W2 or F5, together with C9, V1, F3 or F6. The memory W2 is in all of them, so it is on the main path.
-- If a: "The ghost saw it go dark. Why should it be wrong about this too?" (W2)
-- If b: "The miller saw a bright lamp at eleven." (C9)
-- **Weak proof, C9 + V1:** "Ivo may only have turned it higher. Someone could still say that it never went out."
+#### Pane 2: What happened to the lamp in that night?
 
-#### Pane 3: What does the ghost need?
+It opens when pane 1 is lit, W2 is heard **and** F4 is found. Then the player knows the one thing that the ghost has wrong, and can trust the rest.
+
+- a) It burned from dusk until morning and never went out.
+- b) It went out before half past ten and stayed dark until morning.
+- c) It went out before half past ten, and another hand lit it again.
+- Answer: **c.** W2 crosses out a: the flame was out. C9 crosses out b: the lamp was bright at eleven.
+- V1 also crosses out b, together with W2. The ghost lit the lamp and sat **alone** beside it until ten. So the hand on top came after ten. After that hand, the lamp burned for hours. And nobody has lit it since that night (C0).
+- **Valid pairs (3):** W2 with C9, V1 or F3. The memory W2 is in all of them, so it is on the main path.
+
+| Proofs | Crossed out | Still open | The detective says |
+|---|---|---|---|
+| C9 + V1 | b | a, c | "Bright at eleven, and a second hand. But the hand may only have turned the flame higher. Did it ever go out?" |
+| W2 + W3 | - | - | Two radio cards: "Bring one other kind of proof." Not a try. |
+| W2 + C1 | a | b, c | "It went out. That is sure. What happened after half past ten?" |
+
+#### Pane 3: The lamp still burns every night. What does the ghost need?
 
 - a) To have the lost boat found.
 - b) To know that the boat came home.
-- c) To finish the last night of work.
-- Answer: **b.** V2 rules out a: the boat was never lost. M2 rules out c: unfinished work gives Promise, but the strongest strip here is Guilt.
+- c) To finish the work that it promised to do.
+- Answer: **b.** V2 crosses out a: the boat was never lost. M2 crosses out c: a promise has the shape of stairs, but the strongest strip here is Guilt. The handbook says that the strongest strip shows why a ghost stays.
 - **Valid pairs (4):** M2 or F2, together with V2 or F4. The lamp strip is in all of them, so it is on the main path.
-- If a: "The boat is not lost. Tobin wrote it down himself." (V2)
-- If c: "This is not a promise. Look at the shape. It blames itself." (M2)
-- **Weak proof, W3 + V2:** the game folds them into F4 and asks for one more proof. If the second proof does not help: "This is good news for the ghost. But someone could still say that it only wants to finish its work. What does it feel at the lamp?"
+- **c is the real rival.** The letter says that the lamp burns each night exactly in the hours of her last work. Answer a is easy to cross out at this point. That is allowed, because one wrong answer is still alive (CR3).
+
+| Proofs | Crossed out | Still open | The detective says |
+|---|---|---|---|
+| W3 + V2 (= F4, one place is free again) | a | b, c | "Good news for the ghost. But does it want news, or does it want to finish its work? What does it feel at the lamp?" Not a try. |
+| C0 + C1 for answer c | - | - | Two papers: "Bring one other kind of proof." Not a try. |
 
 #### The goodbye (steps are explained in section 9.3)
-1. **Call:** the player sets the scene. Wall light off, punch on the counter, log open. Nell appears at the window in the pose "lost". The first voice (W1) plays again. Now we understand it: she was looking for the boat from this window.
+
+This small case has 2 beliefs.
+1. **Call:** the player sets the scene. Wall light off, log open on the counter, the glove beside the lamp. Nell appears at the window in the pose "lost". The first voice (W1) plays again. Now we understand it: she was looking for the boat from this window.
 2. **Listen and answer:**
-   - Nell: "The lamp went out." The player gives **F3**: the patched hand that lit it again.
-   - Nell: "The boat never came." The player gives **V2** and moves the UV light over the empty line. The words appear, and she reads them herself.
-   - Nell: "Why did nobody tell me?" The player gives **C7**. She was very ill, and she was gone before the boat news could reach her.
+   - Nell: "The flame was out." The player gives **F3**: the patched hand that lit it again.
+   - Nell: "The boat never came." The player gives **V2** and moves the UV light over the empty line. The words appear, and she reads them herself. This is the strongest moment of the case.
 3. **Let go:** the player puts a finger on the lamp key and turns it down slowly, together with her. The lamp goes dark. The window stays bright, because it is morning.
 
 **The thank-you letter** explains the last open thread: Tobin had gone up the river that Friday to tell Nell's sister. That is why there was no ferryman.
@@ -794,40 +845,56 @@ It opens when pane 1 is lit **and** F4 is found. Then the player knows the one t
 
 | Pane | Kinds of proof that are always needed | Valid pairs left without EMF | Without UV | Without radio | Lazy guess that fails |
 |---|---|---|---|---|---|
-| 1 Who? | **EMF**, and one of paper or UV | **0** (Tobin stays possible) | 2 | 4 | "The brightest hand on the lamp is the ghost": **Ivo, wrong.** "No ferryman on Friday": **Tobin, wrong.** |
-| 2 What happened? | **Radio**, and one of paper or UV | 8 | 2 (W2 or F5, with C9) | **0** (it may never have gone out) | "Believe the ghost": **b, wrong.** "Believe the miller": **a, wrong.** |
-| 3 What does it need? | **EMF and UV** | **0** (c stays possible) | **0** (a stays possible) | 2 | "Believe the ghost": **a, wrong.** "Believe the letter C0": **c, wrong.** |
+| 1 Who? | **EMF**, and one of paper or UV | **0** (Tobin stays open) | 2 | 4 | "The brightest hand on the lamp": **Ivo, wrong.** "No ferryman on Friday": **Tobin, wrong.** |
+| 2 What happened? | **Radio**, and one of paper or UV | 3 | 1 (W2 + C9) | **0** (a stays open) | "Believe only the ghost": **b, wrong.** "Believe only the miller": **a, wrong.** |
+| 3 What does it need? | **EMF and UV** | **0** (c stays open) | **0** (a stays open) | 2 | "Believe the ghost": **a, wrong.** "Believe the letter": **c, wrong.** |
 
-Each column has at least one zero. So EMF, UV and radio are all needed (CR5). The table counts proofs only. Without UV or radio, F4 is also missing, so pane 2 would not even open.
+Each tool has at least one zero. So EMF, UV and radio are all needed (CR5). The table counts proofs only. Without UV or radio, F4 is also missing, so pane 2 would not even open.
 
 **2. Every wrong answer is tempting and fair (CR3)**
 
-| Wrong answer | Honestly points to it | Clears it |
+| Wrong answer | Honestly points to it | Crosses it out |
 |---|---|---|
 | Tobin | C2, W1 | M4, F1 |
 | Ivo | M5, V1 | C8, V2 |
 | It never went out | C9 | W2 |
-| Nobody lit it again | W2 | C9, or V1 with W2 |
+| It stayed dark | W2 | C9, or V1 with W2 |
 | Have the lost boat found | W3, C6 | V2 |
-| Finish the last night of work | C0, C1 | M2 |
+| Finish the promised work | C0, C1 | M2 |
 
-**3. The other rules**
+**3. Other meanings of the key sentences (CR13)**
+
+| Sentence | Could it also mean...? | Why this is closed |
+|---|---|---|
+| "in the night from Thursday to Friday... before the sun came up on Friday" | Early on Thursday? | No. Both days are named. |
+| "The flame was out" | Only her eyes were closed? | No. She was awake again and speaks about the flame. |
+| "Sat alone beside it until ten" | Did Ivo touch the lamp earlier, while she sat there? | No. She was alone. |
+| "The lamp burned for hours after this hand" (V1) | On another day? | No. Her own print from Thursday is below, and nobody lit it after that night (C0). |
+| "Bright at eleven" (C9) | Eleven in the morning? | No. "Eleven at night". |
+| "Signed: I. Penn" on Saturday | Did somebody else sign for him? | Accepted as fair. V2 shows the same: he locked up on Friday. |
+| "No ferryman" (C2) | Dead, or away? | **Open on purpose.** It is a false lead. The last letter explains it. |
+
+**4. The other rules**
 
 | Rule | How the example follows it |
 |---|---|
-| CR1 | The doctor's note has no name and no death. The call tells of a death but no name. No other card tells of a death. |
-| CR2 | Each card, finding and single kind of proof rules out at most one of the two wrong answers in a pane. |
-| CR4 | No "she". The answers speak about the lamp and the boat. Two answers in pane 3 are about the boat. The right answers are second, third and second. |
-| CR6 | Ivo's print answers pane 2 and is used in the goodbye. The glove is in F2 and F3. The first voice W1 is explained in the goodbye, and the notice in the last letter. |
-| CR7 | One pair accepts both stamps (F6). The main CONFLICT does not. The false pair C6 + W3 has its own line. |
-| CR8 | The only zero, the coat, rules out Tobin. |
-| CR9 | C1, C2, C7, C8, C9 and V2 all have a day or a week. C1, C9 and V2 have hours. |
+| CR1 | The call tells of a death but gives no name. No other card tells of a death. |
+| CR2 | Each card, finding and single kind of proof crosses out at most one of the two wrong answers in a pane. |
+| CR4 | No "she". Two answers in pane 3 are about the boat. The right answers are second, third and second. |
+| CR6 | Ivo's print answers pane 2 and is used in the goodbye. W1 is explained in the goodbye, and the notice in the last letter. |
+| CR7 | One of four findings accepts both stamps (F1). The main CONFLICT does not. The false pair C6 + W3 has its own line. |
+| CR8 | The only zero, the coat, crosses out Tobin. |
+| CR9 | The call, C1, C2, C8, C9 and V2 have a day or a week. All night hours say "at night" or name both days. |
 | CR10 | Pane 2 uses the ghost's word, so it waits for F4. |
-| CR11 | Groups of 8, 8 and 2 cards. The first finding comes in Room 1. |
+| CR11 | Groups of 8, 5 and 2 cards, and the call. The first finding comes in Room 1. |
+| CR14 | Every card has a job in the last column of the card tables. |
+| CR15 | Only pane 1 refuses the pair that most people offer first. Pane 2 accepts it. Pane 3 folds it into F4, and it is not a try. |
 
 **Why this shows the idea works.** The needle alone says "lamp and glove". UV alone says "Ivo". The radio alone says "the boat was lost". Each tool alone leads to a wrong story. Only together do they tell the true one.
 
-**Limit.** This table was checked by hand. Nobody has played the new version yet. The paper test must be done again (12.4).
+**Limits.**
+- This was checked by hand. Version 2.1 has not been tested on paper yet.
+- A player can still **guess** the name Nell. That is acceptable. The proof is the work, and a guess does not light the pane.
 
 ### 7.8 Case-writing rules
 
@@ -837,16 +904,19 @@ These rules are **binding** for the tutorial and for every story case, file and 
 |---|---|---|---|
 | **CR1** | **No card names the ghost together with the event.** No single card may show who the ghost is (name, first letters, photo) and also the death or the key event. | One doctor's note solved two questions | New. S4 does not see this, because it looks at one pane at a time. |
 | **CR2** | **No card, no finding and no kind of proof answers a pane alone.** If two cards together answer a pane, they are not a finding. The table sends the player to the lantern. | The last step belongs to the player | Stricter than S4. S4 speaks about cards and sources. We add findings. |
-| **CR3** | **Every wrong answer is tempting and fair.** At least one card honestly points to it. At least one card clears it. Both can be found before the pane can be lit. The tempting card must be a true result of what happened. | Wrong answers without support are easy to skip | Stricter than S2. S2 asks only for the card against it. |
+| **CR3** | **Every wrong answer is tempting and fair.** At least one card honestly points to it. At least one card clears it. Both can be found before the pane can be lit. The tempting card must be a true result of what happened. **When the pane opens, at least one wrong answer must still be possible** after the findings that opened it. | Wrong answers without support are easy to skip | Stricter than S2. S2 asks only for the card against it. |
 | **CR4** | **Answers do not leak.** See the list below. | "She..." gave away question 1 | New |
 | **CR5** | **Every main tool is needed.** For each main tool there is at least one pane that cannot be lit without it. See below. | The meter was never needed | New. Stricter than S3 and S4. |
 | **CR6** | **No loose thread.** Every strong clue is used in a finding, in a valid proof or in the goodbye. Every false lead is explained before the file closes. | The helper's print led nowhere | New |
 | **CR7** | **The stamps are clean.** Every pair follows the meanings in 7.3. Each pair that seems to fit but is false has its own helpful line. | Some pairs fitted both stamps | Stricter than S7. We also need the lists "both", "nothing new" and "seems to fit". |
 | **CR8** | **A zero has a job.** Each zero card clears a person by the rule in 6.2, or it is a listed false lead with a clearing card. If it does neither, remove it. | Players did not know what a zero is for | New |
-| **CR9** | **Time is written down.** Every paper that is used for order, age or "who was still alive" shows a day, and an hour if the hour matters. | The doctor's note had no day | New |
+| **CR9** | **Time is written down exactly.** Every card that is used for order, age or "who was still alive" shows a day, and an hour if the hour matters. **A night that crosses midnight names both days:** "in the night from Thursday to Friday". Hours say "at night" or "in the morning". Never write only "Thursday, before sunrise". | A note had no day. "Thursday, before sunrise" had two meanings. | New |
 | **CR10** | **Trust is clear.** If a proof uses the ghost's word about the event, the pane opens only after the main CONFLICT is found. The ghost's word about itself is always true. | Players must know which memory they can use | Follows 10, section 3.4. New as a check. |
 | **CR11** | **Cards come in small groups.** At most 8 new cards before something is solved (start value). | 15 cards at once were too many | New |
 | **CR12** | **Simple words.** A card has at most about 30 words (start value). Hard words have the plain labels of 6.8. | Hard words for a 13 year old | New |
+| **CR13** | **A key sentence has one meaning.** A second reader lists every other meaning of each key sentence. Each other meaning is closed by the text, or it is a planned false lead. See below. | "Then it was dark" could mean closed eyes | New. The solver cannot see this. |
+| **CR14** | **Every card has a job.** The job is written in the case file. A card without a job is removed. The same is true for a detail that the player must remember, such as beats. | Beats and the doctor's note did nothing | Stricter than CR6, which speaks only about strong clues |
+| **CR15** | **The natural proof gets a good answer.** For each pane, the writer lists the pairs that most people will offer first. Each one is accepted, folded into a finding, or refused with its own reason and the open answers. **At most one pane in a case may refuse the most natural pair for the right answer.** | Good thinking was refused without a reason | New. Uses 7.5. |
 
 **CR4 in detail**
 1. No "he", "she" or name of the ghost in the answers of panes 2 and 3. Write "the ghost" or speak about the thing.
@@ -864,6 +934,25 @@ These rules are **binding** for the tutorial and for every story case, file and 
 5. It does not need to be a different pane for each tool.
 
 **CR6 in detail: a "strong clue"** is a strip of height 3 or more, a UV print with a personal sign, any radio card about the event, or anything behind a lock. A weaker card may be only a false lead, but then its explanation must come before the end.
+
+**CR13 in detail: the second reader**
+1. A **key sentence** is every sentence that crosses out an answer, points to a wrong answer, or says when something happened. The answers of the panes are key sentences too. So is the text of each trace and each finding.
+2. The second reader did not write the case and does not know the answers.
+3. For each key sentence, the reader writes down **every other meaning** that a fair person could see. Useful questions: Who? Which day? Which thing? Seen, or only believed? Before or after? Could the same trace come from another day?
+4. For each valid proof pair, the reader also tries to **defend every wrong answer**. If this is possible with a normal, simple story, the pair is not valid.
+5. The writer closes each other meaning with better words, or marks it as a planned false lead with a card that clears it.
+6. The list stays in the case file. An empty list is not accepted. The reader must write at least "no other meaning found" for each sentence.
+
+**CR14 in detail: the possible jobs**
+- crosses out an answer, or is part of a valid proof;
+- is part of a finding that is used later;
+- honestly points to a wrong answer;
+- opens a room, a puzzle or another card;
+- is used in the goodbye, the kind truth or the linking mystery.
+
+"It explains the mood" is not a job. Then it is a story thing in the room (4.3), not a card. A card for the kind truth or the linking mystery is marked as optional, so that the player does not think that an answer needs it.
+
+**CR15 in detail:** the first list comes from the writer. After each paper test, the pairs that people really offered are added. If the natural pair is refused in two panes, rewrite the cards or the answers. Do not only write better excuses.
 
 ---
 
@@ -1038,7 +1127,7 @@ Every ghost finds peace. **There is no failed ending** (decided by the owner). B
 | Seal | For | Story, cold | House, odd | Parcel |
 |---|---|---|---|---|
 | **Sharp Eye** | All evidence found | Yes | - | - |
-| **Clear Mind** | All panes lit at the first try, without a Level 3 hint on a pane | Yes | Yes | - |
+| **Clear Mind** | All panes lit without a counted wrong try (7.5), and without a Level 3 hint on a pane | Yes | Yes | - |
 | **Kind Heart** | The kind truth found | Yes | - | - |
 
 - Points, listed one by one, so the player sees why.
@@ -1273,7 +1362,7 @@ One new thing at a time. Each new thing is used once with help, once alone, and 
 | 7 | First puzzle, puzzle buttons | A torn note (family 4, 6 pieces) | "How it works" opens once |
 | 8 | UV: fresh and old layer | A paper with a lost line. Holding still is necessary. | One line: "There is something under it. Keep the light still." |
 | 9 | Table: MATCH | The strip of the lamp and the strip of a second object. Same beats. The stamp shows its plain words: "these fit together". | The first card is already on the table |
-| 10 | Pane 1 with two proofs | Who is it? 3 choices | The first proof is already in place |
+| 10 | Pane 1 with two proofs | Who is it? 3 choices. **Each proof must cross somebody out.** One thing with a pulse looks like a proof, but crosses out nobody. The open plates show this. | The first proof is already in place, with its chalk line. A refusal costs nothing here. |
 | 11 | Radio: find the voice, ask "Whose is this?" | One voice with 2 pieces, then one question | Arrows at the dial |
 | 12 | **Table: CONFLICT** | The ghost's belief against the lost line. The stamp shows: "these cannot both be true". | **No help.** This is the big moment. |
 | 13 | Panes 2 and 3 | Alone | Hint button glows once |
@@ -1285,7 +1374,7 @@ One new thing at a time. Each new thing is used once with help, once alone, and 
 1. A high needle is not always a ghost.
 2. The UV light needs patience.
 3. The ghost can be wrong.
-4. An answer needs two proofs of different kinds.
+4. An answer needs two proofs of different kinds. Together they cross out all other answers.
 5. Hints are safe and start free.
 6. I helped someone, and I want to open the next file.
 
@@ -1293,7 +1382,7 @@ One new thing at a time. Each new thing is used once with help, once alone, and 
 
 All tests can be done before final art, with paper, simple pictures or the grey version of the tutorial.
 
-**What is done:** T2 and T3 were tried once on paper with **AI-acted players** (`research/T1_paper_playtest.md`). It found logic holes in the old example. It does not show that real people have fun. The new example in 7.7 must be tested again, first by AI players who have not seen it, then by real people of 13 and older.
+**What is done:** T2 and T3 were tried twice on paper with **AI-acted players** (`research/T1_paper_playtest.md`, `research/T2_paper_playtest.md`). The second test confirmed that each tool is needed. It also found two sentences with double meaning and refusals without a reason. These tests find logic holes. They do not show that real people have fun. The example 2.1 must be tested again, first by AI players who have not seen it, then by real people of 13 and older.
 
 | # | Doubt | Cheapest test | If it fails |
 |---|---|---|---|
@@ -1305,7 +1394,7 @@ All tests can be done before final art, with paper, simple pictures or the grey 
 | T6 | Is holding the wand still nice on a cheap phone? | Owner's phone, 10 strips | Tap to place the wand. No holding. |
 | T7 | Is the limit of 3 questions felt as unfair? | Ask after the tutorial | Remove the limit. Count unneeded questions for no reward or loss. |
 | T8 | Is a story case really 30–40 minutes, and a house file about 18? | Time the grey version with 3 new players | Add or remove one room |
-| T9 | Do players accept that a pulse is **not** a proof of the owner? (Pane 1 in 7.7 refuses the punch.) | In the paper test, ask: "Was this refusal fair?" | Say the rule earlier, in the tutorial |
+| T9 | Do players accept that a pulse is **not** a proof? (Pane 1 in 7.7 refuses "her lamp, and it blames itself".) Do the open plates (7.5) help? | In the paper test, show the open answers after each refusal. Ask: "Was this fair? What will you try now?" Goal: lit within 2 more tries. | Say the rule earlier, in the tutorial |
 
 **Tests for the large plan** (full table in 10, section 7.2; P1 there is T2 and T3 here)
 
@@ -1342,7 +1431,7 @@ T2, T3, P4 and P5 are the most important. T2 and T3 test the heart of the game. 
 | 13 | Compare view | Two traces | Two photos, turn ring, "Same" / "Not the same" |
 | 14 | Journal | Know what I know | 5 tabs (7.1), button to the table and the lantern |
 | 15 | Table | Compare cards | Two places, cards, MATCH, CONFLICT |
-| 16 | Case lantern | The answers | 1–3 panes, choices, two proof places with icon places, Light it |
+| 16 | Case lantern | The answers | 1–3 panes, answer plates with chalk lines (7.5), two proof places with icon places, pinned cards, Light it |
 | 17 | House map | Move, see marks | Paper plan, rooms, marks, ring view for E5, corner to the town map |
 | 18 | Dialogue | Calls, letters, thoughts | Small portrait or object, name, max. 2 lines, Next, Skip, text history |
 | 19 | Puzzle | Solve | Puzzle, buttons from 8.4 |
@@ -1493,7 +1582,7 @@ This is for the writer and for the architect. It is not code. One case is one fi
 | **Rooms** | id, name, base picture, place on the map, neighbours, opens when, circuits, **swap groups** (which furniture and state patches are on) |
 | **Hotspots** | id, room or close-up, area, kind (4.3), text, needs, gives, picture change, active when |
 | **Items** | id, name, picture, examine text, combines with, used at, leaves the bag when |
-| **Cards** | id, name, picture, kind (object, paper, strip, UV photo, radio line), **kind of proof**, text, **day and hour**, room, group (CR11), replaces which card, names the ghost yes/no, tells the event yes/no (both for CR1), optional yes/no |
+| **Cards** | id, name, picture, kind (object, paper, strip, UV photo, radio line), **kind of proof**, text, **day and hour**, room, group (CR11), replaces which card, names the ghost yes/no, tells the event yes/no (both for CR1), **job** (CR14), optional yes/no |
 | **EMF sources** | position, height, feeling, ghost (gives the beats), hum circuit, changes when |
 | **UV traces** | close-up or room, layer (fresh, old), form, who, picture, frame area, active when |
 | **Radio messages** | rooms, dial position, pieces with wave ends, right order, background sounds |
@@ -1501,7 +1590,8 @@ This is for the writer and for the architect. It is not code. One case is one fi
 | **Puzzles** | family, twist, layout, solution, clue cards, difficulty, gives, "how it works" text |
 | **Findings** | id, all valid card pairs, MATCH, CONFLICT or both, text, what it changes |
 | **Other pairs** | "nothing new" pairs, "seems to fit" pairs with their line, "take it to the lantern" pairs |
-| **Panes** | question, opens when, answers, right answer, valid proof pairs. For each wrong answer: one line, the card **for** it and the card **against** it. |
+| **Panes** | question, opens when, answers, right answer, valid proof pairs. For each wrong answer: one line, the card **for** it and the card **against** it. For each card and finding: which answers it crosses out. Natural pairs with their reason lines (CR15). |
+| **Reader list** (studio use) | each key sentence, its other meanings, how each one is closed, who read it (CR13) |
 | **Goals** | id, text, active when, done when, three hint texts, stage of the ghost |
 | **Farewell** | scene setup, beliefs (0–3), right cards, texts for wrong cards, choice (story and cold), gesture, last words |
 | **Endings** | results text, letter for each choice, extra letter for the kind truth |
@@ -1567,12 +1657,17 @@ The build must stop with a clear message if one of these fails. S1–S9 are expl
 | 22 | CR6 | Lists every strong clue that is in no finding, no valid pair and no goodbye. The list must be empty. Every false lead has an explanation text. |
 | 23 | CR7 | The main CONFLICT accepts one stamp only. At most 1 of 4 findings accepts both. A pair of a belief card and an old view, or two cards that agree on something false, must have its own line. |
 | 24 | CR8 | Every zero card clears a person (with an "owned and used every day" card) or is a listed false lead |
-| 25 | CR9 | Every paper in a proof about order, age or "still alive" has a day |
+| 25 | CR9 | Every card in a proof about order, age or "still alive" has a day. Refuses "before sunrise", "at night", "midnight" and similar words, if the text does not make clear which two days they join. |
 | 26 | CR10 | If a proof uses the ghost's word about the event, the pane waits for the main CONFLICT |
 | 27 | CR11 | No group has more than 8 new cards |
 | 28 | CR12 | Card length, and a list of hard words without a plain label |
+| 29 | CR3 | Counts the answers that are still possible when the pane opens. At least two must be left: the right one and one wrong one. |
+| 30 | CR13 | Refuses a case without a filled list of "other meanings" for each key sentence, or if one line is still open. Refuses it if the writer and the second reader are the same. |
+| 31 | CR14 | Refuses a card without a job. Checks the job: is the card really in this proof, finding or goodbye? If beats are shown, something must need them. |
+| 32 | CR15 | Every listed natural pair has a result and a reason line. At most one pane refuses the most natural pair for the right answer. |
+| 33 | 7.5 | For **every** possible pair of proofs in every pane, the game can name the open answers. The solver makes this list. |
 
-The computer cannot fully check meaning. So checks 17, 19, 20 and 22 also need a reader. An **AI reader** who sees only the card texts must solve every case (10, section 3.5). A person reads all story, cold and odd files, and at least 10% of house files and parcels.
+The computer cannot fully check meaning. So checks 17, 19, 20, 22, 30 and 32 also need a reader. The solver only knows what the writer says that a card means. If a sentence has two meanings, the solver sees one. So the second reader of CR13 works **before** the solver. An **AI reader** who sees only the card texts must solve every case (10, section 3.5). A person reads all story, cold and odd files, and at least 10% of house files and parcels.
 
 **D. The similarity gate** compares each new file with all other files. For example: the same shape with the same key trick is at least 60 house files apart, and the same shape never comes twice in a row. The full list is in 10, section 3.8. If the gate says no, the file is changed or removed.
 
@@ -1585,7 +1680,7 @@ The computer cannot fully check meaning. So checks 17, 19, 20 and 22 also need a
 | # | Risk | How bad | What we do |
 |---|---|---|---|
 | 1 | The deduction is too hard for casual players | High | Paper tests T2 and T3 before code. Strong tutorial. Free Level 1 hints. |
-| 2 | The deduction is too easy, and feels like a form to fill in | High | **The first paper test found this fault.** Rules CR1–CR5 and a new paper test. Good players should make at least one wrong assumption per case. |
+| 2 | The deduction is too easy, and feels like a form to fill in | High | **The first paper test found this fault.** Rules CR1–CR5 and CR13–CR15, and a new paper test. Good players should make at least one wrong assumption per case. |
 | 3 | Writing quality. Every reading needs a double meaning. | High | Truth sheet and cover test for each case. Reader test on paper. |
 | 4 | Too many systems for a small team | High | Build order: rooms, EMF, UV, table, lantern, radio, Farewell. Then **one complete chapter** before chapters 2–12. |
 | 5 | Three tools on every object becomes a routine | Medium | One sweep covers a whole room. Radio has 3 questions. New skills in every chapter (6.6). Quick stamps. |
@@ -1595,7 +1690,7 @@ The computer cannot fully check meaning. So checks 17, 19, 20 and 22 also need a
 | 9 | **The player sees the machine.** After 60 files the pattern is known: strip, print, conflict, goodbye. | **Very high. The biggest risk.** | 12 case shapes, new equipment, similarity gate, odd files. Tests P4 and P5. |
 | 10 | **Hundreds of sad goodbyes become numb** | High | At least one third light or funny ghosts. Parcels have no goodbye scene. |
 | 11 | Small texts feel like forms, or AI writing repeats itself | High | One special human detail in every seed. Check for repeated phrases. A second reader. |
-| 12 | The solver says "fair", the player says "unclear" | Medium | AI reader for every file, human sample |
+| 12 | The solver says "fair", the player says "unclear" | **High.** Both paper tests found this. | Second reader before the solver (CR13), AI reader for every file, human sample |
 | 13 | Too much art for one weak PC (about 1,230 hours, first estimate) | High | Measure the first 3 rooms. Then calculate again. |
 | 14 | Nobody tests 164 hours | High | Human play of all story, cold and odd files, and a sample of the rest |
 | 15 | Many months of work before we know if players like it | High | Paper tests, then chapter 1 with a gate |
@@ -1623,7 +1718,7 @@ More about risks 9–15: 10, section 7.1. If we must cut, the order is in 10, se
 7. Can you find 5 real people (13+) for the paper tests?
 
 **Open for the director**
-1. Who runs the second paper test of 7.7? The players must not know the first version.
+1. Who runs the third paper test, with the example of version 2.1? The players must not know the older versions. The test sheet must show the open answers after each refusal (7.5).
 2. Can P2–P6 be done before the generator is built?
 3. Codes that change in each new game: Ghost Case does this. I propose fixed codes in the release, because a changing clue needs text drawn on top of pictures. Is this OK?
 4. The forced ad starts after the tap on "Back to the office". R2 allows the order results, ad, menu. Please read the Google page again before release, to be sure that this moment is safe.
@@ -1727,11 +1822,13 @@ The full list is in 10, section 9. A researcher must check all lines with * befo
 | Works without sign-in | Yes |
 | Zero budget, original | Yes. Names must still be checked, and the lines with * in 17.3. |
 
-### 18.5 Faults from the paper playtest
+### 18.5 Faults from the paper playtests
+
+**First test (T1)**
 
 | Fault | Answer in version 2 |
 |---|---|
-| The doctor's note solved two questions | CR1, CR2. The note has no name and no death now. |
+| The doctor's note solved two questions | CR1, CR2. The note is gone. |
 | Wrong answers were not tempting, and "She" was a leak | CR3, CR4. Every wrong answer in 7.7 has a card for it. |
 | Question 3 repeated the radio card | CR4. Two answers are about the boat, and the ghost's belief leads to the wrong one. |
 | The EMF meter was not needed | CR5. Panes 1 and 3 cannot be lit without it. |
@@ -1739,8 +1836,18 @@ The full list is in 10, section 9. A researcher must check all lines with * befo
 | "Source" was not understood | Icons, "kind of proof", and no lost try (6.8, 7.5) |
 | Zero readings had no use | 6.2 and CR8. The silent coat rules out Tobin. |
 | Ivo's print was a loose thread | CR6. It is part of pane 2. |
-| The doctor's note had no day | CR9 |
+| A paper had no day | CR9 |
 | Hard words | 6.8 and CR12 |
 | Too many cards at once | CR11. Three groups. |
 
-**Not proven yet:** that real people enjoy this version, that the new pane 1 feels fair (T9), and that file number 100 is still interesting (P5).
+**Second test (T2)**
+
+| Fault | Answer in version 2.1 |
+|---|---|
+| Pane 2 had two fair answers | W2 says "The flame was out", with a time. The answers name the time too. CR13, checks 30. |
+| "A Thursday, before sunrise" had two meanings | "In the night from Thursday to Friday". CR9, check 25. |
+| Good-feeling proofs were refused without a clear reason | Open plates and one reason (7.5). The first unfinished proof in each pane is free. CR15. The punch is gone. |
+| Pane 3: the natural pair did not cross out the rival, and the answer was easy to guess | The pair folds into F4 and the game asks for the feeling. Answer c is a stronger rival. **Guessing is harder, but still possible.** |
+| Too much to remember | 16 cards, no beats in this case, pinned cards. CR14. |
+
+**Not proven yet:** that real people enjoy this version, that a refusal in pane 1 now feels fair (T9), and that file number 100 is still interesting (P5).

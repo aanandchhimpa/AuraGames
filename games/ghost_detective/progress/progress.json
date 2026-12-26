@@ -2,8 +2,8 @@
   "title": "Ghost Detective progress",
   "game": "Ghost Detective (working title)",
   "tagline": "Cozy-spooky 2D ghost detective game for Android",
-  "updated": "2026-12-27 01:50",
-  "now": "Night shift. The plan for a large game is accepted: 12 story cases plus about 900 smaller files and puzzles. The game design is being updated and the story bible is being written. The art test is running in Claude 3D Builds.",
+  "updated": "2026-12-27 02:30",
+  "now": "Night shift. Engine is now Flutter. Game design is version 2.1 and gets a third paper playtest. The story bible and the 3D art test were cut off by the network and are restarted.",
   "phases": [
     {
       "n": 0,
@@ -59,7 +59,7 @@
           "title": "Art test: one room, 8 items, detective, ghost",
           "role": "Artist",
           "state": "doing",
-          "note": "Room and props are being modelled in Claude 3D Builds. Detective and ghost wait for Blender."
+          "note": "Room and props in Claude 3D Builds. Cut off twice by the network; restarted. No Blender (owner)."
         }
       ]
     },
@@ -146,8 +146,8 @@
           "id": "A0",
           "title": "Compare Unity and Flutter for this game on this PC",
           "role": "Lead engineer",
-          "state": "todo",
-          "note": "Owner asked. A small real test of each before any architecture. Owner decides."
+          "state": "done",
+          "note": "Owner decided: Flutter. Smaller download, faster start, lower battery; AuraLink already uses it."
         }
       ]
     },
@@ -226,7 +226,7 @@
       "q": "Where does the art come from?",
       "advice": "",
       "when": "",
-      "answer": "No money for artists or packs. All art is made in-house with Blender and free tools."
+      "answer": "In-house, zero budget. No Blender; Claude 3D Builds and code-drawn art."
     },
     {
       "n": 6,
@@ -282,7 +282,7 @@
       "q": "Engine: switch to Flutter + Flame, or keep Unity?",
       "advice": "Flutter + Flame. It fits this PC and this kind of game. Not measured yet.",
       "when": "Before any code",
-      "answer": ""
+      "answer": "Flutter (with Flame where needed)."
     }
   ],
   "rules": [
@@ -291,9 +291,11 @@
     "Everything is original: no copying, names checked before use.",
     "Target ages 13+ only. Family-friendly content.",
     "No energy timers, no ad during play, no ad in the tutorial.",
-    "Nothing counts as done without evidence."
+    "Nothing counts as done without evidence.",
+    "Engine: Flutter. Art: Claude 3D Builds and code-drawn, no Blender."
   ],
   "log": [
+    "27 Dec: Owner chose Flutter instead of Unity, and no Blender for this game.",
     "27 Dec: Second paper playtest done. The example case goes back to the designer once more.",
     "27 Dec: Game design updated to version 2. Second paper playtest started. Engine comparison added.",
     "27 Dec: Large-game content plan accepted. 7 new questions for the owner.",
