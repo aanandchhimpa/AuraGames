@@ -1,228 +1,347 @@
 # 08: Services plan (Play Games, ads, consent, billing, release)
 
-Date: 2026-12-26. For the engineers. This is a plan, not legal advice.
+Version 2, for **Flutter**. Date: 2026-12-26. For the engineers. This is a plan, not legal advice.
 
-**How to read the sources**
-- **[R2 §n]** = section n of `research/R2_policies.md`.
-- A link = an official page read on 2026-12-26 through a summarising tool. Read it again before release.
-- **[Our choice]** = a design decision by us, not a rule.
-- **Not verified** = nobody has checked it yet.
+## 0. What changed from version 1
 
-**Assumed:** audience 13+ (owner must confirm). The game works fully offline and without sign-in. Local save comes first.
+The owner changed the engine from Unity to **Flutter (Dart), with Flame only where needed** (`STUDIO_LOOP.md` section 2). The economy (`07_ECONOMY.md`) is now accepted, and its section 12.1 changes are applied here.
+
+| Changed | Version 1 | Version 2 |
+|---|---|---|
+| Packages | Unity plugins | Flutter packages (section 6) |
+| Cloud save | Unity plugin with manual conflicts | The Flutter plugin cannot merge conflicts. We add a small Kotlin bridge of our own (2.3) |
+| Ad placements | A, B, C, D | The only list is `07_ECONOMY.md` section 5: A1, A2, A3, I1. Daily double, free points and backup hints are gone |
+| Forced ad | After each case, 10 minutes apart | Story, cold, odd and house files only, 20 active minutes apart |
+| Achievements | About 15 | About 30 (`02` section 11.7) |
+| Save | 6 cases | About 930 items |
+| Closed test ads | Test ids | Same, now with a build switch (6.3) |
+| New | - | Dart service interfaces (1.3), tests without a phone (1.4), smoke test (1.2) |
+
+**Carried over unchanged in substance:** audience 13+, offline first, sign-in behaviour, the "remove ads" product and price, UMP consent rules, age and content rating settings, test ids, `app-ads.txt`, privacy policy, data deletion, Play Games setup, testing rule, owner-only steps, most risks.
+
+## How sure each fact is
+
+| Mark | Meaning |
+|---|---|
+| **[V]** | I read the page or the file on 2026-12-26. Web pages were read through a summarising tool. Read them again before release. |
+| **[S]** | Seen only in a search result. |
+| **[NV]** | Not verified. Nobody has checked it. |
+| **[R2 §n]** | Carried from `research/R2_policies.md`, section n. Read by its author, not again by me. |
+| **[OC]** | Our choice. A design decision, not a rule. |
+
+**Assumed:** audience 13+ (fixed decision). The game works fully offline and without sign-in. The local save comes first.
 
 ---
 
-## 1. Summary
+## 1. Summary and build order
 
-**What we add**
+| Service | Used for | Package |
+|---|---|---|
+| Local save | All progress | our code + `path_provider` |
+| Play Games Services v2 | Sign-in, achievements | `games_services` |
+| Play Games Saved Games | Cloud backup | our own Kotlin bridge |
+| AdMob + UMP | Rewarded ads, one forced ad, consent | `google_mobile_ads` |
+| Play Billing | One product: remove ads | `in_app_purchase` |
 
-| Service | Used for |
-|---|---|
-| Local save (GameKit `save`) | All progress. The only save the game needs to run. |
-| Google Play Games Services v2 | Sign-in, achievements, cloud backup. No leaderboards. |
-| AdMob + UMP | Optional rewarded ads, one ad between cases, consent message. |
-| Unity IAP | One product: remove ads. |
+No Firebase, no server, no accounts of our own, no leaderboards. [OC]
 
-**Build order**
+### 1.1 Build order
 
 | Step | Work | Done when |
 |---|---|---|
-| 0 | **Plugin smoke test.** Empty project with the three plugins together. Do it early (Phase 2 or 3), not in Phase 5. | A release APK/AAB builds in batch mode, starts on a phone, and passes the 16 KB check (section 7). |
-| 1 | Service interfaces in `com.gamekit.services` with fake versions. Local save with cloud-ready fields (section 2.3). | Tutorial runs with all fakes. Tests cover the save merge. |
-| 2 | Consent (UMP) and ads with test ids. | Every row of section 3 tested, also in airplane mode. |
-| 3 | Billing: remove ads. | Buy, cancel, pending, refund and restore tested with license testers. |
-| 4 | Sign-in and achievements. | Tested with a tester account. |
-| 5 | Cloud save. | Two-phone conflict test passes. |
-| 6 | Release checks and closed test. | Section 7 is all ticked. |
+| 0 | **Smoke test** (1.2) | All checks in 1.2 pass |
+| 1 | Service interfaces and fakes (1.3). Local save and merge code (2.3) | Tutorial runs with fakes. Merge tests pass |
+| 2 | Consent and ads with test ids | Every case in section 3 tested, also in airplane mode |
+| 3 | Billing: remove ads | Buy, cancel, pending, refund, restore tested with license testers |
+| 4 | Sign-in and achievements | Tested with a tester account |
+| 5 | Cloud save bridge | Two-phone conflict test passes |
+| 6 | Release checks and closed test | Section 7 is all ticked |
 
-GameKit `services` is an empty skeleton today. We must write it.
+### 1.2 Smoke test (do it early, not at the end)
 
-**Engineering rules** [Our choice]
-- Game code talks only to our interfaces (`IAds`, `IStore`, `IGameServices`, `ICloudSave`). Never to a plugin directly.
-- No service may block the game. Every call has a timeout and a failure path.
-- One config value holds the age treatment and one switches sign-in on or off. A later audience change is then cheaper [R2 §2].
+Make an empty Flutter app with `games_services`, `google_mobile_ads`, `in_app_purchase`, `path_provider` and an empty Kotlin channel. Run **one Gradle build at a time** (PC limit).
+
+- [ ] `flutter build appbundle --release` succeeds.
+- [ ] `flutter build apk --release --split-per-abi` succeeds, and the app starts on a real phone.
+- [ ] A test rewarded ad, a test interstitial and the debug EEA consent form show.
+- [ ] 16 KB check passes for every native library (section 7).
+- [ ] `pubspec.lock` has `in_app_purchase_android` 0.5.5 or newer.
+- [ ] Write down the APK and AAB sizes. This is our size baseline.
+
+Start from AuraLink's Android setup [V: `D:\games\games\auralink\app\android`; its `build` folder holds release builds]:
+
+| Item | Value |
+|---|---|
+| Flutter / Dart on this PC | 3.47.2 / 3.13.2 [V] |
+| Android Gradle Plugin / Gradle / Kotlin | 9.1.0 / 9.3.1 / 2.4.0 [V] |
+| Java target | 17 [V] |
+| min / target / compile SDK | Flutter defaults: 24 / 36 / 36 [V: Flutter SDK `FlutterExtension.kt`] |
+| NDK | 28.2.13676358 (Flutter default) [V] |
+| `gradle.properties` | `android.builtInKotlin=false`, `android.newDsl=false` [V] |
+
+- Keep `builtInKotlin=false` until every plugin supports built-in Kotlin [V: [Flutter guide](https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin)].
+- AuraLink allows Gradle 8 GB of memory (`gradle.properties`). Try a lower value on this PC. [OC]
+
+### 1.3 Service interfaces in Dart
+
+Game code uses only these. It never imports a plugin. Every call has a timeout and returns a result. It never throws and never blocks play.
+
+```dart
+abstract interface class GameServices {          // Play Games
+  Stream<String?> get playerId;                  // null = not signed in
+  Future<bool> signIn();
+  Future<bool> unlock(String key);
+  Future<bool> setSteps(String key, int steps);  // incremental
+  Future<bool> showAchievements();
+}
+
+abstract interface class CloudStore {            // raw bytes, no merging
+  Future<CloudOpen> open();                      // Data | Empty | Conflict | Failed
+  Future<bool> write(Uint8List data, SaveMeta meta);
+  Future<CloudOpen> resolve(String conflictId, Uint8List data, SaveMeta meta);
+}
+
+abstract interface class Consent {
+  Future<void> update();                         // every start
+  Future<bool> canRequestAds();
+  Future<bool> privacyOptionsRequired();
+  Future<void> showPrivacyOptions();
+}
+
+enum RewardResult { earned, closedEarly, brokeAfterStart, notAvailable }
+
+abstract interface class Ads {
+  bool get rewardedReady;
+  bool get interstitialReady;
+  Future<RewardResult> showRewarded();
+  Future<bool> showInterstitial();
+  void preload();
+}
+
+enum OwnState { owned, notOwned, pending, unknown }
+
+abstract interface class Store {
+  Stream<OwnState> get removeAds;
+  Future<String?> priceText();
+  Future<void> buyRemoveAds();
+  Future<void> restore();
+}
+```
+
+- Real versions: `lib/services/plugin/`. Fakes: `lib/services/fake/`. [OC]
+- `--dart-define=SERVICES=fake` runs the whole game with no network and no Google services. [OC]
+- Fakes can be told to fail, time out, refuse, return "pending" or return a conflict.
+- **Rules live in plain Dart, not in the wrappers:** the forced ad rule, reward limits, save merge, the achievement queue. They take a fake clock.
+
+### 1.4 How each service is tested
+
+| Service | Without a phone (`flutter test`) | Needs a real phone |
+|---|---|---|
+| Local save | Atomic write, broken file, newer format, worst-case size | Kill the app during play |
+| Cloud save | Merge tests with two saves, in both orders, merged twice. Fake conflicts, 10-try limit | Two phones, both offline, then online |
+| Play Games | Queue: earned offline or before sign-in is sent later. Fake refusal | Sign-in, achievements, store-signed build |
+| Ads | The checks in `07` section 11.1 (T7, T10, T11, T13, T14). Each reward result | Test ads load and show |
+| Consent | Flow with fake yes, no, error, offline | EEA debug form, privacy options |
+| Billing | Fake owned, pending, cancel, refund, offline | License tester purchases from the internal track |
+| Screens | Golden screenshot tests of shop, settings, hint and results buttons | Look at the real screen |
+
+Android integration tests need a phone or emulator [V: [Flutter docs](https://docs.flutter.dev/testing/integration-tests)]. We plan on a phone, because this PC is short of memory. [OC]
 
 ---
 
 ## 2. Google Play Games Services v2
 
-Use v2 only. v1 cannot be used for a new game [R2 §4].
+Use v2 only [R2 §4].
+
+### 2.0 What AuraLink already does
+
+All [V], from `D:\games\games\auralink\app`:
+
+| Topic | How |
+|---|---|
+| Package | `games_services` 5.3.0 (`pubspec.yaml`, `pubspec.lock`) |
+| Native SDK | `play-services-games-v2` 21.0.0, also added in `android/app/build.gradle.kts` |
+| Start | `PlayGamesSdk.initialize` in `MainActivity.kt`. The plugin does not do it |
+| App id | From `android/play_games.properties`; without it Play Games stays off |
+| Sign-in | `lib/services/play_games_service.dart`: silent, `isSignedIn` with an 8 s timeout, `signIn()` on a tap |
+| Achievements | Same file: `unlock`, and everything earned is sent again after sign-in |
+| Cloud save | `lib/services/cloud_save_service.dart`: `SaveGame.saveGame` / `loadGame`, one snapshot. It lists saves first, to tell "no backup" from "read failed". It never uploads before reading |
+| Firebase | Core, Analytics, Crashlytics, Remote Config. **No Firebase sign-in or database: its cloud save is Play Games, not Firebase** |
+| Ads, purchases | No package found. AdMob and billing are new for this studio |
+
+We reuse this pattern. We change only the conflict handling.
 
 ### 2.1 Sign-in
 
-1. The game starts. It loads the **local** save and shows the title screen. It does not wait for Google.
-2. In the background, Play Games signs in automatically and silently [R2 §4].
-3. **Success:** the player sees Google's small welcome banner. Then the game loads the cloud save and merges it (2.3). Then it sends any achievements already earned.
-4. **Player has no Play Games profile:** we switch off Google's automatic "create a profile" screen at start [R2 §4]. We ask once, after the tutorial: "Back up your progress with Google Play Games?" with **Connect** and **Not now**. Connect calls `ManuallyAuthenticate`.
-5. **Sign-in fails or there is no internet:** no error popup. The game continues as normal. The "Sign in" button stays available.
-6. **Where the button lives:** Settings → "Google Play Games". Also on our Achievements screen when not signed in. After success the row shows "Connected".
+1. The game loads the **local** save and shows the title screen. It does not wait for Google.
+2. Play Games signs in silently in the background [V: [authentication](https://developer.android.com/games/pgs/platform-authentication)].
+3. **Success:** Google's welcome banner. The game gets the player id (`GameAuth.player` stream). Then cloud merge (2.3), then send earned achievements.
+4. **No Play Games profile:** we add the manifest meta-data `com.google.android.gms.games.SUPPRESS_GAME_PROFILE_CREATION` = `true`, so there is no prompt at start. It needs SDK 21.0.0 or newer [V: [sign-in guide](https://developer.android.com/games/pgs/android/android-signin)]. After the tutorial we ask once: "Back up your progress with Google Play Games?" **Connect** / **Not now**. Connect calls `GameAuth.signIn()`.
+5. **Failure or no internet:** no popup. The game goes on.
+6. **Button:** Settings → "Google Play Games", and on our Achievements screen. After success it shows "Connected".
 
 Notes:
-- To switch off the profile screen, add the meta-data `com.google.android.gms.games.SUPPRESS_GAME_PROFILE_CREATION` to the Android manifest. It needs plugin 2.1.0 or newer. Google warns that fewer players will then be signed in ([Unity guide](https://developer.android.com/games/pgs/unity/unity-start)). [Our choice] is a calm first start. We can remove the line later.
-- Google recommends waiting on a standby screen for the sign-in result (same page). We do not wait, because the game must work without sign-in [R2 §4]. So the cloud merge must be safe at any moment. Apply it only on the title screen or between rooms, never in the middle of a puzzle.
-- Play Games is not our account system [R2 §4]. We make no accounts of our own.
+- Google warns that suppressing the prompt means fewer signed-in players (same page). [OC] a calm first start is worth it.
+- Initialise the SDK in an `Application` class, as Google's guide says [V]. AuraLink's `MainActivity` way is the fallback.
+- Apply cloud data only on the title screen or between files, never during a puzzle.
 
 ### 2.2 Achievements
 
-The exact list, names and texts belong to `02_GAME_DESIGN.md`.
+The list and names are in `02_GAME_DESIGN.md` section 11.7 (30 titles). They pay no game points (`07`).
 
 | Point | Plan |
 |---|---|
-| Number | About 15: **13 visible + 2 hidden**. The rule is at least 10 visible [R2 §4]. |
-| First hour | At least 4 visible ones that every player gets (tutorial and case 1) [R2 §4]. |
-| Early pace | No more than one in the first 5 minutes [R2 §4]. |
-| Hidden | Only for story spoilers. |
-| Incremental | 2 only, for example "clues found" and "ghosts helped". The rest unlock once. |
-| Names | Unique name and clear description. All must be possible to earn [R2 §4]. |
-| Icons | One unique 512x512 PNG each [R2 §4]. Drawn by us (SVG → PNG). Readable at very small size. Hidden ones need an icon too. |
-| Points | Maximum 2,000 in total, maximum 200 each, multiples of 5 ([achievements page](https://developer.android.com/games/pgs/achievements)). [Our choice] use about 1,000 now and keep the rest for new cases. |
-| If 1.0 has fewer cases | The owner may ship tutorial + 1–2 cases first. Then every achievement in the list must still be earnable in that release. |
+| Rules | At least 10; unique name, clear description, unique icon; all possible to earn [V: [achievements](https://developer.android.com/games/pgs/achievements); R2 §4] |
+| First hour | At least 4 that everyone gets (Google now ties this to Quests [V]). `02` numbers 1–5 |
+| Play Games points | Max 2,000 total, max 200 each, multiples of 5 [V]. [OC] proposal: 1–5: 10 each; 6–14: 20; 15–24: 35; 25–30: 50. Total 880. The rest is for later |
+| Incremental | Counting goals: 13, 17, 23, 24. Use `setSteps` with the total, so sending twice is safe (added in `games_services` 5.3.0 [V: plugin changelog]) |
+| Hidden | Story spoilers only. The designer marks them |
+| Icons | 512x512 PNG each, drawn by us [R2 §4] |
+| Number 25 | Only if the owner says yes to the Memory glass (`02`) |
 
-Code rules:
-- Keep achievement progress in the local save. After every sign-in, send all earned ones again. Then offline play and late sign-in lose nothing.
-- No achievement for watching ads or buying. [Our choice]
+- Keep progress in the local save. After every sign-in, send all again.
+- No achievement for ads, spending or daily streaks (`02`).
 
-### 2.3 Cloud save (Saved Games)
+### 2.3 Cloud save
 
-Saved Games still works in v2. Limit: 3 MB data, 800 KB cover picture [R2 §4]. It must be switched on in Play Console.
+**The key finding.** `games_services` can save, load, list and delete saved games, with cover picture, description and play time. It **cannot merge a conflict**. Its Android code always opens with `RESOLUTION_POLICY_MOST_RECENTLY_MODIFIED` and has no conflict call [V: `SaveGame.kt` in 5.3.0 on this PC and on [GitHub master](https://github.com/Abedalkareem/games_services/blob/master/games_services/android/src/main/kotlin/com/abedalkareem/games_services/SaveGame.kt)]. So Google silently keeps the newer copy. A phone with less progress can replace a better one.
 
-**What is in the save** (one JSON file, one slot, name `progress`)
+Google's native API does support manual merging [V: [saved games guide](https://developer.android.com/games/pgs/android/saved-games)]. The other Flutter packages, `play_games_services` (last release 2021) and `play_games` (2020), are discontinued [V: pub.dev API]. I found no maintained one with manual conflicts [S].
 
-| Data | How two copies are merged |
-|---|---|
-| Save format version, player id | Newer format wins. Never overwrite a save with a newer format than the game knows. |
-| `resetCount` (goes up when the player erases progress) | The higher number wins completely. |
-| Finished cases, best result per case | Keep all finished cases and the best result. |
-| State of each open case (room, clues, items, solved puzzles, random codes, a progress number) | Per case: a finished case beats an open one. Else the higher progress number wins. A case state is never mixed from two phones. |
-| Opened hints and skipped puzzles | Keep all from both. |
-| Point records: each gain and each spend has its own unique id | Join both lists. The same id counts once. Balance = gains − spends (never shown below 0). |
-| Owned decorations | Keep all. |
-| Office layout, journal read marks | From the newer copy. |
-| Achievement progress | Keep the highest. |
-| Daily reward date and count, ad counters | The later date and higher count. |
-| Play time | The larger number. |
+**Options compared**
 
-Settings like sound and language stay **only on the phone**. "Remove ads" is **not** trusted from the save. It comes from Google Play (section 5).
+| Option | Cost | Good | Bad |
+|---|---|---|---|
+| **A. Own Kotlin bridge to Saved Games** (recommended) | Free | Real merge; no new data collector; meets Google's cloud save rule | Native code we must test. About 150–250 lines, an estimate [NV] |
+| **B. `games_services` save/load** (fallback) | Free | Already works in AuraLink | Newest copy wins on a conflict |
+| C. Android Auto Backup (extra safety net) | Free, 25 MB per app [V: [Auto Backup](https://developer.android.com/identity/data/autobackup)] | No code, no sign-in | About daily, restores at install, can be off, no sync between two phones [V] |
+| D. Firebase Auth (Play Games provider) + Firestore | Free up to 1 GiB stored, 50k reads and 20k writes per day [V: [pricing](https://firebase.google.com/pricing)] | Real sync with transactions; Flutter supports the provider [V: [FlutterFire](https://firebase.google.com/docs/auth/flutter/federated-auth)] | We then hold player data: security rules, deletion requests, more Data safety entries, maybe the account deletion rule [NV]. A web client secret in the console [V: [setup](https://firebase.google.com/docs/auth/android/play-games)] |
+| E. Firebase Cloud Storage | Needs the paid Blaze plan [V: pricing] | - | Breaks the zero budget rule |
 
-**Size:** expected under 50 KB for 6 cases. This is an estimate. Add a test that fails above 500 KB. If the point records grow large, sum the old ones.
+**Recommendation: A, with C switched on as well. Fallback: B.** Do not use D.
 
-**When the game saves on the phone:** after every clue, item, puzzle, hint, point change or finished case, and when the app goes to the background. Use atomic writes (GameKit `AtomicFile`).
+**Bridge (option A)**
+- One `MethodChannel` in our Android code, behind `CloudStore`.
+- `open`: `SnapshotsClient.open("progress", true, RESOLUTION_POLICY_MANUAL)`. Empty data = no backup yet. An error = "failed", and then we upload nothing.
+- Conflict: return both versions and the conflict id to Dart. Dart merges. `resolveConflict` writes the result. It may conflict again: stop after 10 tries (guide) and try at the next start.
+- Write: `writeBytes`, then `commitAndClose` with cover picture, description and play time.
+- Limits: 3 MB data, 800 KB picture [R2 §4]. "Saved Games" must be on in Play Console.
+- `games_services` stays for sign-in and achievements. That both work side by side is [NV]; the step 5 test settles it.
 
-**When it uploads** [Our choice]:
-- when a case is finished;
-- when the app goes to the background and something changed;
-- after spending points or opening a hint (at most once per 60 seconds);
-- after a sign-in, once the merge is done.
+**Fallback (option B):** always load, merge with the local save, then upload. Each phone keeps its own full save, so lost cloud data returns when that phone syncs again. It is lost only if that phone is gone first.
 
-Without internet, Play Games keeps the save on the phone and syncs later [R2 §4] ([saved games guide](https://developer.android.com/games/pgs/android/saved-games)).
+**Auto Backup (C):** on by default [V]. Add backup rules so that **only the progress file** is backed up, not the purchase cache. Store the file in the app support folder. Test one restore.
 
-**Conflict rule in plain words:** "Keep everything you have earned. A finished case is never lost. For a case in progress, the one that is further wins."
+**What is in the save** (one JSON file, one slot; the form of `07` section 10)
 
-- Use `OpenWithManualConflictResolution` and our merge ([Unity saved games](https://developer.android.com/games/pgs/unity/saved-games)). Do **not** use "most recent wins" or "longest play time wins" alone.
-- A conflict can appear again after solving one. Repeat, with a maximum of 10 tries (saved games guide). If it still fails, keep the local save and try next time.
-- If another Google account signs in on the same phone, do not mix the two players. Keep one local file per player id. Guest progress goes to the first account only.
-- Cloud data that is broken or cannot be read: ignore it, keep local, log it.
+Everything has its own fixed id, so two copies join without paying twice.
 
-**Cover picture, description, play time:** send all three [R2 §4]. Picture: a small in-game image made by us, not a real screen capture. Description: "Case 2 – 45% – 3 h 10 m".
+| Data | Stored as | Merge rule |
+|---|---|---|
+| Format version, `resetCount` | numbers | Higher `resetCount` wins completely. Never overwrite a newer format |
+| Finished files and small items (900+) | short form: id, paid parts, seals and puzzles, A2 mark | Keep all ids and all paid marks |
+| Open files (several) | full state: room, cards, items, random codes, paid parts, progress number | Finished beats open. Else higher progress number. Never mix one file's state from two phones. Paid marks and opened hints are kept from both |
+| Spent | ids with the price paid: hints, skips, goods, colour sets | Keep all. Charged once |
+| Forgiven debt | number | Higher value, then raise it if the balance would be below 0 |
+| Patience clocks | per open goal: active seconds, different tries | Higher seconds. All tries |
+| Forced ad | active seconds since the last full-screen ad | Smaller value (fewer ads) [OC] |
+| Ad rewards | A3 date, today's counters | Later date and higher count. Then the clock-back rule below |
+| Letters | last date, waiting letters, next letter number | Later date; waiting letters from the newer copy; higher next number |
+| Office layout, read marks | | Newer copy |
+| Achievement progress | | Highest |
+| Play time | | Larger |
 
-**What the player is told**
-- Settings: "Cloud backup: on, last saved 5 min ago" or "Cloud backup: off. Your progress is saved on this phone."
-- When cloud data adds progress: a short message "Your progress was restored." No conflict questions.
-- "Erase progress" asks twice and says it also resets the cloud backup.
+- **The balance is calculated:** earned − spent + forgiven debt. It is not stored as one number. All amounts are in `07`.
+- **Clock moved back** (`07` section 9): if the phone's date is earlier than the saved date, the saved date becomes today. No letter now; the next comes tomorrow. A2 and A3 counts are not reset. No message.
+- Settings stay on the phone. "Remove ads" comes from Google Play only.
+- **Size:** my estimate is under 150 KB for 930 items, spend list and several open files [NV]. A test builds a worst-case save and fails above 500 KB. Limit 3 MB.
+- **Another Google account** on the same phone: one local file per player id. Guest progress goes to the first account only.
+- Broken cloud data: ignore it, keep local, do not upload over it until it is understood.
+
+**When to save and upload** [OC]
+- Phone: after every action (`02`), and when the app goes to the background. Write a temp file, then rename.
+- Cloud: after a finished file, when going to the background with changes, after spending points (at most once a minute), and after sign-in.
+- Offline writes sync later [V: guide].
+
+**What the player sees**
+- Settings: "Cloud backup: on, last saved 5 min ago" or "Cloud backup: off. Your progress is saved only on this phone."
+- When cloud data adds progress: "Your progress was restored." **No conflict question.**
+- Cover text: "Chapter 3 · 212 files · 41 h". Picture: our own drawing.
+- "Erase progress" asks twice, raises `resetCount` and says the cloud backup is reset too.
+
+**`02` screen 29 ("Save conflict", player chooses)** is not needed with this merge. The designer should remove it.
 
 ### 2.4 Fully offline
 
-The whole game plays. Local save works. No sign-in, no popups. Achievements are kept locally and sent later. Cloud upload waits. No ads load (section 3.3 says what happens). Buying is not possible; an already bought "remove ads" keeps working from the local cache.
+The whole game plays: points, hints, patience, buying with points. No popups. Achievements wait. Cloud upload waits. No ads appear and their buttons are hidden. Buying "remove ads" is not possible; a bought one keeps working from the phone's cache.
 
 ---
 
-## 3. AdMob
+## 3. Ads
 
 ### 3.1 Placements
 
-| # | Placement | Type | Reward | Limit [Our choice] | With "remove ads" |
-|---|---|---|---|---|---|
-| A | Hint window, level 2 or 3 | Rewarded (or pay points) | That hint level, saved forever | One ad per hint | Hint is free at once. No video. |
-| B | Daily reward screen | Rewarded | Doubles today's reward | 1 per day | Doubled at once. |
-| C | Office, "Free points" | Rewarded | A fixed number of points (set in `07_ECONOMY.md`) | 5 per day | Points at once, same limit. |
-| D | After a case's **results screen** | Interstitial | none | Max 1 per finished case | Never shown. |
+**The only list is in `07_ECONOMY.md` section 5: A1, A2, A3, I1.** It holds the places, rewards, limits, hide rules and what a buyer gets. It is not repeated here. A new placement needs a change there first.
 
-Level 1 hint is always free. A puzzle skip costs points (`02`/`07` may decide more; any new ad placement needs this document updated).
-
-**Rules for rewarded ads** [R2 §3]
-- The player must tap. Saying no never blocks play.
-- The button shows the action and reward before the ad: "Watch a video: +1 hint".
-- Always give the promised reward. Rewards are fixed, never random. They stay inside the game.
-- No extra pushing with text or icons.
-
-**Rules for the interstitial** [R2 §3]
-- Order: case story ends → results screen → player taps "Continue" → ad → case menu. The player then chooses the next case.
-- Never at launch or exit, never during play, never between "Next case" and the case opening, never two in a row.
-- Never in the tutorial, including after its results screen. [Our rule]
-- [Our choice] Also skip it: when replaying a finished case; if any full-screen ad was shown in the last 10 minutes; if the ad is not already loaded. Never make the player wait for it.
-
-**Honest note:** with 6 cases, one player sees at most about 5 interstitials. Income from D will be very small. Do not add more placements to fix this without the owner.
+What the engineer builds:
+- **Ad units:** one rewarded unit (A1, A2, A3) and one interstitial unit (I1).
+- **Numbers** (rewards, limits, 20-minute gap) come from the economy JSON, not from Dart code (`07` section 10).
+- **I1 order:** results screen → player taps **"Back to the office"** → ad → office.
+- **I1 gap:** **20 active minutes** since any full-screen ad, also a rewarded one. "Active" means the game is in front and was touched in the last 60 seconds. Ads and the pause menu do not count. The first count starts at the end of the tutorial.
+- About **1.6 forced ads a day** for a player with 1 hour a day (`07` section 6.1). An estimate.
 
 ### 3.2 "Remove ads"
 
-After purchase there are **no ads at all**. A, B and C give the reward at once, with the same limits. A is unlimited. Players dislike ads after paying (`01_RESEARCH.md` B4). [Our choice] R2 §5 advised that optional ads *can* stay; we choose not to. The economy designer must check that free hints for buyers do not break the points system.
+No forced ad, ever, and no ad is loaded. A1, A2 and A3 give the reward at once, with the same limits. So hint levels 2 and 3 are free for buyers. Skips still cost points or patience. A buyer's button does not say "Watch 1 ad".
 
-For buyers, do not load ads at all.
+Policy rules [R2 §3]: rewarded ads need a tap; "no" is one tap and never blocks play; show the reward first and always give it. Forced ads never at launch or exit, never during play, never on the way into a file, never two in a row.
 
 ### 3.3 Loading and failure
 
-**Loading** ([rewarded guide](https://developers.google.com/admob/unity/rewarded))
-- Initialise once, after the consent step. Set age and rating first [R2 §3].
-- Preload one rewarded and one interstitial. An ad is used once. Load the next one after it closes.
-- A loaded ad expires after one hour. Reload it.
-- After a failed load, retry with growing waits (30 s, 2 min, 10 min), and again when internet returns. No fast loops.
-- Ad callbacks can come on a background thread. Move them to the Unity main thread with `MobileAdsEventExecutor` ([quick start](https://developers.google.com/admob/unity/quick-start)).
-- Pause game sound and timers during an ad. Save the reward at once when the reward callback fires.
+Guides: [quick start](https://developers.google.com/admob/flutter/quick-start), [rewarded](https://developers.google.com/admob/flutter/rewarded) [V].
 
-**What the player sees** [Our choice]
+- Order: consent, then `RequestConfiguration`, then `MobileAds.instance.initialize()`, then preload. Once per start.
+- Keep one rewarded and one interstitial ready. An ad shows once [V]; dispose it and load the next.
+- Reload an ad older than one hour (carried from version 1; [NV] for Flutter).
+- After a failed load wait 30 s, 2 min, 10 min; try again when the game returns to the front. No fast loops. [OC]
+- Pause sound and the active-time counter during an ad.
+- Save the reward at once in `onUserEarnedReward` [V].
 
-| Situation | Hint (A) | Daily double (B) / Free points (C) |
-|---|---|---|
-| Ad ready | "Watch a video: +1 hint" | "Watch a video: …" |
-| No ad (offline, no fill) | "No video right now. **Free backup hint** (2 left today)". After 2: "Use points, or try again later." | Button says "No video right now". The daily base reward is still given. The daily double stays open until the day ends. The limit is not used up. |
-| Ad fails to open after the tap | Give the hint. Does not use a backup hint. | Give the reward. |
-| Player closes the video early | No reward. "Video closed early. No reward this time." They can try again. | Same. |
-| App is closed or crashes during the ad | No reward unless the reward callback already fired. | Same. |
-
-Airplane mode can give 2 free hints a day. We accept this.
-
-The interstitial (D) fails silently. Go straight to the case menu.
+| Situation | What happens |
+|---|---|
+| Ad ready | The button shows the exact reward first |
+| No ad (offline, no fill) | **The button is hidden.** The reward does not become free and the limit is not used. **There is no backup hint.** Patience still works |
+| Ad breaks after the tap | The reward is given |
+| Player closes early | No reward and no message. They can try again |
+| App is killed during the ad | No reward unless it was already earned |
+| I1 not loaded or fails | Nothing. The office opens. No waiting |
 
 ### 3.4 Age and content settings (13+)
 
-- Choose 13-15, 16-17 and 18+ in Play Console. Nothing under 13 [R2 §1, §2].
-- Set `MaxAdContentRating` to **PG** before the SDK starts [R2 §3]. Also set the same limit in the AdMob console. Ads must fit our content rating [R2 §3].
-- Set `AgeRestrictedTreatment` to `Unspecified` before start [R2 §3]. [Our choice] We do not ask the player's age, and Google's pages do not explain what `Teen` changes ([Android targeting](https://developers.google.com/admob/android/targeting)). **The owner should confirm this**, see the India risk in section 9. Keep it in one config value.
-- Do not use the old `TagForChildDirectedTreatment` or `TagForUnderAgeOfConsent` ad settings [R2 §3].
-- Store art and text must not look made for children [R2 §2].
-- No mediation in 1.0. [Our choice] It adds more SDKs and more data to declare.
+- Play Console: tick 13-15, 16-17, 18+. Nothing under 13 [R2 §2].
+- `maxAdContentRating: MaxAdContentRating.pg`, and the same limit in the AdMob console [V: [targeting](https://developers.google.com/admob/flutter/targeting); R2 §3].
+- `ageRestrictedTreatment: AgeRestrictedTreatment.unspecified` [V: same page]. Set both **before** initialise. One config value. **The owner should confirm** (India risk, section 9).
+- Do not use the old child-directed and under-age-of-consent tags; they are deprecated [V].
+- No mediation in 1.0. [OC]
 
 ### 3.5 Test ids
 
-Use only test ids in development [R2 §3].
+[V: [Android test ads](https://developers.google.com/admob/android/test-ads)] (the Flutter test page lists only a banner id [V]).
 
-| Item | Test id (Android) | Source |
-|---|---|---|
-| App id | `ca-app-pub-3940256099942544~3347511713` | [quick start](https://developers.google.com/admob/android/quick-start) (not in R2) |
-| Rewarded | `ca-app-pub-3940256099942544/5224354917` | [R2 §3] |
-| Interstitial | `ca-app-pub-3940256099942544/1033173712` | [R2 §3] |
+| Item | Test id (Android) |
+|---|---|
+| Rewarded | `ca-app-pub-3940256099942544/5224354917` |
+| Interstitial | `ca-app-pub-3940256099942544/1033173712` |
+| App id | `ca-app-pub-3940256099942544~3347511713` (carried from version 1) |
 
-- The closed test build also uses **test ids**. [Our choice] Testers cannot then click real ads by mistake.
-- Before release, add the owner's phones as AdMob test devices. Never tap your own live ads. (AdMob invalid traffic rule: not verified in R2.)
+The closed test uses test ids. Add the owner's phones as AdMob test devices before release. Never tap your own live ads.
 
 ### 3.6 app-ads.txt
 
-- Needed: new AdMob apps do not serve fully until this is verified [R2 §3].
-- The file must be at the **root** of the developer website named in the store listing: `https://site/app-ads.txt` ([AdMob help](https://support.google.com/admob/answer/9363762)).
-- The line is copied from AdMob (Apps → app-ads.txt). Checking can take 24 hours or more (same page).
-- **Free way:** a GitHub Pages **user site**. Make a public repository named `<username>.github.io`. A project site (`…github.io/name`) will not work, because AdMob looks only at the host name. Each account has one user site ([GitHub](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)).
-- GitHub Pages is not meant for running a shop or online business ([limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)). A small info page with a privacy policy sells nothing there.
-- **Not verified:** that AdMob accepts a `github.io` host, and that Pages is free for this account. Test with "Check for updates" in AdMob. Backup: Firebase Hosting (named on the AdMob help page).
+- New AdMob apps do not serve fully until it is verified [R2 §3].
+- It must be at the root of the developer website in the store listing: `https://site/app-ads.txt` ([AdMob help](https://support.google.com/admob/answer/9363762), carried).
+- Free way: a GitHub Pages **user site** (`<username>.github.io`). A project site will not work. That AdMob accepts a `github.io` host is [NV]. Backup: Firebase Hosting.
+- If the owner already has a developer website for AuraLink, use it.
 
 ---
 
@@ -230,66 +349,51 @@ Use only test ids in development [R2 §3].
 
 ### 4.1 UMP flow
 
-EEA, UK and Swiss players need a consent message from a certified tool. Google's UMP SDK does this [R2 §3]. It comes inside the Google Mobile Ads Unity plugin (check this in the smoke test).
+UMP comes with `google_mobile_ads` [V: its `build.gradle`, UMP 4.0.0]. Calls [V: [privacy guide](https://developers.google.com/admob/flutter/privacy)].
 
-At **every** app start ([UMP for Unity](https://developers.google.com/admob/unity/privacy)):
-1. `ConsentInformation.Update(...)`.
-2. `ConsentForm.LoadAndShowConsentFormIfRequired(...)`. Show it on the title screen, not over play.
-3. If `ConsentInformation.CanRequestAds()` is true: set age and rating, initialise ads, preload. Do this only once.
-4. If it fails (for example offline): play on. No ads this time unless `CanRequestAds()` is already true.
+At **every** start:
+1. `ConsentInformation.instance.requestConsentInfoUpdate(...)`.
+2. `ConsentForm.loadAndShowConsentFormIfRequired(...)`, on the title screen.
+3. If `canRequestAds()` is true: set age and rating, initialise ads, preload.
+4. On failure (offline): still ask `canRequestAds()`. It may be true from last time. Never block play.
 
-- **Privacy options button:** Settings → "Privacy options". Show it when `PrivacyOptionsRequirementStatus` is `Required`. It calls `ConsentForm.ShowPrivacyOptionsForm` [R2 §3] (same page).
-- "No" to consent must not limit the game. Rewards still work. If no ad can be served, section 3.3 applies.
-- Test with debug geography on a test device. Remove debug code before release (same page).
-- "Remove ads" buyers: no ads load, so we skip the consent form for them. Keep the Privacy options button working. [Our choice; check that this is acceptable before release]
+- **Privacy options:** Settings button when `getPrivacyOptionsRequirementStatus()` is `required`; it calls `showPrivacyOptionsForm`.
+- "No" to consent must not limit the game.
+- Test with `ConsentDebugSettings` (EEA) on a test device. Remove it before release. `reset()` is for testing only.
+- Buyers: no ads load, so we skip the form. The Privacy options button stays. [OC, check before release]
 
 ### 4.2 Privacy policy
 
-Required in Play Console and inside the game [R2 §6]. Host it on the same free site. Link it from Settings.
+Required in Play Console and in the game [R2 §6]. In plain words: who we are and a contact email; what AdMob, Play Games, Google Play billing and our game handle, with links; progress stays on the phone, in the player's Google Play Games account and in Android backup; we run no server and no accounts; ages 13+; how to delete data and change consent.
 
-It must say, in plain words:
-- who we are and a contact email;
-- what AdMob, Play Games, Unity IAP and our game collect, and why, with links to Google's and Unity's policies;
-- that our progress file stays on the phone and in the player's own Google Play Games account;
-- that we run no server and no accounts of our own;
-- that the game is for ages 13+;
-- how to delete data (4.4) and how to change ad consent.
+### 4.3 Data safety form (expected answers)
 
-### 4.3 Data safety form (our expected answers)
-
-SDK data counts as our data [R2 §6]. **Check against the SDK pages again with the final versions.**
+SDK data counts as our data [R2 §6]. Check again with the final versions.
 
 | Data type | From | Collected | Shared | Purpose |
 |---|---|---|---|---|
-| Approximate location (from IP) | AdMob, Unity IAP | Yes | Yes (AdMob) | Ads, fraud prevention, analytics, app function |
+| Approximate location (from IP) | AdMob | Yes | Yes | Ads, analytics, fraud prevention |
 | App interactions | AdMob, Play Games | Yes | Yes (AdMob) | Ads, analytics, app function |
-| Crash logs and diagnostics | AdMob, Play Games, Unity IAP | Yes | Yes (AdMob) | Analytics, app function, fraud prevention |
-| Device or other ids (advertising id, app set id) | AdMob, Unity IAP | Yes | Yes (AdMob) | Ads, analytics, fraud prevention |
-| User / personal ids (player id) | Play Games, Unity IAP | Yes | No | App function, analytics |
-| Purchase history | Unity IAP | Yes | No | App function, analytics |
+| Crash logs, diagnostics | AdMob, Play Games | Yes | Yes (AdMob) | Analytics, app function, fraud prevention |
+| Device or other ids | AdMob | Yes | Yes | Ads, analytics, fraud prevention |
+| User id (player id) | Play Games | Yes | No | App function, analytics |
 | Game progress, achievements, save picture | Play Games | Yes | No | App function |
 
-| Question | Answer |
-|---|---|
-| Encrypted in transit? | Yes [R2 §6] |
-| Can users ask for deletion? | Yes, by the ways in 4.4 |
-| Account creation in the app? | No. (That Play Games sign-in does not count is **not verified** [R2 §6, §9].) |
-
-Sources: AdMob and Play Games rows [R2 §6]. Unity IAP rows: [Unity IAP data safety](https://docs.unity.com/en-us/iap/privacy-and-consent/google-play-data-safety). The mapping of Play Games data to form categories is our reading (**not verified**). "Required or optional" per row: decide while filling the form.
-
-Also: turn off Unity Analytics and crash reporting we do not use. Check that the Unity engine adds nothing else to declare (**not verified**).
-
-The ads SDK adds the advertising id permission. Play Console will likely ask for an **advertising ID declaration** (**not verified**, not in R2).
+- AdMob rows: [V: [data disclosure](https://developers.google.com/admob/android/privacy/play-data-disclosure), legacy SDK 25.6.0; we ship 25.5.0]. Play Games rows: [R2 §6]. The form categories are our reading [NV].
+- **Purchase history:** Google says payment data handled only by Play billing generally need not be declared [V: [Data safety help](https://support.google.com/googleplay/android-developer/answer/10787469)]. We only read "owned or not" on the phone and send it nowhere, so we plan not to declare it [NV].
+- Android Auto Backup: we never see that data; probably no entry [NV].
+- Encrypted in transit: yes. Deletion on request: yes (4.4). Account creation in the app: no.
+- The ads SDK adds the advertising id permission; expect an **advertising ID declaration** [NV].
+- We add no analytics or crash package. If one is added later, update this table.
 
 ### 4.4 Data deletion
 
-The policy and Settings → "Your data" say [R2 §6 requires that we explain this]:
-1. **Progress on the phone:** Settings → Erase progress, or uninstall.
-2. **Cloud save and achievements:** in the Google Play Games app or Google account settings, delete the data for this game. The exact menu path is **not verified**; test it and write the real steps.
-3. **Ad data:** reset or delete the advertising id in Android settings. Change consent with Privacy options.
-4. **Anything else:** email us. We answer within 30 days [Our choice]. We hold no player data ourselves, so we explain where it is.
-
-Unity IAP offers no deletion through its SDK ([same Unity page](https://docs.unity.com/en-us/iap/privacy-and-consent/google-play-data-safety)). The policy should point to Unity's privacy contact.
+The policy and Settings → "Your data" explain:
+1. Phone: Settings → Erase progress, or uninstall.
+2. Cloud save and achievements: delete this game's data in the Google Play Games app or Google account. Exact menu path [NV]; test it and write the real steps.
+3. Android backup: the phone's backup settings [NV path].
+4. Ad data: reset or delete the advertising id in Android settings; change consent.
+5. Other questions: email us; answer within 30 days. [OC]
 
 ---
 
@@ -299,128 +403,150 @@ Unity IAP offers no deletion through its SDK ([same Unity page](https://docs.uni
 
 | Point | Plan |
 |---|---|
-| Product id | `remove_ads`. Lowercase. It can never be changed or used again. (ID rules: [Play help](https://support.google.com/googleplay/android-developer/answer/1153481), seen only in search results.) |
+| Product id | `remove_ads`. It can never be changed or reused [S] |
 | Type | One-time, non-consumable |
-| Price | **USD 2.99**, **INR 149** |
+| Price | **USD 2.99**, **INR 149** [OC] |
 
-**Why this price**
-- Ghost Case, the closest rival, sells a premium version at $2.99 that removes all ads and adds a secret scene (`research/R3_game_teardowns.md`, section 2).
-- Other small mystery games show $1.99 to $2.99 for remove ads (App Store pages found by search, not Google Play; not verified).
-- Paid games in this area are $3.29 to $6.99 (`research/R1_competitors.md`). We are new and have less content, so we should not ask more than $2.99.
-- INR 149 is our judgement. It is well under a straight money conversion, for Indian buyers. **No rival rupee price was verified.** The owner can check the Ghost Case price on an Indian phone.
-- Other countries: let Play convert, then look over the list.
-
-Our share: about 85% before tax, if the account is in the 15% tier [R2 §5].
-
-Always show the price string that comes from the store. Never type a price in the game.
+Why: a close rival sells ad removal with a bonus scene at $2.99 (`research/R3_game_teardowns.md`). No rival rupee price was verified. Our share is about 85% before tax in the 15% tier [R2 §5]. Show only the price text from the store.
 
 ### 5.2 Purchase flow
 
-Use Unity IAP 5.4 or newer [R2 §5]. API names: [Unity IAP purchases](https://docs.unity.com/en-us/iap/purchases).
+Package: `in_app_purchase` [V: [README](https://github.com/flutter/packages/blob/main/packages/in_app_purchase/in_app_purchase/README.md)].
 
-1. At start: `Connect()`, fetch the product, `FetchPurchases()`.
-2. Buy → `OnPurchasePending`: switch ads off, save it, then `ConfirmPurchase`. This is the acknowledgement. Without it within **3 days** Google refunds [R2 §5]. Never consume it.
-3. **Pending** (for example cash payment) → `OnPurchaseDeferred`: give nothing yet. Show "Payment pending. Ads will stop when the payment is complete." [R2 §5]
-4. Cancel or failure: return to the shop. No scary message.
-5. **New phone:** `FetchPurchases()` at each start gives it back [R2 §5]. Also a "Restore purchase" button in the shop and Settings.
-6. **Offline:** use the last known state stored on the phone.
-7. **Refund:** if a successful store check no longer shows the purchase, turn ads on again. Never do this after a failed or offline check.
-8. No server check in 1.0. [Our choice] Some cheating is possible. We accept it.
+1. At start: listen to `purchaseStream` first, then query the product and past purchases.
+2. Buy with `buyNonConsumable`. Never consume.
+3. **Purchased or restored:** switch ads off, save that, then call `completePurchase` if `pendingCompletePurchase` is true. This acknowledges it. Without it within **3 days** Google refunds [V].
+4. **Pending** (`PurchaseStatus.pending`): give nothing yet. "Payment pending. Ads will stop when the payment is complete."
+5. Cancel or error: back to the shop. No scary message.
+6. New phone: the start query gives it back. Also a "Restore purchase" button (`restorePurchases`).
+7. Offline: use the state saved on the phone.
+8. **Refund:** use `InAppPurchaseAndroidPlatformAddition.queryPastPurchases()` [V: package source]. Turn ads on again only if `error` is null and the product is not there. Rewards already given stay (`07`).
+9. No server check in 1.0. [OC] Some cheating is possible.
 
-Remove ads is tied to the Google account that bought it, not to Play Games sign-in. It must work without sign-in.
+It is tied to the Google account that bought it, not to Play Games sign-in.
 
-### 5.3 What the shop screen must say
+### 5.3 What the shop says
 
 > **Remove ads — {price}**
-> One payment. No subscription.
-> • No ads between cases.
-> • Reward buttons give your reward at once, with no video. Daily limits stay.
+> One payment. No subscription. You never see an ad again.
+> • No ads between files.
+> • Reward buttons give your reward at once. Daily limits stay.
+> • Puzzle skips still cost points, or are free after some tries.
 > • Stays yours on a new phone with the same Google account.
 > [Buy] [Restore purchase]
 
-After buying: "Ads removed. Thank you!" No countdown, no pressure text.
+After buying: "Ads removed. Thank you!" No countdown, no pressure.
 
 ---
 
-## 6. Unity packages, versions, ids
+## 6. Packages, versions, ids
 
-Unity 6000.3.30f1. Scripting IL2CPP, 64-bit ARM included.
+### 6.1 Packages (pin exact versions)
 
-| Package | Version | Install | Not verified | Test that settles it |
+| Package | Use | Version and date | Android | Known problems |
 |---|---|---|---|---|
-| [Play Games plugin](https://github.com/playgameservices/play-games-plugin-for-unity/releases) `play-games-plugin-for-unity` | v2.3.0 (native `play-services-games-v2` 22.1.0) [R2 §4] | `.unitypackage`; try batch mode `-importPackage` | Support on Unity 6000.3; release year [R2 §9] | Smoke test: build, sign in with a tester on a real phone, unlock one achievement, write and read one save. |
-| [Google Mobile Ads Unity](https://github.com/googleads/googleads-mobile-unity/releases) `com.google.ads.mobile` | 11.8.0 (Android SDK 25.6.0). Needs Unity 2022.3+, min Android 24. Release year not shown. Not in R2. | OpenUPM entry in `Packages/manifest.json` ([quick start](https://developers.google.com/admob/unity/quick-start)) | Works on 6000.3 with the Play Games plugin | Same build: show a test rewarded ad, a test interstitial and the debug EEA consent form. |
-| External Dependency Manager | Comes with the two above | automatic from 11.7.0 (quick start) | Two copies or versions of it may clash. This is our main technical worry. | Import both plugins, resolve, build twice from a clean `Library`. No duplicate class errors. |
-| Unity IAP `com.unity.purchasing` | 5.4.x (5.4.4 is dated 2026-10-02; uses Billing 9.0.0) [R2 §5] | Package manager | Whether a newer version exists [R2 §9]; build together with the others | Buy `remove_ads` with a license tester from the internal test track. |
-| GameKit `save`, `services` | local | path reference | `services` is empty | Unit tests. |
+| [`google_mobile_ads`](https://pub.dev/packages/google_mobile_ads/changelog) | Ads, UMP | 9.3.0, 2026-12-09 [V] | minSdk 24; `play-services-ads` 25.5.0, UMP 4.0.0 [V: [build.gradle](https://github.com/googleads/googleads-mobile-flutter/blob/main/packages/google_mobile_ads/android/build.gradle), main branch] | Has an optional "next-gen" SDK, off by default [V]. Leave it off. Build with our other plugins [NV] |
+| [`in_app_purchase`](https://pub.dev/packages/in_app_purchase) | Billing | 3.3.2, 2026-12-10 [V] | SDK 24+ [V] | Refund check needs the Android addition (5.2) |
+| [`in_app_purchase_android`](https://pub.dev/packages/in_app_purchase_android/changelog) | comes with it | 0.5.5, 2026-10-19 [V] | **Play Billing 9.1.0** [V] | 0.5.0 used Billing 8.0.0. Check the lock file |
+| [`games_services`](https://pub.dev/packages/games_services) | Sign-in, achievements | **5.3.0** (the version in AuraLink [V]). Latest 5.4.2, 2026-12-06 [V] | Play Games SDK 21.0.0 [V]; Google's newest is 22.1.0 [V: Google Maven] | No conflict merge (2.3). Does not initialise the SDK. Needs Flutter 3.44+ [V] |
+| [`path_provider`](https://pub.dev/packages/path_provider) | Save folder | 2.1.7, 2026-12-17 [V] | - | Needs Flutter 3.47+ [V] |
+| [`flame`](https://pub.dev/packages/flame) | Only if a scene needs a game loop | 1.38.2, 2026-08-27 [V] | - | - |
 
-Set **min Android SDK 24** (both Google plugins need it: [R2 §4] and the ads releases page). Pin exact versions. Record them in `03_ARCHITECTURE.md`.
+- Why 5.3.0: it works on this account today. 5.4.x mainly adds friends features [V: changelog], which we do not use.
+- **Billing minimum:** Billing 7 ended on 2026-08-31 (extension to 2026-11-01). Version 8 is accepted until 2027-08-31, version 9 until 2028-08-31 [V: [deprecation FAQ](https://developer.android.com/google/play/billing/deprecation-faq)]. We meet it.
+- Firebase is not used. If ever needed: `firebase_auth` 7.2.0 and `cloud_firestore` 7.3.0, both 2026-12-14 [V].
 
-If the Play Games plugin fails on 6000.3: keep the fake service, try an older plugin release or a small native bridge. The game still ships without cloud save, but then we lose a fixed feature, so tell the owner.
+### 6.2 Android facts for release
 
-### Ids and keys rule
+| Fact | State |
+|---|---|
+| Target API | **36 or higher** for new apps since 2026-08-31 [V: [Play help](https://support.google.com/googleplay/android-developer/answer/11926878)] |
+| Minimum SDK | **24**. Flutter supports API 24 and up [V: [platforms](https://docs.flutter.dev/reference/supported-platforms)] |
+| 16 KB pages | Required; from 2027-02-01 updates without it cannot be released. NDK r28+ aligns by default; prebuilt SDK libraries must be checked [V: [page sizes](https://developer.android.com/guide/practices/page-sizes)] |
+| Format | Android App Bundle |
+| Size, empty Flutter app | **Not found** for current Android. Flutter's page gives only an old iOS figure, 5.4 MB [V: [app size](https://docs.flutter.dev/perf/app-size)] |
+| Size added by these packages | **Not found.** The smoke test measures it |
+| Size seen on this PC | AuraLink (full game with Firebase and Play Games, no ads or billing): arm64 APK 23 MB, AAB 58 MB [V: files in its `build` folder]. The AAB is not the download size |
 
-- **Real ids, keys, passwords and the keystore never go into git** (`STUDIO_LOOP.md` section 7).
-- The repo has `service_ids.example.json` with **test** ids and fake placeholders.
-- Real values live in `service_ids.local.json` (in `.gitignore`), outside `Assets` if possible.
-- A build script writes the values where the plugins need them: the AdMob app id in `GoogleMobileAdsSettings.asset`, the Play Games app id and achievement ids in the generated manifest and constants file. Git-ignore those generated files, or commit them only with test values.
-- A release build **fails** if any test id is still in it. A debug build **fails** if a real ad id is in it.
-- Keep two backup copies of the upload keystore outside this PC.
+### 6.3 Ids and keys
+
+- **Real ids, keys, passwords and the keystore never go into git** (`STUDIO_LOOP.md`).
+- In git: `service_ids.example.json`, with test ids and fake values:
+
+```json
+{
+  "ADS_MODE": "test",
+  "ADMOB_APP_ID": "ca-app-pub-3940256099942544~3347511713",
+  "ADMOB_REWARDED_ID": "ca-app-pub-3940256099942544/5224354917",
+  "ADMOB_INTERSTITIAL_ID": "ca-app-pub-3940256099942544/1033173712",
+  "PLAY_GAMES_APP_ID": "",
+  "ACH_MOVING_IN": ""
+}
+```
+
+- Real values: `service_ids.local.json`, in `.gitignore`.
+- **Dart:** `flutter build appbundle --release --dart-define-from-file=service_ids.local.json`, read with `String.fromEnvironment` [NV: flag not re-read today].
+- **Android manifest:** `build.gradle.kts` reads the same file and sets the AdMob app id (`manifestPlaceholders`, meta-data `com.google.android.gms.ads.APPLICATION_ID` [V: quick start]) and the Play Games id (`resValue`, as AuraLink does). One source for both.
+- Empty Play Games id: Play Games stays off and the build still works (AuraLink's way).
+- **No flavors in 1.0.** [OC] One switch, `ADS_MODE`, is enough. Flavors can come later [V: [Flutter flavors](https://docs.flutter.dev/deployment/flavors)].
+- **Build guard:** `ADS_MODE=test` fails if any ad id is not a test id. `ADS_MODE=live` fails if any is a test id or empty, or if consent debug is on. Debug builds only allow `test`.
+- The product id is a normal constant: `remove_ads`.
+- Signing: `android/key.properties`, outside git (AuraLink's way). Two backups of the upload key outside this PC.
 
 ---
 
 ## 7. Build and release checklist
 
 **Build**
-- [ ] Target API 36 or higher [R2 §6].
-- [ ] Android App Bundle, IL2CPP, ARM64.
-- [ ] 16 KB pages: check **every** native library in the built app [R2 §6] ([guide](https://developer.android.com/guide/practices/page-sizes)).
-- [ ] Billing 8 or newer (Unity IAP 5.4+) [R2 §5].
-- [ ] Memory tested on a cheap phone. DEX size checked (limit 50 MB before shrinking is required) [R2 §6].
-- [ ] No test ids and no debug consent code in the production build. No real ids in git.
+- [ ] Target API 36+, min 24, app bundle.
+- [ ] 16 KB: every `.so` shows `align 2**14` or more (`llvm-objdump -p`), and `zipalign -c -P 16 -v 4` passes on an APK [V: page sizes].
+- [ ] Play Billing 8+ (we ship 9.1.0).
+- [ ] Memory tested on a cheap phone; DEX under 50 MB or shrunk [R2 §6].
+- [ ] `ADS_MODE=live` for production; no debug consent code; no real ids in git.
+- [ ] Keep the debug symbol files of each release.
 
 **Play Games**
-- [ ] 10+ visible achievements, 4 in the first hour, 512x512 icons [R2 §4].
-- [ ] Cloud save with picture, description, play time and conflict handling [R2 §4].
-- [ ] Play Games settings published **before** the game ([setup page](https://developer.android.com/games/pgs/console/setup)).
-- [ ] SHA-1 of the **Play app signing** key added as a credential, or sign-in fails in store builds (same page).
+- [ ] 10+ achievements, 4 in the first hour, icons [R2 §4].
+- [ ] Cloud save with picture, description, play time and merge [R2 §4].
+- [ ] Play Games settings published **before** the game [V: [setup](https://developer.android.com/games/pgs/console/setup)].
+- [ ] SHA-1 of the **Play app signing** key added, or sign-in fails in store builds [V: same page].
+- [ ] Cloud consent screen published [V: same page].
 
 **Store and declarations**
-- [ ] Target audience 13+ [R2 §2].
-- [ ] Ads declaration: contains ads. In-app purchases [R2 §6].
-- [ ] Content rating (IARC) form, answered truthfully. Our estimate about PEGI 7; not promised [R2 §6].
+- [ ] Audience 13+. Contains ads. In-app purchases [R2 §2, §6].
+- [ ] Content rating form, answered truthfully [R2 §6].
 - [ ] Data safety form and privacy policy link [R2 §6].
-- [ ] AI-made store pictures declaration, if it applies [R2 §6]. Our art is made by an AI writing code, so decide this carefully (`01_RESEARCH.md` B5).
-- [ ] Trader status declaration [R2 §6].
+- [ ] AI-made store pictures declaration, if it applies [R2 §6].
+- [ ] Trader status [R2 §6].
 - [ ] Developer website and `app-ads.txt` [R2 §3].
 
 **Testing before production** [R2 §6]
-- [ ] Closed test with at least **12 testers**, opted in **14 days in a row**. Invite 15–20.
-- [ ] Then apply for production access and answer the questions. Review usually takes 7 days or less.
+- [ ] Closed test: **12+ testers, 14 days in a row** (invite 15–20). This is for new personal accounts. The owner already ships AuraLink, so check what Play Console asks for this new app.
+- [ ] Apply for production access. Review usually takes 7 days or less.
 
 ---
 
 ## 8. What only the owner can do
 
-Never send passwords, keystore files or payment details in chat. Ids can go into the local file from section 6.
+Never send passwords, keystore files or payment details in chat. Ids go into the local file (6.3).
 
 | # | Step | When |
 |---|---|---|
-| 1 | Confirm the audience is 13+ and pick the final name (check it, see `research/D2_names.md`). | Gate 1 |
-| 2 | Choose the **package name** (for example `com.yourstudio.gamecode`). It can never change. Use a code word, not the game title. Check the studio name too. | Before the first upload |
-| 3 | Play Console: finish account and identity checks, payments profile (needed to sell), tax details, trader status, 15% fee tier check. | Now (checks can take days) |
-| 4 | Collect 15–20 testers with Google accounts and Android phones. Keep the list private, not in git. | Start now, use in step 14 |
-| 5 | Play Console: **Create app** (type: Game). | Start of Phase 2 or 3 |
-| 6 | Create the upload key with the engineer's steps. Back it up. Upload the first build to **Internal testing**. Accept Play App Signing. | Start of Phase 5 (earlier for the smoke test if possible) |
-| 7 | Play Console → Grow users → Play Games Services: create the project. Set up the Google Cloud OAuth consent screen. Add Android credentials for **both** SHA-1 keys (Play app signing and upload/debug). Switch on Saved Games. Add yourself and testers. | Phase 5, before sign-in tests |
-| 8 | Add the achievements and icons (we give a table and files). Copy the Android resource text to the local file. | Phase 5 |
-| 9 | Create the free website (GitHub Pages user site) with the privacy policy and a contact email. Use an email made for the studio, because it is public. | Before the closed test |
-| 10 | Create the AdMob account and app. Create 1 rewarded and 1 interstitial unit. Set max rating PG. Create the consent message (EEA/UK/CH) with the privacy policy link. Add payment details. | End of Phase 5 (Gate 3) |
-| 11 | Play Console: create the product `remove_ads` with price USD 2.99 / INR 149, activate it. Add license testers. Needs a build with billing already uploaded. | Phase 5 |
-| 12 | Put `app-ads.txt` on the site. Add the website to the store contact details. Link the app in AdMob after it is listed. | Before release; final check after listing |
-| 13 | Fill in Data safety, content rating, target audience, ads and other declarations; store listing (we write drafts). | Before the closed test |
-| 14 | Start the **closed test**: 12+ testers, 14 days. Then apply for production. | Phase 7 |
-| 15 | Publish the Play Games settings, then publish the game. | Release |
+| 1 | Confirm the final name (`research/D2_names.md`) | Next gate |
+| 2 | Choose the **package name**. It can never change. Use a code word, not the title | Before the first upload |
+| 3 | Play Console: check payments profile (needed to sell), tax, trader status, 15% fee tier | Now |
+| 4 | Collect 15–20 testers. Keep the list out of git | Start now |
+| 5 | Play Console: **Create app** (type: Game) | Early |
+| 6 | Create the upload key with the engineer's steps, back it up, upload to **Internal testing**, accept Play App Signing | With the smoke test if possible |
+| 7 | Play Games Services: create the project, OAuth consent screen, Android credentials for **both** SHA-1 keys, switch on Saved Games, add testers | Before sign-in tests |
+| 8 | Add the achievements and icons (we give a table and files) | With step 4 of the build order |
+| 9 | Free website with privacy policy and a studio contact email | Before the closed test |
+| 10 | AdMob: account, app, 1 rewarded and 1 interstitial unit, max rating PG, consent message (EEA/UK/CH), payment details | Before release |
+| 11 | Play Console: product `remove_ads`, USD 2.99 / INR 149, activate; add license testers. Needs a build with billing uploaded | With step 3 of the build order |
+| 12 | `app-ads.txt` on the site; website in the store contact details; link the app in AdMob | Before and after listing |
+| 13 | Data safety, content rating, audience, ads and other declarations; store listing (we write drafts) | Before the closed test |
+| 14 | Closed test, then apply for production | Release phase |
+| 15 | Publish Play Games settings, then the game | Release |
 
 All accepting of terms is done by the owner.
 
@@ -430,19 +556,19 @@ All accepting of terms is done by the owner.
 
 **Risks** (most serious first)
 
-1. **Plugins do not build or work on Unity 6000.3**, or their dependency tools clash [R2 §4, §9]. Fix: step 0 early.
-2. **Release is slow or blocked:** 12 testers for 14 days, account checks, review [R2 §6]. Fix: collect testers now.
-3. **India's data law (DPDP).** As we understand it, it treats people **under 18** as children and limits tracking and targeted ads for them. Main duties start about May 2027 ([PIB note](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf), seen only in search results). This could affect our 13–17 players. **Not verified, not in R2** [R2 §9]. Get advice before release. A cautious option: non-personalised ads for everyone in India, or for all.
-4. **Lost or wrong progress** from a bad merge. Fix: merge tests and a two-phone test.
-5. **Google says our art appeals to children** [R2 §2, §9]. Then we must change pictures or go mixed audience (age screen, child ads, optional sign-in).
-6. **Very low income.** Install forecast is small (`research/R1_competitors.md`) and ads are few.
-7. **Sign-in works in testing but fails from the store** because of the wrong SHA-1.
+1. **Cloud save.** The Flutter plugin cannot merge. Our bridge is new code, and a fault can lose a player's months of progress. Fix: merge tests, two-phone test, local save always kept.
+2. **India's data law (DPDP).** As we understand it, it treats people **under 18** as children and limits tracking and targeted ads. Main duties start about May 2027 ([PIB note](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf)) [S]. This may affect 13–17 players. Get advice before release. A careful option: non-personalised ads in India.
+3. **Build clashes** between the plugins, or with the Android Gradle Plugin 9 Kotlin change. Fix: smoke test first.
+4. **Release is slow** (testers, account checks, review).
+5. **Sign-in works in testing but fails from the store** (wrong SHA-1).
+6. **Google says the art appeals to children** [R2 §2]. Then change pictures or go mixed audience.
+7. **Low income.** About 1.6 forced ads a day is only an estimate (`07`).
 8. **Ads not serving** because `app-ads.txt` on a free host is not accepted.
+9. **One maintainer** for `games_services`. Our own bridge already covers the hard part; sign-in and achievements could move into it too.
 
 **Open questions**
-- Owner: 13+ confirmed? Version 1.0 with all 5 cases or fewer?
-- Owner: agree that "remove ads" also removes the videos (rewards given free)?
-- Owner: is a public contact email fine? (In the EU, trader contact details may be shown; not verified [R2 §6].)
-- Designer: points price of hints and skips, daily limits (`07_ECONOMY.md`).
-- Engineer: min SDK 24 is fine for the target cheap phones?
-- Later list (not in 1.0): leaderboards (never planned), mediation, analytics, crash reporting tool, Level Up programme [R2 §4].
+- Owner: is a public contact email fine?
+- Owner: is Android Auto Backup of the progress file fine (it goes to the player's own Google Drive)?
+- Owner: the economy questions are in `07` section 12.3.
+- Designer: remove `02` screen 29; mark hidden achievements.
+- Later, not in 1.0: mediation, analytics, crash reporting, Level Up programme.

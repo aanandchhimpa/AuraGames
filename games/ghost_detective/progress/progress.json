@@ -2,7 +2,7 @@
   "title": "Ghost Detective progress",
   "game": "Ghost Detective (working title)",
   "tagline": "Cozy-spooky 2D ghost detective game for Android",
-  "updated": "2026-12-27 04:10",
+  "updated": "2026-12-27 04:30",
   "now": "Night shift. Engine is now Flutter. Game design is version 2.1 and gets a third paper playtest. The story bible and the 3D art test were cut off by the network and are restarted.",
   "phases": [
     {
@@ -144,8 +144,8 @@
           "id": "D8",
           "title": "Services plan rewritten for Flutter",
           "role": "Lead engineer",
-          "state": "doing",
-          "note": "Ads, purchase, Play Games and cloud save with Flutter packages."
+          "state": "done",
+          "note": "Accepted. Ads, purchase, Play Games and cloud save planned for Flutter. Cloud save needs a small piece of our own Android code so two phones merge safely."
         }
       ]
     },
@@ -330,6 +330,7 @@
     "Engine: Flutter. Art: Claude 3D Builds and code-drawn, no Blender."
   ],
   "log": [
+    "27 Dec: Services plan for Flutter accepted.",
     "27 Dec: Points economy accepted. Full case plans started.",
     "27 Dec: 3D Builds art test finished: shapes are good, the look is not game art yet. Code-drawn version started.",
     "27 Dec: Story bible accepted. Architecture and phase plan started.",
