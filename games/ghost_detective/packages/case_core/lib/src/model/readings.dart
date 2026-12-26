@@ -1,0 +1,374 @@
+/// What the tools can find: EMF sources, UV traces, radio messages and
+/// answers, and views of the Memory glass (03, section 5.6).
+library;
+
+import '../condition/condition.dart';
+import '../json/json_reader.dart';
+import 'basics.dart';
+import 'data.dart';
+
+/// The shape of a UV mark.
+enum UvForm { print, glove, wipe, cleanShape, glue, ink, footprint, smoke }
+
+/// What a UV mark is made of. The light filters use it.
+enum UvStuff { hand, ink, glue, soap, dust }
+
+/// A thing that moves the needle of the EMF meter.
+class EmfSource extends ModelData {
+  const EmfSource({
+    required this.id,
+    required this.place,
+    required this.x,
+    required this.y,
+    required this.reach,
+    required this.height,
+    this.feeling,
+    this.ghost,
+    this.humCircuit,
+    required this.card,
+    this.humCard,
+    this.activeWhen = const Always(),
+  });
+
+  static EmfSource read(JsonNode node) => node.object(
+    (r) => EmfSource(
+      id: r.id('id'),
+      place: r.id('place'),
+      x: r.integer('x'),
+      y: r.integer('y'),
+      reach: r.integer('reach'),
+      height: r.integer('height'),
+      feeling: r.maybe('feeling')?.oneOf(Feeling.values),
+      ghost: r.maybe('ghost')?.id,
+      humCircuit: r.maybe('humCircuit')?.id,
+      card: r.id('card'),
+      humCard: r.maybe('humCard')?.id,
+      activeWhen: Cond.read(r.node('activeWhen')),
+    ),
+  );
+
+  final String id;
+
+  /// A room or a close-up.
+  final String place;
+  final int x, y, reach;
+
+  /// 0 to 5. 0 is a silent thing.
+  final int height;
+  final Feeling? feeling;
+
+  /// The ghost gives the beats.
+  final String? ghost;
+
+  /// The strip has square teeth while this circuit is on.
+  final String? humCircuit;
+
+  /// The card of the clean strip.
+  final String card;
+
+  /// The card of the strip with hum.
+  final String? humCard;
+  final Cond activeWhen;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'place': place,
+    'x': x,
+    'y': y,
+    'reach': reach,
+    'height': height,
+    'feeling': ?feeling?.name,
+    'ghost': ?ghost,
+    'humCircuit': ?humCircuit,
+    'card': card,
+    'humCard': ?humCard,
+    'activeWhen': activeWhen.toJson(),
+  };
+}
+
+/// Marks that only the UV light shows.
+class UvTrace extends ModelData {
+  const UvTrace({
+    required this.id,
+    required this.place,
+    this.layers = const [],
+    required this.frame,
+    required this.card,
+    this.activeWhen = const Always(),
+  });
+
+  static UvTrace read(JsonNode node) => node.object(
+    (r) => UvTrace(
+      id: r.id('id'),
+      place: r.id('place'),
+      layers: r.list('layers', UvLayer.read),
+      frame: Area.read(r.node('frame')),
+      card: r.id('card'),
+      activeWhen: Cond.read(r.node('activeWhen')),
+    ),
+  );
+
+  final String id;
+
+  /// A room or a close-up.
+  final String place;
+
+  /// From bottom to top. The mark on top came last.
+  final List<UvLayer> layers;
+
+  /// This area must be inside the photo.
+  final Area frame;
+  final String card;
+  final Cond activeWhen;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'place': place,
+    'layers': ?jsonOf(layers),
+    'frame': frame.toJson(),
+    'card': card,
+    'activeWhen': activeWhen.toJson(),
+  };
+}
+
+/// One mark of a UV trace.
+class UvLayer extends ModelData {
+  const UvLayer({
+    required this.form,
+    this.old = false,
+    this.person,
+    required this.file,
+    required this.stuff,
+  });
+
+  static UvLayer read(JsonNode node) => node.object(
+    (r) => UvLayer(
+      form: r.oneOf('form', UvForm.values),
+      old: r.flag('old'),
+      person: r.maybe('person')?.id,
+      file: r.string('file'),
+      stuff: r.oneOf('stuff', UvStuff.values),
+    ),
+  );
+
+  final UvForm form;
+
+  /// An old mark shows only after the light is held still.
+  final bool old;
+  final String? person;
+  final String file;
+  final UvStuff stuff;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'form': form.name,
+    'old': ?onlyTrue(old),
+    'person': ?person,
+    'file': file,
+    'stuff': stuff.name,
+  };
+}
+
+/// A message on the radio, in pieces.
+class RadioMessage extends ModelData {
+  const RadioMessage({
+    required this.id,
+    required this.ghost,
+    this.rooms = const [],
+    this.isStation = false,
+    this.pieces = const [],
+    this.order = const [],
+    this.behind = const [],
+    required this.card,
+    this.activeWhen = const Always(),
+  });
+
+  static RadioMessage read(JsonNode node) => node.object(
+    (r) => RadioMessage(
+      id: r.id('id'),
+      ghost: r.id('ghost'),
+      rooms: r.list('rooms', (item) => item.id),
+      isStation: r.flag('isStation'),
+      pieces: r.list('pieces', VoicePiece.read),
+      order: r.list('order', (item) => item.integer),
+      behind: r.list('behind', SoundSign.read),
+      card: r.id('card'),
+      activeWhen: Cond.read(r.node('activeWhen')),
+    ),
+  );
+
+  final String id;
+  final String ghost;
+  final List<String> rooms;
+
+  /// A station is the same in every room. It is not a ghost.
+  final bool isStation;
+  final List<VoicePiece> pieces;
+
+  /// The ids of the pieces in the right order.
+  final List<int> order;
+
+  /// Sounds behind the voice.
+  final List<SoundSign> behind;
+  final String card;
+  final Cond activeWhen;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'ghost': ghost,
+    'rooms': ?unlessEmpty(rooms),
+    'isStation': ?onlyTrue(isStation),
+    'pieces': ?jsonOf(pieces),
+    'order': ?unlessEmpty(order),
+    'behind': ?jsonOf(behind),
+    'card': card,
+    'activeWhen': activeWhen.toJson(),
+  };
+}
+
+/// One piece of a message at one place on the dial.
+class VoicePiece extends ModelData {
+  const VoicePiece({
+    required this.id,
+    required this.dial,
+    required this.leftEnd,
+    required this.rightEnd,
+  });
+
+  static VoicePiece read(JsonNode node) => node.object(
+    (r) => VoicePiece(
+      id: r.integer('id'),
+      dial: r.integer('dial'),
+      leftEnd: r.integer('leftEnd'),
+      rightEnd: r.integer('rightEnd'),
+    ),
+  );
+
+  final int id;
+  final int dial;
+
+  /// The shapes of the wave ends. An end fits one partner.
+  final int leftEnd, rightEnd;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'dial': dial,
+    'leftEnd': leftEnd,
+    'rightEnd': rightEnd,
+  };
+}
+
+/// A sound behind a voice, such as bells that ring 7 times.
+class SoundSign extends ModelData {
+  const SoundSign(this.sound, {this.times});
+
+  static SoundSign read(JsonNode node) => node.object(
+    (r) => SoundSign(r.id('sound'), times: r.maybe('times')?.integer),
+  );
+
+  /// Such as `bells`, `train`, `rain`.
+  final String sound;
+
+  /// How often it is heard, if this can be counted.
+  final int? times;
+
+  @override
+  Map<String, Object?> toJson() => {'sound': sound, 'times': ?times};
+}
+
+/// What a ghost says when the player asks about a card or a finding.
+class RadioAnswer extends ModelData {
+  const RadioAnswer({
+    required this.ghost,
+    required this.about,
+    required this.question,
+    this.card,
+    this.isTheFalseBelief = false,
+    this.activeWhen = const Always(),
+  });
+
+  static RadioAnswer read(JsonNode node) => node.object(
+    (r) => RadioAnswer(
+      ghost: r.id('ghost'),
+      about: r.id('about'),
+      question: r.oneOf('question', Question.values),
+      card: r.maybe('card')?.id,
+      isTheFalseBelief: r.flag('isTheFalseBelief'),
+      activeWhen: Cond.read(r.node('activeWhen')),
+    ),
+  );
+
+  final String ghost;
+
+  /// A card or a finding.
+  final String about;
+  final Question question;
+
+  /// The radio card. Null: only a line of text.
+  final String? card;
+
+  /// Exactly one for each ghost. The studio tool checks the number.
+  final bool isTheFalseBelief;
+  final Cond activeWhen;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'ghost': ghost,
+    'about': about,
+    'question': question.name,
+    'card': ?card,
+    'isTheFalseBelief': ?onlyTrue(isTheFalseBelief),
+    'activeWhen': activeWhen.toJson(),
+  };
+}
+
+/// What the Memory glass shows at one place: the same place at a past
+/// moment. The tool waits for the owner's yes (03, section 13.2).
+class GlassView extends ModelData {
+  const GlassView({
+    required this.id,
+    required this.place,
+    required this.picture,
+    required this.frame,
+    required this.card,
+    this.activeWhen = const Always(),
+  });
+
+  static GlassView read(JsonNode node) => node.object(
+    (r) => GlassView(
+      id: r.id('id'),
+      place: r.id('place'),
+      picture: r.string('picture'),
+      frame: Area.read(r.node('frame')),
+      card: r.id('card'),
+      activeWhen: Cond.read(r.node('activeWhen')),
+    ),
+  );
+
+  final String id;
+
+  /// A room or a close-up.
+  final String place;
+
+  /// The second picture of the place.
+  final String picture;
+
+  /// The part that is different. The plate must cover it.
+  final Area frame;
+  final String card;
+  final Cond activeWhen;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'place': place,
+    'picture': picture,
+    'frame': frame.toJson(),
+    'card': card,
+    'activeWhen': activeWhen.toJson(),
+  };
+}

@@ -335,9 +335,11 @@ Screens listen only to the part that they show, with a small `Select` widget. So
 
 1. Writers edit **YAML** in `content/`. The app reads **JSON** in `app/assets/content/`. The packer translates.
 2. In the YAML, text stands next to its card, because this is easy to write. The packer moves all player text into text files (section 8.4).
-3. **The Dart classes below are the schema.** The JSON key is the field name. A field with `?` may be missing. A list or map that is empty may be missing. Everything else is required. An unknown key is an error.
+3. **The Dart classes below are the schema.** The JSON key is the field name. A field with `?` may be missing. A list or map that is empty may be missing. A true-or-false field that is `false` may be missing. Everything else is required, also a condition that is `{}`. An unknown key is an error.
 4. Reading is written by hand with a small `JsonReader`. No code generator. Every error names the file and the place: `h017.json: panes[1].answers[2].id is missing`.
-5. Studio-only data (truth, jobs, reader list) is in separate classes. The packer removes it. A test proves that it is not in the app.
+5. Every class has `static read(JsonNode)` and `toJson()`. `toJson()` leaves out what may be missing: an empty list, an empty map, a `null` and a `false`. So a file that is read and written again does not grow.
+6. The classes extend `ModelData`. They cannot be changed after they are made. A list or map that was read cannot be changed. Two objects are equal if they are of the same class and are written the same.
+7. Studio-only data (truth, jobs, reader list) is in separate classes. The packer removes it. A test proves that it is not in the app.
 
 ### 5.2 Conditions
 
@@ -459,7 +461,9 @@ class RoomPicture {
 }
 class Patch { final String id; final String group; final String file; final int x, y; }
 class Slot { final String id; final Area area; final SlotSize size; final Area tapArea; }
+enum SlotSize { small, medium, large }
 class MoodLight { final List<double> matrix; final List<SoftLight> lights; final double glow; }
+class SoftLight { final int x, y, radius; final String colour; final double strength; }
 
 // In the case.
 class Room {
@@ -473,19 +477,23 @@ class Room {
   final List<PlacedObject> objects;   // object + slot + state + condition
   final List<Hotspot> hotspots;       // at most 8
 }
+class StateRule { final String patch; final Cond when; }
+class PlacedObject { final String object; final String slot; final String? state; final Cond when; }
 class CloseUp { final String id; final String picture; final String parentRoom; final List<Hotspot> hotspots; }
 
 class Hotspot {
   final String id;
   final Area area;               // at least 150 x 150
   final HotspotKind kind;        // story, item, container, lock, machine, switchKind, door, screen
-  final String? target;          // close-up, puzzle, room, circuit or office screen
+  final String? target;          // close-up (container), puzzle (lock, machine), room (door),
+                                 // circuit (switchKind) or office screen (screen)
   final Cond activeWhen;
   final Cond needs;              // with a text for "not yet"
   final String? needsItem;
   final List<Gain> gives;
 }
-class Gain { final GainKind kind; final String id; }     // item, card
+class Gain { final GainKind kind; final String id; }
+enum GainKind { item, card }
 
 class Item {
   final String id; final String picture;
@@ -495,6 +503,13 @@ class Item {
   final bool isEvidence;
 }
 ```
+
+Notes on the JSON of these classes:
+- The keys of `moods` are the names of `Mood`: `{"evening": {...}, "night": {...}}`. Another key is an error.
+- `MoodLight.matrix` has exactly 20 numbers: 4 rows of 5. `SoftLight` is in stage pixels. Its `colour` is written like `ffd9a0`.
+- `PlacedObject.object` is the picture of the object. `slot` is a slot of the room picture. `state` is the form that is shown, such as `open`. The object is seen while `when` holds.
+- `StateRule.patch` is a state patch of the room picture. It is on while `when` holds.
+- The model does not check sizes and counts (150 x 150, at most 8 hotspots, height 0–5). The studio tool does that (section 7.5, S10).
 
 A **dressing** is one row in `content/town/rooms.yaml`: shell, wallpaper, floor, furniture for the places, window, door, mirror, age. The bake turns it into one `RoomPicture`. A check says that two dressings of the same shell differ in at least 4 of 5 points (10, 4.2).
 
@@ -533,7 +548,8 @@ class UvTrace {
   final Cond activeWhen;
 }
 class UvLayer { final UvForm form; final bool old; final String? person; final String file; final UvStuff stuff; }
-// stuff: hand, ink, glue, soap, dust. Used by the light filters.
+enum UvForm { print, glove, wipe, cleanShape, glue, ink, footprint, smoke }   // 02, section 6.3
+enum UvStuff { hand, ink, glue, soap, dust }                                  // used by the light filters
 
 class RadioMessage {
   final String id; final String ghost; final List<String> rooms;
@@ -543,12 +559,22 @@ class RadioMessage {
   final String card; final Cond activeWhen;
 }
 class VoicePiece { final int id; final int dial; final int leftEnd, rightEnd; }
+class SoundSign { final String sound; final int? times; }    // {"sound": "bells", "times": 7}
 
 class RadioAnswer {
   final String ghost; final String about;   // card or finding
   final Question question;
   final String? card;            // null: only a line of text
   final bool isTheFalseBelief;   // exactly one for each ghost
+  final Cond activeWhen;
+}
+
+// Memory glass. The tool waits for the owner (section 13.2). The data has its place.
+class GlassView {
+  final String id; final String place;   // room or close-up
+  final String picture;          // the second picture of the place
+  final Area frame;              // the part that is different. The plate must cover it.
+  final String card;
   final Cond activeWhen;
 }
 ```
