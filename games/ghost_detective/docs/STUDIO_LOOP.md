@@ -88,6 +88,8 @@ Open questions for the owner (put them in the Owner inbox at the right gate, wit
 
 - **Art method (decided 2026-12-27 after the art test):** rooms, props, ghosts and UI are drawn by code as 2D vector art (Python scripts that write SVG, like `assets/art_test/make_room_svg.py`), rendered to PNG/WebP with headless Chrome, and looked at by the director before acceptance. Claude 3D Builds is only an optional shape reference.
 
+- **Content is built in batches (owner, 2026-12-27).** Everything stays in the plans, but content is made, tested and finished one batch at a time: batch 1 is about 50 hours of play, then about 100, 200, 300 and 500 hours in total. A new batch starts only when the one before is complete and tested. The systems are built first. The current content plan (`10_CONTENT_SCALE.md`) holds about 164 hours, so batch 1 is roughly chapters 1 to 4 and the plan must be extended before the later batches. Do not try to build all content at once.
+
 ## 3. Where things are
 
 - This game: `D:\games\AuraGames\games\ghost_detective\` (docs, assets, marketing, later `unity\`).

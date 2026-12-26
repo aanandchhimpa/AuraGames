@@ -183,6 +183,13 @@
           "role": "Developer",
           "state": "doing",
           "note": "On its own branch. A different agent reviews it before it is merged."
+        },
+        {
+          "id": "B1",
+          "title": "Map the content batches (50, 100, 200, 300, 500 hours) onto chapters",
+          "role": "Designer",
+          "state": "todo",
+          "note": ""
         }
       ]
     },
@@ -341,9 +348,11 @@
     "Target ages 13+ only. Family-friendly content.",
     "No energy timers, no ad during play, no ad in the tutorial.",
     "Nothing counts as done without evidence.",
-    "Engine: Flutter. Art: Claude 3D Builds and code-drawn, no Blender."
+    "Engine: Flutter. Art: Claude 3D Builds and code-drawn, no Blender.",
+    "Content is built in batches: about 50 hours of play first, then 100, 200, 300 and 500. One batch is finished and tested before the next starts."
   ],
   "log": [
+    "27 Dec: Owner rule: build content batch by batch, starting with about 50 hours of play.",
     "27 Dec: Architecture and phase plan accepted. Case plans written and in test. First code started.",
     "27 Dec: Art test passed: the code-drawn office room looks like a real game room. This is now the art method.",
     "27 Dec: Services plan for Flutter accepted.",
