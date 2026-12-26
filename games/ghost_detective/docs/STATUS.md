@@ -46,3 +46,4 @@ One line per loop iteration, newest first: date, what was done, what was verifie
 - 2026-12-26: owner requires everything to be original: no copying, no copyright or branding risk. Added as a fixed rule in STUDIO_LOOP.md section 2.
 - 2026-12-26, iteration 2 (cont.): R7 verified and done. Part B section B5 written. R6 still waits: Unity from another session is running, 0.7 GB free.
 - 2026-12-26, iteration 2 (cont.): Phase 1 started. D1 (game design) and D2 (services plan and names) assigned.
+- 2026-12-26: progress page created for the owner (see `progress/README.md`). The loop updates it in step 6.

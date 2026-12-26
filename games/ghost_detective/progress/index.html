@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghost Detective progress</title>
+<meta name="claude:search" content="Progress tracker for a mobile game project. It shows the eight development phases, the tasks in each phase with their state, the questions waiting for the owner, and a short log of recent work. A project status page or roadmap board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* layout: one column, summary first, then a phase rail, then one card per phase */
+  --bg: #EEF2F1; --surface: #FFFFFF; --ink: #2B2140; --muted: #645C78; --line: #D5DDDB;
+  --accent: #17806F; --accent-soft: #D3F2E9;
+  --done: #1F7A4D; --done-bg: #DDF3E6; --doing: #8A5A00; --doing-bg: #FBEBC4;
+  --blocked: #A3322B; --blocked-bg: #F9DCD8; --todo: #645C78; --todo-bg: #E6E4EC;
+  --wait: #6B3FB5; --wait-bg: #EADFFB;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --bg: #17132A; --surface: #221D38; --ink: #EDEAF6; --muted: #A9A2C0; --line: #3A3355;
+  --accent: #7FE6CC; --accent-soft: #1F3B40;
+  --done: #7FDDA6; --done-bg: #1D3A2D; --doing: #F2C766; --doing-bg: #3F3214;
+  --blocked: #F59A92; --blocked-bg: #45211F; --todo: #A9A2C0; --todo-bg: #2E2846;
+  --wait: #C5A6FF; --wait-bg: #33275A;
+} }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17132A; --surface: #221D38; --ink: #EDEAF6; --muted: #A9A2C0; --line: #3A3355;
+  --accent: #7FE6CC; --accent-soft: #1F3B40;
+  --done: #7FDDA6; --done-bg: #1D3A2D; --doing: #F2C766; --doing-bg: #3F3214;
+  --blocked: #F59A92; --blocked-bg: #45211F; --todo: #A9A2C0; --todo-bg: #2E2846;
+  --wait: #C5A6FF; --wait-bg: #33275A;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 var(--body); }
+main { max-width: 920px; margin: 0 auto; padding: 28px 18px 56px; display: grid; gap: 22px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; line-height: 1.15; }
+h1 { font-size: 2rem; font-weight: 800; }
+h2 { font-size: 1.15rem; font-weight: 600; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+p { margin: 0; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.top { display: grid; gap: 6px; }
+.top .sub { color: var(--muted); }
+.top .upd { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.now { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 10px; padding: 16px 18px; display: grid; gap: 12px; }
+.now .lbl { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.now .big { font-family: var(--display); font-size: 1.35rem; font-weight: 600; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 22px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.stats b { color: var(--ink); font-size: 1.1rem; }
+.rail { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.step a { display: grid; gap: 4px; padding: 10px 6px; text-decoration: none; text-align: center; border-radius: 8px; background: var(--todo-bg); color: var(--todo); border: 2px solid transparent; height: 100%; }
+.step .num { font-family: var(--display); font-weight: 800; font-size: 1.1rem; }
+.step .nm { font-size: .78rem; line-height: 1.2; overflow-wrap: anywhere; }
+.step.s-done a { background: var(--done-bg); color: var(--done); }
+.step.s-doing a { background: var(--doing-bg); color: var(--doing); }
+.step.cur a { border-color: currentColor; }
+@media (max-width: 620px) { .rail { grid-template-columns: repeat(4, minmax(0, 1fr)); } h1 { font-size: 1.6rem; } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 12px; }
+.wait { border-color: var(--wait); }
+.wait h2 { color: var(--wait); }
+.inbox { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.inbox li { display: grid; gap: 4px; padding-top: 12px; border-top: 1px solid var(--line); }
+.inbox li:first-child { border-top: 0; padding-top: 0; }
+.inbox .q { font-weight: 700; }
+.inbox .adv, .inbox .ans { color: var(--muted); }
+.inbox .when { justify-self: start; font-size: .8rem; background: var(--wait-bg); color: var(--wait); padding: 2px 10px; border-radius: 99px; font-weight: 700; }
+.phase { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 12px; scroll-margin-top: 12px; }
+.phase.s-todo { background: transparent; border-style: dashed; }
+.phase > header { display: flex; gap: 12px; align-items: flex-start; }
+.phase > header .num { flex: none; width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; font-family: var(--display); font-weight: 800; background: var(--todo-bg); color: var(--todo); }
+.phase.s-done > header .num { background: var(--done-bg); color: var(--done); }
+.phase.s-doing > header .num { background: var(--doing-bg); color: var(--doing); }
+.phase .ph { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.phase .ph p { color: var(--muted); }
+.prog { display: flex; align-items: center; gap: 12px; }
+.meter { flex: 1; height: 10px; background: var(--todo-bg); border-radius: 99px; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--done); border-radius: 99px; }
+.count { font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tasks { list-style: none; margin: 0; padding: 0; display: grid; }
+.task { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: start; padding: 10px 0; border-top: 1px solid var(--line); }
+.tid { font-family: var(--display); font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tt { font-weight: 700; }
+.tn { color: var(--muted); font-size: .9rem; }
+.role { font-size: .8rem; color: var(--muted); padding-top: 3px; white-space: nowrap; }
+.pill { flex: none; font-size: .78rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; white-space: nowrap; background: var(--todo-bg); color: var(--todo); }
+.pill.s-done { background: var(--done-bg); color: var(--done); }
+.pill.s-doing, .pill.s-review { background: var(--doing-bg); color: var(--doing); }
+.pill.s-blocked { background: var(--blocked-bg); color: var(--blocked); }
+@media (max-width: 620px) { .task { grid-template-columns: 34px minmax(0, 1fr) auto; } .role { display: none; } }
+.gate { background: var(--wait-bg); color: var(--ink); border-radius: 8px; padding: 10px 12px; }
+.gate b { color: var(--wait); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+.plain { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+<h1>Ghost Detective (working title)</h1>
+<p class="sub">Cozy-spooky 2D ghost detective game for Android</p>
+<p class="upd">Last updated 2026-12-26 22:00</p>
+</div>
+
+<section class="now">
+<p class="lbl">Now: phase 1</p>
+<p class="big">Design</p>
+<p>Design has started. The game design document and the services plan are being written. The Blender art test is waiting for free memory on the PC.</p>
+<p class="stats"><span><b>0</b> of 8 phases finished</span><span><b>6</b> tasks done</span><span><b>2</b> in progress</span><span><b>1</b> blocked</span><span><b>4</b> questions for you</span></p>
+</section>
+
+<ol class="rail" aria-label="Phases"><li class="step s-doing"><a href="#phase-0"><span class="num">0</span><span class="nm">Research</span></a></li><li class="step s-doing cur"><a href="#phase-1"><span class="num">1</span><span class="nm">Design</span></a></li><li class="step s-todo"><a href="#phase-2"><span class="num">2</span><span class="nm">Architecture</span></a></li><li class="step s-todo"><a href="#phase-3"><span class="num">3</span><span class="nm">Vertical slice</span></a></li><li class="step s-todo"><a href="#phase-4"><span class="num">4</span><span class="nm">Content</span></a></li><li class="step s-todo"><a href="#phase-5"><span class="num">5</span><span class="nm">Services</span></a></li><li class="step s-todo"><a href="#phase-6"><span class="num">6</span><span class="nm">Polish and QA</span></a></li><li class="step s-todo"><a href="#phase-7"><span class="num">7</span><span class="nm">Release</span></a></li></ol>
+
+<section class="card wait">
+<h2>Waiting for your answer (4)</h2>
+<ul class="inbox"><li><p class="q">Target ages: 13+ only, or include children under 13?</p><p class="adv"><b>Advice:</b> 13+ only. Including under 13 limits ads and Play Games sign-in.</p><span class="when">At Gate 1</span></li><li><p class="q">First release: tutorial + 5 cases, or tutorial + 1 to 2 cases and add more as updates?</p><p class="adv"><b>Advice:</b> The smaller release. Less work before we learn if players like it.</p><span class="when">At Gate 1</span></li><li><p class="q">The final name. &quot;Ghost Detective&quot; was already used by another company.</p><p class="adv"><b>Advice:</b> Pick from 5 checked names when they are ready.</p><span class="when">At Gate 1</span></li><li><p class="q">A studio website for the app-ads.txt file that AdMob needs.</p><p class="adv"><b>Advice:</b> A free GitHub Pages site is enough.</p><span class="when">Before release</span></li></ul>
+</section>
+
+<section class="phase s-doing" id="phase-0">
+<header><span class="num">0</span><div class="ph"><h3>Research</h3><p>Check the competitors, Google&#x27;s rules, how top games work, and how to make the art.</p></div><span class="pill s-doing">In progress</span></header>
+<div class="prog"><div class="meter" role="img" aria-label="6 of 7 tasks done"><i style="width:86%"></i></div><span class="count">6 of 7 done</span></div><ul class="tasks"><li class="task s-done"><span class="tid">R1</span><div class="tmain"><p class="tt">Check competitors on Google Play</p><p class="tn">The gap is smaller than first thought. Ghost Case (1M+ installs) is a close rival.</p></div><span class="role">Researcher</span><span class="pill s-done">Done</span></li><li class="task s-done"><span class="tid">R2</span><div class="tmain"><p class="tt">Google rules: families, ads, Play Games, billing, release</p><p class="tn">Advice: target ages 13+. Four key rules re-checked on Google&#x27;s pages.</p></div><span class="role">Researcher</span><span class="pill s-done">Done</span></li><li class="task s-done"><span class="tid">R3</span><div class="tmain"><p class="tt">How 3 top mystery games work, and their UI</p><p class="tn">10 patterns to use, 5 mistakes to avoid. No game was played, only pictures and videos.</p></div><span class="role">Researcher</span><span class="pill s-done">Done</span></li><li class="task s-done"><span class="tid">R4</span><div class="tmain"><p class="tt">Art options with cost</p><p class="tn">Owner decided: zero budget, all art made in-house.</p></div><span class="role">Researcher</span><span class="pill s-done">Done</span></li><li class="task s-done"><span class="tid">R7</span><div class="tmain"><p class="tt">Art direction: style and Blender technique</p><p class="tn">Proposed look: storybook dollhouse rooms. Not proven until the art test.</p></div><span class="role">Art director</span><span class="pill s-done">Done</span></li><li class="task s-done"><span class="tid">R5</span><div class="tmain"><p class="tt">Research summary (01_RESEARCH.md, Part B)</p><p class="tn">Sections B1 to B5 written.</p></div><span class="role">Director</span><span class="pill s-done">Done</span></li><li class="task s-blocked"><span class="tid">R6</span><div class="tmain"><p class="tt">Art test: one room, 8 items, detective, ghost</p><p class="tn">Waiting: Unity from the car game is running and under 1 GB of memory is free.</p></div><span class="role">Artist</span><span class="pill s-blocked">Blocked</span></li></ul></section><section class="phase s-doing" id="phase-1">
+<header><span class="num">1</span><div class="ph"><h3>Design</h3><p>Full game design, story, cases, points economy, services plan and UI style.</p></div><span class="pill s-doing">In progress</span></header>
+<div class="prog"><div class="meter" role="img" aria-label="0 of 5 tasks done"><i style="width:0%"></i></div><span class="count">0 of 5 done</span></div><ul class="tasks"><li class="task s-doing"><span class="tid">D1</span><div class="tmain"><p class="tt">Game design document</p><p class="tn">Main effort: ghost tools that drive real deduction.</p></div><span class="role">Game designer</span><span class="pill s-doing">In progress</span></li><li class="task s-doing"><span class="tid">D2</span><div class="tmain"><p class="tt">Services plan (Play Games, ads, billing) and name ideas</p><p class="tn">15 original names with search checks, ranked to the 5 safest.</p></div><span class="role">Designer</span><span class="pill s-doing">In progress</span></li><li class="task s-todo"><span class="tid">D3</span><div class="tmain"><p class="tt">Story bible and the cases</p><p class="tn">Starts after D1.</p></div><span class="role">Writer</span><span class="pill s-todo">Not started</span></li><li class="task s-todo"><span class="tid">D4</span><div class="tmain"><p class="tt">Points economy with numbers</p><p class="tn">Starts after D1.</p></div><span class="role">Game designer</span><span class="pill s-todo">Not started</span></li><li class="task s-todo"><span class="tid">D5</span><div class="tmain"><p class="tt">UI style guide</p><p class="tn">Starts after the art test.</p></div><span class="role">UI designer</span><span class="pill s-todo">Not started</span></li></ul><p class="gate"><b>Stop for you.</b> Gate 1: you read and approve the design, and answer the open questions.</p></section><section class="phase s-todo" id="phase-2">
+<header><span class="num">2</span><div class="ph"><h3>Architecture</h3><p>How the code is organised, and every task small enough for one sitting.</p></div><span class="pill s-todo">Not started</span></header>
+<div class="prog"><span class="count">Tasks are listed when this phase starts</span></div></section><section class="phase s-todo" id="phase-3">
+<header><span class="num">3</span><div class="ph"><h3>Vertical slice</h3><p>The tutorial case fully playable with final-quality UI, hints, points and save.</p></div><span class="pill s-todo">Not started</span></header>
+<div class="prog"><span class="count">Tasks are listed when this phase starts</span></div><p class="gate"><b>Stop for you.</b> Gate 2: you play the APK on your phone.</p></section><section class="phase s-todo" id="phase-4">
+<header><span class="num">4</span><div class="ph"><h3>Content</h3><p>The story cases as data, the journal, the map and office decorations.</p></div><span class="pill s-todo">Not started</span></header>
+<div class="prog"><span class="count">Tasks are listed when this phase starts</span></div></section><section class="phase s-todo" id="phase-5">
+<header><span class="num">5</span><div class="ph"><h3>Services</h3><p>Play Games sign-in, achievements, cloud save, ads and the remove-ads purchase.</p></div><span class="pill s-todo">Not started</span></header>
+<div class="prog"><span class="count">Tasks are listed when this phase starts</span></div><p class="gate"><b>Stop for you.</b> Gate 3: you supply the real ids and accounts.</p></section><section class="phase s-todo" id="phase-6">
+<header><span class="num">6</span><div class="ph"><h3>Polish and QA</h3><p>Playtests by all four player characters, cheap-phone speed, no serious bugs.</p></div><span class="pill s-todo">Not started</span></header>
+<div class="prog"><span class="count">Tasks are listed when this phase starts</span></div><p class="gate"><b>Stop for you.</b> Gate 4: you play the whole game.</p></section><section class="phase s-todo" id="phase-7">
+<header><span class="num">7</span><div class="ph"><h3>Release</h3><p>Store listing, icon, screenshots, and the closed test with 12 testers for 14 days.</p></div><span class="pill s-todo">Not started</span></header>
+<div class="prog"><span class="count">Tasks are listed when this phase starts</span></div><p class="gate"><b>Stop for you.</b> You publish.</p></section>
+
+<div class="two">
+<section class="card"><h2>Recent work</h2><ul class="plain"><li>26 Dec: Design phase started (game design, services plan, names).</li><li>26 Dec: Art direction research checked. Owner&#x27;s originality rule added.</li><li>26 Dec: Study of top mystery games checked.</li><li>26 Dec: Owner decided zero budget and in-house art.</li><li>26 Dec: Competitor and Google policy research checked.</li><li>26 Dec: Repo set up and pushed to GitHub. Research started.</li></ul></section>
+<section class="card"><h2>Fixed rules</h2><ul class="plain"><li>Zero budget: no paid artists, packs or subscriptions.</li><li>Everything is original: no copying, names checked before use.</li><li>No energy timers, no ad during play, no ad in the tutorial.</li><li>Nothing counts as done without evidence.</li></ul></section>
+</div>
+
+<section class="card"><h2>Your decisions so far</h2><ul class="inbox"><li><p class="q">Where does the art come from?</p><p class="ans"><b>Your answer:</b> No money for artists or packs. All art is made in-house with Blender and free tools.</p></li></ul></section>
+</main>
+</body>
+</html>

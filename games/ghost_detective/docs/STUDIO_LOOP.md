@@ -142,6 +142,8 @@ must be earned by thinking or effort. Scenes must be bright and readable.
    (test counts, screenshot path, review result).
 6. **Record.** Update `STATUS.md`, the phase plan and, for any code change, `03_ARCHITECTURE.md` in the
    same step. Add one line to the iteration log.
+   Then update the owner's progress page: edit `progress/progress.json`, run `progress/build.py`, and
+   update the artifact (steps in `progress/README.md`). Do this every time a task or phase changes state.
 7. **Save.** Commit. Merge a feature branch into `main` only when verified, push `main`, delete the
    merged branch. Never force-push. Never commit keystores, passwords, real ad or Play ids, or builds.
 8. **Continue or stop.** If there is more work that does not need the owner, schedule the next

@@ -1,0 +1,52 @@
+{
+  "title": "Ghost Detective progress",
+  "game": "Ghost Detective (working title)",
+  "tagline": "Cozy-spooky 2D ghost detective game for Android",
+  "updated": "2026-12-26 22:00",
+  "now": "Design has started. The game design document and the services plan are being written. The Blender art test is waiting for free memory on the PC.",
+  "phases": [
+    {"n": 0, "name": "Research", "goal": "Check the competitors, Google's rules, how top games work, and how to make the art.", "gate": "", "state": "doing", "tasks": [
+      {"id": "R1", "title": "Check competitors on Google Play", "role": "Researcher", "state": "done", "note": "The gap is smaller than first thought. Ghost Case (1M+ installs) is a close rival."},
+      {"id": "R2", "title": "Google rules: families, ads, Play Games, billing, release", "role": "Researcher", "state": "done", "note": "Advice: target ages 13+. Four key rules re-checked on Google's pages."},
+      {"id": "R3", "title": "How 3 top mystery games work, and their UI", "role": "Researcher", "state": "done", "note": "10 patterns to use, 5 mistakes to avoid. No game was played, only pictures and videos."},
+      {"id": "R4", "title": "Art options with cost", "role": "Researcher", "state": "done", "note": "Owner decided: zero budget, all art made in-house."},
+      {"id": "R7", "title": "Art direction: style and Blender technique", "role": "Art director", "state": "done", "note": "Proposed look: storybook dollhouse rooms. Not proven until the art test."},
+      {"id": "R5", "title": "Research summary (01_RESEARCH.md, Part B)", "role": "Director", "state": "done", "note": "Sections B1 to B5 written."},
+      {"id": "R6", "title": "Art test: one room, 8 items, detective, ghost", "role": "Artist", "state": "blocked", "note": "Waiting: Unity from the car game is running and under 1 GB of memory is free."}
+    ]},
+    {"n": 1, "name": "Design", "goal": "Full game design, story, cases, points economy, services plan and UI style.", "gate": "Gate 1: you read and approve the design, and answer the open questions.", "state": "doing", "tasks": [
+      {"id": "D1", "title": "Game design document", "role": "Game designer", "state": "doing", "note": "Main effort: ghost tools that drive real deduction."},
+      {"id": "D2", "title": "Services plan (Play Games, ads, billing) and name ideas", "role": "Designer", "state": "doing", "note": "15 original names with search checks, ranked to the 5 safest."},
+      {"id": "D3", "title": "Story bible and the cases", "role": "Writer", "state": "todo", "note": "Starts after D1."},
+      {"id": "D4", "title": "Points economy with numbers", "role": "Game designer", "state": "todo", "note": "Starts after D1."},
+      {"id": "D5", "title": "UI style guide", "role": "UI designer", "state": "todo", "note": "Starts after the art test."}
+    ]},
+    {"n": 2, "name": "Architecture", "goal": "How the code is organised, and every task small enough for one sitting.", "gate": "", "state": "todo", "tasks": []},
+    {"n": 3, "name": "Vertical slice", "goal": "The tutorial case fully playable with final-quality UI, hints, points and save.", "gate": "Gate 2: you play the APK on your phone.", "state": "todo", "tasks": []},
+    {"n": 4, "name": "Content", "goal": "The story cases as data, the journal, the map and office decorations.", "gate": "", "state": "todo", "tasks": []},
+    {"n": 5, "name": "Services", "goal": "Play Games sign-in, achievements, cloud save, ads and the remove-ads purchase.", "gate": "Gate 3: you supply the real ids and accounts.", "state": "todo", "tasks": []},
+    {"n": 6, "name": "Polish and QA", "goal": "Playtests by all four player characters, cheap-phone speed, no serious bugs.", "gate": "Gate 4: you play the whole game.", "state": "todo", "tasks": []},
+    {"n": 7, "name": "Release", "goal": "Store listing, icon, screenshots, and the closed test with 12 testers for 14 days.", "gate": "You publish.", "state": "todo", "tasks": []}
+  ],
+  "inbox": [
+    {"n": 1, "q": "Target ages: 13+ only, or include children under 13?", "advice": "13+ only. Including under 13 limits ads and Play Games sign-in.", "when": "At Gate 1", "answer": ""},
+    {"n": 3, "q": "First release: tutorial + 5 cases, or tutorial + 1 to 2 cases and add more as updates?", "advice": "The smaller release. Less work before we learn if players like it.", "when": "At Gate 1", "answer": ""},
+    {"n": 4, "q": "The final name. \"Ghost Detective\" was already used by another company.", "advice": "Pick from 5 checked names when they are ready.", "when": "At Gate 1", "answer": ""},
+    {"n": 2, "q": "A studio website for the app-ads.txt file that AdMob needs.", "advice": "A free GitHub Pages site is enough.", "when": "Before release", "answer": ""},
+    {"n": 5, "q": "Where does the art come from?", "advice": "", "when": "", "answer": "No money for artists or packs. All art is made in-house with Blender and free tools."}
+  ],
+  "rules": [
+    "Zero budget: no paid artists, packs or subscriptions.",
+    "Everything is original: no copying, names checked before use.",
+    "No energy timers, no ad during play, no ad in the tutorial.",
+    "Nothing counts as done without evidence."
+  ],
+  "log": [
+    "26 Dec: Design phase started (game design, services plan, names).",
+    "26 Dec: Art direction research checked. Owner's originality rule added.",
+    "26 Dec: Study of top mystery games checked.",
+    "26 Dec: Owner decided zero budget and in-house art.",
+    "26 Dec: Competitor and Google policy research checked.",
+    "26 Dec: Repo set up and pushed to GitHub. Research started."
+  ]
+}
