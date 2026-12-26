@@ -23,8 +23,8 @@ Questions only the owner can answer. The owner writes the answer in the last col
 | R3 | How 3 top games handle start screen, tutorial, core loop, hints, rewards, ads, endings; UI style of hit games. Output `research/R3_game_teardowns.md` | Researcher | done | Director read the full file. Checked the Ghost Case store screenshots in the browser on 2026-12-26: landscape, flat comic art, bottom inventory row, bright rooms, as described. Limits: no game was played; hint windows, tutorials and forced-ad places were not seen. |
 | R4 | Art options with cost and time. Output `research/R4_art_options.md` | Researcher | done | Director read the full file. Re-checked on 2026-12-26: the Kenney folder holds only Toon Characters (local listing); the Spiral Atlas pack is made in Blender, $12, credit needed (page); Haiku Games sends sketches to an outside art studio (their blog). Most prices come from search summaries or single sellers and all totals are estimates: get 3 real quotes before paying. |
 | R6 | Art test at zero cost: one tutorial room, 8 items, the detective and one ghost, made in Blender and judged at phone size. Also model 2–3 props in Claude 3D Builds and compare them with the Blender ones. Record hours, memory use and render time. Output `research/R6_art_test.md` and images in `assets/art_test/` | Artist + UI reviewer | todo | |
-| R7 | Art direction research: style, Blender technique, characters at zero cost, free CC0 packs, screen shape. Output `research/R7_art_direction.md` | Art director | doing | |
-| R5 | Director writes `01_RESEARCH.md` Part B from R1–R7 | Director | doing | B1–B4 written. B5 waits for R7 and R6. |
+| R7 | Art direction research: style, Blender technique, characters at zero cost, free CC0 packs, screen shape. Output `research/R7_art_direction.md` | Art director | done | Director read the full file. Checked on 2026-12-26: graphics chip is Intel UHD 620 (local); Blender 5.0 API changes (release notes page); Agent A method (developer article). The style, shader and light values are untested proposals: R6 decides. |
+| R5 | Director writes `01_RESEARCH.md` Part B from R1–R7 | Director | doing | B1–B5 written. B5 is a proposal until R6 passes. |
 
 States: todo, doing, review, done, blocked.
 
@@ -38,3 +38,5 @@ One line per loop iteration, newest first: date, what was done, what was verifie
 - 2026-12-26, iteration 2: Blender test (R6) could not start: Unity from another session is running and only 0.5 GB of memory is free. Started R7 (art direction research) instead. Wrote Part B sections B1–B3. R3 still running. Next: verify R3 and R7, run R6 when memory is free.
 - 2026-12-26: owner said to use Claude 3D Builds when Blender is busy. Added to STUDIO_LOOP.md section 2 and to task R6.
 - 2026-12-26, iteration 2 (cont.): R3 verified and done. Part B section B4 written. R7 still running. R6 waits for free memory.
+- 2026-12-26: owner requires everything to be original: no copying, no copyright or branding risk. Added as a fixed rule in STUDIO_LOOP.md section 2.
+- 2026-12-26, iteration 2 (cont.): R7 verified and done. Part B section B5 written. R6 still waits: Unity from another session is running, 0.7 GB free.

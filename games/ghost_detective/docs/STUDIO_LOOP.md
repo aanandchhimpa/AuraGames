@@ -47,6 +47,19 @@ Write every document in short, plain English sentences. The owner reads them all
   neither: 2D UI and icons drawn in code as SVG and exported to PNG.
   No AI image generators. Research real art technique first, pick a style the tools can do well, and
   judge every picture from the rendered image at phone size. If it looks cheap, it is not done.
+- **Everything is original (owner, 2026-12-26).** No copyright, trademark or branding trouble, now or later.
+  - Our own story, characters, names, dialogue, puzzles, art, UI, icon, sounds and store text. Never copy or
+    closely imitate another game's look, hero, rooms, puzzles, text, name or logo. Research of other games
+    is for learning what players like, not for copying. Common genre ideas (an inventory, a map, hints)
+    are fine; a rival's specific design is not.
+  - Before any name is chosen (game, studio, characters): search Google Play, the web and trademark
+    databases, and record the result. Do not use a name that is the same as or close to an existing game.
+  - Third-party material only if its licence clearly allows commercial use: CC0 for models and sounds,
+    SIL Open Font License for fonts. Record every item (name, link, licence, date) in `assets/README.md`.
+    If the licence is unclear, do not use it. Story items, characters and anything on the store page are
+    always made by us.
+  - No real people, real brands, real logos, song lyrics or text from books, films or other games.
+  - Every screen and the store page get a "too close to another game?" check before a gate.
 - The owner's research is in `01_RESEARCH.md` Part A. It is **not verified** and has no install numbers.
 
 Open questions for the owner (put them in the Owner inbox at the right gate, with facts and your advice):

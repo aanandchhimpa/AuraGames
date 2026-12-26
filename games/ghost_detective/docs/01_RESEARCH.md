@@ -136,5 +136,36 @@ tutorials and forced-ad places were mostly **not seen**.
 art, a hero in a hat and long coat). We copy patterns only. Our look, hero and name must be clearly different.
 Reviewers call Ghost Case short: 37 minutes with solutions, 80 minutes blind.
 
-### B5. Art direction
-Waiting for `research/R7_art_direction.md` and the art test (R6).
+### B5. Art direction (from `research/R7_art_direction.md`)
+Nothing here is proven yet. No picture has been made. The art test (R6) decides.
+
+- **Proposed style: "storybook dollhouse".** We look straight at one wall of a room, like a small stage.
+  Landscape screen. Rooms are built in 3D in Blender and rendered to flat pictures.
+- Soft colour gradients in 2–3 tones, a dark plum outline (never black), blue-violet shadows, warm lamp
+  light, strong wallpaper and floor patterns. Rooms are bright.
+- Few, large, slightly crooked objects. At most 8 tappable things per room. Small clues are drawn 2–4
+  times larger than life or get a close-up view.
+- The ghost is the brightest thing in the room: pale mint light, see-through, no legs, 3 poses.
+- The detective is an adult, shown as a small portrait with a very simple face, or from behind.
+  Living people appear mostly through photos, letters, calls and shadows.
+- **The design must avoid:** close-up talking faces, walking characters, groups of people, and puzzles
+  that need reading a face.
+- UI idea: a detective's case file. Cream paper, plum lines, raised brass buttons. Drawn in code.
+- State changes (drawer open, key taken) are made by rendering the room twice and saving only the part
+  that changed.
+- Best free CC0 model pack found: Quaternius Ultimate House Interior. Packs are raw shapes only; our own
+  material and outline go on everything.
+- Fallback if the test fails twice: isometric cut-away rooms without outlines.
+
+**Checked by the Director:** the graphics chip is an Intel UHD 620 (local check). The Blender 5.0 script
+changes are real (Blender's release notes). The Agent A developers built models in Blender and used tiny
+gradient textures (their article).
+
+**Risks**
+1. The view (front-on room with outlines) is the same kind of view as Ghost Case. The owner requires an
+   original look. The test room must be compared side by side with Ghost Case, and if it looks close,
+   the style changes.
+2. The PC may not render it: shared 8 GB memory, weak graphics chip. Not tested.
+3. All shader, light and size numbers in R7 are untested starting values.
+4. The art is made by an AI agent writing code. Never write "hand-painted" or "no AI" in the store.
+   Check before release whether the store pictures need Google Play's AI declaration.
