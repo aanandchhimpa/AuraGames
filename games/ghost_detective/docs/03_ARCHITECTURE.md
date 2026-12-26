@@ -438,9 +438,18 @@ class CaseFile {
 
 class GhostInfo { final String id; final String personId; final int beats; final String look; }
 class Person { final String id; final PortraitKind portrait; final List<PersonFact> facts; }
+enum PortraitKind { photo, silhouette, painting }
 class PersonFact { final String id; final String shownByCard; }
 class Circuit { final String id; final bool startsOn; }
+class Retired { final String id; final String? becomes; }    // section 5.12
 ```
+
+- `format` is 1 now (`CaseFile.currentFormat`). A file with another number is refused, with a clear message.
+- `CaseFile.parse(text, file: 'h017.json')` reads the text of a whole file.
+- `oddRules` is a list in JSON. A rule that is listed twice is an error. The values of `OddRule` are in section 5.14.
+- A switch and a circuit are the same thing. `switchIs`, `setSwitch`, `humCircuit` and the target of a `switchKind` hotspot all name a `Circuit.id`.
+- `startRoom` must be a room of the case. So a parcel has one room for its workbench, until F-07 decides something else.
+- A complete small example is `packages/case_core/test/fixtures/small_case.json`. It has every field at least once.
 
 A person's name is text, so it is in the text file. **"Is this the ghost" is only in `ghosts`.** No screen may read it before pane 1 is lit. Only the engine gives it out.
 
@@ -602,13 +611,18 @@ class Puzzle {
   final PuzzleType type;
   final String? twist;           // a named extra rule of this type
   final PuzzleLevel level;       // easy, medium, hard
-  final Json layout;             // read by the class of this type
+  final Map<String, Json> layout;   // an object. Read by the class of this type.
   final List<Json> solutions;    // written and proved by the solver
   final List<String> clueCards;
   final Cond opensWhen;
   final List<Gain> gives;
 }
 
+typedef Json = Object?;          // any JSON value
+enum PuzzleLevel { easy, medium, hard }
+enum PuzzleType { numberLock, symbolLock, ... }    // the 16 names of the table below
+
+// Not built yet. It comes with the first puzzle type.
 abstract interface class PuzzleRules<L, S, M> {
   L readLayout(Json j);
   S start(L layout);
@@ -639,6 +653,8 @@ abstract interface class PuzzleRules<L, S, M> {
 | 15 | `waveEnds` | pieces with ends, speakers | join |
 | 16 | `tableLogic` | cards, stories, what crosses out what | place card, cross out |
 
+The class `Puzzle` does not look inside `layout` and `solutions`. It only keeps them, and it makes them unchangeable. `layout` must be an object. A solution may be any JSON value, such as `[4, 1, 7]`.
+
 One folder in `case_core/puzzles/` and one in `app/puzzles/` for each type. A new type never changes the engine. Each twist is a named rule inside its type. Codes are fixed in 1.0, so a hint can be fixed text and is still checked against `solutions`.
 
 ### 5.8 Findings and the table
@@ -652,9 +668,11 @@ class Finding {
   final bool optional;
 }
 class Pair { final String a, b; }     // order does not matter. May hold finding ids.
-class PairNote { final Pair pair; final PairResult result; final String? line; }
+class PairNote { final Pair pair; final PairResult result; final String? line; }   // line: key in the text file
 enum PairResult { knownAlready, seemsToFit, toLantern }
 ```
+
+A `Pair` is a list of two ids in JSON: `["M4", "C8"]`. The file keeps the order that the writer wrote. So `Pair('M4', 'C8') == Pair('C8', 'M4')` is false. Code that compares two pairs uses `pair.sameAs(other)`, where the order does not matter.
 
 The kinds of proof of a finding are the kinds of its two parts. All pairs of one finding must give the same kinds. If they do not, the writer makes two findings. This is a new check. Without it, the same finding could be a valid proof for one player and not for another.
 
@@ -674,6 +692,8 @@ class Answer { final String id; final String? personId; }
 class CrossOut { final String answer; final List<String> needs; }   // 1 or 2 card or finding ids
 class NaturalPair { final Pair pair; final String forAnswer; }
 ```
+
+Reading refuses a `CrossOut` whose `needs` has 0 or more than 2 ids.
 
 **This is the heart of the deduction.** A `CrossOut` says: "with these proofs in the two places, this answer is impossible." Two needs are for proofs that work only together, such as V1 with W2 in pane 2.
 
@@ -718,7 +738,7 @@ class Goal {
   final String id;
   final Cond activeWhen, doneWhen;
   final GoalFor about;           // room, puzzle, finding, pane, belief
-  final String? aboutId;
+  final String? aboutId;         // an id of that kind
   final String? placeRoom;       // shown on the map if known
 }
 // The three hint texts are in the text file: goals.G3.hint1, hint2, hint3.
@@ -733,6 +753,24 @@ sealed class Effect {}           // a fixed list, no scripts
 // GhostSign(room, sign), OpenScreen, GiveEquipment, LimitTaps(hotspot ids), FreeTaps
 ```
 
+In JSON an effect is an object with exactly one key, like a condition:
+
+| Class | JSON | The value is |
+|---|---|---|
+| `GiveCard` | `{"giveCard": "C4"}` | a card |
+| `GiveItem` | `{"giveItem": "small_key"}` | an item |
+| `SetSwitch` | `{"setSwitch": ["wall_light", false]}` | a circuit, and on or off |
+| `ShowDialogue` | `{"showDialogue": "first_step"}` | a key in the text file |
+| `ShowStoryPicture` | `{"showStoryPicture": "story_lamp"}` | a picture |
+| `OpenHandbook` | `{"openHandbook": "strips"}` | a page of the handbook |
+| `GhostSign` | `{"ghostSign": ["hall", "cold_breath"]}` | a room, and a sign from the library of signs |
+| `OpenScreen` | `{"openScreen": "journal"}` | a screen |
+| `GiveEquipment` | `{"giveEquipment": "uv"}` | a name of `Equipment` |
+| `LimitTaps` | `{"limitTaps": ["clock", "coat"]}` | hotspot ids |
+| `FreeTaps` | `{"freeTaps": true}` | always `true` |
+
+No key, two keys or an unknown key is an error.
+
 Triggers make small events: a lamp that goes out, a door that opens, the guided steps of the tutorial. Every effect works for every case. `LimitTaps` is allowed only in the tutorial. A check looks for this.
 
 ### 5.11 Farewell and ending
@@ -745,10 +783,18 @@ class Farewell {
   final List<KindChoice> choices;    // 0 or 2. Story and cold files only.
   final String gesture;              // id from the gesture library
 }
+class SetupStep { final String id; final SetupKind kind; final List<String> options; final String right; }
+enum SetupKind { place, light, object, window }
 class Belief { final String id; final List<String> rightCards; final ShowWith showWith; }
+enum ShowWith { hand, emf, uv, radio, glass }
+class KindChoice { final String id; }      // both are right. The words are in the text file.
 class Ending { final String? keepsake; final bool hasKindTruth; final Cond kindTruthWhen;
                final String? sevenBeatSource; final String? housePage; final String? registerLine; }
 ```
+
+- A `SetupStep` is one thing that the player sets: `{"id": "lamp", "kind": "light", "options": ["lamp_on", "lamp_off"], "right": "lamp_off"}`. It has at least 2 options. `right` is one of them.
+- `rightCards` may hold cards and findings.
+- `sevenBeatSource` is the id of an `EmfSource`. `keepsake`, `housePage` and `registerLine` point out of the case.
 
 Each gesture (turn down, close, ring, open, lift...) is one small widget in `app/screens/farewell/gestures/`. About 20 shared ones, plus one for each story case. A gesture gets only pictures and texts from data.
 
@@ -788,7 +834,7 @@ An odd file turns on one or more switches. The design says "about 12", but does 
 
 `noGhost`, `twoGhosts`, `fewerPanes`, `radioSilent`, `oneToolOnly`, `startsWithAnswer` (one pane is lit, find the proof), `roomsInTwoAges`, `ghostMoves`, `clientIsWrong`, `noNames` (people are known only by things), `cardsFromOtherFile`, `goodbyeFirst`.
 
-Each switch is an `enum OddRule` value that the engine reads in one place. No switch may name a case.
+Each switch is an `enum OddRule` value that the engine reads in one place. The enum exists in `case_core` with these 12 names. The engine does not read it yet. No switch may name a case.
 
 ### 5.15 Studio-only data
 
@@ -819,6 +865,27 @@ class Seed {                                    // hand-written, one for each fi
   final Map<String, String> texts;              // call, special cards, belief, last words, letter
 }
 ```
+
+### 5.16 The link check
+
+`findLinkProblems(caseFile, file: 'h017.json')` in `case_core` checks the ids inside one case. It throws nothing. It gives back a list, so one run shows every problem. Each entry is a `JsonDataException` with file and place, in the same form as an error of reading:
+
+```
+h017.json: rooms[1].left names "attic", but there is no such room
+h017.json: cards[7].id is "C4", but this id is already used at cards[2].id
+h017.json: rooms[0].hotspots[2].target is missing: a hotspot of kind door must name a room
+```
+
+**An id that is used twice.** These groups each have their own ids: people, ghosts, items, circuits, EMF sources, UV traces, voices, glass views, puzzles, panes, goals, triggers, retired ids. Inside its parent: the facts of a person, the pieces of a voice, the answers of a pane, the set-up steps, beliefs and choices of the Farewell. Three groups are shared:
+- Rooms and close-ups share their ids, because a reading names "a place".
+- Hotspots share their ids over all rooms and close-ups, because an item names a hotspot without its room.
+- Cards and findings share their ids, because a pair may hold both.
+
+A retired id must not be the id of a card, item or finding that still exists.
+
+**An id that points to nothing.** Every field that names a person, ghost, room, close-up, hotspot, item, card, finding, circuit, puzzle, pane, trigger, belief, answer or EMF source is checked, and the kind must be right. A door must name a room. A `container` must name a close-up. A `lock` or `machine` must name a puzzle. A `switchKind` must name a circuit. These four kinds must have a target. All conditions are checked too: `hasItem`, `hasCard`, `hasFinding`, `paneLit`, `puzzleDone`, `switchIs`, `roomVisited` and `triggerFired`.
+
+**Not checked here**, because they point out of the case: room pictures with their patches and slots, picture files, text keys, the address, gestures, keepsakes, office screens, and the files, chapters and addresses that a condition names. The studio tool checks them when it has the world data (S10).
 
 ---
 
