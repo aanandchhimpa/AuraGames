@@ -2,8 +2,8 @@
   "title": "Ghost Detective progress",
   "game": "Ghost Detective (working title)",
   "tagline": "Cozy-spooky 2D ghost detective game for Android",
-  "updated": "2026-12-27 00:05",
-  "now": "Night shift. The game design and services plan are written and being checked. A plan for 6 months of non-repeating play is being designed. The art test is running in Claude 3D Builds.",
+  "updated": "2026-12-27 00:40",
+  "now": "Night shift. The plan for a large game is accepted: 12 story cases plus about 900 smaller files and puzzles. The game design is being updated and the story bible is being written. The art test is running in Claude 3D Builds.",
   "phases": [
     {
       "n": 0,
@@ -88,7 +88,7 @@
           "id": "D3",
           "title": "Story bible and the cases",
           "role": "Writer",
-          "state": "todo",
+          "state": "doing",
           "note": "Starts after D1."
         },
         {
@@ -109,8 +109,8 @@
           "id": "D6",
           "title": "Content plan for 6 months of play",
           "role": "Game designer",
-          "state": "doing",
-          "note": "How to give about 180 hours of new, non-repeating play with zero budget."
+          "state": "done",
+          "note": "Accepted. 12 story cases plus about 900 smaller files and puzzles: about 164 hours of play (estimate)."
         },
         {
           "id": "T1",
@@ -121,9 +121,9 @@
         },
         {
           "id": "D7",
-          "title": "Fix the deduction rules found by the playtest",
+          "title": "Update the game design: playtest fixes and the large-game plan",
           "role": "Game designer",
-          "state": "todo",
+          "state": "doing",
           "note": "No card may give the answer away. Wrong answers need tempting evidence. Every case must need each tool."
         }
       ]
@@ -139,7 +139,7 @@
     {
       "n": 3,
       "name": "Vertical slice",
-      "goal": "The tutorial case fully playable with final-quality UI, hints, points and save.",
+      "goal": "Tutorial case, then all of chapter 1, playable with final-quality UI.",
       "gate": "Gate 2: you play the APK on your phone.",
       "state": "todo",
       "tasks": []
@@ -147,7 +147,7 @@
     {
       "n": 4,
       "name": "Content",
-      "goal": "The story cases as data, the journal, the map and office decorations.",
+      "goal": "Chapters 2 to 12: story cases, house files, parcels, puzzles.",
       "gate": "",
       "state": "todo",
       "tasks": []
@@ -212,6 +212,55 @@
       "advice": "",
       "when": "",
       "answer": "No money for artists or packs. All art is made in-house with Blender and free tools."
+    },
+    {
+      "n": 6,
+      "q": "The full game needs a long time: about 1,230 hours of art alone (estimate). Is 'large, but later' right?",
+      "advice": "Yes, but build and test chapter 1 first.",
+      "when": "Morning",
+      "answer": ""
+    },
+    {
+      "n": 7,
+      "q": "The plan gives about 5.5 months (164 hours) of play, not 6. Enough?",
+      "advice": "Yes. More files would make it longer, not better.",
+      "when": "Morning",
+      "answer": ""
+    },
+    {
+      "n": 8,
+      "q": "Players see the same 48 houses about 7-8 times each, with a new person, light and objects each time. OK?",
+      "advice": "Yes. It is the only way with in-house art.",
+      "when": "Morning",
+      "answer": ""
+    },
+    {
+      "n": 9,
+      "q": "Memory glass as a fourth tool from chapter 4?",
+      "advice": "Yes.",
+      "when": "Morning",
+      "answer": ""
+    },
+    {
+      "n": 10,
+      "q": "English only at first, or Hindi too?",
+      "advice": "English first.",
+      "when": "Morning",
+      "answer": ""
+    },
+    {
+      "n": 11,
+      "q": "Can you find 5 real people aged 13+ for a paper test of about 3 hours each?",
+      "advice": "Please try. It decides the whole plan.",
+      "when": "Morning",
+      "answer": ""
+    },
+    {
+      "n": 12,
+      "q": "One forced ad after a house file or longer case, never within 20 minutes of the last one. OK?",
+      "advice": "Yes.",
+      "when": "Morning",
+      "answer": ""
     }
   ],
   "rules": [
@@ -223,6 +272,7 @@
     "Nothing counts as done without evidence."
   ],
   "log": [
+    "27 Dec: Large-game content plan accepted. 7 new questions for the owner.",
     "27 Dec: Paper playtest found 3 serious faults in the example case. A fix task was added.",
     "26 Dec: Game design and services plan checked and accepted. Paper playtest started.",
     "26 Dec: Owner asked for a full large release (6 months of play) and allowed night work past the design approval.",

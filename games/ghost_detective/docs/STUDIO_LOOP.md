@@ -127,8 +127,8 @@ Work through the phases in order. At a **gate**, stop and wait for the owner.
 | 0 | Research | `01_RESEARCH.md` Part B: verified competitors with ratings, installs and links; how 3 top games handle start screen, tutorial, core loop, hints, rewards, ads and endings, with screenshots studied; UI style of hit games; current Google Play Families, AdMob and Play Games rules from the official pages; art options | |
 | 1 | Design | `02_GAME_DESIGN.md` (full design), `05_STORY_BIBLE.md`, `06_CASES.md` (mission progression, tutorial + 5 cases), `07_ECONOMY.md` (points in and out, with numbers and a worked example of a normal player's first week), `08_SERVICES.md` (Play Games and AdMob plan), `09_UI_STYLE.md` | **Gate 1:** owner reads and approves the design and answers the open questions |
 | 2 | Architecture | `03_ARCHITECTURE.md`, `04_PHASE_PLAN.md` with every task small enough for one agent in one sitting | |
-| 3 | Vertical slice | The tutorial case fully playable with final-quality UI, hints, points, save, and a screenshot tool | **Gate 2:** owner plays the APK on a phone |
-| 4 | Content | Cases 1–5 as data, journal, map, office decorations | |
+| 3 | Vertical slice | The tutorial case fully playable with final-quality UI, hints, points, save, and a screenshot tool. Then **chapter 1 complete** (`10_CONTENT_SCALE.md`): story case 1, 20 house files, 25 parcels, about 27 cabinet puzzles, built with the studio generator and solver | **Gate 2:** owner plays the APK on a phone. Chapters 2–12 start only after chapter 1 is tested by real people |
+| 4 | Content | Chapters 2–12 as data: 11 more story cases, house, cold and odd files, parcels, cabinet puzzles, town map, office decorations | |
 | 5 | Services | Play Games sign-in, achievements, cloud save, ads with test ids, remove-ads purchase | **Gate 3:** owner supplies real ids and accounts |
 | 6 | Polish and QA | Full playtests by all personas, cheap-phone performance, bug count at zero for serious bugs | **Gate 4:** owner plays the whole game |
 | 7 | Release | Store listing, icon, screenshots, closed test with 12+ testers for 14 days | Owner publishes |
@@ -170,7 +170,7 @@ must be earned by thinking or effort. Scenes must be bright and readable.
 From Phase 3 on, every build is played by Player agents before you call it good. Each one is a person,
 not a tester, and is given only the screenshots and what happens when they tap. Use these four:
 
-- **Riya, 10**, first mystery game, reads slowly, taps everything.
+- **Riya, 13**, first mystery game, reads slowly, taps everything.
 - **Sunita, 42**, plays 10 minutes in the evening on a cheap phone with small text and one hand.
 - **Arjun, 27**, has played many mystery games, hates ads and waiting, skips all text.
 - **Dadaji, 65**, weak eyesight, never played a game with a tutorial before.
