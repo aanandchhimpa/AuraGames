@@ -210,7 +210,7 @@
           "title": "Case data model: rooms, cards, readings, findings, lantern panes, whole case file",
           "role": "Developer",
           "state": "doing",
-          "note": "On its own branch. A different agent reviews it before merge."
+          "note": "470 tests pass. Review: the model could not yet hold the tutorial case (3 serious points). Being fixed before merge."
         },
         {
           "id": "B1",
