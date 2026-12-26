@@ -2,7 +2,7 @@
   "title": "Ghost Detective progress",
   "game": "Ghost Detective (working title)",
   "tagline": "Cozy-spooky 2D ghost detective game for Android",
-  "updated": "2026-12-27 03:10",
+  "updated": "2026-12-27 03:30",
   "now": "Night shift. Engine is now Flutter. Game design is version 2.1 and gets a third paper playtest. The story bible and the 3D art test were cut off by the network and are restarted.",
   "phases": [
     {
@@ -88,8 +88,8 @@
           "id": "D3",
           "title": "Story bible and the cases",
           "role": "Writer",
-          "state": "review",
-          "note": "Written: detective Nora Quill, town Wrenfold, 12 story cases, the seven-beats mystery. Partly checked."
+          "state": "done",
+          "note": "Accepted. Detective Nora Quill, town Wrenfold, 12 story cases with different moods, and the seven-beats mystery with a full ending."
         },
         {
           "id": "D4",
@@ -162,6 +162,13 @@
           "role": "Lead engineer",
           "state": "done",
           "note": "Owner decided: Flutter. Smaller download, faster start, lower battery; AuraLink already uses it."
+        },
+        {
+          "id": "A1",
+          "title": "Architecture and phase plan (Flutter)",
+          "role": "Lead engineer",
+          "state": "doing",
+          "note": "How the code, the case data and the studio generator are built, and every task in order."
         }
       ]
     },
@@ -309,6 +316,7 @@
     "Engine: Flutter. Art: Claude 3D Builds and code-drawn, no Blender."
   ],
   "log": [
+    "27 Dec: Story bible accepted. Architecture and phase plan started.",
     "27 Dec: Third paper playtest passed. Game design 2.1 accepted.",
     "27 Dec: Owner chose Flutter instead of Unity, and no Blender for this game.",
     "27 Dec: Second paper playtest done. The example case goes back to the designer once more.",
