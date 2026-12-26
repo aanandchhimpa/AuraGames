@@ -2,7 +2,7 @@
   "title": "Ghost Detective progress",
   "game": "Ghost Detective (working title)",
   "tagline": "Cozy-spooky 2D ghost detective game for Android",
-  "updated": "2026-12-26 23:10",
+  "updated": "2026-12-26 23:40",
   "now": "Night shift. The game design and services plan are written and being checked. A plan for 6 months of non-repeating play is being designed. The art test is running in Claude 3D Builds.",
   "phases": [
     {
@@ -74,15 +74,15 @@
           "id": "D1",
           "title": "Game design document",
           "role": "Game designer",
-          "state": "review",
-          "note": "Written. Waiting for the director to read and check it."
+          "state": "done",
+          "note": "Read and accepted. Three tools give bond, act and memory; the ghost can be wrong."
         },
         {
           "id": "D2",
           "title": "Services plan (Play Games, ads, billing) and name ideas",
           "role": "Designer",
-          "state": "review",
-          "note": "Written. Waiting for the director to read and check it."
+          "state": "done",
+          "note": "Read and accepted. 5 name ideas checked; first choice so far: Lampwisp."
         },
         {
           "id": "D3",
@@ -111,6 +111,13 @@
           "role": "Game designer",
           "state": "doing",
           "note": "How to give about 180 hours of new, non-repeating play with zero budget."
+        },
+        {
+          "id": "T1",
+          "title": "Paper playtest of the deduction",
+          "role": "Player",
+          "state": "doing",
+          "note": "Three AI players try the case cards on paper, before any code."
         }
       ]
     },
@@ -209,6 +216,7 @@
     "Nothing counts as done without evidence."
   ],
   "log": [
+    "26 Dec: Game design and services plan checked and accepted. Paper playtest started.",
     "26 Dec: Owner asked for a full large release (6 months of play) and allowed night work past the design approval.",
     "26 Dec: Art test started in Claude 3D Builds (owner's instruction).",
     "26 Dec: Owner decided the game targets ages 13+ only.",
