@@ -2,7 +2,7 @@
 
 Cozy-spooky 2D ghost detective game: short story cases, clues, ghost tools, puzzles. No energy timers.
 
-- **Engine:** Flutter (Dart); Flame only where a game loop helps
+- **Engine:** Flutter (Dart); Flame is not used in 1.0
 - **Platform:** Android first
 - **Status:** Foundations; see [docs/STATUS.md](docs/STATUS.md)
 - **How the work is run:** [docs/STUDIO_LOOP.md](docs/STUDIO_LOOP.md)

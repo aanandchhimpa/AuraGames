@@ -8,7 +8,8 @@
 *.controller text merge=unityyamlmerge eol=lf
 *.meta      text eol=lf
 *.asmdef    text
-*.json      text
+*.json      text eol=lf
+*.arb       text eol=lf
 *.md        text
 *.csv       text
 *.dart      text eol=lf
