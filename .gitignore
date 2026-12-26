@@ -49,3 +49,6 @@ play_games.properties
 # OS
 Thumbs.db
 .DS_Store
+
+# Local agent worktrees and settings
+.claude/
