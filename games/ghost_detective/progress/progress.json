@@ -2,7 +2,7 @@
   "title": "Ghost Detective progress",
   "game": "Ghost Detective (working title)",
   "tagline": "Cozy-spooky 2D ghost detective game for Android",
-  "updated": "2026-12-26 23:40",
+  "updated": "2026-12-27 00:05",
   "now": "Night shift. The game design and services plan are written and being checked. A plan for 6 months of non-repeating play is being designed. The art test is running in Claude 3D Builds.",
   "phases": [
     {
@@ -116,8 +116,15 @@
           "id": "T1",
           "title": "Paper playtest of the deduction",
           "role": "Player",
-          "state": "doing",
-          "note": "Three AI players try the case cards on paper, before any code."
+          "state": "done",
+          "note": "3 AI players solved it, but found 3 serious faults: one card gives the answer away, answers can be guessed, the EMF meter is not needed."
+        },
+        {
+          "id": "D7",
+          "title": "Fix the deduction rules found by the playtest",
+          "role": "Game designer",
+          "state": "todo",
+          "note": "No card may give the answer away. Wrong answers need tempting evidence. Every case must need each tool."
         }
       ]
     },
@@ -216,6 +223,7 @@
     "Nothing counts as done without evidence."
   ],
   "log": [
+    "27 Dec: Paper playtest found 3 serious faults in the example case. A fix task was added.",
     "26 Dec: Game design and services plan checked and accepted. Paper playtest started.",
     "26 Dec: Owner asked for a full large release (6 months of play) and allowed night work past the design approval.",
     "26 Dec: Art test started in Claude 3D Builds (owner's instruction).",
