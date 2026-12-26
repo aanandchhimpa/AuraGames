@@ -25,6 +25,11 @@ cat >"$FL_FLUTTER" <<'EOF'
 echo "start $$" >>"$TRACE"
 echo "args $*" >>"$TRACE.args"
 sleep "${FAKE_SLEEP:-0}"
+if [ "$1" = build ] && [ -z "$FAKE_NO_OUTPUT" ] && [ "${FAKE_EXIT:-0}" -eq 0 ]; then
+  mkdir -p build/app/outputs/flutter-apk build/app/outputs/bundle/release
+  [ "$2" = apk ] && echo apk >build/app/outputs/flutter-apk/app-release.apk
+  [ "$2" = appbundle ] && echo aab >build/app/outputs/bundle/release/app-release.aab
+fi
 echo "end $$" >>"$TRACE"
 [ "${FAKE_EXIT:-0}" -eq 0 ] && echo "All tests passed!" || echo "Some tests failed."
 exit "${FAKE_EXIT:-0}"
@@ -57,6 +62,14 @@ no_overlap() {
        END { exit bad }' "$TRACE"
 }
 no_lock() { [ ! -e "$FL_LOCK_DIR" ] && [ ! -e "$FL_LOCK_DIR.takeover" ]; }
+wait_for_start() {
+  local i
+  for i in $(seq 1 30); do
+    [ "$(count start)" = 1 ] && break
+    sleep 1
+  done
+}
+not_running() { ! kill -0 "$1" 2>/dev/null; }
 dead_pid() {
   true &
   local pid=$!
@@ -128,14 +141,86 @@ echo "== the lock is removed when the script is stopped"
 reset
 FAKE_SLEEP=3 bash "$FL" stop test >"$TMP/stop.out" 2>&1 &
 a=$!
-for i in $(seq 1 20); do
-  [ "$(count start)" = 1 ] && break
-  sleep 1
-done
+wait_for_start
 kill -TERM "$a"
 wait "$a"
 code=$?
 check "exit 143" [ "$code" = 143 ]
+check "lock removed afterwards" no_lock
+
+echo "== the lock is removed after Ctrl-C (INT)"
+reset
+set -m # a job of its own: INT is not ignored there, and can go to the whole group
+FAKE_SLEEP=5 bash "$FL" int test >"$TMP/int.out" 2>&1 &
+a=$!
+set +m
+wait_for_start
+kill -INT -- "-$a"
+wait "$a"
+code=$?
+check "exit 130" [ "$code" = 130 ]
+check "the command was stopped too" [ "$(count end)" = 0 ]
+check "lock removed afterwards" no_lock
+
+echo "== killed hard: the lock stays while the command still runs"
+reset
+FAKE_SLEEP=20 bash "$FL" hard test >"$TMP/hard.out" 2>&1 &
+a=$!
+wait_for_start
+child=$(cat "$FL_LOCK_DIR/child")
+sampler_pid=$(cat "$FL_LOCK_DIR/sampler")
+kill -9 "$a"
+wait "$a" 2>/dev/null
+check "the script is gone" not_running "$a"
+check "the command still runs" kill -0 "$child"
+out=$(FL_WAIT_S=2 bash "$FL" second test 2>&1)
+code=$?
+echo "$out"
+check "a second caller exits 75" [ "$code" = 75 ]
+check "the second command did not run" [ "$(count start)" = 1 ]
+sleep 3
+check "the memory sampler has ended" not_running "$sampler_pid"
+for i in $(seq 1 40); do
+  kill -0 "$child" 2>/dev/null || break
+  sleep 1
+done
+out=$(bash "$FL" third test 2>&1)
+code=$?
+echo "$out"
+check "after the command ends, the lock is taken over" [ "$code" = 0 ]
+check "no overlap" no_overlap
+check "lock removed afterwards" no_lock
+
+echo "== a test build needs ADS_MODE test"
+reset
+mkdir -p "$FL_APP_DIR/config"
+ids() { echo "{ \"ADS_MODE\": \"$2\" }" >"$FL_APP_DIR/config/service_ids.$1.json"; }
+out=$(bash "$FL" t apk test 2>&1)
+check "no ids file: refused with 65" [ "$?" = 65 ]
+ids example test
+bash "$FL" t apk test >"$TMP/t.out" 2>&1
+check "example file with test: builds" [ "$?" = 0 ]
+ids local live
+: >"$TRACE"
+out=$(bash "$FL" t apk test 2>&1)
+code=$?
+echo "$out"
+check "local file with live: apk refused" [ "$code" = 65 ]
+bash "$FL" t aab test >"$TMP/t.out" 2>&1
+check "local file with live: aab refused" [ "$?" = 65 ]
+check "local file with live: nothing ran" [ "$(count start)" = 0 ]
+check "local file with live: no lock left" no_lock
+bash "$FL" t aab store >"$TMP/t.out" 2>&1
+check "local file with live: store still builds" [ "$?" = 0 ]
+rm -rf "$FL_APP_DIR/config"
+
+echo "== a build without a file fails"
+reset
+out=$(FAKE_NO_OUTPUT=1 bash "$FL" n apk dev 2>&1)
+code=$?
+echo "$out"
+check "exit 70, although an older file was there" [ "$code" = 70 ]
+check "the result line says why" grep -q "^result: exit 70 - no build file" <<<"$out"
 check "lock removed afterwards" no_lock
 
 echo "== busy gives code 75"
@@ -186,6 +271,7 @@ check "apk dev" grep -qx "args build apk --release --dart-define=SERVICES=fake -
 check "aab store, all processor types" grep -qx "args build appbundle --release --dart-define=SERVICES=plugin" "$TRACE.args"
 check "test with a path" grep -qx "args test --concurrency=1 test/a_test.dart" "$TRACE.args"
 check "shots of one scene" grep -qx "args test --concurrency=1 tool/shots/shots_test.dart --dart-define=SHOTS_SCENE=room_uv_old" "$TRACE.args"
+check "copies the builds" [ -f "$FL_BUILD_DIR/ghost_dev_0.apk" -a -f "$FL_BUILD_DIR/ghost_store_0.aab" ]
 check "prints the time" grep -q "^time: [0-9]* s" <<<"$out"
 check "prints the lowest free memory" grep -q "^lowest free memory: 4000 MB" <<<"$out"
 check "prints the result line" grep -q "^result: exit 0" <<<"$out"

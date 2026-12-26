@@ -8,6 +8,7 @@
 #        fl.sh <who> shots strip <scene>
 #
 # Exit code: that of the command. 75 = busy, try later. 64 = wrong call.
+# 65 = the ids file is not allowed for this build. 70 = the build made no file.
 #
 # The FL_* variables exist for tool/test_fl.sh. Do not set them in normal work.
 
@@ -42,6 +43,7 @@ kind=$2
 shift 2
 
 heavy=no
+ids=
 args=()
 case $kind in
   test)
@@ -79,8 +81,19 @@ esac
 # Ids for builds: the local file if the owner wrote one, else the example file.
 if [ "$heavy" = yes ]; then
   for f in config/service_ids.local.json config/service_ids.example.json; do
-    if [ -f "$APP_DIR/$f" ]; then args+=("--dart-define-from-file=$f"); break; fi
+    if [ -f "$APP_DIR/$f" ]; then ids=$f; args+=("--dart-define-from-file=$f"); break; fi
   done
+fi
+
+# A test build must never show real ads (08, section 6.3).
+if [ "$heavy" = yes ] && [ "$variant" = test ]; then
+  modes=
+  [ -n "$ids" ] && modes=$(tr -d '\r\n' <"$APP_DIR/$ids" |
+    grep -o '"ADS_MODE"[[:space:]]*:[[:space:]]*"[^"]*"' | sed 's/.*:[[:space:]]*//')
+  if [ "$modes" != '"test"' ]; then
+    echo "fl.sh: a test build needs ADS_MODE \"test\" in ${ids:-config/service_ids.*.json}. No build started." >&2
+    exit 65
+  fi
 fi
 
 # ---- the lock ------------------------------------------------------------
@@ -90,13 +103,16 @@ sampler=
 
 lock_pid() { cat "$LOCK/pid" 2>/dev/null; }
 
-# True if the lock exists and nobody runs behind it.
+# True if the lock exists and nobody runs behind it: neither the script that
+# took it nor the command it started, which lives on if the script is killed.
 lock_is_dead() {
   [ -d "$LOCK" ] || return 1
   local pid
   pid=$(lock_pid)
   if [ -n "$pid" ]; then
-    ! kill -0 "$pid" 2>/dev/null
+    local child
+    child=$(cat "$LOCK/child" 2>/dev/null)
+    ! kill -0 "$pid" 2>/dev/null && { [ -z "$child" ] || ! kill -0 "$child" 2>/dev/null; }
   else
     # No number yet: the owner may be writing it. Dead only after a minute.
     [ -n "$(find "$LOCK" -maxdepth 0 -mmin +1 2>/dev/null)" ]
@@ -113,7 +129,7 @@ remove_dead_lock() {
   fi
   if lock_is_dead; then
     echo "stale lock of $(cat "$LOCK/owner" 2>/dev/null || echo unknown), taking over"
-    rm -f "$LOCK/pid" "$LOCK/owner"
+    rm -f "$LOCK/pid" "$LOCK/owner" "$LOCK/child" "$LOCK/sampler"
     rmdir "$LOCK" 2>/dev/null
   fi
   rmdir "$guard" 2>/dev/null
@@ -122,7 +138,7 @@ remove_dead_lock() {
 cleanup() {
   [ -n "$sampler" ] && kill "$sampler" 2>/dev/null
   if [ "$have_lock" = yes ] && [ "$(lock_pid)" = "$$" ]; then
-    rm -f "$LOCK/pid" "$LOCK/owner"
+    rm -f "$LOCK/pid" "$LOCK/owner" "$LOCK/child" "$LOCK/sampler"
     rmdir "$LOCK" 2>/dev/null
   fi
 }
@@ -173,16 +189,28 @@ free_mb >"$low_file"
 # Keeps the lowest free memory seen while the command runs.
 (
   trap - EXIT
-  while sleep "$POLL_S"; do
+  # $$ is the script itself. The loop ends if the script is killed hard.
+  while sleep "$POLL_S" && kill -0 $$ 2>/dev/null; do
     now=$(free_mb)
     low=$(cat "$low_file" 2>/dev/null)
     if [ -n "$now" ] && { [ -z "$low" ] || [ "$now" -lt "$low" ]; }; then echo "$now" >"$low_file"; fi
   done
 ) >/dev/null 2>&1 &
 sampler=$!
+echo "$sampler" >"$LOCK/sampler"
+
+# Where a build puts its file. An old one must not pass for the new one.
+out=
+if [ "$heavy" = yes ]; then
+  if [ "$kind" = apk ]; then out=$APP_DIR/build/app/outputs/flutter-apk/app-release.apk
+  else out=$APP_DIR/build/app/outputs/bundle/release/app-release.aab; fi
+  rm -f "$out"
+fi
 
 start=$SECONDS
-(cd "$APP_DIR" && "$FLUTTER" "${args[@]}") >"$log" 2>&1
+# The command takes over the process number of this subshell (exec), so the lock
+# knows it. It stays in the foreground, so Ctrl-C reaches it.
+(cd "$APP_DIR" && echo "$BASHPID" >"$LOCK/child" && exec "$FLUTTER" "${args[@]}") >"$log" 2>&1
 code=$?
 seconds=$((SECONDS - start))
 
@@ -193,19 +221,25 @@ low=$(cat "$low_file" 2>/dev/null)
 rm -f "$low_file"
 
 # A copy of a finished build in builds/, named by the build number.
+problem=
 if [ "$code" -eq 0 ] && [ "$heavy" = yes ]; then
-  if [ "$kind" = apk ]; then out=$APP_DIR/build/app/outputs/flutter-apk/app-release.apk
-  else out=$APP_DIR/build/app/outputs/bundle/release/app-release.aab; fi
   number=$(sed -n 's/^version:[^+]*+\([0-9][0-9]*\).*/\1/p' "$APP_DIR/pubspec.yaml" 2>/dev/null)
-  if [ -f "$out" ]; then
-    copy=$BUILD_DIR/ghost_${variant}_${number:-0}.$kind
-    cp "$out" "$copy" && echo "build: $copy"
+  copy=$BUILD_DIR/ghost_${variant}_${number:-0}.$kind
+  if [ ! -f "$out" ]; then
+    problem="no build file at $out"
+    code=70
+  elif cp "$out" "$copy"; then
+    echo "build: $copy"
+  else
+    problem="could not copy the build to $copy"
+    code=70
   fi
 fi
 
 [ "$code" -ne 0 ] && tail -n 30 "$log"
 result=$(tr '\r' '\n' <"$log" | grep -E 'All tests passed|Some tests failed|No tests|Built |BUILD FAILED' | tail -n 1)
 [ -n "$result" ] || result=$(tr '\r' '\n' <"$log" | grep -v '^[[:space:]]*$' | tail -n 1)
+[ -z "$problem" ] || result=$problem
 echo "time: $seconds s (waited $waited s)"
 echo "lowest free memory: ${low:-unknown} MB"
 echo "log: $log"
