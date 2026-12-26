@@ -36,6 +36,7 @@ ROSE = ('#C97F8C', '#A85F76', '#6E3E63')
 COAT = ('#E0A95A', '#BE8240', '#7E5050')
 PLUM = ('#7C6AA0', '#57497F', '#3A2E5C')
 TEAL = ('#5C96A0', '#3F7280', '#2E4C68')
+PAINTED = ('#9DBBD0', '#6F93B2', '#48638C')   # blue painted wood
 LEAF = ('#8DBB6A', '#5B9159', '#356457')
 VIOLET = ('#D29BFF', '#9A5BE0', '#5B3592')
 GLOW, MOON, MINT, UV = '#FFC76B', '#9DB7FF', '#A8FFE6', '#B26BFF'
@@ -174,7 +175,7 @@ def ell(cx, cy, rx, ry):
     return f'M{cx - rx:.1f} {cy:.1f}A{rx:.1f} {ry:.1f} 0 1 1 {cx + rx:.1f} {cy:.1f}A{rx:.1f} {ry:.1f} 0 1 1 {cx - rx:.1f} {cy:.1f}Z'
 
 
-def solid(d, fill, sw=6, hi=.4, lo=.38, tex=None, stroke=INK, edge=1.0):
+def solid(d, fill, sw=6, hi=.4, lo=.3, tex=None, stroke=INK, edge=1.0):
     """The one way to draw a thing: body, texture, lit top-left edge, violet bottom-right edge, plum line."""
     path(d, fill)
     with clip(d):
@@ -281,7 +282,7 @@ def wall():
         el('ellipse', cx=R.uniform(0, W), cy=R.uniform(40, 580), rx=R.uniform(90, 260), ry=R.uniform(50, 130),
            fill=R.choice(('#E4F2E4', SHADOW, '#FFE2B8')), opacity=R.uniform(.05, .10), filter=blur(40))
     # shade under the ceiling
-    el('rect', x=0, y=0, width=W, height=190, fill=lin(((0, SHADOW, .5), (1, SHADOW, 0))), style=MULT)
+    el('rect', x=0, y=0, width=W, height=190, fill=lin(((0, SHADOW, .32), (1, SHADOW, 0))), style=MULT)
 
 
 def wainscot():
@@ -369,8 +370,8 @@ def rug(x, y, s=1.0):
         for i in range(120):                     # fringe
             a = i / 120 * math.tau
             c, sn = math.cos(a), math.sin(a)
-            line(f'M{486 * c:.0f} {84 * sn:.0f}L{(503 + R.uniform(-3, 5)) * c:.0f} {(94 + R.uniform(-2, 3)) * sn:.0f}', 5, INK)
-            line(f'M{486 * c:.0f} {84 * sn:.0f}L{500 * c:.0f} {91 * sn:.0f}', 2.5, CREAM[1])
+            line(f'M{486 * c:.0f} {84 * sn:.0f}L{(503 + R.uniform(-3, 5)) * c:.0f} {(93 + R.uniform(-2, 2)) * sn:.0f}', 6, INK_SOFT)
+            line(f'M{486 * c:.0f} {84 * sn:.0f}L{501 * c:.0f} {92 * sn:.0f}', 3.5, CREAM[1])
         rings = ((488, 86, TEAL[2]), (462, 80, '#F0D9B0'), (440, 75.5, TEAL[1]), (330, 56, '#D9A24A'), (314, 53, TEAL[2]), (296, 50, '#4C8590'))
         for rx, ry, c in rings:
             el('ellipse', cx=0, cy=0, rx=rx, ry=ry, fill=c, stroke=INK, stroke_width=5 if rx == 488 else 2.5)
@@ -379,10 +380,12 @@ def rug(x, y, s=1.0):
             cx, cy, k = 385 * math.cos(a), 65.5 * math.sin(a), 1
             path(f'M{cx - 17:.0f} {cy:.0f}L{cx:.0f} {cy - 7:.0f}L{cx + 17:.0f} {cy:.0f}L{cx:.0f} {cy + 7:.0f}Z',
                  '#F0D9B0' if i % 2 else '#C9808A', stroke=INK, stroke_width=1.5)
-        for i in range(8):                       # centre rosette
-            a = i / 8 * math.tau
-            el('ellipse', cx=110 * math.cos(a), cy=19 * math.sin(a), rx=66, ry=11, fill='#F0D9B0', opacity=.8,
-               transform=f'rotate({math.degrees(math.atan2(.17 * math.sin(a), math.cos(a))):.1f} {110 * math.cos(a):.1f} {19 * math.sin(a):.1f})')
+        with g(transform='scale(1 .17)'):         # centre rosette, drawn round then flattened
+            for i in range(12):
+                big = i % 2 == 0
+                L_ = 232 if big else 170
+                path(f'M0 0C{L_ * .35:.0f} -46 {L_ * .8:.0f} -40 {L_} 0C{L_ * .8:.0f} 40 {L_ * .35:.0f} 46 0 0Z', '#F0D9B0' if big else '#C9808A',
+                     stroke=INK, stroke_width=4, transform=f'rotate({i * 30})')
         el('ellipse', cx=0, cy=0, rx=46, ry=9, fill='#D9A24A', stroke=INK, stroke_width=2)
         with clip(ell(0, 0, 488, 86)):           # weave
             for yy in range(-84, 88, 6):
@@ -698,44 +701,39 @@ def trailing(x, y):
                    transform=f'rotate({R.randint(-60, 60)} {bx:.0f} {bz:.0f})')
 
 
-def fern(x, y, s=1.0):
-    """Tall potted fern on a stool: calm dark-green shape for the left edge."""
+def leaf_plant(x, y, s=1.0):
+    """Parlour plant with broad leaves on a stool: calm green shape for the left edge."""
     with at(x, y, s):
         contact(0, 0, 150)
-        for a in (-46, 34):
-            plank(a, -128, 15, 126, OAK, 5, 4, edge=.5)
+        for a in (-50, 36):
+            plank(a, -128, 16, 126, OAK, 5, 4, edge=.5)
         plank(-40, -62, 82, 13, OAK, 4, 4, edge=.5)
-        plank(-66, -140, 132, 22, OAK, 6)
-        with at(0, -140, 1.2):
-            pot(0, 0, ('#D98B68', '#B9604A', '#7A3A50'))
-        fr = [(-170, -190), (-138, -95), (150, -200), (142, -90), (-120, -290), (110, -300), (-55, -350), (45, -360), (-5, -330), (-160, -40), (165, -30)]
-        for i, (ex, ey) in enumerate(fr):
-            c = LEAF[2] if i < 4 else R.choice(LEAF[:2])
-            mx, my = ex * .42, min(ey - 40, -120)
-            P = lambda t: ((2 * (1 - t) * t * mx + t * t * ex), -220 + 2 * (1 - t) * t * my + t * t * ey * .72)
-            left, right = [], []
-            for k in range(1, 15):
-                t = k / 14
-                p, q = P(t - .05), P(t)
-                a = math.atan2(q[1] - p[1], q[0] - p[0])
-                wd = 34 * math.sin(math.pi * min(1, .12 + t * .86)) + 3
-                for side, L_ in ((-1, left), (1, right)):
-                    L_.append((q[0] + wd * math.cos(a + side * 1.05), q[1] + wd * math.sin(a + side * 1.05)))
-                    L_.append((q[0] + wd * .34 * math.cos(a + side * 1.3), q[1] + wd * .34 * math.sin(a + side * 1.3)))
-            o = P(0)
-            pts = [o] + left + [P(1)] + right[::-1]
-            d = 'M' + 'L'.join(f'{a:.0f} {b:.0f}' for a, b in pts) + 'Z'
-            solid(d, c, 4, hi=.18, lo=.25, edge=.6)
-            line('M' + 'L'.join(f'{P(t / 8)[0]:.0f} {P(t / 8)[1]:.0f}' for t in range(9)), 3, LEAF[2] if i >= 4 else '#254A4A')
+        plank(-68, -140, 136, 22, OAK, 6)
+        with at(0, -140, 1.25):
+            pot(0, 0, ('#E39A74', '#C0694F', '#7A3A50'))
+        #        angle, length, width, bend, tone
+        for a, ln, wd, bend, dark in ((-78, 190, 36, -34, 1), (74, 185, 36, 34, 1), (-46, 270, 40, -26, 1), (44, 262, 40, 28, 1), (-12, 320, 42, -12, 1),
+                                      (18, 300, 44, 16, 0), (-30, 236, 42, -22, 0), (54, 196, 40, 34, 0), (-62, 176, 38, -30, 0), (2, 206, 42, 10, 0)):
+            with at(0, -222, 1, a):
+                d = (f'M-4 0C{-wd * .5:.0f} {-ln * .3:.0f} {-wd + bend * .4:.0f} {-ln * .62:.0f} {bend} {-ln}'
+                     f'C{wd + bend * .5:.0f} {-ln * .7:.0f} {wd * .8:.0f} {-ln * .3:.0f} 4 0Z')
+                c = ('#4F8A66', '#3D7460', '#2F5560') if dark else ('#A5CC78', '#67A060', '#3F7560')
+
+                def veins():
+                    for q in range(1, 8):
+                        v = -ln * (.16 + q * .1)
+                        for k in (-1, 1):
+                            line(f'M{bend * (q / 9) ** 2:.0f} {v:.0f}Q{k * wd * .4:.0f} {v - 14:.0f} {k * wd} {v - 34:.0f}', 2.5, c[2], .5)
+                solid(d, lin(((0, c[0]), (.6, c[1]), (1, c[2])), 0, 0, .4, 1), 5, hi=.25, lo=.22, tex=veins, edge=.7)
+                line(f'M0 -4Q{bend * .1:.0f} {-ln * .55:.0f} {bend * .9:.0f} {-ln * .9:.0f}', 4, c[2])
 
 
 def ghost_glow(x, y, s=1.0):
     """The shy ghost: mint light and a soft shape leaning out from behind the coat."""
     with at(x, y, s):
-        el('ellipse', cx=0, cy=0, rx=250, ry=330, fill=rad(((0, MINT, .85), (.45, MINT, .38), (1, MINT, 0))), style=SCREEN)
+        el('ellipse', cx=0, cy=0, rx=250, ry=330, fill=rad(((0, MINT, .95), (.45, MINT, .5), (1, MINT, 0))))
         d = 'M-20 -132C46 -150 92 -108 94 -44C96 20 92 70 104 122C84 140 74 118 58 134C40 150 30 124 8 138C-20 150 -60 60 -20 -132Z'
-        path(d, lin(((0, '#E6FFF7', .95), (.5, MINT, .7), (1, MINT, 0))), filter=blur(3))
-        path(d, stroke='#F2FFFB', stroke_width=4, opacity=.55, filter=blur(1.5))
+        path(d, lin(((0, '#E6FFF7', .72), (.45, MINT, .5), (.85, MINT, 0))), filter=blur(6))
         for ex in (52, 78):
             el('ellipse', cx=ex, cy=-62, rx=6, ry=9.5, fill='#2F5F6E', opacity=.85)
             el('circle', cx=ex - 2, cy=-66, r=2.2, fill='#FFFFFF')
@@ -755,7 +753,7 @@ def coat_stand(x, y, s=1.0):
         for yy in (-90, -540):
             solid(box(-18, yy, 36, 20, 7), soft(BRASS), 5, edge=.5)
         for k in (-1, 1):
-            for r_, yy in ((74, -520), (52, -560)):
+            for r_, yy in ((76, -512),):
                 d = f'M0 {yy + 26}C{k * 34} {yy + 30} {k * r_} {yy + 16} {k * r_} {yy - 20}'
                 line(d, 17)
                 line(d, 8, WOOD[0])
@@ -791,7 +789,7 @@ def coat_stand(x, y, s=1.0):
             for i in range(6):
                 line(f'M{63 + i * 6.4:.0f} -331l{R.uniform(-3, 3):.0f} 22', 4)
         # hat on top
-        with at(-6, -590, 1, -9):
+        with at(-4, -596, 1, -8):
             solid('M-56 6C-60 -62 -28 -74 0 -64C28 -76 58 -58 56 6Z', soft(TEAL), 6)
             path('M-57 -14Q0 2 57 -14L57 4Q0 22 -57 4Z', BRASS[1], stroke=INK, stroke_width=4)
             solid('M-92 8C-60 -8 60 -8 92 8C84 26 40 30 0 30C-40 30 -84 26 -92 8Z', soft(TEAL), 6, edge=.7)
@@ -799,17 +797,17 @@ def coat_stand(x, y, s=1.0):
 
 
 def cabinet(x, y, s=1.0):
-    w, h = 480, 234
+    w, h = 520, 234
     L = -w / 2
     with at(x, y, s):
         cast(box(L, -h, w, h - 40, 6), 30, 10, 10, .5)
         contact(0, 0, w)
         for a in (L + 16, -L - 46):
             plank(a, -24, 30, 26, DARKWOOD, 5, 5, edge=.5)
-        plank(L + 8, -h + 18, w - 16, h - 36, OAK, 6)
-        for a, ka in ((L + 28, L + 28 + 178), (12, 30)):
-            plank(a, -h + 42, 200, h - 76, OAK, 4.5)
-            panel(a + 26, -h + 66, 148, h - 124, OAK)
+        plank(L + 8, -h + 18, w - 16, h - 36, PAINTED, 6)
+        for a, ka in ((L + 28, L + 28 + 182), (L + 292, L + 310)):
+            plank(a, -h + 42, 204, h - 76, PAINTED, 4.5)
+            panel(a + 28, -h + 66, 148, h - 124, PAINTED)
             knob(ka, -h * .55, 12)
         plank(L - 10, -h, w + 20, 32, OAK, 6)
         el('rect', x=L + 10, y=-h + 34, width=w - 20, height=22, fill=lin(((0, INK, .5), (1, INK, 0))), style=MULT)
@@ -1034,24 +1032,24 @@ def mug(x, y, s=1.0):
 
 
 def chair(x, y, s=1.0):
-    """Side view, pulled out to the left of the desk; stands in front of everything."""
+    """Seen from the front, a few degrees crooked: open back so the room shows through."""
     with at(x, y, s):
-        contact(6, -4, 190, 26)
-        for a, b, yy in ((-52, -58, -12), (60, 66, -12)):              # far legs
-            wood(poly([(a - 8, -150), (a + 8, -150), (b + 6, yy), (b - 6, yy)], 3), (a - 12, -150, 24, 140), DARKWOOD, 5, True, edge=.5)
-        plank(-66, -74, 140, 12, DARKWOOD, 4, 4, edge=.4)
-        # back: two posts and curved rails
-        wood(poly([(-98, -352), (-80, -354), (-62, -150), (-66, 0), (-84, 0), (-84, -150)], 7), (-98, -354, 40, 354), OAK, 6, True)
-        wood(poly([(-50, -346), (-34, -346), (-26, -160), (-44, -160)], 6), (-50, -346, 30, 190), OAK, 5, True)
-        for yy, hh in ((-344, 44), (-276, 24), (-226, 24)):
-            o = (yy + 344) * .085
-            wood(poly([(-100 + o, yy), (-30 + o * .6, yy + 5), (-28 + o * .6, yy + hh + 3), (-97 + o, yy + hh)], 9), (-100, yy, 80, hh), OAK, 5)
-        # seat and cushion
-        plank(-90, -166, 184, 24, OAK, 6)
-        solid('M-84 -166C-92 -196 -70 -200 0 -200C72 -200 96 -196 88 -166Q0 -158 -84 -166Z', soft(('#8CB79A', '#5F917F', '#3D6470')), 6,
-              tex=lambda: [line(f'M{q} -204L{q + 18} -158', 5, '#D8E8C8', .35) for q in range(-100, 100, 22)])
-        wood(poly([(66, -144), (86, -144), (88, 0), (74, 0)], 5), (64, -144, 26, 144), OAK, 6, True)
-        plank(-68, -58, 144, 14, OAK, 5, 4, edge=.4)
+        contact(4, -4, 190, 24)
+        for a in (-62, 48):                                            # far legs
+            plank(a, -150, 15, 128, DARKWOOD, 5, 4, edge=.5)
+        for a, b in ((-70, -80), (70, 80)):                            # back posts
+            wood(poly([(b - 9, -352), (b + 9, -352), (a + 9, -160), (a - 9, -160)], 7), (b - 14, -352, 34, 192), OAK, 5.5, True, edge=.7)
+        for a in (-36, 0, 36):                                         # spindles
+            wood(poly([(a * 1.1 - 6, -300), (a * 1.1 + 6, -300), (a + 6, -180), (a - 6, -180)], 4), (a - 10, -300, 20, 120), OAK, 4.5, True, edge=.4)
+        top = 'M-92 -350C-60 -376 60 -376 92 -350L88 -296C50 -312 -50 -312 -88 -296Z'
+        wood(top, (-92, -372, 184, 76), OAK, 6)
+        path('M0 -350C-10 -362 -26 -354 -18 -340L0 -322L18 -340C26 -354 10 -362 0 -350Z', DARKWOOD[1], stroke=INK, stroke_width=3)
+        solid('M-78 -196C-60 -206 60 -206 78 -196L94 -166Q0 -154 -94 -166Z', soft(('#A9CFA6', '#6F9F86', '#3D6470')), 6,
+              tex=lambda: [line(f'M{q * .84:.0f} -208L{q} -154', 6, '#E4EFC8', .45) for q in range(-88, 100, 22)])
+        plank(-98, -166, 196, 25, OAK, 6)
+        for a in (-90, 68):
+            plank(a, -143, 22, 143, OAK, 6, 5)
+        plank(-70, -70, 140, 14, OAK, 5, 4, edge=.4)
 
 
 def door(x, y, s=1.0):
@@ -1082,8 +1080,8 @@ def door(x, y, s=1.0):
         panel(L + 34, -h + 396, 84, 180)
         panel(-L - 118, -h + 396, 84, 180)
         plank(L, -30, w, 30, BRASS, 5, 3, edge=.5)
-        solid(box(L + 6, -300, 24, 66, 9), soft(BRASS), 4.5, edge=.5)
-        knob(L + 19, -278, 19)
+        solid(box(L + 14, -300, 24, 66, 9), soft(BRASS), 4.5, edge=.5)
+        knob(L + 26, -278, 19)
         el('rect', x=L - 38, y=-8, width=w + 76, height=20, fill=INK, opacity=.45, filter=blur(5), style=MULT)
 
 
@@ -1143,23 +1141,20 @@ def umbrella_stand(x, y, s=1.0):
 
 # ================================================================== LIGHT
 
-def window_light():
-    """Cool dusk light: panes with glazing bars, on the floor and (fainter) on the wall."""
-    def panes(tr, op, b):
-        with g(transform=tr, filter=blur(b), opacity=op, style=SOFTL):
-            for a, c, w, h in ((0, 0, 150, 116), (166, 0, 150, 116), (0, 132, 150, 170), (166, 132, 150, 170)):
-                el('rect', x=a, y=c, width=w, height=h, fill='#E9F0FF')
-    return panes
+def window_light(matrix, op, b=3, gap=18):
+    """Cool dusk light as four skewed panes; the gaps are the glazing-bar shadows."""
+    with g(transform=matrix, filter=blur(b), opacity=op, style=SCREEN):
+        for a, c, h in ((0, 0, 116), (150 + gap, 0, 116), (0, 116 + gap, 170), (150 + gap, 116 + gap, 170)):
+            el('rect', x=a, y=c, width=150, height=h, fill='#A9BCFF')
 
 
 def lamp_light(x, y):
-    """Warm pool and cone; drawn over the furniture so everything near the lamp is lit."""
-    el('ellipse', cx=x, cy=y, rx=560, ry=430, fill=rad(((0, '#FFD98C', .95), (.3, GLOW, .55), (1, GLOW, 0))), style=SOFTL)
-    el('ellipse', cx=x, cy=y, rx=330, ry=270, fill=rad(((0, '#FFC871', .5), (.45, '#F2A650', .22), (1, '#F2A650', 0))), style=SCREEN)
-    path(f'M{x - 92} {y + 34}L{x + 92} {y + 34}L{x + 330} {y + 178}L{x - 250} {y + 178}Z',
-         lin(((0, '#FFE7A8', .55), (1, '#FFD07C', .0))), filter=blur(14), style=SCREEN)
-    path(f'M{x - 50} {y - 90}L{x + 50} {y - 90}L{x + 210} {y - 340}L{x - 210} {y - 340}Z',
-         lin(((0, '#FFE7A8', 0), (1, '#FFE0A0', .42))), filter=blur(20), style=SCREEN)
+    """Warm pool and cones; drawn over the furniture so everything near the lamp is lit."""
+    el('ellipse', cx=x, cy=y, rx=620, ry=450, fill=rad(((0, '#FFD98C', .85), (.35, GLOW, .5), (1, GLOW, 0))), style=SOFTL)
+    el('ellipse', cx=x, cy=y - 10, rx=300, ry=250, fill=rad(((0, '#FFC871', .34), (.5, '#F2A650', .16), (1, '#F2A650', 0))), style=SCREEN)
+    path(f'M{x - 50} {y - 90}L{x + 50} {y - 90}L{x + 230} {y - 370}L{x - 230} {y - 370}Z',
+         lin(((0, '#FFE7A8', 0), (1, '#FFE0A0', .38))), filter=blur(18), style=SCREEN)
+    el('ellipse', cx=x + 30, cy=y + 186, rx=270, ry=17, fill=rad(((0, '#FFE7A8', .75), (1, '#FFD07C', 0))), style=SCREEN)
     for _ in range(26):
         a, b = R.gauss(0, 150), R.gauss(20, 110)
         el('circle', cx=x + a, cy=y + b, r=R.uniform(1.2, 3), fill='#FFF3C4', opacity=R.uniform(.25, .7))
@@ -1167,48 +1162,47 @@ def lamp_light(x, y):
 
 def grade():
     """Corner vignette (violet, not black) and calm side strips for the UI."""
-    el('rect', x=0, y=0, width=W, height=H, fill=rad(((0, SHADOW, 0), (.62, SHADOW, 0), (1, SHADOW, .62)), .54, .5, .66), style=MULT)
+    el('rect', x=0, y=0, width=W, height=H, fill='#FFF3DC', opacity=.3, style=SOFTL)      # overall lift
+    el('rect', x=0, y=0, width=W, height=H, fill=rad(((0, SHADOW, 0), (.62, SHADOW, 0), (1, SHADOW, .26)), .54, .5, .68), style=MULT)
     for a, x1, x2 in ((0, 0, 1), (W - 280, 1, 0)):
-        el('rect', x=a, y=0, width=280, height=H, fill=lin(((0, '#4A4590', .34), (1, '#4A4590', 0)), x1, 0, x2, 0), style=MULT)
+        el('rect', x=a, y=0, width=280, height=H, fill=lin(((0, '#4A4590', .16), (1, '#4A4590', 0)), x1, 0, x2, 0), style=MULT)
 
 
 # ================================================================== COMPOSITION
 
 def office_evening():
-    panes = window_light()
     wall()
     wainscot()
-    panes('matrix(1 .12 -.28 1 1250 250)', .5, 3)
-    mouse_hole(1165)
+    window_light('matrix(1 .14 -.3 1 1440 165)', .38)
+    mouse_hole(622, s=.85)
     floor()
     side_walls_and_ceiling()
-    ceiling_lamp(1800, 34)
     window(905, 142)
-    clock(1262, 250)
-    painting(1540, 262)
-    key_plaque(1868, 430)
+    clock(1290, 238)
+    painting(1545, 262)
+    key_plaque(1798, 296)
     door(2070, 838)
-    ghost_glow(612, 420)
+    ghost_glow(640, 420)
     bookshelf(330, 858)
     coat_stand(570, 884)
     cabinet(905, 878)
-    radio(775, 646)
-    emf_meter(944, 646)
-    uv_torch(1070, 646)
+    radio(765, 646)
+    emf_meter(930, 646)
+    uv_torch(1088, 646, .97)
     rug(1500, 984)
     umbrella_stand(2312, 880)
-    desk(1530, 906)
-    case_files(1892, 922, 1.0, 6, 120)
-    desk_lamp(1290, 640)
-    framed_photo(1764, 642)
-    mug(1662, 644)
-    red_box(1510, 646)
-    fern(84, 930)
+    window_light('matrix(1.2 0 .95 .52 650 896)', .42)
+    desk(1545, 906)
+    case_files(1905, 922, 1.0, 6, 112)
+    desk_lamp(1310, 640)
+    framed_photo(1784, 642)
+    mug(1677, 644)
+    red_box(1530, 646)
+    leaf_plant(84, 930)
     cat_doorstop(2222, 890)
-    letter(2030, 948)
-    panes('matrix(1.15 0 1.05 .5 640 902)', .75, 3)
-    chair(1165, 1000)
-    lamp_light(1290, 450)
+    letter(2040, 956)
+    chair(1172, 1000)
+    lamp_light(1310, 450)
     grade()
 
 

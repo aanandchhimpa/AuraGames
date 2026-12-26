@@ -86,6 +86,8 @@ Write every document in short, plain English sentences. The owner reads them all
 Open questions for the owner (put them in the Owner inbox at the right gate, with facts and your advice):
 - The final game name.
 
+- **Art method (decided 2026-12-27 after the art test):** rooms, props, ghosts and UI are drawn by code as 2D vector art (Python scripts that write SVG, like `assets/art_test/make_room_svg.py`), rendered to PNG/WebP with headless Chrome, and looked at by the director before acceptance. Claude 3D Builds is only an optional shape reference.
+
 ## 3. Where things are
 
 - This game: `D:\games\AuraGames\games\ghost_detective\` (docs, assets, marketing, later `unity\`).

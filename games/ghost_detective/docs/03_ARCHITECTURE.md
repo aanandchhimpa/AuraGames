@@ -1,3 +1,1421 @@
 # Architecture
 
-Not started.
+Version 1, 2026-12-27. Written by the Lead Engineer. No code exists yet.
+
+**How to read this document**
+- `STUDIO_LOOP.md` section 2 is fixed. This document follows it.
+- "02", "05", "07", "08" and "10" are the numbered documents in this folder. "R2" and "R7" are in `research/`.
+- **(SV)** means *start value*: a guess that we measure and then change.
+- **(pin)** means: to pin in the smoke test (task F-26), and then written into section 10.5. Versions of ad, store and Play Games packages are in 08, section 6.1.
+- Card numbers such as C4 and W2 come from the example case in 02, section 7.7.
+- When code changes, this file changes in the same step.
+
+**The architecture in one minute**
+1. There are three parts of code: a **pure Dart core** (data and rules), a **Flutter app** (pictures and touch), and a **studio tool** (makes and checks cases).
+2. The core is shared. The real game, the simulated players and the solver all use the same rules. So a case that passes in the studio behaves the same on the phone.
+3. Cases are data. There is no code for a single case.
+4. The game is drawn with normal Flutter widgets and canvas painting. **We do not need Flame in version 1.0** (section 3.1).
+5. Rooms are painted by code in the studio and shipped as finished pictures. The tools, light and ghosts are drawn live on the phone.
+6. After every action, one small file is saved in the background.
+7. Everything is in the first download. No content is fetched later.
+
+---
+
+## 1. Overview
+
+```
+ WRITERS' FILES (YAML)             ART SCRIPTS (Python -> SVG)
+ seeds, histories, story cases     rooms, objects, close-ups
+          |                                   |
+          v                                   v
+ +---------------------+            +--------------------+
+ | STUDIO TOOL         |            | ART BAKE           |
+ | pure Dart           |            | SVG -> WebP        |
+ | generator, solver,  |            | patches, slots,    |
+ | robots, gate, pack  |            | brightness checks  |
+ +---------------------+            +--------------------+
+     |  uses    \                             |
+     v           \  writes                    |  writes
+ +-----------+    \                           v
+ | CASE_CORE |     +----> app/assets/content + app/assets/art
+ | pure Dart |                         |
+ | data model|                         v
+ | rules     |<------- uses ---- +-----------------------------+
+ +-----------+                   | APP (Flutter)               |
+                                 | screens, painters, save     |
+                                 | files, services             |
+                                 +-----------------------------+
+                                       |            |
+                                    fakes      real services (08)
+```
+
+| Part | What it is | Runs with | Needs a phone? |
+|---|---|---|---|
+| `case_core` | Data classes, conditions, rule engine, puzzle rules, points, save format, merge | `dart test` | No |
+| `studio` | Generator, solver, checks, lazy robots, similarity gate, packer, reports | `dart run`, `dart test` | No. No Flutter engine. |
+| `app` | The game | `flutter test`, `flutter build` | Only for the gates |
+| `art` | Scripts that paint and bake pictures | `python` and the installed Chrome | No |
+
+**What the app and the tool share:** everything in `case_core`. That is the data model, the engine, the lantern logic, the puzzle rules and the points. The solver must never have its own copy of a rule.
+
+**Where the shared package lives:** `games/ghost_detective/packages/case_core/`. It does **not** go into the repo folder `shared/`. The repo rule says that code moves there only when a second game needs it.
+
+### 1.1 What we reuse from AuraLink
+
+I read AuraLink only as a reference. We copy ideas, no ids and no secrets.
+
+| AuraLink pattern | What we do |
+|---|---|
+| Puzzles are JSON packs with a manifest. One `LevelCatalog` class loads them. Nothing else knows the format. | Same, with one `ContentCatalog`. AuraLink loads all packs at start (under 1 MB). We load an index at start and one case when it opens. |
+| `core/` has no Flutter imports, so `tool/` runs with plain Dart | Same idea, but stronger: a separate package. The compiler stops a wrong import. |
+| `AppServices.boot()` creates every object in one place. Tests give it fakes. | Same: `AppScope.boot()` |
+| `ChangeNotifier` and `ListenableBuilder`, no state package | Same (section 4) |
+| `KeyValueStore` on `SharedPreferences` | **Different.** Our saves are larger and need safe file writes (section 9). |
+| Screenshots of real screens made by a file in `tool/` with `flutter test`, fonts loaded by hand | Same, extended into the screenshot tool (section 11.4) |
+| Cloud read has three results: found, none, failed. A failed read is never treated as "no backup". | Same |
+| Play Games app id and signing key are read by Gradle from files outside git. Without them the app still builds. | Same |
+| Android: Java 17, R8 defaults, `flutter.minSdkVersion`, Gradle daemon off | Same start, but minimum SDK is set to 24 (08) and Gradle memory is much smaller (section 12.3) |
+
+---
+
+## 2. Repo layout
+
+```
+AuraGames/games/ghost_detective/
+├─ app/                      Flutter project. Package name: ghost_app
+│  ├─ lib/
+│  │  ├─ main.dart           starts AppScope, nothing else
+│  │  ├─ boot/               AppScope (composition root), build config
+│  │  ├─ router/             screen list, Navigator, back button
+│  │  ├─ state/              controllers (ChangeNotifier) around case_core
+│  │  ├─ content/            ContentCatalog, picture loader, text loader
+│  │  ├─ save/               file store, save queue
+│  │  ├─ services/           interfaces; fake/ and plugin/
+│  │  ├─ stage/              room picture, layers, ghost, light mood, screen shape
+│  │  ├─ paint/              UV, EMF, radio, paper and brass painters
+│  │  ├─ ui/                 buttons, panels, cards, dialogue box, text sizes
+│  │  ├─ screens/<name>/     one folder for each screen of 02, section 13.1
+│  │  ├─ puzzles/<type>/     the view of one puzzle type
+│  │  ├─ l10n/               words of the buttons and settings (ARB files)
+│  │  └─ dev/                scene list, self-run, frame log (never in a store build)
+│  ├─ assets/content/        packed data, written only by the studio tool
+│  ├─ assets/art/            baked pictures, written only by the art bake
+│  ├─ assets/audio/  assets/fonts/
+│  ├─ config/                service ids (example in git, local not in git)
+│  ├─ test/                  unit, widget and golden tests
+│  ├─ tool/shots/            screenshot tool
+│  └─ android/
+├─ packages/case_core/       pure Dart. Package name: case_core
+│  ├─ lib/src/model/  condition/  engine/  readings/  lantern/
+│  │         puzzles/  economy/  profile/  save/
+│  └─ test/  test/fixtures/
+├─ studio/                   pure Dart. Package name: ghost_studio
+│  ├─ bin/studio.dart        one command line program
+│  ├─ lib/src/load/  generate/  solve/  check/  robots/  gate/  pack/  report/
+│  ├─ test/
+│  └─ reports/               reports of accepted content, in git
+├─ content/                  what people and writers edit (YAML)
+│  ├─ town/  histories/  names/
+│  ├─ seeds/ch01/  cases/  parcels/ch01/  cabinet/ch01/  letters/
+│  ├─ economy.yaml  gate_rules.yaml  difficulty.yaml
+│  └─ accepted/ch01/         frozen cases that passed everything
+├─ art/                      Python scripts, palettes, room and object recipes
+├─ tool/                     fl.sh (build lock), check_all.sh
+├─ docs/  progress/  assets/  marketing/
+└─ builds/                   APK, AAB, logs, screenshots. Never in git.
+```
+
+### 2.1 Who may import what
+
+```
+app  ------> case_core
+studio ----> case_core
+case_core -> only the Dart SDK and `meta`
+```
+
+| Rule | How it is checked |
+|---|---|
+| `case_core` and `studio` never use Flutter | Their `pubspec.yaml` has no Flutter |
+| `screens/`, `puzzles/` and `stage/` never import `services/plugin/` or an ad, store or Play Games package | Test `import_rules_test.dart` reads all imports |
+| Only `services/plugin/` imports those packages | Same test |
+| Only `save/` writes files | Same test (`dart:io` is allowed only there, in `services/plugin/` and in `dev/`) |
+| Only the studio tool writes `assets/content/`, only the bake writes `assets/art/` | Each folder has a `manifest.json` with a hash of every file. A test compares them. |
+| A screen never changes `CaseState` itself | `CaseState` has no public setters |
+
+We do **not** use a Dart workspace. The three packages point to each other by path. So the studio tool never waits for Flutter packages.
+
+### 2.2 Names
+
+- Files and folders: `snake_case`. Classes: `UpperCamelCase`. JSON keys: `lowerCamelCase`, the same as the Dart field.
+- The game title is not final. So no code, file or package uses a title. `ghost_app` is an inner name that players never see.
+- Tests end with `_test.dart`. Golden pictures are named `<scene>__<phone>__<text size>.png`.
+
+**Ids of content** (they never change after release, and are never used again for something else)
+
+| Item | Id | Item | Id |
+|---|---|---|---|
+| Tutorial | `t00` | Cabinet puzzle | `z001`–`z320` |
+| Story case | `s01`–`s12` | Letter | `l001`–`l200` |
+| House file | `h001`–`h240` | Second-hand object | `g01`–`g12` |
+| Cold file | `c01`–`c36` | Board step | `b01`–`b12` |
+| Odd file | `o01`–`o24` | Address | `kl2` (Kettle Lane 2) |
+| Parcel | `p001`–`p300` | Room picture | `r_kl2_parlour_a` |
+
+Inside a case, ids are short: `C4`, `M2`, `V1`, `W2`, `F3`, `P1` (pane), `Z1` (puzzle). Outside, the full id is `h017/C4`.
+
+---
+
+## 3. Drawing
+
+### 3.1 Flutter widgets or Flame?
+
+**Decision: all screens of 02, section 13.1 are Flutter widgets. The moving parts are `CustomPainter` with one `Ticker`. We do not add Flame now.**
+
+Reasons:
+1. Our game is still pictures, cards, papers and slow light. Nothing collides, nothing falls, there are no crowds.
+2. The busiest screen (a room with the UV light and a ghost) has fewer than 15 moving things. A `Ticker` is enough.
+3. Flutter widgets give us text sizes, screen-reader labels, tap areas and golden tests for free. In Flame we would build these again.
+4. One way of drawing means one kind of test.
+
+This fits the fixed decision "Flame only where a game loop helps". Today no screen needs it. **When we would add it:** a screen needs more than about 50 moving sprites, or physics. Then only this screen uses it, inside a `GameWidget`. The Lead Engineer decides, with a measurement.
+
+| Screen group (02, 13.1) | Drawn with |
+|---|---|
+| Title, story picture, dialogue, results, letters, settings, shop, register, history | Widgets with our paper and brass style |
+| Office, room, close-up, item view, Farewell | `Stage` (3.2) with widgets on top |
+| EMF, UV, radio, Memory glass, compare view | `Stage` plus one painter for each tool |
+| Journal, table, lantern, desk, parcels, cabinet, catalogue | Widgets, cards as painted widgets |
+| House map, town map, big board | Widgets on a painted background |
+| Puzzles | One painter or widget group for each of the 16 types |
+
+"It looks like an app" was a complaint about earlier games. So no screen uses a Material widget with its normal look. `ui/` has our own buttons, panels and cards. A test searches `screens/` for `ElevatedButton`, `AppBar`, `Card`, `ListTile`, `Dialog` and `SnackBar` and fails if one is found.
+
+### 3.2 The stage: one picture space for all rooms
+
+- Every room is designed in a space of **2400 × 1080 stage pixels** (R7). All positions in the data use these pixels.
+- Scale = screen height ÷ 1080. The picture is centred.
+
+| Screen shape | What is seen |
+|---|---|
+| 20:9 (2400 × 1080) | The whole picture |
+| 18:9 to 19.5:9 | The middle part |
+| 16:9 | The middle 1920 pixels |
+| Wider than 20:9 | The whole picture, with a paper border left and right |
+| 4:3 tablets and unfolded phones | The middle 1920 pixels fill the width, inside a paper frame |
+
+- All clues and doors are in the middle 1600 pixels. The studio tool refuses a hotspot outside of it.
+- The game is locked to landscape, in both directions. It runs in full screen, without the system bars.
+
+### 3.3 How a room is drawn
+
+```
+ top
+ 11  tap areas and screen-reader labels (invisible)
+ 10  "show what I can tap" outlines
+  9  tool layer: EMF wand, UV circle, glass plate
+  8  glow of lamps (added light)
+  7  ghost
+  6  front object (moves a little for depth)
+  5  light mood (colour change of the layers below)
+  4  evidence objects in their slots, with a soft contact shadow
+  3  state patches: drawer open, snow at the window, covered mirror
+  2  swap patches: which furniture groups are on
+  1  base picture
+ bottom
+```
+
+| Layer | Form | Notes |
+|---|---|---|
+| Base picture | WebP, 2400 × 1080, no transparency | One for each dressed room |
+| Swap and state patches | WebP rectangles with x and y | Made by comparing two full pictures (R7, 4.6). So shadows are always right. Two patches that can be on together must not overlap. The bake refuses overlaps. |
+| Evidence objects | WebP with transparency, 512 × 512 at most | Placed in one of the slots of the room. Not baked in, because they change in every file. |
+| Light mood | Numbers in data: a colour matrix, 1–3 soft lights, glow strength | 3 moods from one picture: evening, night with lamps, early morning. **We never ship 3 full pictures.** |
+| Ghost | 3 poses, solid picture plus an edge mask. The painter adds see-through, mist and slow movement. | Above the light mood, so it stays the brightest thing |
+| Hint outline | The outline comes from the object picture or from a patch mask | |
+
+**Tap areas.** A hotspot is a rectangle of at least 150 × 150 stage pixels. When two areas overlap, the smaller one wins. The tap is tested in stage pixels by one function, `hitTest(area list, point)`, in `case_core`. So a robot and a finger use the same function.
+
+**Where the pictures come from.** The fixed tools are Claude 3D Builds and code. The first art test showed that a 3D Builds picture is a flat technical drawing. It is good for shapes and layout, not as game art. So:
+1. 3D Builds gives shapes and proportions where they help (tools, furniture).
+2. A Python script paints the final room as vector art (SVG): colour steps, plum outline, patterns, shadows, light.
+3. The **bake** opens the SVG in the installed Chrome without a window, takes a picture of 2400 × 1080, compares states, cuts the patches and saves WebP.
+
+*Measured on this PC on 2026-12-26 with the unfinished office drawing of the art test:* one bake took about 6 seconds. The WebP was 220 KB at quality 80, 309 KB at 88 and 432 KB at 94. This is one picture. It is not proof for all rooms.
+
+**Why we do not paint the SVG on the phone:** the drawing has many blurs and "multiply" layers. They are slow on a cheap phone, and each phone could draw them a little differently. A finished picture is always the same. The cost is download size (section 8.3).
+
+If the art test chooses another way to paint, only the bake changes. The files that the app reads stay the same.
+
+### 3.4 The tools
+
+The *logic* of each tool is pure Dart in `case_core/readings/`. The painter only shows the result.
+
+| Tool | Logic (pure Dart, tested with numbers) | Picture | Decision |
+|---|---|---|---|
+| **EMF** | `needleAt(point)`: strongest source, falling with distance. `HoldTimer`: 1 second still. `stripSamples(strip)`: a list of heights from feeling, height, beats and hum. | Wand, needle, paper strip | `CustomPainter`. The strip is one path. |
+| **UV** | Circle radius 240 stage px, 260 px above the finger (SV). Fresh marks at once. Old marks fade in after 2 seconds still. `frameCheck`: is the trace inside the frame? | Blue room colour, traces only in the circle | `CustomPainter`. Draw the trace picture, then cut it with a soft circle (`BlendMode.dstIn`). The layer is only as large as the circle, so it is cheap. **No shader.** |
+| **Radio** | `waveAt(dial)`: fuzz, station or voice. `clarity(dial)`: how mixed the letters are. Wave ends: a number shape that fits one partner. | Dial, wave window, letters | `CustomPainter` |
+| **Memory glass** (waits for the owner) | Position of the plate. Second picture of the room. | Second picture cut by the plate | `CustomPainter` |
+| Mist and ghost edge | Time only | Slow waves | `CustomPainter` first. A fragment shader is allowed as an extra, with the painter as fallback. |
+
+**Why painters and not shaders.** They work in the same way on every phone and in every test. A fragment shader needs loading, and Flutter's page does not say how it behaves in tests. `ImageFilter.shader` works only on the Impeller engine and throws an error elsewhere, so it is forbidden.
+
+**Two limits we accept.** `flutter test` draws with a software engine on Windows. A phone uses the graphics chip. So a golden test proves shape, position and text. It does not prove speed or the exact colour on a phone. The owner's phone does that.
+
+**How each tool is tested**
+
+| Tool | Number tests | Golden scenes |
+|---|---|---|
+| EMF | Each feeling has its own sample list. Beats can be counted back from the samples. A hum adds teeth. A move smears. | `emf_hum`, `emf_longing_2`, `emf_mixed`, `emf_zero`, all 4 feelings side by side |
+| UV | Nothing is visible outside the circle. The old layer is at 0% before the time and 100% after. | `uv_empty`, `uv_fresh`, `uv_old_half`, `uv_old_full`, `uv_frame_cut` |
+| Radio | Text is readable only near the voice. Each wave end fits exactly one partner. | `radio_fuzz`, `radio_station`, `radio_voice`, `radio_join` |
+
+Time is never read from the clock in a painter. It is given as a number. So each golden picture is always the same.
+
+### 3.5 Side columns, safe areas, text, comfort
+
+**Columns.** Left: journal, map, tool bag, last tool, back. Right: settings, 4 bag slots, hint (02, 13.2). Each button is 150 stage pixels. On a 16:9 phone each column has only 160 pixels outside the free middle. This is tight. Golden tests check it on all sizes.
+
+**Safe areas.** The picture goes under the camera hole. The columns do not. A column moves inwards by the size of the hole, on that side only.
+
+**Text sizes.** Three sizes in Settings: body text 40, 48 and 58 stage pixels (SV). At the first start, the game takes "large" if the phone's own text setting is 1.3 or more. After that only the game setting counts, so text never becomes larger than its paper. All text boxes grow or scroll. No text is cut. Text is never part of a picture, except as decoration.
+
+**Left-handed mode.** One flag, `mirrorControls`. It exchanges the two columns and moves the wand and the light to the other side of the finger. The room itself is not mirrored.
+
+**Calm mode.** One flag, `calm`. The painters read it: no flicker, no shaking, fades twice as long, softer sounds.
+
+**Easy hands.** One flag. A tap places the wand, the light or the dial. The hold is done by itself. Every drag in the game must have this tap way. A test plays the tutorial with taps only.
+
+All flags are in one class, `ComfortSettings`. It is given to widgets from above. No widget asks the phone directly.
+
+---
+
+## 4. State, navigation, and the main rule
+
+### 4.1 The main rule
+
+**Game logic is pure Dart in `case_core`. It imports no widget.** A widget shows a state and sends an action. It never decides if something is right, open, free or paid.
+
+### 4.2 State management
+
+**Decision: `ChangeNotifier` and `ListenableBuilder`, the same as AuraLink. No state package.**
+
+- AuraLink uses this for 640 boards, saves, a shop and cloud backup, and it works.
+- Our real state is one immutable object (`CaseState`) from a pure function. A package like Riverpod or Bloc would mostly repeat what the engine already does.
+- It is part of Flutter. No version can break it.
+
+| Controller | Holds | Lives |
+|---|---|---|
+| `CaseController` | `CaseState`, sends actions to the engine, gives events to the screen, asks for a save | While a file is open |
+| `ToolController` | Position, hold time, dial. Changes in every frame. Not saved. | While a tool is out |
+| `ProfileController` | `ProfileState`: chapters, desk, points, goods, letters | Always |
+| `SettingsController` | Comfort, sound, language | Always |
+| `AdsController`, `StoreController`, `CloudController` | See section 10 | Always |
+
+Screens listen only to the part that they show, with a small `Select` widget. So a needle that moves does not rebuild the bag.
+
+`AppScope` creates all of these once. It is an `InheritedWidget`. There are no global variables and no singletons.
+
+### 4.3 Navigation
+
+- One `Navigator` and one list of screens (`enum Screen`). Each screen gets its arguments as a small class.
+- Tools, close-ups and the bag are **modes of the room**, not new screens. Journal, table, lantern, map, puzzle and hint are screens above the room.
+- Where the player is inside a case is part of `CaseState`. After a restart, the router builds the same stack again.
+- The Android Back button is handled in one place (`router/back_rules.dart`): close the top screen; in a room, open the pause menu; never quit without asking; never an ad.
+- We do not use `go_router`. We have no web links.
+
+---
+
+## 5. The case data model
+
+### 5.1 Rules for all data files
+
+1. Writers edit **YAML** in `content/`. The app reads **JSON** in `app/assets/content/`. The packer translates.
+2. In the YAML, text stands next to its card, because this is easy to write. The packer moves all player text into text files (section 8.4).
+3. **The Dart classes below are the schema.** The JSON key is the field name. A field with `?` may be missing. A list or map that is empty may be missing. Everything else is required. An unknown key is an error.
+4. Reading is written by hand with a small `JsonReader`. No code generator. Every error names the file and the place: `h017.json: panes[1].answers[2].id is missing`.
+5. Studio-only data (truth, jobs, reader list) is in separate classes. The packer removes it. A test proves that it is not in the app.
+
+### 5.2 Conditions
+
+```dart
+sealed class Cond {}
+class Always extends Cond {}
+class AllOf extends Cond { final List<Cond> of; }
+class AnyOf extends Cond { final List<Cond> of; }
+class HasItem extends Cond { final String id; }        // ever picked up
+class HasCard extends Cond { final String id; }
+class HasFinding extends Cond { final String id; }
+class PaneLit extends Cond { final String id; }
+class PuzzleDone extends Cond { final String id; }     // solved or skipped
+class SwitchIs extends Cond { final String id; final bool on; }
+class RoomVisited extends Cond { final String id; }
+class TriggerFired extends Cond { final String id; }
+class FarewellStep extends Cond { final int atLeast; }
+class FileFinished extends Cond { final String id; }
+class ChapterOpen extends Cond { final int number; }
+class FinishedAtAddress extends Cond { final String address; final int atLeast; }
+class HasEquipment extends Cond { final Equipment id; }
+```
+
+```json
+{"all": [{"paneLit": "P1"}, {"hasCard": "W2"}, {"hasFinding": "F4"}]}
+{"any": [{"switchIs": ["wall_light", false]}, {"puzzleDone": "Z1"}]}
+{}
+```
+
+`{}` means always. **There is no NOT.** Everything except a switch only grows. So a thing that was open never closes again, and a player cannot lock themself out. A switch can always be moved back.
+
+### 5.3 Shared small types
+
+```dart
+enum CaseKind { tutorial, story, house, cold, odd, parcel }
+enum ProofKind { thing, meter, light, radio, glass }
+enum CardKind { call, object, paper, strip, uvPhoto, radioLine, glassView }
+enum Feeling { longing, promise, fear, guilt }
+enum ToolId { emf, uv, radio, glass }
+enum Stamp { match, conflict }
+enum StampRule { match, conflict, both }
+enum Question { whose, whatHappened, when }
+enum Equipment { emf, uv, radio, memoryGlass, lightFilters, secondWand, longAerial, findingSlot }
+enum Mood { evening, night, morning }
+enum Gap { g1, g2, g3, g4, g5, g6, g7, g8 }
+enum Knot { wrongBelief, unfinishedWork, hiddenSecret, missedGoodbye, guarding }
+
+class Area { final int x, y, w, h; }                    // stage pixels
+class When { final String day; final int? hour; final int? minute; final String? toDay; }
+```
+
+`When.toDay` is for a night that crosses midnight (CR9): `{"day": "1934-11-08", "toDay": "1934-11-09"}`.
+
+### 5.4 The case
+
+```dart
+class CaseFile {
+  final int format;              // of the file layout
+  final String id;               // never changes
+  final int rev;                 // goes up with every content fix
+  final CaseKind kind;
+  final int chapter;
+  final String? address;         // none for a parcel
+  final int year;                // age of the house
+  final Mood mood;
+  final int minutes;             // length label
+  final Cond opensWhen;
+  final List<ToolId> mainTools;  // CR5
+  final bool showBeats;
+  final List<GhostInfo> ghosts;  // 0, 1 or more
+  final Set<OddRule> oddRules;
+  final Cond askingOpens;        // start, or after pane 1
+  final String startRoom;
+  final List<Person> people;
+  final List<Room> rooms;
+  final List<CloseUp> closeUps;
+  final List<Item> items;
+  final List<EvidenceCard> cards;
+  final List<Circuit> circuits;
+  final List<EmfSource> emf;
+  final List<UvTrace> uv;
+  final List<RadioMessage> voices;
+  final List<RadioAnswer> answers;
+  final List<GlassView> glass;
+  final List<Puzzle> puzzles;
+  final List<Finding> findings;
+  final List<PairNote> pairNotes;
+  final List<Pane> panes;
+  final List<Goal> goals;
+  final List<Trigger> triggers;
+  final Farewell? farewell;      // none for a parcel
+  final Ending ending;
+  final int closingBonus;        // written by the studio tool (07, 10)
+  final List<Retired> retired;   // section 5.12
+}
+
+class GhostInfo { final String id; final String personId; final int beats; final String look; }
+class Person { final String id; final PortraitKind portrait; final List<PersonFact> facts; }
+class PersonFact { final String id; final String shownByCard; }
+class Circuit { final String id; final bool startsOn; }
+```
+
+A person's name is text, so it is in the text file. **"Is this the ghost" is only in `ghosts`.** No screen may read it before pane 1 is lit. Only the engine gives it out.
+
+### 5.5 Rooms, dressings, hotspots, items
+
+```dart
+// In the world data. Used by many cases.
+class RoomPicture {
+  final String id;               // r_kl2_parlour_a
+  final String shell;            // kit room
+  final int age;                 // 1900, 1930, 1960, 2005
+  final bool mirrored;
+  final String base;             // picture file
+  final List<Patch> swaps;       // 3 furniture groups
+  final List<Patch> states;      // drawer_open, snow, covered_mirror
+  final List<Slot> slots;        // places for objects
+  final Map<Mood, MoodLight> moods;
+}
+class Patch { final String id; final String group; final String file; final int x, y; }
+class Slot { final String id; final Area area; final SlotSize size; final Area tapArea; }
+class MoodLight { final List<double> matrix; final List<SoftLight> lights; final double glow; }
+
+// In the case.
+class Room {
+  final String id;
+  final String picture;          // RoomPicture.id
+  final int mapX, mapY;
+  final String? left, right;     // rooms for the side arrows
+  final Cond opensWhen;
+  final List<String> swapsOn;
+  final List<StateRule> statesOn;     // patch id + condition
+  final List<PlacedObject> objects;   // object + slot + state + condition
+  final List<Hotspot> hotspots;       // at most 8
+}
+class CloseUp { final String id; final String picture; final String parentRoom; final List<Hotspot> hotspots; }
+
+class Hotspot {
+  final String id;
+  final Area area;               // at least 150 x 150
+  final HotspotKind kind;        // story, item, container, lock, machine, switchKind, door, screen
+  final String? target;          // close-up, puzzle, room, circuit or office screen
+  final Cond activeWhen;
+  final Cond needs;              // with a text for "not yet"
+  final String? needsItem;
+  final List<Gain> gives;
+}
+class Gain { final GainKind kind; final String id; }     // item, card
+
+class Item {
+  final String id; final String picture;
+  final List<String> usedAt;     // hotspot ids. Leaves the bag after the last one.
+  final String? combinesWith; final String? makes;
+  final List<Gain> examineGives;
+  final bool isEvidence;
+}
+```
+
+A **dressing** is one row in `content/town/rooms.yaml`: shell, wallpaper, floor, furniture for the places, window, door, mirror, age. The bake turns it into one `RoomPicture`. A check says that two dressings of the same shell differ in at least 4 of 5 points (10, 4.2).
+
+### 5.6 Cards and readings
+
+```dart
+class EvidenceCard {
+  final String id;
+  final CardKind kind;
+  final ProofKind proof;
+  final String? picture;
+  final String? room;
+  final When? when;
+  final int group;               // CR11
+  final String? replaces;        // the old view moves to the back
+  final String? nameChange;      // finding that changes the name of the card
+  final bool startsKnown;        // the call
+  final bool optional;           // kind truth, seven beats
+}
+
+class EmfSource {
+  final String id; final String place; final int x, y, reach;
+  final int height;              // 0-5. 0 is a silent thing.
+  final Feeling? feeling; final String? ghost;
+  final String? humCircuit;      // square teeth while this circuit is on
+  final String card;             // the clean strip
+  final String? humCard;         // the strip with hum
+  final Cond activeWhen;
+}
+
+class UvTrace {
+  final String id; final String place;
+  final List<UvLayer> layers;    // bottom to top
+  final Area frame;              // must be inside the photo
+  final String card;
+  final Cond activeWhen;
+}
+class UvLayer { final UvForm form; final bool old; final String? person; final String file; final UvStuff stuff; }
+// stuff: hand, ink, glue, soap, dust. Used by the light filters.
+
+class RadioMessage {
+  final String id; final String ghost; final List<String> rooms;
+  final bool isStation;          // the same in every room
+  final List<VoicePiece> pieces; final List<int> order;
+  final List<SoundSign> behind;  // bells x 7, train, rain
+  final String card; final Cond activeWhen;
+}
+class VoicePiece { final int id; final int dial; final int leftEnd, rightEnd; }
+
+class RadioAnswer {
+  final String ghost; final String about;   // card or finding
+  final Question question;
+  final String? card;            // null: only a line of text
+  final bool isTheFalseBelief;   // exactly one for each ghost
+  final Cond activeWhen;
+}
+```
+
+A question without a `RadioAnswer` gets one of the standard lines ("I never saw this"). The lines rotate. They are never chosen at random.
+
+Example, card V1 with its trace:
+
+```json
+{"cards": [{"id": "V1", "kind": "uvPhoto", "proof": "light", "room": "waiting",
+            "picture": "uv_lamp_key", "group": 1}],
+ "uv":    [{"id": "V1t", "place": "closeup_lamp_key", "frame": {"x": 900, "y": 380, "w": 420, "h": 360},
+            "layers": [
+              {"form": "print", "old": true,  "person": "nell", "file": "print_small", "stuff": "hand"},
+              {"form": "print", "old": false, "person": "ivo",  "file": "print_patch", "stuff": "hand"},
+              {"form": "smoke", "old": false, "file": "lamp_smoke", "stuff": "dust"}],
+            "card": "V1", "activeWhen": {}}]}
+```
+
+### 5.7 Puzzles: 16 types as data
+
+```dart
+class Puzzle {
+  final String id;
+  final PuzzleType type;
+  final String? twist;           // a named extra rule of this type
+  final PuzzleLevel level;       // easy, medium, hard
+  final Json layout;             // read by the class of this type
+  final List<Json> solutions;    // written and proved by the solver
+  final List<String> clueCards;
+  final Cond opensWhen;
+  final List<Gain> gives;
+}
+
+abstract interface class PuzzleRules<L, S, M> {
+  L readLayout(Json j);
+  S start(L layout);
+  S? apply(L layout, S state, M move);     // null: not allowed
+  bool isSolved(L layout, S state);
+  Iterable<M> moves(L layout, S state);    // for the solver
+  Json writeState(S state);
+  S readState(Json j);
+}
+```
+
+| # | `PuzzleType` | Layout holds | A move is |
+|---|---|---|---|
+| 1 | `numberLock` | wheels, signs on each wheel, code | turn wheel |
+| 2 | `symbolLock` | rings, pictures, code | turn ring |
+| 3 | `putInOrder` | cards, order rules | move card to place |
+| 4 | `tornThing` | pieces with outline, place and angle | move, turn |
+| 5 | `circuit` | switches, wires, joints, lamps, wanted lamps | tap switch, turn joint |
+| 6 | `scales` | things with hidden weight, number of weighings, question | put on side, weigh, answer |
+| 7 | `overlay` | picture, sheet, right place, angle, flip | move, turn, flip |
+| 8 | `code` | text in code, key, what is known | turn wheel, type letter |
+| 9 | `compareShapes` | target shape, choices | choose, turn |
+| 10 | `whoWhere` | people, places, statements, number of false ones | put token |
+| 11 | `levers` | levers, parts, which lever moves which part, goal | pull lever |
+| 12 | `planRings` | plan, rooms, distance for each room, hum rooms | measure, mark a place |
+| 13 | `humHunt` | wires, shared switches, ghost pulse | tap wire |
+| 14 | `layers` | marks, "covers" pairs | put in order |
+| 15 | `waveEnds` | pieces with ends, speakers | join |
+| 16 | `tableLogic` | cards, stories, what crosses out what | place card, cross out |
+
+One folder in `case_core/puzzles/` and one in `app/puzzles/` for each type. A new type never changes the engine. Each twist is a named rule inside its type. Codes are fixed in 1.0, so a hint can be fixed text and is still checked against `solutions`.
+
+### 5.8 Findings and the table
+
+```dart
+class Finding {
+  final String id;
+  final StampRule stamp;
+  final List<Pair> pairs;        // all accepted pairs. The first is the normal one.
+  final bool mainConflict;
+  final bool optional;
+}
+class Pair { final String a, b; }     // order does not matter. May hold finding ids.
+class PairNote { final Pair pair; final PairResult result; final String? line; }
+enum PairResult { knownAlready, seemsToFit, toLantern }
+```
+
+The kinds of proof of a finding are the kinds of its two parts. All pairs of one finding must give the same kinds. If they do not, the writer makes two findings. This is a new check. Without it, the same finding could be a valid proof for one player and not for another.
+
+### 5.9 The lantern
+
+```dart
+class Pane {
+  final String id;
+  final Cond opensWhen;
+  final List<Answer> answers;    // 3-6, in the shown order
+  final String right;
+  final List<CrossOut> crossOuts;
+  final List<Pair> validPairs;   // written by the solver
+  final List<NaturalPair> natural;    // CR15
+}
+class Answer { final String id; final String? personId; }
+class CrossOut { final String answer; final List<String> needs; }   // 1 or 2 card or finding ids
+class NaturalPair { final Pair pair; final String forAnswer; }
+```
+
+**This is the heart of the deduction.** A `CrossOut` says: "with these proofs in the two places, this answer is impossible." Two needs are for proofs that work only together, such as V1 with W2 in pane 2.
+
+```dart
+Set<String> openAnswers(Pane p, String a, String b)
+//  = all answers, minus each CrossOut whose needs are inside {a, b}
+
+bool isValid(CaseFile c, Pane p, String a, String b)
+//  = openAnswers == {p.right}  and  a and b together have 2 kinds of proof
+```
+
+The phone, the solver and the robots call these two functions. The open plates in 02, section 7.5 are exactly `openAnswers`. So check 33 (every pair has a known list) is true by design.
+
+Example, pane 1:
+
+```json
+{"id": "P1", "opensWhen": {"hasFinding": "F1"},
+ "answers": [{"id": "ivo", "personId": "ivo"}, {"id": "nell", "personId": "nell"}, {"id": "tobin", "personId": "tobin"}],
+ "right": "nell",
+ "crossOuts": [
+   {"answer": "tobin", "needs": ["M4"]}, {"answer": "tobin", "needs": ["F1"]},
+   {"answer": "ivo",   "needs": ["C8"]}, {"answer": "ivo",   "needs": ["V2"]}],
+ "validPairs": [["M4","C8"], ["M4","V2"], ["F1","C8"], ["F1","V2"]]}
+```
+
+(The real opening rule of a pane is "has at least one valid proof". The tool turns this into conditions.)
+
+**Order of the checks after "Light it":**
+1. The same try as before: not possible.
+2. The two halves of one finding: fold them. Free.
+3. Only one kind of proof: say which icon is missing. Free.
+4. The proofs cross out the chosen answer: show the card. Counts as a try.
+5. More than one answer is open: show the open plates. Free the first time in this pane, then it counts.
+6. Otherwise the pane is lit.
+
+*One gap in the design:* what if the player puts the two halves of a finding into the lantern before they made this finding on the table? Folding would give it away. **Decision:** if the finding is unknown, the lantern says "Take these two to the table first." It is free. The big CONFLICT is then never lost. The designer should confirm this.
+
+### 5.10 Goals, hints, triggers
+
+```dart
+class Goal {
+  final String id;
+  final Cond activeWhen, doneWhen;
+  final GoalFor about;           // room, puzzle, finding, pane, belief
+  final String? aboutId;
+  final String? placeRoom;       // shown on the map if known
+}
+// The three hint texts are in the text file: goals.G3.hint1, hint2, hint3.
+
+class Trigger {
+  final String id;
+  final Cond when;               // fires once
+  final List<Effect> effects;
+}
+sealed class Effect {}           // a fixed list, no scripts
+// GiveCard, GiveItem, SetSwitch, ShowDialogue, ShowStoryPicture, OpenHandbook,
+// GhostSign(room, sign), OpenScreen, GiveEquipment, LimitTaps(hotspot ids), FreeTaps
+```
+
+Triggers make small events: a lamp that goes out, a door that opens, the guided steps of the tutorial. Every effect works for every case. `LimitTaps` is allowed only in the tutorial. A check looks for this.
+
+### 5.11 Farewell and ending
+
+```dart
+class Farewell {
+  final String room;
+  final List<SetupStep> setup;       // choose place, light, object. Not in house files.
+  final List<Belief> beliefs;        // 0-3
+  final List<KindChoice> choices;    // 0 or 2. Story and cold files only.
+  final String gesture;              // id from the gesture library
+}
+class Belief { final String id; final List<String> rightCards; final ShowWith showWith; }
+class Ending { final String? keepsake; final bool hasKindTruth; final Cond kindTruthWhen;
+               final String? sevenBeatSource; final String? housePage; final String? registerLine; }
+```
+
+Each gesture (turn down, close, ring, open, lift...) is one small widget in `app/screens/farewell/gestures/`. About 20 shared ones, plus one for each story case. A gesture gets only pictures and texts from data.
+
+### 5.12 Fixes after release must not break a save
+
+1. An id is never changed and never used again.
+2. A content fix raises `rev`.
+3. A card, item or finding that is removed goes into `retired`: `{"id": "C7", "becomes": "C8"}` or without `becomes`. A player who has C7 then has C8, or nothing.
+4. A lit pane stays lit. A finished file stays finished. Points are never taken back.
+5. For each released case we keep some half-played saves of the old version, made by a robot. **The test `old_saves_finish_test` loads them with the new version and plays to the end.** If one gets stuck, the fix is refused.
+6. An unknown id in a save is ignored and written to the log. It never crashes.
+
+### 5.13 The world and the small content
+
+```dart
+class Chapter { final int number; final String storyCase; final List<String> houseFiles, coldFiles, oddFiles,
+                parcels, cabinet; final List<String> addresses; final List<Equipment> gives; }
+class Address { final String id; final String street; final int number; final int built; final int electricSince;
+                final List<String> rooms; final Map<int, List<String>> otherAges; final List<String> houseFiles;
+                final String? coldFile; }
+class Letter  { final String id; final EmfSource? strip; final UvTrace? trace; final RadioMessage? wave;
+                final List<String> answers; final String right; }
+class SecondHand { final String id; final int chapter; final CaseFile mystery; }   // kind parcel, 1 pane
+class BoardStep  { final String id; final String storyCase; final CaseFile puzzle; }
+class CabinetPuzzle { final String id; final int chapter; final Puzzle puzzle; }
+class Decoration { final String id; final int chapter; final String kind; final String place;
+                   final List<String> colourSets; }
+```
+
+A **parcel** is a `CaseFile` with kind `parcel`: no rooms, one workbench, 3–5 objects, one pane. A second-hand object and a board step use the same form. So one engine plays everything except letters and single puzzles.
+
+The order in `houseFiles` is the order on the desk: 6 lie there; after 4 are finished, 4 new ones come (02, 3.3).
+
+### 5.14 Odd-rule switches
+
+An odd file turns on one or more switches. The design says "about 12", but does not list them. This is my first list. **The designer must confirm it before Phase 4.**
+
+`noGhost`, `twoGhosts`, `fewerPanes`, `radioSilent`, `oneToolOnly`, `startsWithAnswer` (one pane is lit, find the proof), `roomsInTwoAges`, `ghostMoves`, `clientIsWrong`, `noNames` (people are known only by things), `cardsFromOtherFile`, `goodbyeFirst`.
+
+Each switch is an `enum OddRule` value that the engine reads in one place. No switch may name a case.
+
+### 5.15 Studio-only data
+
+```dart
+class StudioNotes {
+  final String seed; final int variant; final String generatorVersion;
+  final String shape, keyTrick; final Gap gap; final Knot knot; final String tone; final String keyObject;
+  final int difficulty; final Map<String, num> difficultyParts;
+  final Truth truth;                            // events, what the ghost saw, what it believes
+  final Map<String, CardNotes> cards;
+  final List<WrongAnswerNote> wrongAnswers;     // card for, card against
+  final List<ReaderLine> readerList;            // CR13
+  final String writer, reader; final List<SignOff> signOffs;
+}
+class CardNotes { final bool namesGhost, tellsEvent;             // CR1
+                  final CardJob job; final String jobTarget;     // CR14
+                  final String? says, careless, compare;         // cover test
+                  final List<Fact> facts; }
+class Truth { final List<TrueEvent> events; final List<String> ghostSaw; final String falseBelief; }
+class TrueEvent { final String id, who, did, thing, where; final When when; }
+
+class Seed {                                    // hand-written, one for each file
+  final String id, address; final int chapter, year;
+  final List<SeedPerson> people; final String ghost;
+  final List<TrueEvent> events; final List<String> ghostSaw;
+  final Gap gap; final Knot knot; final String shape, keyTrick;
+  final Tie tie; final String need; final String humanDetail;
+  final Map<String, String> texts;              // call, special cards, belief, last words, letter
+}
+```
+
+---
+
+## 6. The rule engine
+
+### 6.1 A pure state machine
+
+```
+ CaseState + CaseAction  --->  CaseEngine.step  --->  new CaseState + events
+```
+
+```dart
+abstract final class CaseEngine {
+  static CaseState start(CaseFile c, PlayerFacts facts);
+  static StepResult step(CaseFile c, CaseState s, CaseAction a, Rules rules);
+}
+class StepResult { final CaseState state; final List<GameEvent> events; }
+```
+
+- `Rules` holds the economy numbers and switches. `PlayerFacts` holds equipment and finished files.
+- The engine has no clock, no random numbers, no files, no waiting. The same input always gives the same output.
+- An action that is not possible gives the same state and one `Refused` event with a reason and a text id. It never throws.
+
+```dart
+sealed class CaseAction {}
+// moving:    GoTo(room)  OpenCloseUp(id)  Back()
+// things:    Tap(hotspot)  UseItem(item, hotspot)  Combine(a, b)  Examine(item)
+// tools:     PrintStrip(place, x, y)  TakePhoto(place, frame)  TunePiece(message, piece)
+//            JoinPieces(message, order)  Ask(card, question)  LookGlass(place, frame)
+// thinking:  StampStrip(card, feeling, beats)  PutTogether(a, b, stamp)  CompareHands(a, b, same)
+//            LightPane(pane, answer, a, b)  CrossPerson(person)  PinCard(card)
+// puzzles:   PuzzleMove(id, move)  PuzzleReset(id)  SkipPuzzle(id, how)
+// help:      OpenHint(goal, level, how)          how: free, points, ad, patience
+// ending:    SetScene(step, choice)  AnswerBelief(id, card)  Choose(id)  DoGesture()
+// time:      ActiveTime(seconds)                 only while the player is active (07, 4)
+// other:     Restart()
+
+sealed class GameEvent {}
+// CardAdded  ItemAdded  ItemUsed  FindingMade  PairReply  PaneReply(open answers, reason)
+// PaneWasLit  GhostStage  RoomOpened  GoalChanged  PointsEarned(id, amount)  DialogueWanted
+// PuzzleSolved  HintOpened  CaseFinished(seals)  Refused ...
+```
+
+The state tells *what is true*. Events tell the screen *what to show now* (a card flies, the lamp flickers). If an event is lost, nothing is wrong in the game.
+
+**Tools and fingers.** Moving the wand does not send actions. The `ToolController` uses the pure functions of section 3.4. Only the result ("hold finished at this place") becomes an action. The engine then checks it again.
+
+### 6.2 What the state holds
+
+```dart
+class CaseState {
+  final String caseId; final int rev;
+  final int restarts, progress;            // progress goes up only for something new
+  final String room; final String? closeUp; final ToolId? tool; final String? openScreen;
+  final Set<String> rooms, seen, cards, items, usedItems, findings, panes, puzzlesSolved,
+                    puzzlesSkipped, triggers, closed;
+  final Map<String, bool> switches;
+  final Map<String, StripStamp> stamps;
+  final Map<String, Json> puzzleStates;
+  final Map<String, List<PaneTry>> paneTries;
+  final Map<String, Patience> patience;    // seconds and tries for each goal
+  final Map<String, List<HintOpened>> hints;    // level, how, price paid
+  final Set<String> paid;                  // parts that have paid points
+  final int questionsLeft; final FarewellState? farewell;
+  final List<String> pinned, crossedPeople;
+}
+```
+
+What can be calculated is not stored: map marks, open goals, open panes, ghost stage, bag. Functions like `mapMark(case, state, room)` give them.
+
+### 6.3 Who uses the engine
+
+| User | How |
+|---|---|
+| The app | `CaseController.act(action)` |
+| Careful robot | Does only what it can know. Proves S5. |
+| Random robot | Random allowed actions with a fixed seed. Proves S6. |
+| Lazy robots | Simple bad rules. Prove S9. |
+| Screenshot tool | Plays a list of actions to reach the wanted screen |
+| Self-run on the phone | Plays the tutorial by itself and measures frames |
+
+### 6.4 The player's profile is a second small engine
+
+`ProfileEngine.step(profile, action, rules)` works in the same way. It knows chapters, the desk, letters, goods, points, ad limits and achievements. Today's date comes in with the action. So date tests are simple.
+
+### 6.5 Saving after every action without a stutter
+
+1. `act()` calls the engine. This takes far less than one frame. The screen updates at once.
+2. The new state goes to the `SaveQueue`.
+3. The queue writes **one small file** for this case (under 10 KB, SV), not the whole save. Making the text takes about 1–2 ms (SV). Writing is done by Dart in the background and does not stop the screen.
+4. Only one write runs at a time. If three actions come during one write, only the newest state is written next.
+5. When the app goes to the background, the queue is emptied at once.
+6. Movement of tools is not saved. `ActiveTime` is saved every 10 seconds, or together with the next action.
+
+If the phone dies during a write, the player loses at most the last action. A test does this on purpose (section 9.4).
+
+---
+
+## 7. The studio tool
+
+### 7.1 Commands
+
+All commands run from `studio/` with `dart run bin/studio.dart <command>`.
+
+| Command | What it does |
+|---|---|
+| `check <file or folder>` | Reads hand-written cases and runs all checks |
+| `make --chapter 1 --variants 3` | Builds cases from seeds |
+| `accept <id> --variant 2` | Freezes a case into `content/accepted/` |
+| `robots --chapter 1` | Runs all simulated players |
+| `gate --chapter 1` | Similarity gate |
+| `reader <id>` | Writes a sheet with only the card texts, for a reader |
+| `cabinet --type circuit --count 7` | Builds puzzle boards |
+| `economy` | Economy checks T1–T9 and T12 of 07 |
+| `pack` | Writes `app/assets/content/` and the manifest |
+| `explain <id>` | Shows a case in plain English: truth, cards, valid pairs, reasons |
+
+Exit code 0 means everything passed. Every other code stops the build.
+
+### 7.2 Inputs
+
+`content/town/` (streets, dates of electricity, rooms, slots), `content/histories/` (48 pages), `content/names/`, `content/seeds/`, `content/cases/` (hand-written story cases in full), text templates, `gate_rules.yaml`, `difficulty.yaml`, `economy.yaml`.
+
+### 7.3 Generator stages
+
+```
+ seed + history + town + settings + variant number
+   1  read and check the seed (dates, names, electricity)
+   2  play the true events in time order -> who touched, moved, cleaned what
+   3  what the ghost saw -> true memories, one false belief (the gap)
+   4  make every possible clue from 2 and 3, with its facts
+   5  choose questions and answers from the case shape
+   6  choose a set of clues that passes the solver, plus 1-4 false leads
+   7  choose rooms, furniture groups, light, objects, slots, close-ups
+   8  make 1-2 puzzles and hide a clue behind each
+   9  decide what opens when: groups, panes, goals
+  10  fill the texts: seed texts first, then templates
+  11  write hints from the solver's reasons
+  12  difficulty and closing bonus
+  13  all checks -> report
+```
+
+- **Facts.** Each clue carries simple facts, for example `aliveAt(ivo, Friday 8:00)`, `silentDailyThing(coat, tobin)`, `lastTouch(lamp, ivo)`, `burnedAfter(ivo's print)`. About 25 rules turn facts into `CrossOut`s. So the reason for each crossing-out is known, and the reason text comes from the same rule.
+- Stage 6 is a search. It tries sets of clues, scores them, and keeps the best. It has a fixed limit of steps, not of time. So a slow PC gives the same result.
+- If no good set exists, the report says which check failed most often. The writer then changes the seed.
+
+### 7.4 Repeatability
+
+Same seed, same settings, same variant and same generator version give the same file, byte for byte.
+- We write our own small random number generator. Dart's `Random` may change between versions.
+- No clock, no unsorted lists of files, no parallel work inside one case.
+- Test: build the same case twice and compare. The generator version is written into the case.
+- **An accepted case is frozen.** A better generator later never changes it. A new version needs `accept --reissue` and a higher `rev`.
+
+### 7.5 The solver and all checks
+
+**Solver.** For each case it lists every story: each answer of pane 1 with each answer of pane 2 and pane 3 (27–36 for a house file). It tests every pair of cards and findings in every pane with `openAnswers`. With 25 proofs there are 300 pairs. This is fast enough to test everything, so nothing is estimated.
+
+| Check | How | Who |
+|---|---|---|
+| S1 one story left | All cards together leave one story | Tool |
+| S2 a card against each wrong answer | Look at `crossOuts` | Tool |
+| S3 at least 3 valid pairs (parcel 2), two kinds, reachable, unmissable | Count pairs; careful robot | Tool |
+| S4 no single card or kind is enough | Remove everything else, count | Tool |
+| S5 no guessing | Careful robot finishes with 0 counted tries | Tool |
+| S6 no dead end | 200 random runs for each case (SV), all finish | Tool |
+| S7 every pair has a known result | Each pair is a finding, a note, or "no link". Pairs that share a person, thing or time but have no result are listed. | Tool lists, **reader decides** |
+| S8 puzzles | Full search of all states, or a proof by the class of this type. All solutions found. Clue is reachable first. | Tool |
+| S9 lazy robots fail | Section 7.6 | Tool, over a chapter |
+| S10 checks of 02, 16.4 | Areas, hotspot count, item use, hints, texts, pictures | Tool |
+
+| Rule | Automatic part | Reader's part |
+|---|---|---|
+| CR1 | A card with both marks is refused. Warns if the text of a card has the ghost's name and a word of the death list. | Are the marks true? |
+| CR2 | S4 for each finding alone. Two cards that answer a pane are not a finding. | - |
+| CR3 | Each wrong answer has a card for it and one against it, both reachable in time. At least 2 answers are open when the pane opens. | Is it really tempting? |
+| CR4 | No "he", "she" or ghost name. Length differs by at most 40%. No long phrase from a card. Need pane: two answers share the subject. Place of the right answer is mixed over a chapter. | Does a word give it away? |
+| CR5 | Removes each main tool with its cards and findings. One pane must have 0 valid pairs. | - |
+| CR6 | List of strong clues that nothing uses must be empty. Each false lead has an explanation text. | Is the explanation good? |
+| CR7 | Main CONFLICT takes one stamp. At most 1 of 4 findings takes both. False pairs have a line. | Do the stamps feel right? |
+| CR8 | Each zero clears a person, or is a listed false lead | - |
+| CR9 | Cards for time have a day. Word list: "midnight", "before sunrise", "at night" need two days or an hour. | Can the time be misread? |
+| CR10 | If a proof uses the ghost's word about the event, the pane waits for the main CONFLICT | - |
+| CR11 | At most 8 new cards in a group. Measured in the careful robot's run too. | - |
+| CR12 | At most 30 words. List of hard words. | Is it easy at 13? |
+| CR13 | The list exists, every line is closed, writer and reader are not the same | **All of the thinking** |
+| CR14 | Each card has a job, and the tool finds the card there. Beats are shown only if needed. | - |
+| CR15 | Each natural pair has a result and a line. At most one pane refuses the most natural one. | Which pairs are natural? |
+
+**The reader sheet.** `reader h017` writes the texts of the cards without answers. An AI reader who has not seen the case solves it and writes the CR13 list. The answers go back into the case file. If the reader's answer differs, the case is refused. A person reads all story, cold and odd files and at least 10% of the rest.
+
+**What the tool cannot know:** if a sentence means more than the writer thinks, if a case is touching, and if it is boring. A green report means "fair by logic". It does not mean "good".
+
+### 7.6 Lazy robots
+
+Each one plays only the lantern, with one simple rule: strongest needle, brightest print, oldest person, person with the most text, first in the list, longest answer, person without any card, believe the ghost, believe the client. The last three come from the paper tests and the example. Limit: no robot is right in more than 40% of the panes of a chapter (SV). A person without any card is a real weak point: the third paper test found it in our own example.
+
+### 7.7 Similarity gate
+
+The gate compares `StudioNotes` of all accepted files in their order. The numbers are in `gate_rules.yaml`.
+
+| Rule (SV, from 10, 3.8) | |
+|---|---|
+| Shape + key trick | At least 60 house files apart, at most 3 times |
+| Shape + trick + gap | Never twice |
+| Same shape / same knot | Not 2 in a row / not 3 in a row |
+| Same address | 5 other house files in between |
+| Same key object / same gesture | Not in the next 40 / 12 files |
+| Same shown sentence | Never, except a list of standard lines |
+| Light or funny tone | At least one third of a chapter |
+
+The player chooses from 6 files on the desk. So the real order can differ from the list by a few places. The report shows the worst possible case too.
+
+*A problem to know:* with only 20 house files in chapter 1, "60 apart" means that no pair of shape and trick may repeat in this chapter. Chapter 1 has two shapes. So it needs about 10 tricks for each. The writer must plan this before writing seeds (task K-02).
+
+### 7.8 Reports and shipping
+
+- Reports are Markdown and JSON in `studio/reports/ch01/`: one page for each case, one for the chapter. They hold every check with pass or fail, valid pairs, robot results, difficulty parts, and warnings.
+- `make` writes drafts to `builds/drafts/`. They are not in git.
+- `accept` needs: all checks passed, a reader who is not the writer, and a person's name for story, cold and odd files.
+- `pack` takes only accepted cases, removes studio data, splits the texts, writes the manifest. The packed files are in git, so the app builds without running the tool. The test `packed_content_is_current_test` compares hashes.
+
+---
+
+## 8. Content in the app
+
+### 8.1 Files
+
+```
+app/assets/content/
+  manifest.json              versions, hashes, list of files
+  index.json                 all items: id, kind, chapter, address, minutes, order
+  world.json                 streets, addresses, chapters
+  rooms/ch01.json            room pictures, slots, patches, moods
+  cases/h017.json            one file for each case and parcel
+  cabinet/ch01.json          puzzle boards of one chapter
+  letters.json  catalogue.json  economy.json
+  text/en/common.json        standard lines, handbook, register titles
+  text/en/ch01/h017.json     all words of one case
+app/assets/art/
+  rooms/  patches/  closeups/  objects/  uv/  ghosts/  story/  office/  ui/
+```
+
+### 8.2 Loading
+
+| When | What is loaded | Limit (SV) |
+|---|---|---|
+| Start | Manifest, index, world, economy, common text, profile | 0.5 seconds on a cheap phone |
+| A chapter's screen | That chapter's titles and cabinet boards | 50 ms |
+| A file opens | Its case, its text, first room picture and close-ups | 0.7 seconds, behind the client letter |
+| In a room | The neighbour rooms, in the background | Room change under 0.5 seconds |
+
+- "Loading by chapter" means loading into memory. **All files are on the phone after the install.**
+- Pictures are decoded at the size of the screen, not larger. A full room is about 10.4 MB in memory at 2400 × 1080 and about 4.6 MB at 1600 × 720 (width × height × 4 bytes).
+- At most 3 room pictures stay in memory. The picture cache is limited to 80 MB (SV).
+
+### 8.3 Size budget
+
+Google's help page says (read on 2026-12-26 through a summarising tool; read it again before release): the base module may have a compressed download size of 500 MB; above 200 MB, a player on mobile data sees a message that can be closed.
+
+**Target: under 200 MB download. Hard stop in the build: 250 MB.**
+
+| Part | Calculation (SV) | MB |
+|---|---|---|
+| Flutter engine, code, plugins | AuraLink's arm64 APK is 23 MB, plus ads and store | 30 |
+| Room pictures | 141 × 0.4 MB (the test picture had 0.22–0.43) | 56 |
+| Swap and state patches | 141 × 6 × 25 KB | 21 |
+| Close-ups | 60 × 0.25 MB | 15 |
+| Evidence objects | 240 × 3 states × 20 KB | 14 |
+| UV traces, ghosts, story pictures, office, UI | | 24 |
+| Sound | AuraLink has 1.9 MB. We need more. | 15 |
+| Data and text | About 282,000 words = 1.7 MB of letters, plus structure, compressed | 5 |
+| Fonts | | 2 |
+| **Total** | | **about 182** |
+
+This is close to the limit. If we pass 200 MB, we act in this order: WebP quality from 88 to 80; close-ups at 1600 pixels; fewer state patches. Task K-52 measures the real size of chapter 1 and calculates again.
+
+**Packing decision:** everything goes into the base app. We do **not** use Flutter's deferred components. They are downloaded after the install, and then a player without internet could meet a missing chapter. This would break "no update needed".
+
+### 8.4 Text and languages
+
+- The case file has no words for the player. A text is found by its place: `cards.C4.title`, `cards.C4.body`, `panes.P1.question`, `panes.P1.answers.nell`, `goals.G2.hint1`.
+- Each case has one text file for each language: `text/en/...`, later for example `text/hi/...`. Only the chosen language is loaded. If a text is missing in the second language, the English text is shown and logged.
+- A second language needs no change in the code and no change in the cases. It does need new checks for CR4, CR9 and CR12, because their word lists are English. It also needs fonts, and a new reader for CR13.
+- Words of buttons and settings are in ARB files with Flutter's own `gen_l10n`. A missing key is then a compile error.
+- Fonts: two, with the SIL Open Font License, chosen in `09_UI_STYLE.md`. They are in the app. We never download a font.
+
+---
+
+## 9. Save
+
+### 9.1 Files
+
+Settings and progress are on the phone in the app's own folder.
+
+```
+saves/<player>/              "guest" or one folder for each Play Games player
+  core.json                  goods, spent points for goods, letters, dates, counters,
+                             equipment, board, achievements, play time, active ad minutes
+  done_01.json ... done_12.json    finished items of one chapter, short form
+  open/h017.json             one file for each open case (CaseState)
+settings.json                comfort, sound, language. Only on this phone.
+store.json                   last known state of "remove ads"
+```
+
+**One rule keeps points safe: a change of points is saved in the same file as its reason.** A hint bought in case h017 is in `open/h017.json`, with its price. So a crash can never take the points and lose the hint. The balance is not stored. It is calculated: earned − spent + forgiven debt (07, 10). When an A1 ad opens a hint, the same is true.
+
+When a case is finished: first write `done_xx`, then delete the open file. If both exist after a crash, `done` wins.
+
+### 9.2 Finished items in a short form
+
+```json
+{"h017": "2|p:all|s:c|z:Z1k|h:P1.2f,P2.3m80|a", "z014": "1|p:all"}
+```
+
+Meaning: revision 2; all parts paid; seal Clear Mind; puzzle Z1 skipped; hint P1 level 2 was free, P2 level 3 cost 80; the A2 reward was taken. The code for reading and writing is one class with its own tests.
+
+| Part | Calculation (SV) | KB |
+|---|---|---|
+| 933 finished items | 933 × 45 bytes | 42 |
+| Extra hints of a player who opens many | 2,000 × 9 bytes | 18 |
+| 12 objects, 12 steps, 60 decorations, letters, dates | | 6 |
+| Open files, a normal player | 5 × 5 KB | 25 |
+| **Normal total** | | **about 91** |
+| Open files, a player who opens everything at once | 60 × 5 KB | 300 |
+| **Worst total** | | **about 370** |
+
+For the cloud, the files are joined and compressed. The limit of Play Games is 3 MB (R2). A test fails if a robot's full save is above 500 KB before compression.
+
+### 9.3 Safe writing and new versions
+
+1. Each file has an envelope: `{"v": 1, "n": 812, "crc": "9f3a...", "body": {...}}`. `v` is the save version, `n` counts the writes, `crc` finds damage.
+2. Write to `name.tmp`, flush to the disk, rename the old file to `name.bak`, rename `name.tmp` to `name`.
+3. Reading: take `name`. If it is missing or damaged, take `name.bak`. If both are damaged, move them to `damaged/`, start this one file new, and tell the player once in plain words.
+4. One damaged file never damages another file. A broken open case is restarted. Finished cases are safe.
+5. A new save version has one function `vN -> vN+1`. Old functions stay forever. For each version we keep example files in `test/fixtures/saves/`.
+6. A save with a newer version than the app is never overwritten. The game asks the player to update.
+
+### 9.4 Cloud merge
+
+The merge is a pure function in `case_core/save/merge.dart`. **The rules are the table in 08, section 2.3.** That table is the master. This is how it maps to our files:
+
+| Data | Where it is | Rule in short |
+|---|---|---|
+| Erase counter | `core.json` | The higher number wins completely |
+| Finished items | `done_xx.json` | Keep all. For the same item: join paid parts, seals, hints, A2 mark. |
+| Open cases | `open/<id>.json` | Finished beats open. Else the higher `(restarts, progress)` wins. **Never mixed.** But paid parts and opened hints are joined from both. |
+| Points | calculated | Counted again after the merge. Below 0 becomes 0. The forgiven part is saved. |
+| All other rows | `core.json` | As in 08 |
+
+- A restart of a case must win over the older, longer try. So the "progress number" of 08 is the pair `(restarts, progress)` here.
+- For the cloud, all files are joined into one JSON file and compressed. After a merge, they are split again.
+- A merge is used only on the title screen or in the office. Never while a case is open. The player gets no question.
+- **Conflicts:** the plugin `games_services` always keeps the newest copy and cannot merge. I checked this in its source on this PC, and 08 found the same. So 08 plans our own small Kotlin bridge that gives both copies to Dart. It sits behind `CloudStore`. The merge function does not know where the copies come from.
+- **Android Auto Backup** is an extra net (08). The backup rules include only the folder `saves/`. They leave out `store.json`. If a restored copy and the cloud copy both exist, they are merged like any two saves.
+
+**Tests:** merge(a, b) equals merge(b, a); merge(a, a) equals a; nothing finished is lost; no id pays twice; 10,000 random orders of play, buying, restart and merge never give a balance below 0 (07, T6 and T9); kill during a write at each step; damaged bytes; full disk; two phones offline.
+
+---
+
+## 10. Services
+
+### 10.1 Interfaces
+
+`08_SERVICES.md` is the master for services. The Dart interfaces are written there in full, in section 1.3. This is the map:
+
+| Interface | From | Plugin version | Fake |
+|---|---|---|---|
+| `Ads`, `Consent` | 08 | `google_mobile_ads` | Ad ready, no ad, closed early, breaks after start |
+| `Store` | 08 | `in_app_purchase` | Owned, not owned, pending, unknown, refund |
+| `GameServices` | 08 | `games_services` | Signed in, refused, slow, offline |
+| `CloudStore` | 08 | Our Kotlin bridge | Data, empty, conflict, failed |
+| `Sound` | here | `audioplayers` | Writes down what was played |
+| `Today` | here | The phone's clock | A fixed date that a test can move |
+
+```dart
+abstract interface class Sound {
+  void play(Sfx s); void music(Track? t); void ambience(String? id); void pauseAll(); void resumeAll();
+}
+abstract interface class Today { DateStamp now(); }
+```
+
+- No call throws. No service may block the game. Each call has a time limit.
+- `CloudController` in `app/state/` calls `CloudStore` and the merge. `CloudStore` itself only moves bytes.
+- Fakes are in `services/fake/`, plugins in `services/plugin/`. `AppScope.boot()` chooses. This is the only place.
+- Tests, screenshots and all builds before Phase 5 use fakes.
+
+### 10.2 One place for ads
+
+```
+ screens  ->  AdDesk (app/state)  ->  AdRules (case_core, pure)  ->  yes or no
+                    |
+                    v
+                  Ads (fake or real)
+```
+
+`AdRules` is a pure class. It knows the kinds of file, the 20 active minutes, the limits for each file and day, "remove ads", replays, the tutorial, and "everything is bought". Every number comes from `economy.json`.
+
+- `AdDesk` is the only class that has an `Ads` object. A test checks this.
+- It has exactly four doors: `hintAd` (A1), `resultsAd` (A2), `letterAd` (A3), `afterResults` (I1). No other ad place can be written without changing this class.
+- With "remove ads", `AdDesk` gives the reward at once and never calls `Ads.preload`.
+- The active minutes since the last full-screen ad are counted by the profile engine and saved.
+
+### 10.3 Ids and secrets
+
+| File | In git? | Holds |
+|---|---|---|
+| `app/config/service_ids.example.json` | Yes | Google's public test ids and empty places (08, 6.3) |
+| `app/config/service_ids.local.json` | **No** | Real ids. Written by the owner. |
+| `app/android/key.properties`, the keystore | **No** | Signing |
+
+- Dart reads the ids with `--dart-define-from-file`. Gradle reads the same file for the Android manifest.
+- Without the local file, the build uses the example file. So every agent can build.
+- The build guard of 08, section 6.3: `ADS_MODE=test` fails if a real ad id is inside. `ADS_MODE=live` fails if a test id is inside or an id is empty.
+
+### 10.4 Three kinds of build
+
+| Kind | Switches | Developer menu | Used for |
+|---|---|---|---|
+| `dev` | `SERVICES=fake` | Yes | Gate 2 and daily work |
+| `test` | `SERVICES=plugin`, `ADS_MODE=test` | Yes | Gate 3 |
+| `store` | `SERVICES=plugin`, `ADS_MODE=test` for the closed test, `live` for the release | **Not in the program** | Closed test, release |
+
+The switches are `--dart-define` values, as in 08. We use no Android flavors. The developer menu is behind a constant, so the compiler removes it. A script searches the store build for its name.
+
+### 10.5 Packages
+
+| Package | Why | Version |
+|---|---|---|
+| `path_provider` | The folder for saves | 2.1.7 in 08 (pin) |
+| `audioplayers` | Sound. AuraLink ships with it. | 6.8.1 is on this PC (pin) |
+| `google_mobile_ads`, `in_app_purchase`, `games_services` | Chosen and explained in 08 | 08, section 6.1 (pin) |
+| `meta` | Marks for `case_core` | (pin) |
+| `yaml`, `args` | Only in `studio` | (pin) |
+| `test`, `flutter_test`, `lints`, `flutter_lints` | Tests and code rules | (pin) |
+
+Not used: Flame, Firebase, a state package, a router package, a JSON code generator, `google_fonts` (it can download fonts), an SVG package, a database. Each one would add risk for something that we do not need. The lock files are in git.
+
+---
+
+## 11. Tests
+
+### 11.1 Kinds of test
+
+| Kind | Where | What it proves |
+|---|---|---|
+| Rule tests | `case_core/test/` | Each rule of 02, with the Ferry House as the main example |
+| Puzzle tests | `case_core/test/puzzles/` | Rules, start, solved, save and load of each type |
+| Case playthroughs | `studio/test/` and `studio robots` | **Every** accepted case can be finished: careful robot once, random robot 200 times |
+| Save tests | `case_core`, `app/test/save/` | Section 9 |
+| Economy tests | `case_core`, `studio economy` | 07, T1–T14 |
+| Widget tests | `app/test/screens/` | Taps lead to the right action. Back button. |
+| App playthrough | `app/test/play/` | The tutorial through the real screens with fakes, by tapping |
+| Golden tests | `app/test/golden/` | How each screen looks |
+| Comfort tests | `app/test/comfort/` | Section 11.3 |
+| Rule-of-the-house tests | `app/test/house_rules/` | Imports, forbidden widgets, manifests, no studio data in the app |
+
+### 11.2 The three phones
+
+| Name | Pixels | Ratio | Logical size | Camera hole | Why |
+|---|---|---|---|---|---|
+| `cheap_16x9` | 1280 × 720, density 2.0 | 16:9 | 640 × 360 | none | Cheap or old phone. Least width. |
+| `mid_18x9` | 1440 × 720, density 2.0 | 18:9 | 720 × 360 | none | In between |
+| `tall_20x9` | 2400 × 1080, density 2.75 | 20:9 | 873 × 393 | 90 px left | Modern phone. Most width. |
+
+- Every scene is drawn on all three with middle text. Scenes with a lot of text also with large text on `cheap_16x9`. The room also has one picture for a 4:3 tablet.
+- Real fonts are loaded in `flutter_test_config.dart`. Without this, tests draw blocks instead of letters.
+- Goldens are made on this PC only. A tolerance of 0.1% of the pixels is allowed (SV).
+- A changed golden must be looked at by the reviewer. A builder never says only "updated goldens".
+
+### 11.3 Comfort checks
+
+- Each tap area is at least 150 stage pixels, and has a label for the screen reader.
+- Text contrast is at least 4.5 : 1.
+- No text is cut in any size. Flutter's overflow error fails the test.
+- A grey copy of the MATCH and CONFLICT stamps, map marks, feelings and filters is still different.
+- The tutorial can be finished with taps only, and with the sound off.
+- The average brightness of each room, mood and UV view follows R7 (at least 40).
+
+### 11.4 The screenshot tool
+
+Agents cannot see a phone. So they look at pictures of the real screens.
+
+```bash
+tool/fl.sh shots room_uv_old           # one scene, three phones
+tool/fl.sh shots all                   # every scene
+```
+
+- It runs `flutter test tool/shots/shots_test.dart`. Pictures go to `builds/shots/<scene>__<phone>__<text>.png`, plus one overview picture for each scene.
+- **A scene** is one entry in `lib/dev/scenes.dart`: an id, a fixed case, a list of actions, settings, tool position and time. The engine plays the actions, and the screen is drawn.
+- Goldens and screenshots use the same list. A new screen is not done without a scene.
+- `shots strip room_first_clue` makes 6 pictures in a row. So a reviewer can judge a movement.
+
+```dart
+Scene('lantern_open_plates',
+  caseId: 'ferry_house',
+  play: [...solveUntilPane1, LightPane('P1', 'nell', 'C1', 'V2')],
+  screen: Screen.lantern);
+```
+
+### 11.5 Speed and memory
+
+Start values for a cheap phone with 3 GB of memory:
+
+| What | Budget (SV) |
+|---|---|
+| Frame time | 95% under 16.6 ms, 99% under 33 ms, in a room with UV and ghost |
+| Start until the title can be tapped | under 3 seconds |
+| Room change | under 0.5 seconds |
+| One action in the engine | under 4 ms |
+| Memory of the whole app | under 350 MB |
+| Download | under 200 MB |
+
+R2 says that Google brings memory limits for games on 2027-02-15. The exact numbers for our case are not checked. QA must read the page again before release.
+
+**How we measure:**
+1. **On this PC:** engine time and picture sizes in tests. This finds steps backwards. It does not show the speed of a phone.
+2. **On the owner's phone:** the developer menu has **"Self-run"**. The game plays the tutorial by itself for about 3 minutes. It records frame times, load times and memory, and shows a report with a **Copy** button. The owner sends us the text.
+
+### 11.6 When a task is done
+
+1. The task's own tests exist and pass. `flutter analyze` or `dart analyze` shows no problem.
+2. `tool/check_all.sh` passes. The result line is copied into the report.
+3. Each new or changed screen has a scene, goldens and screenshots.
+4. New data has a report from the studio tool.
+5. A different agent has reviewed the change. For screens, the UI reviewer has looked at the pictures.
+6. This document, the phase plan and `11_FEATURES.md` are up to date.
+
+### 11.7 What only the owner's phone can prove
+
+Real speed and heat. Touch: is the wand nice to hold still? Can small text be read? Colours and brightness of a real screen. Sound. Phone calls and low battery. Installing and updating. Real ads, purchase, sign-in and cloud. Each gate has a short list for this.
+
+---
+
+## 12. Build and tools on this PC
+
+### 12.1 The machine (checked on 2026-12-26)
+
+Flutter 3.47.2 stable, Dart 3.13.2, Android SDK at `D:\android-sdk` (platform 37, build tools 36), Java 17. `flutter doctor` shows Android as OK. Visual Studio lacks the C++ parts, so Windows desktop builds do not work. **We do not need them.** Python 3.12 with Pillow (WebP works), Chrome, ffmpeg and Git LFS are installed. Free: about 0.9 GB of memory, 20 GB on drive D.
+
+We add no emulator. This PC has too little memory.
+
+### 12.2 One heavy job at a time
+
+`games/ghost_detective/tool/fl.sh` runs every heavy Flutter command. It works like the Unity runner of the owner's other project.
+
+```bash
+tool/fl.sh <who> test  [path]        # flutter test --concurrency=1
+tool/fl.sh <who> apk   dev           # APK for a gate
+tool/fl.sh <who> aab   store
+tool/fl.sh <who> shots <scene>
+```
+
+1. It takes the lock by making the folder `D:\games\tools\.flutter-build-lock` (`mkdir` can succeed only once). It writes its process number and name into it.
+2. If the lock is taken, it waits, up to 9 minutes. Then it stops with code 75: "busy".
+3. If the owner of the lock no longer runs, it takes the lock over.
+4. It does not start an APK or AAB build while `D:\games\tools\.unity-lock` exists, or with less than 1.2 GB of free memory (SV). It says so and stops with code 75. It never closes another program.
+5. It writes a log to `builds/logs/`, prints the time, the lowest free memory, and the result line.
+6. It always removes its own lock at the end, also after an error.
+
+**Without the lock:** `dart test` and `dart run` in `case_core` and `studio`, and `dart analyze`. They are light. All APK and AAB builds run in the background, because they take longer than 2 minutes.
+
+Other Flutter projects on this PC do not know this lock. If AuraLink is built by hand at the same time, memory can run out.
+
+### 12.3 Android settings
+
+| Setting | Value | Why |
+|---|---|---|
+| Minimum SDK | 24 | 08 |
+| Target SDK | Flutter's value, at least 36 | R2 |
+| Gradle memory | `-Xmx2G`, metaspace 768 MB, 1 worker, no daemon (SV) | AuraLink has `-Xmx8G`. That is all the memory of this PC. |
+| Test builds | Only `android-arm64` | Faster, less memory |
+| AAB | All of Flutter's processor types | Older phones too |
+| Orientation | Landscape | R7 |
+| Application id | `dev.internal.wrenfold` until the owner chooses | It can never be changed after the first upload |
+| Android backup | Only the folder `saves/` | 08: an extra safety net. Never the purchase state. |
+
+F-25 proves the memory values. If the build fails with 2 GB, we go up in steps of 512 MB and write the number here.
+
+### 12.4 Making a build for a gate
+
+1. `main` is clean. `tool/check_all.sh` has passed.
+2. Raise the build number in `pubspec.yaml`.
+3. `tool/fl.sh director apk dev`. The result is `builds/ghost_dev_<number>.apk`.
+4. A script checks: size, no test or real ids in the wrong place, every native library supports 16 KB pages, no studio data inside.
+5. The owner installs it. The step list is in the phase plan.
+
+Without a signing key, the APK is signed with the debug key. This is enough until Phase 5.
+
+### 12.5 Never in git
+
+Builds, APK, AAB. Keystore and `key.properties`. `service_ids.local.json`. `google-services.json`. Drafts, logs and screenshots in `builds/`. `.dart_tool`, `build/`. Names and addresses of testers. Task F-01 adds the missing lines to `.gitignore`: today it does not cover `service_ids.local.json` or the Flutter `build/` folders of our packages.
+
+---
+
+## 13. Risks and decisions
+
+### 13.1 Risks
+
+| # | Risk | How bad | What we do |
+|---|---|---|---|
+| 1 | The painted rooms do not look good enough | **Very high** | Art test before any screen work. The app reads finished pictures, so the way of painting can change. |
+| 2 | The generator makes fair but dull cases | **Very high** | Paper tests P2–P6 before the generator is built. Writers write every person. |
+| 3 | This PC runs out of memory during a build | High | Lock, small Gradle memory, no emulator. Smoke build in the first tasks. |
+| 4 | Agents judge from pictures and miss what a hand feels | High | Owner tests at F-35 and V-49, not only at the end |
+| 5 | The packages for ads, store and Play Games do not build together | High | F-26, early |
+| 6 | Our own cloud bridge has a fault and loses progress (9.4) | High | Local save always kept, merge tests, two-phone test, fallback in 08 |
+| 7 | Download grows above 200 MB | Medium | Budget, size test, order of cuts (8.3) |
+| 8 | The cross-out lists of hand-written cases are wrong | High | The tool can prove only what the writer claims. Second reader, AI reader, facts from the rules where possible. |
+| 9 | A content fix breaks a save | High | Fixed ids, retired list, old saves are played again |
+| 10 | Cheap phones draw UV or ghosts slowly | Medium | Small layers, self-run report, painter without mist as fallback |
+| 11 | Many agents change the same file | Medium | Each task lists its files. Two agents never share one. |
+| 12 | Golden pictures break after a Flutter update | Low | Flutter stays at 3.47.2 until Phase 6, except for a real reason |
+
+### 13.2 Decisions for the owner
+
+1. **Application id** (for example `com.<studio>.<code word>`). Needed before the first upload. It can never change.
+2. **Memory glass:** yes or no. The data model has a place for it. Nothing is built before the answer.
+3. **English only** for the release? The structure allows more languages later.
+4. Which **cheap Android phone** can you use for tests? Best: 3–4 GB of memory, some years old.
+5. Is a download of up to **200 MB** acceptable? Players in India on mobile data may care.
+
+### 13.3 Decisions for the director and the designer
+
+1. **No Flame in 1.0** (3.1). Please confirm. The owner named it as an option "where it helps".
+2. Half-findings in the lantern before the table (5.9): "Take these two to the table first." Designer confirms.
+3. The list of 12 odd-rule switches (5.14). Designer confirms before Phase 4.
+4. Chapter 1 has 2 odd files in 02 and 07, but not in the Gate 2 text of `STUDIO_LOOP.md`. The phase plan includes them.
+5. `README.md` of the repo and of the game still say Unity. Task F-01 changes them. `STUDIO_LOOP.md` sections 2 to 4 also still name Unity tools and Blender in some lines. Only the director edits that file.
