@@ -33,7 +33,7 @@ Write every document in short, plain English sentences. The owner reads them all
   "remove ads" gives the optional rewards free; hint levels 2-3 and skips become free after patient play.
 - The owner allowed work to continue past Gate 1 during the night of 2026-12-26 without waiting. The owner
   reviews the design afterwards, and anything they reject is changed. Later gates still stop the loop.
-- Do not ask the owner to close the car game. Check memory each iteration and use Unity or Blender only
+- Do not ask the owner to close the car game. Check memory each iteration and start a heavy build only
   when they are free.
 - Audience: family-friendly. Spooky, never gory or frightening.
   **Target ages are 13+ only (owner, 2026-12-26).** No under-13 age group is ticked in Play Console.
@@ -56,16 +56,10 @@ Write every document in short, plain English sentences. The owner reads them all
   stay saved.
 - Google Play Games: sign-in, achievements, cloud save. No Facebook login.
 - **Budget is zero (owner, 2026-12-26).** No hired artist, no paid packs, no paid tools or subscriptions.
-  Use only free things: Unity Personal, free SDKs, CC0 or free-licence assets with the licence recorded.
+  Use only free things: Flutter, free SDKs, CC0 or free-licence assets with the licence recorded.
 - **All art is made in-house by the AI team.** Rooms, items, characters, ghosts, UI, icon and store images.
-  Main tool: Blender (through the Blender MCP tools, or Blender in background mode from a script).
-  Blender on this PC is shared with another session that builds a car racing game. Before using it,
-  check that it is free; never change or close another session's scene. If Blender is busy, use
-  **Claude 3D Builds** (owner's instruction, 2026-12-26) to model solid props and furniture (desk, lamp,
-  shelves, doors, the ghost tools) and export the meshes for Blender or Unity. It is a CAD tool: good for
-  hard shapes, weak for people, ghosts, cloth and textures, and its pictures are not the final game look.
-  The final look (colour, light, outline) is still made in Blender or in Unity. Also do art that needs
-  neither: 2D UI and icons drawn in code as SVG and exported to PNG.
+  Blender is not used for this game. Art is drawn by code (see the art method below). Claude 3D Builds
+  is only an optional shape reference for solid props.
   No AI image generators. Research real art technique first, pick a style the tools can do well, and
   judge every picture from the rendered image at phone size. If it looks cheap, it is not done.
 - **Everything is original (owner, 2026-12-26).** No copyright, trademark or branding trouble, now or later.
@@ -92,22 +86,20 @@ Open questions for the owner (put them in the Owner inbox at the right gate, wit
 
 ## 3. Where things are
 
-- This game: `D:\games\AuraGames\games\ghost_detective\` (docs, assets, marketing, later `unity\`).
+- This game: `D:\games\AuraGames\games\ghost_detective\` (docs, app, packages, studio, content, art, assets, marketing).
 - This repo: `D:\games\AuraGames` (GitHub `aanandchhimpa/AuraGames`). Shared code and assets for
   several games go in `shared\`. Read the root `README.md` for the rules.
-- GameKit: `D:\games\gamekit\Packages\com.gamekit.*`, a **separate repo**. `economy` (Wallet, Rewards),
-  `save` and `ui` have usable code. `services` is empty, so ads, Play Games and purchases must be built.
-  Most other packages are for driving games. Decide in the architecture document how this game
-  references GameKit, and record it.
-- Unity batch runner: `D:\games\tools\unity-run.sh` is hard-wired to another project. Make a version
-  for this game that uses the **same lock folder** (`/d/games/tools/.unity-lock`).
+- Code layout: `packages/case_core` (pure Dart rules), `studio` (pure Dart generator and solver), `app`
+  (Flutter). See `03_ARCHITECTURE.md`. GameKit is not used.
+- Build script: `tool/fl.sh` in the game folder. It has its own lock and also waits while the car game's
+  lock `D:\games\tools\.unity-lock` exists. It never closes another program.
 - The owner's studio plan: `D:\games\studio\STUDIO_PLAN_2027.md`.
 
 ## 4. Hard limits of this PC
 
-- 8 GB RAM, usually under 1 GB free. **Only one Unity process at a time, batch mode only.** Never open
-  the Unity editor window.
-- At most 2 subagents working at once, and only one of them may use Unity.
+- 8 GB RAM, usually under 1 GB free. **Only one heavy build (Gradle, APK) at a time**, always through
+  `tool/fl.sh`, which holds the build lock. No emulator.
+- At most 2 subagents working at once, and only one of them may run a heavy build.
 - Run anything longer than 2 minutes in the background.
 
 ## 5. The team
