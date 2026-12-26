@@ -209,8 +209,8 @@
           "id": "B1",
           "title": "Map the content batches (50, 100, 200, 300, 500 hours) onto chapters",
           "role": "Designer",
-          "state": "doing",
-          "note": ""
+          "state": "done",
+          "note": "Batch 1 = tutorial + chapters 1-4, about 53 hours. Batch 2 to 108 h. Today's plan ends at 164 h; 300 and 500 hours are not designed and need new kinds of cases."
         }
       ]
     },
@@ -360,6 +360,13 @@
       "advice": "Yes. Good ratings first.",
       "when": "Morning",
       "answer": "Director's choice for now: Yes. Good ratings first. You can change this."
+    },
+    {
+      "n": 16,
+      "q": "When should the game go to Google Play: after batch 1 (about 53 hours), batch 2 (about 108 hours), or only when 6 months of play exist (about 180 hours)?",
+      "advice": "Closed test after batch 1 to get real numbers, public release after batch 2. A release before about 180 hours changes your \"no update for 6 months\" rule.",
+      "when": "Before release",
+      "answer": ""
     }
   ],
   "rules": [
@@ -373,6 +380,7 @@
     "Content is built in batches: about 50 hours of play first, then 100, 200, 300 and 500. One batch is finished and tested before the next starts."
   ],
   "log": [
+    "27 Dec: Batch plan accepted. Batch 1 is the tutorial and chapters 1-4, about 53 hours of play.",
     "27 Dec: UI style document accepted, with a rendered picture of the real buttons, cards and hint window.",
     "27 Dec: First code merged (build script with lock, core rules package, conditions). Reviewed by a separate agent; tests pass.",
     "27 Dec: Case plans accepted. Code review done; fixes in progress. UI style started.",

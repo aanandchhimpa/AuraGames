@@ -7,6 +7,7 @@ Version 1, 2026-12-26. Written by the Economy Designer.
 - "02", "08" and "10" are `02_GAME_DESIGN.md`, `08_SERVICES.md` and `10_CONTENT_SCALE.md`.
 - "Active minute" means: the game is open and the player is doing things. The exact rule is in section 4.
 - **L1, L2, L3** are hint levels 1, 2 and 3. A **full answer** is L2 and L3 together, because levels open in order.
+- **Batches:** the content is built in batches. What must scale here for each batch is listed in `10_CONTENT_SCALE.md`, section 11.7.
 - The only list of ads is in section 5. If another document says something different, section 5 is right.
 
 **The economy in one minute**
