@@ -39,8 +39,12 @@ Write every document in short, plain English sentences. The owner reads them all
 - **All art is made in-house by the AI team.** Rooms, items, characters, ghosts, UI, icon and store images.
   Main tool: Blender (through the Blender MCP tools, or Blender in background mode from a script).
   Blender on this PC is shared with another session that builds a car racing game. Before using it,
-  check that it is free; never change or close another session's scene. If Blender is busy, do art work
-  that does not need it (2D UI and icons drawn in code as SVG and exported to PNG) or do other tasks.
+  check that it is free; never change or close another session's scene. If Blender is busy, use
+  **Claude 3D Builds** (owner's instruction, 2026-12-26) to model solid props and furniture (desk, lamp,
+  shelves, doors, the ghost tools) and export the meshes for Blender or Unity. It is a CAD tool: good for
+  hard shapes, weak for people, ghosts, cloth and textures, and its pictures are not the final game look.
+  The final look (colour, light, outline) is still made in Blender or in Unity. Also do art that needs
+  neither: 2D UI and icons drawn in code as SVG and exported to PNG.
   No AI image generators. Research real art technique first, pick a style the tools can do well, and
   judge every picture from the rendered image at phone size. If it looks cheap, it is not done.
 - The owner's research is in `01_RESEARCH.md` Part A. It is **not verified** and has no install numbers.
