@@ -360,6 +360,90 @@ void main() {
     });
   });
 
+  group('a Farewell is with a ghost or with one living person:', () {
+    /// A case without a ghost: one room, one person, a Farewell.
+    List<String> problemsOf({String? livingPerson, bool ghost = false}) {
+      final caseFile = CaseFile(
+        id: 'o01',
+        rev: 1,
+        kind: CaseKind.odd,
+        chapter: 1,
+        year: 1930,
+        mood: Mood.evening,
+        minutes: 15,
+        oddRules: const {OddRule.noGhost},
+        startRoom: 'hall',
+        people: const [Person(id: 'bram', portrait: PortraitKind.photo)],
+        ghosts: [
+          if (ghost)
+            const GhostInfo(id: 'g1', personId: 'bram', beats: 2, look: 'g'),
+        ],
+        rooms: const [Room(id: 'hall', picture: 'p', mapX: 0, mapY: 0)],
+        farewell: Farewell(
+          room: 'hall',
+          livingPerson: livingPerson,
+          gesture: 'open_door',
+        ),
+        ending: const Ending(),
+        closingBonus: 0,
+      );
+      // Through JSON, as a real file comes.
+      final read = CaseFile.parse(
+        jsonEncode(caseFile.toJson()),
+        file: 'o01.json',
+      );
+      expect(read, caseFile);
+      return [
+        for (final p in findLinkProblems(read, file: 'o01.json')) p.toString(),
+      ];
+    }
+
+    test('no ghost and a living person is good', () {
+      expect(problemsOf(livingPerson: 'bram'), isEmpty);
+    });
+
+    test('a ghost and no living person is good', () {
+      expect(problemsOf(ghost: true), isEmpty);
+      expect(problemsAfter((_) {}), isEmpty);
+    });
+
+    test('no ghost and no living person is reported', () {
+      expect(problemsOf(), [
+        'o01.json: farewell.livingPerson is missing: the case has no ghost, '
+            'so the Farewell must name a living person',
+      ]);
+    });
+
+    test('a ghost and a living person is reported', () {
+      expect(problemsOf(livingPerson: 'bram', ghost: true), [
+        'o01.json: farewell.livingPerson is "bram", but the case has a ghost. '
+            'A Farewell is with a ghost or with one living person, '
+            'not with both',
+      ]);
+      expect(problemsAfter((j) => setAt(j, 'farewell.livingPerson', 'cole')), [
+        'small_case.json: farewell.livingPerson is "cole", but the case '
+            'has a ghost. A Farewell is with a ghost or with one living '
+            'person, not with both',
+      ]);
+    });
+
+    test('the living person must be a person of the case', () {
+      expect(problemsOf(livingPerson: 'dora'), [
+        'o01.json: farewell.livingPerson names "dora", '
+            'but there is no such person',
+      ]);
+    });
+
+    test('a case without a Farewell needs neither', () {
+      final problems = problemsAfter((j) {
+        j.remove('farewell');
+        j.remove('ghosts');
+        setAt(j, 'goals[4].aboutId', null);
+      });
+      expect(problems.where((p) => p.contains('farewell')), isEmpty);
+    });
+  });
+
   test('a problem has file, place and text, like an error of reading', () {
     final caseFile = CaseFile.parse(
       jsonEncode(smallCaseJson()..['startRoom'] = 'cellar'),

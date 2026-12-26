@@ -778,6 +778,7 @@ Triggers make small events: a lamp that goes out, a door that opens, the guided 
 ```dart
 class Farewell {
   final String room;
+  final String? livingPerson;        // a Person.id. Only when the case has no ghost (02, section 9.3).
   final List<SetupStep> setup;       // choose place, light, object. Not in house files.
   final List<Belief> beliefs;        // 0-3
   final List<KindChoice> choices;    // 0 or 2. Story and cold files only.
@@ -791,6 +792,10 @@ class KindChoice { final String id; }      // both are right. The words are in t
 class Ending { final String? keepsake; final bool hasKindTruth; final Cond kindTruthWhen;
                final String? sevenBeatSource; final String? housePage; final String? registerLine; }
 ```
+
+A Farewell is with a ghost or with one living person. With a living person, the screen shows the person, without mint light or fading. The rules for steps, cards and wrong cards are the same.
+
+The link check (section 5.16) refuses a case with a Farewell that has no ghost and no `livingPerson`, and a case that has a ghost and a `livingPerson`.
 
 - A `SetupStep` is one thing that the player sets: `{"id": "lamp", "kind": "light", "options": ["lamp_on", "lamp_off"], "right": "lamp_off"}`. It has at least 2 options. `right` is one of them.
 - `rightCards` may hold cards and findings.
@@ -882,6 +887,8 @@ h017.json: rooms[0].hotspots[2].target is missing: a hotspot of kind door must n
 - Cards and findings share their ids, because a pair may hold both.
 
 A retired id must not be the id of a card, item or finding that still exists.
+
+**The Farewell.** A case with a Farewell has a ghost or a `livingPerson`, never both and never neither (section 5.11).
 
 **An id that points to nothing.** Every field that names a person, ghost, room, close-up, hotspot, item, card, finding, circuit, puzzle, pane, trigger, belief, answer or EMF source is checked, and the kind must be right. A door must name a room. A `container` must name a close-up. A `lock` or `machine` must name a puzzle. A `switchKind` must name a circuit. These four kinds must have a target. All conditions are checked too: `hasItem`, `hasCard`, `hasFinding`, `paneLit`, `puzzleDone`, `switchIs`, `roomVisited` and `triggerFired`.
 

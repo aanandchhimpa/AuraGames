@@ -15,6 +15,7 @@ enum ShowWith { hand, emf, uv, radio, glass }
 class Farewell extends ModelData {
   const Farewell({
     required this.room,
+    this.livingPerson,
     this.setup = const [],
     this.beliefs = const [],
     this.choices = const [],
@@ -24,6 +25,7 @@ class Farewell extends ModelData {
   static Farewell read(JsonNode node) => node.object(
     (r) => Farewell(
       room: r.id('room'),
+      livingPerson: r.maybe('livingPerson')?.id,
       setup: r.list('setup', SetupStep.read),
       beliefs: r.list('beliefs', Belief.read),
       choices: r.list('choices', KindChoice.read),
@@ -32,6 +34,10 @@ class Farewell extends ModelData {
   );
 
   final String room;
+
+  /// The person to whom the player says goodbye, if the case has no ghost.
+  /// A Farewell is with a ghost or with one living person, never with both.
+  final String? livingPerson;
 
   /// Not in house files.
   final List<SetupStep> setup;
@@ -48,6 +54,7 @@ class Farewell extends ModelData {
   @override
   Map<String, Object?> toJson() => {
     'room': room,
+    'livingPerson': ?livingPerson,
     'setup': ?jsonOf(setup),
     'beliefs': ?jsonOf(beliefs),
     'choices': ?jsonOf(choices),

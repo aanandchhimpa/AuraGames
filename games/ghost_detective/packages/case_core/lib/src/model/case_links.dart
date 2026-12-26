@@ -507,6 +507,22 @@ class _Links {
     final farewell = c.farewell;
     if (farewell != null) {
       link('farewell.room', farewell.room, rooms, 'room');
+      // With a ghost or with one living person, never with both or neither.
+      final living = farewell.livingPerson;
+      link('farewell.livingPerson', living, people, 'person');
+      if (living == null && c.ghosts.isEmpty) {
+        problem(
+          'farewell.livingPerson',
+          'is missing: the case has no ghost, so the Farewell must name a '
+              'living person',
+        );
+      } else if (living != null && c.ghosts.isNotEmpty) {
+        problem(
+          'farewell.livingPerson',
+          'is "$living", but the case has a ghost. A Farewell is with a '
+              'ghost or with one living person, not with both',
+        );
+      }
       for (var i = 0; i < farewell.setup.length; i++) {
         final step = farewell.setup[i];
         link(

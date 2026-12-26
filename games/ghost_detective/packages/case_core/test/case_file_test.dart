@@ -88,6 +88,7 @@ const puzzle = {
 
 const farewell = {
   'room': 'hall',
+  'livingPerson': 'bram',
   'setup': [
     {
       'id': 'lamp',
@@ -275,6 +276,7 @@ void main() {
       expect(c.farewell!.beliefs.last.showWith, ShowWith.uv);
       expect(c.farewell!.choices.map((x) => x.id), ['tell_all', 'tell_little']);
       expect(c.farewell!.gesture, 'wind_clock');
+      expect(c.farewell!.livingPerson, isNull);
       expect(c.ending.keepsake, 'clock_key');
       expect(c.ending.kindTruthWhen, const HasFinding('F3'));
       expect(c.closingBonus, 40);
