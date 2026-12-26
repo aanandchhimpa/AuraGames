@@ -103,7 +103,7 @@
           "title": "Full case plans: tutorial, story case 1, six house files",
           "role": "Writer",
           "state": "doing",
-          "note": "Being fixed after the independent test (version 2)."
+          "note": "Version 2 passed a fresh reader with small fixes left. Version 2.1 is being written."
         },
         {
           "id": "D6",
@@ -153,6 +153,13 @@
           "role": "Player",
           "state": "done",
           "note": "Found 5 serious and 19 medium faults, for example a good proof that the game refused. Both endings were judged moving."
+        },
+        {
+          "id": "T5",
+          "title": "Fresh reader re-checks the fixed cases",
+          "role": "Player",
+          "state": "done",
+          "note": "No serious fault left in the tutorial, one in story case 1 (an unclear sentence)."
         }
       ]
     },
@@ -181,8 +188,8 @@
           "id": "F-01..04",
           "title": "First code: repo clean-up, build lock, core package, conditions",
           "role": "Developer",
-          "state": "doing",
-          "note": "On its own branch. A different agent reviews it before it is merged."
+          "state": "review",
+          "note": "Written. 55 unit tests and 39 script tests pass. An independent code review is running before it is merged."
         },
         {
           "id": "B1",
@@ -352,6 +359,7 @@
     "Content is built in batches: about 50 hours of play first, then 100, 200, 300 and 500. One batch is finished and tested before the next starts."
   ],
   "log": [
+    "27 Dec: First code written and tested; in review. Fixed cases passed a fresh reader with small fixes left.",
     "27 Dec: Owner said to plan open questions myself or use placeholders. Name and website use placeholders; the rest follow my advice until you change them.",
     "27 Dec: Independent reader found 5 serious faults in the first two cases. They are being fixed.",
     "27 Dec: Owner rule: build content batch by batch, starting with about 50 hours of play.",
