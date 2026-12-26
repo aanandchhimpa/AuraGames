@@ -73,7 +73,7 @@ Why 13+: our game has ghosts, rewarded ads, sign-in and cloud save. All are simp
 - Adult or teen detective. No child hero.
 - Art with an older style (moody, storybook for grown-ups), not nursery style.
 - Store text and pictures do not speak to children.
-- The plan includes a 10-year-old test player ("Riya"). She is fine for testing clarity. But if we design or advertise **for** 10-year-olds, then children are our audience and we must declare them.
+- The plan includes a 13-year-old test player ("Riya"). She is fine for testing clarity. But if we design or advertise **for** 10-year-olds, then children are our audience and we must declare them.
 
 If Google rejects us for child appeal, we change the pictures first. Going mixed audience is the second option. It is cheaper if we plan the code for it now: keep age treatment and sign-in behind one setting.
 

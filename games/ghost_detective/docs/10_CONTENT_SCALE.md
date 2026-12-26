@@ -1,6 +1,12 @@
 # Content scale: how the game reaches six months of play
 
-Version 1, 2026-12-26. Written by the Game Designer.
+Version 1.3, 2026-12-27. Written by the Game Designer. Version 1 was 2026-12-26.
+
+**New in version 1.1:** section 11, "Batches". It says what is built first and what 200, 300 and 500 hours would need. Nothing else has changed.
+
+**New in version 1.2:** sections 1–10 now say that art is drawn by code, not built in Blender. Old art hours are marked. The room picture size and the download sum follow `03_ARCHITECTURE.md`, section 8.3. Section 11 has not changed.
+
+**New in version 1.3:** old notes in 7.4, 8, 10.2, 11.2 and 11.6 now agree with 02, 03, 07 and 08. No amount of content has changed.
 
 **How to read this document**
 - `STUDIO_LOOP.md` section 2 is fixed. This document follows it.
@@ -17,6 +23,7 @@ Version 1, 2026-12-26. Written by the Game Designer.
 5. New tool skills and new kinds of case arrive in **12 chapters**, up to the last month.
 6. Our count gives about **164 hours**, not 180. At 1 hour a day this is about **5½ months** for an average player. Fast players will finish sooner.
 7. The biggest danger is not the amount. It is that case 150 *feels* like case 40. We can test this on paper before we write code. We should.
+8. **We build it in batches** (section 11). Batch 1 is chapters 1–4, about 53 hours. It is finished and tested before batch 2 starts.
 
 ---
 
@@ -25,7 +32,7 @@ Version 1, 2026-12-26. Written by the Game Designer.
 ### 1.1 Why story cases are not enough
 
 - 180 hours is 10,800 minutes. A story case is about 37 minutes (02, section 3.2). 10,800 ÷ 37 = **about 290 cases**.
-- One case needs 5–7 rooms. If every room was new, this would be about 1,750 rooms. At 10–25 hours for each room, that is 17,500–43,750 hours of art. It is impossible.
+- One case needs 5–7 rooms. If every room was new, this would be about 1,750 rooms. At 10–25 hours for each room, that is 17,500–43,750 hours of art (old guess, made for Blender; to be measured in task F-36). It is impossible.
 
 ### 1.2 What we can build instead
 
@@ -62,7 +69,7 @@ Not counted: menus, decorating the office, replays, and reading old files. We do
 ### 1.4 What each type costs
 
 Two different costs:
-- **Art** is counted in hours. These are human-scale estimates (from `R4_art_options.md` and the director). The AI team may be faster. The art test R6 gives the first real number.
+- **Art** is drawn by code: Python scripts write SVG, which is baked to WebP. It is counted in hours. **All art hours in sections 1–10 are old guesses, made for Blender; to be measured in task F-36.** They came from `R4_art_options.md` and the director, on a human scale.
 - **Writing** is counted in words. For an AI team, typing words is cheap. **Checking** them is not.
 
 | Content | New words shown or used, each | Words, total | New art, each | How it is checked |
@@ -78,10 +85,10 @@ Two different costs:
 | Second-hand object | 200 | 2,400 | 1 object, 1 close-up | Full hand test |
 | Big board step | 250 | 3,000 | None | Full hand test |
 | House history (section 3.2) | 300 | 14,400 | None | Writer and second reader |
-| **Total** | | **about 282,000 words** | about 1,230 hours of art (section 4.6) | |
+| **Total** | | **about 282,000 words** | about 1,230 hours of art (section 4.6; old guess, made for Blender; to be measured in task F-36) | |
 
 282,000 words is about the length of three novels. The real bottlenecks are therefore:
-1. **Art time on one shared PC.** At 25 hours a week, 1,230 hours is about 49 weeks.
+1. **Art time on one shared PC.** At 25 hours a week, 1,230 hours is about 49 weeks (old guess, made for Blender; to be measured in task F-36).
 2. **Human play time.** To play everything once takes about 164 hours for one person. No solver can say if a case is touching or boring.
 3. **Quality of writing** over hundreds of small stories.
 
@@ -363,15 +370,15 @@ The generator does: placing clues, strips, prints, station noises, times and dat
 
 | Item | Number (SV) |
 |---|---|
-| **Base rooms built in Blender** | **45** |
+| **Base rooms drawn by code** | **45** |
 | – Office rooms | 3 |
 | – Special rooms, one for each story case | 12 |
 | – Kit rooms (parlour, kitchen, bedroom, attic, cellar, shop, workshop, stairs...) | 24 |
 | – Shared town places (station, churchyard, market, records room, post office, landing) | 6 |
 | **Dressed rooms made from the kit rooms** | 120 (24 × 5 dressings) |
 | **Different full room pictures** | **141** (120 + 3 + 12 + 6) |
-| Light moods for each | 3 (evening, night with lamps, early morning) |
-| Large furniture and props | 120. At most half from CC0 packs, always with our material and line. |
+| Light moods for each | 3 (evening, night with lamps, early morning), made in the app from one picture (03, section 3.3) |
+| Large furniture and props | 120, all drawn by our scripts in one line and colour style |
 | Evidence objects | 240, each with 3 states (normal, marked with a name or letters, broken or mended) |
 | Close-up views with free places for clues | 60 |
 | Ghosts | 10 bodies × 36 signs (hat, tool, hair, flower), 3 poses |
@@ -386,7 +393,7 @@ A kit room is an empty room with fixed places for things: 3 large places, 4 medi
 - the mirror side (left and right exchanged);
 - the age: about 1900, 1930, 1960 or today.
 
-Two rooms with the same shell must differ in at least 4 of these 5 points. A script builds the scene, and Blender renders it as a complete picture. So shadows and lines are correct.
+Two rooms with the same shell must differ in at least 4 of these 5 points. A Python script draws the whole scene as SVG, with its lines and shadows. The art bake turns it into one complete WebP picture. Claude 3D Builds may be used only as a shape reference. No AI image generators.
 
 ### 4.3 How rooms become addresses
 
@@ -424,13 +431,15 @@ At least 4 of these:
 
 ### 4.6 Art cost
 
-| Work | Count × hours (SV) | Hours |
+**Every hour number in this section is an old guess, made for Blender; to be measured in task F-36.** The counts are still right.
+
+| Work | Count × hours (old guess, Blender) | Hours (old guess, Blender) |
 |---|---|---|
 | Office rooms (the first are slow) | 3 × 20 | 60 |
 | Special rooms | 12 × 15 | 180 |
 | Kit rooms with places for things | 24 × 12 | 288 |
 | Shared places | 6 × 12 | 72 |
-| Dressings: choose, render, check | 120 × 1 | 120 |
+| Dressings: choose, bake, check | 120 × 1 | 120 |
 | Furniture and props | 120 × 0.75 | 90 |
 | Evidence objects | 240 × 0.5 | 120 |
 | Close-ups | 60 × 2.5 | 150 |
@@ -438,9 +447,24 @@ At least 4 of these:
 | Story pictures | | 48 |
 | **Total** | | **1,228** |
 
-141 rooms made one by one would cost 1,410–3,525 hours. With the kit, the same rooms cost about 720 hours (the first five lines). UI, icon and store pictures are not included.
+141 rooms made one by one would cost 1,410–3,525 hours. With the kit, the same rooms cost about 720 hours (the first five lines). All these numbers are an old guess, made for Blender; to be measured in task F-36. UI, icon and store pictures are not included.
 
-**Phone storage:** one room picture is about 1.2 MB (R7). 141 pictures are about 170 MB, before patches, close-ups and sprites. The architect must plan this early. If it is too much: load by chapter, render some rooms smaller, or store fewer light moods. Light moods should be made with colour and light layers in the game, not as 3 full pictures. This is not tested.
+**Phone storage:** one room picture is planned at about **0.4 MB** (03, section 8.3; the test picture had 0.22–0.43 MB). 141 pictures are **about 56 MB**, before patches, close-ups and sprites.
+
+| Download part (03, section 8.3; start values) | MB |
+|---|---|
+| Flutter engine, code, plugins | 30 |
+| Room pictures: 141 × 0.4 MB | 56 |
+| Swap and state patches: 141 × 6 × 25 KB | 21 |
+| Close-ups: 60 × 0.25 MB | 15 |
+| Evidence objects: 240 × 3 states × 20 KB | 14 |
+| UV traces, ghosts, story pictures, office, UI | 24 |
+| Sound | 15 |
+| Data and text | 5 |
+| Fonts | 2 |
+| **Total: 30 + 56 + 21 + 15 + 14 + 24 + 15 + 5 + 2** | **about 182** |
+
+The aim is under 200 MB, and the build stops at 250 MB. So the total is close to the limit. All content goes into the first install. Light moods are colour and light layers in the game, not 3 full pictures. If we pass 200 MB, 03 gives the order of cuts. Task K-56 measures the real size of chapter 1.
 
 ---
 
@@ -533,7 +557,7 @@ The same finger movement for the 400th time is boring, even if the case is new. 
 | 3 | Small texts feel like forms | High | One special human detail in every seed. No seed without it. |
 | 4 | AI writing repeats itself: same names, same letters, same last words | High | Text check for repeated phrases. Name list without doubles. A second reader for every chapter. |
 | 5 | The solver says "fair", the player says "unclear" | Medium | AI reader for every file, human sample |
-| 6 | Too much art for one weak PC | High | Measure the first 3 rooms. Then calculate again. |
+| 6 | Too much art for one weak PC | High | Measure in task F-36 and on the first 3 rooms. Then calculate again. |
 | 7 | Nobody tests 164 hours | High | All story, cold and odd files by a human. At least 10% of house files and parcels, about 10 hours. If more than 1 of 10 is bad, the whole group goes back. |
 | 8 | We work for many months before we know if players like the heart of the game | High | Paper test before code. Then chapter 1 completely, with a gate, before chapters 2–12. |
 | 9 | A story case is clearly better than a house file, and players feel the difference | Certain | Do not hide it. Call them "files", show the length, and let the story be the highlight. |
@@ -576,13 +600,15 @@ P4 and P5 decide if six months is possible. They need about 3 hours from each pe
 1. **Is six months possible?** Nearly. About 5½ months for an average player, by our own estimate. No update is needed in this time.
 2. **Is it "never repeated"?** The people, the texts and the answers: yes, never repeated. The rooms: seen about 7–8 times, with changes. The case ideas: each about twice.
 3. **What is the trade?** A large game takes much longer before the first player sees it. The research says small new games usually stay small, and that hours do not replace story quality. The money risk is zero, but the time risk is large.
-4. **My recommendation:** accept the numbers in the first column as the goal. Build **one complete chapter first** (tutorial, story case 1, 20 house files, 25 parcels, about 27 cabinet puzzles). Test it with real people. Build the other eleven only after that. This does not change the size of the release. It only protects it.
+4. **My recommendation:** accept the numbers in the first column as the goal. Build **one complete chapter first** (tutorial, story case 1, 20 house files, 2 odd files, 25 parcels, about 27 cabinet puzzles). Test it with real people. Build the other eleven only after that. This does not change the size of the release. It only protects it.
 
 ---
 
 ## 8. Effect on the other documents
 
-### 8.1 `02_GAME_DESIGN.md`: every section that must change
+### 8.1 `02_GAME_DESIGN.md`: every section that had to change
+
+**All done** in 02, versions 2 to 2.3. The table stays as a record. Where a number here is different, 02 and 07 are right.
 
 | Section | Change |
 |---|---|
@@ -634,8 +660,8 @@ P4 and P5 decide if six months is possible. They need about 3 hours from each pe
 
 1. **Points per minute must be about equal in all layers.** If parcels pay best, players will grind parcels.
 2. About 930 paying items come in. Hints, 12 objects and 60 decorations go out. Plan the full six months, not only the first week.
-3. The rule "one case pays for 3 answers" is for story cases. A house file should pay for about 1.
-4. **Forced ad.** Fixed rule: at most one between cases. With short files this would still be too many. My proposal: only after story, cold, odd or house files, never after parcels, cabinet puzzles or letters, and at least 20 active minutes after the last full-screen ad (SV). At 1 hour a day this is about 2 a day. `08_SERVICES.md` now says 10 minutes. One number must be chosen.
+3. The rule "one case pays for 3 answers" is for story cases. A house file pays for about 1.5 (07, section 3.1).
+4. **Forced ad.** Fixed rule: at most one between cases. With short files this would still be too many. So it comes only after story, cold, odd or house files, never after parcels, cabinet puzzles or letters, and at least **20 active minutes** after the last full-screen ad (SV). At 1 hour a day this is about 1.6 a day. **Done:** 02, 07 and 08 all use 20 minutes. 07, section 5 is the only list.
 5. No layer is sold. Nothing opens for points except decorations and second-hand objects.
 
 ### 8.3 Story (`05_STORY_BIBLE.md`, `06_CASES.md`)
@@ -651,19 +677,19 @@ P4 and P5 decide if six months is possible. They need about 3 hours from each pe
 
 ### 8.4 Architecture (`03_ARCHITECTURE.md`, `04_PHASE_PLAN.md`)
 
-1. **The generator, solver, similarity gate and lazy robots are a separate studio tool.** They should run without Unity, because this PC can run only one Unity process. They are not in the app.
+1. **The generator, solver, similarity gate and lazy robots are a separate studio tool.** They are plain Dart and run without Flutter (03, section 1), so they do not need a Flutter build. They are not in the app.
 2. The tool must be repeatable: same seed, same settings, same case.
 3. A case that has been released has a fixed id. A later fix must not break saved games.
 4. The odd rules are switches in the data. No code for a single case.
 5. App size and loading by chapter. Check Google's current size limits before the design is fixed. I did not check them.
 6. **"No update needed" and offline play:** all content must be in the first installation, or be fetched once by itself. The player must not meet a missing chapter.
-7. The save holds 900+ finished items, several open files, and opened hints. `08_SERVICES.md` expects under 50 KB for 6 cases. This must be calculated again. Finished files should be stored in a very small form.
+7. The save holds 900+ finished items, several open files, and opened hints. **Done:** 03, section 9.2 calculates about 91 KB normally and 370 KB at worst. Finished files are stored in a very small form.
 8. Text: about 282,000 words. The language decision must come before the text system. Each further language multiplies the work and the checking.
 9. The room picture system: base picture, swap patches, light layers, places for objects. Test it with one kit room before 24 are built.
 
 ### 8.5 Services and UI
 
-- `08_SERVICES.md`: achievement list for 12 chapters (now about 15, made for 6 cases), points per achievement, ad spacing, save size, cover text of the save.
+- `08_SERVICES.md`: **done** in version 2 and 2.1. It has the 30 achievements of 02 with their points, the ad gap of 20 minutes, the save size and the cover text of the save.
 - `09_UI_STYLE.md`: the desk with 6 files, town map with 48 houses that are large enough to tap (one street at a time), and a case shelf for 300 files.
 
 ---
@@ -693,7 +719,7 @@ P4 and P5 decide if six months is possible. They need about 3 hours from each pe
 
 ### 10.1 For the owner
 
-1. **Time or date?** The full amount needs a long time before release. Our first estimate for art alone is about 1,230 hours. Is "large, but later" right for you? My advice: yes, but only after chapter 1 has been tested by real people.
+1. **Time or date?** The full amount needs a long time before release. Our first estimate for art alone is about 1,230 hours (old guess, made for Blender; to be measured in task F-36). Is "large, but later" right for you? My advice: yes, but only after chapter 1 has been tested by real people.
 2. **5½ months, not 6.** Is about 164 hours for an average player enough? My advice: yes. More files would make the game longer, not better.
 3. **You will see the same houses again**, about 7–8 times each, always with another person, another light and other objects. Is this OK?
 4. **Memory glass** as a fourth tool in chapter 4: yes or no? My advice: yes. Without it, the middle months are weaker.
@@ -705,8 +731,315 @@ P4 and P5 decide if six months is possible. They need about 3 hours from each pe
 
 1. Can paper tests P1–P6 be done before the generator is built? P4 and P5 decide the whole plan.
 2. May I plan a gate after chapter 1 is complete, before chapters 2–12?
-3. After R6: what is the real time for one room? If a kit room takes more than about 20 hours, the plan must be cut or changed.
+3. After task F-36: what is the real time for one room? If a kit room takes more than about 20 hours (old guess, made for Blender; to be measured in task F-36), the plan must be cut or changed.
 4. Who reads 300 seeds with fresh eyes? The writer must not check their own work.
-5. Should the loop's Player agent "Riya, 10" be changed? Our audience is 13+.
-6. `02_GAME_DESIGN.md` needs the changes in 8.1. Should they be made before or after the owner reads this document?
+5. **Done:** the loop's Player agent is now "Riya, 13". All playtest personas are 13 or older.
+6. **Done:** `02_GAME_DESIGN.md` has the changes in 8.1.
 7. Who checks the "unchecked" games in section 9, and Google's limits for app size and achievements?
+
+---
+
+## 11. Batches: what we build first, and what comes later
+
+Added 2026-12-27. The owner's rule (`STUDIO_LOOP.md`, section 2): **systems first, then content batch by batch.** Batch 1 is about 50 hours. Later batches bring the total to about 100, 200, 300 and 500 hours. A new batch starts only when the one before is finished and tested.
+
+**In short**
+1. **Batch 1 is chapters 1 to 4: about 53 hours.** It ends with a real answer in the big mystery.
+2. **Batch 2 is chapters 5 to 8.** The total is then about 108 hours.
+3. **Today's plan stops at about 164 hours**, in the middle of batch 3. Everything after chapter 12 is not designed yet.
+4. **500 hours needs about 36 chapters.** That is three times today's plan. It also needs new kinds of thinking, not only more files.
+5. All hours are guesses from section 1.2. Batch 1 gives us the first real numbers.
+
+### 11.1 The five batches
+
+Each batch holds whole parts of 4 chapters, because each part of the big mystery ends with a real answer. So the totals are near the owner's numbers, but not exactly on them.
+
+| | **Batch 1** | **Batch 2** | **Batch 3** | **Batch 4** | **Batch 5** |
+|---|---|---|---|---|---|
+| Owner's total | about 50 h | about 100 h | about 200 h | about 300 h | about 500 h |
+| Chapters | **1–4** | 5–8 | 9–12, then 13–16 (new) | 17–24 (new) | 25–36 (new) |
+| Story cases | Tutorial, 1–4 | 5–8 | 9–12, and 4 new | 8 new | 12 new |
+| House files | 80 | 80 | 160 | 160 | 240 |
+| Cold files | 8 | 14 | 26 | 24 | 36 |
+| Odd files | 8 | 8 | 16 | 16 | 24 |
+| Parcels | 100 | 100 | 200 | 200 | 300 |
+| Cabinet puzzles | 108 | 108 | 212 | 216 | 324 |
+| Second-hand objects | 4 | 4 | 8 | 8 | 12 |
+| Board steps | 4 | 4 | 8 | 8 | 12 |
+| Letters, one for each day of play | 52 | 56 | 112 | 112 | 168 |
+| New addresses | 30: Kettle Lane, Saltmarket, Ferry Steps, Station Road | 18: Weavers' Rise, Orchard Bank, Playhouse Yard, Bell Hill | 12 old ones in another age, 16 new | 32 new | 48 new |
+| New equipment | Memory glass | Light filters, second wand | Long aerial, and see 11.6 | See 11.6 | See 11.6 |
+| **Hours in this batch** | **52.8** | **55.6** | **109.9** | **109.2** | **163.8** |
+| **Total hours** | **52.8** | **108.4** | **218.4** | **327.6** | **491.4** |
+| Is it designed? | Yes | Yes | Chapters 9–12 yes, 13–16 no | No | No |
+| Where the big mystery stands | "What is it?" is answered | "Who is it?" is answered | The seven-beat story ends in chapter 12. A second mystery gets its first real answer. | The second mystery ends | A third mystery begins and ends |
+
+**The sum, in minutes**
+
+| Layer | Minutes each | Batch 1 | Batch 2 | Batch 3 | Batch 4 | Batch 5 |
+|---|---|---|---|---|---|---|
+| Tutorial | 18 | 18 | - | - | - | - |
+| Story cases | 37 | 148 | 148 | 296 | 296 | 444 |
+| House files | 18 | 1,440 | 1,440 | 2,880 | 2,880 | 4,320 |
+| Cold files | 30 | 240 | 420 | 780 | 720 | 1,080 |
+| Odd files | 25 | 200 | 200 | 400 | 400 | 600 |
+| Parcels | 6 | 600 | 600 | 1,200 | 1,200 | 1,800 |
+| Cabinet | 4 | 432 | 432 | 848 | 864 | 1,296 |
+| Second-hand objects | 4 | 16 | 16 | 32 | 32 | 48 |
+| Board steps | 6 | 24 | 24 | 48 | 48 | 72 |
+| Letters | 1 | 52 | 56 | 112 | 112 | 168 |
+| **Together** | | **3,170** | **3,336** | **6,596** | **6,552** | **9,828** |
+
+- Chapters 1–12 together are 163.8 hours. Section 1.2 says 164.4, because it counts all 200 letters and not only one for each day.
+- A new chapter (13 and later) is counted like an average chapter of today: 1 story case, 20 house files, 3 cold files, 2 odd files, 25 parcels, 27 cabinet puzzles, 1 object, 1 board step, 14 letters. That is 819 minutes, or 13.65 hours.
+- Fast and slow players (section 1.3): batch 1 is about 34 hours for a fast player and about 71 hours for a slow one.
+
+**A middle stop in batch 3.** Batch 3 is large, so it has two halves. **3a** is chapters 9–12 (total 163.8 hours). **3b** is chapters 13–16 (total 218.4 hours). 3a must be finished and tested before 3b starts. We can stop after 3a, and the game is still whole.
+
+**The owner's six months.** 1 hour a day for 6 months is about 180 hours. Today's plan ends at 164. The total passes 180 in chapter 14, which is in batch 3b.
+
+**Building is not publishing.** This section plans the order of building. It does not say when the game goes to Google Play. The fixed decision is still: the full release has about 6 months of play and needs no update. A release after batch 1 or 2 would change that decision. Only the owner can do this.
+
+### 11.2 Batch 1 in detail
+
+| Ch. | Story case | New skill | House files | Cold | Odd | Parcels | Cabinet | Hours | Total |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Tutorial, The Soup Prize | Counting beats, zero as proof | 20 | 0 | 2 | 25 | 27 | 12.4 | 12.4 |
+| 2 | The Umbrella Shop | Guilt, rings on the plan | 20 | 0 | 2 | 25 | 27 | 12.1 | 24.5 |
+| 3 | The Last Ferry | Mixed strips, paths | 20 | 4 | 2 | 25 | 27 | 14.2 | 38.7 |
+| 4 | Room Nine | Memory glass | 20 | 4 | 2 | 25 | 27 | 14.2 | 52.8 |
+
+(The chapter hours are rounded. 12.42 + 12.12 + 14.15 + 14.15 = 52.83.)
+
+**Which houses get the 80 house files?** This is a proposal for the writer.
+
+| Street | Ch. 1 | Ch. 2 | Ch. 3 | Ch. 4 | Together |
+|---|---|---|---|---|---|
+| Kettle Lane (8 houses) | 20 | 8 | 6 | 6 | **40: all 8 houses complete** |
+| Saltmarket (8) | - | 12 | 2 | 1 | 15 |
+| Ferry Steps (8) | - | - | 12 | 3 | 15 |
+| Station Road (6) | - | - | - | 10 | 10 |
+| **Together** | **20** | **20** | **20** | **20** | **80** |
+
+- **Kettle Lane is finished in batch 1:** 8 houses × 5 files, and the 8 cold files. The story bible already has all 8 histories and all 8 cold-file ideas (05, section 8). So one whole street is bright at the end.
+- The other 22 houses have 40 files: one or two each. Their other files come in later batches.
+- **Two things to check.** First, 05 says that some file ideas need a skill from a later chapter. The writer must check all 40 Kettle Lane ideas against chapters 1–4. Second, this brings the player back to Kettle Lane more often than in the old plan: 6 visits for each house in 53 hours, and one or two more for story case 1. The rule "5 other house files in between" still holds.
+
+**Work for batch 1** (guesses, on the same base as sections 1.4 and 4.6)
+
+| What | Amount |
+|---|---|
+| Room pictures | about 73: 60 dressed rooms, 3 office rooms, 4 special rooms, up to 6 shared places |
+| Kit rooms | about 12 |
+| Art | about 600 hours. This is half of all art in today's plan, because the first batch pays for the office, the ghost kit and the shared places. |
+| Words | about 97,000 |
+| House histories still to write | 22 of 30 |
+| Letters to make | 72. A normal player needs 52, one for each day. A slow player needs about 71 days, so we make 20 more. K-29 makes the first 14. The other 58 need a task (04, section 13). |
+| Puzzle types | 9 of 16 |
+
+The art hours were estimated for a human who works in Blender. We now draw by code. So the real number can be very different, in both directions.
+
+### 11.3 Why batch 1 is a satisfying game alone
+
+**Where the story stops.** After case 4, the player proves the first real answer of the big mystery (05, section 5.2): *Why is it in every house? It sits beside the one who waits, so that this ghost is not alone.* Nora writes on the board: "Not a danger. A visitor. A kind one."
+
+**Why the player does not feel cut off**
+1. The question of part one was "What is it?" It is asked in case 1 and answered in case 4. The proof uses the newest tool.
+2. All 5 ghosts of the story cases have found peace. No case ends in the middle.
+3. The first street is complete. All 8 houses are bright, and all 8 cold files are closed.
+4. The answer is comforting, not frightening. It is a place to rest.
+5. The player has learned all 3 main tools and one new one. The last file uses them together.
+
+**What stays open, honestly.** The player does not know *who* the visitor is. A curious player will want to know. This is a wish for more, not a missing ending. We must say it openly and not pretend that the whole story is over.
+
+**Rules for batch 1, so that nothing looks torn off**
+
+| # | Rule |
+|---|---|
+| BR1 | **No hook after case 4** while case 5 is not built. No phone rings. The hook (02, section 9.6) is added with batch 2. |
+| BR2 | **Never show a number that counts things that do not exist yet.** Not "4 of 12 cases", not "2 of 5 files in this house", not "30 of 48 houses". Show only what is there. |
+| BR3 | Streets that are not built are quiet scenery on the town map. No lock, no "coming soon" sign on each one. |
+| BR4 | A house with one or two files shows its pages, without empty places. It never says "complete" until all 5 files are done. |
+| BR5 | Only achievements that can be earned are published. In batch 1 these are 24 of the 30 (02, section 11.7): numbers 1–19 and 21–25. |
+| BR6 | The handbook shows only skills that exist. |
+| BR7 | Nora's tapping, the red mitten and "I know this stove" stay. They are quiet. A player who does not notice them misses nothing. |
+
+### 11.4 What the game shows at the end of the built content
+
+There are two moments. They work the same after every batch.
+
+**Moment 1: the last built story case is finished.** Files may still be open.
+- The goodbye, the results, the thank-you letter and the board step play as always.
+- Then a short evening scene in the office, without a hook. Nora pushes her chair in. The board shows one closed page: "Part one: What is it? Answered."
+- On the case shelf, the next place holds a plain paper card: **"The next story is still being made."** No lock, no price, no date, no button.
+
+**Moment 2: every built file is finished.**
+- The town map opens once. The windows of all finished houses are warm.
+- One page, in Nora's writing (a first text; the writer may change it):
+
+> "You have helped everyone we have found so far. Thank you.
+> More stories are being made. We do not know the day yet.
+> When they are ready, your story goes on from this evening."
+
+- One button: **Back to the office.**
+- After this, the desk shows a small card instead of files: "No open files today."
+
+**What the player can still do:** the letter of the day, decorations and new colours, the register, the house histories, replays, the other choice in a Farewell, missing seals, and practice at the workbench. We do not count these as hours, and we do not call them new.
+
+| Never | |
+|---|---|
+| An ad wall | No ad button on these two screens. No forced ad after the last built file (the same idea as rule 3 for I1 in 07, section 5). |
+| A timer | No countdown, no "come back tomorrow", no date that we may break |
+| A price | Nothing here can be bought or opened with points |
+| Pressure | No question for a rating on this screen, no notification request |
+| A false promise | If we decide that no more content comes, the text must be changed before that version goes out |
+
+**When the next batch is installed:** the save stays. The player has finished case 4, so **case 5 is open at once**. It opened by play, never by an ad. The hook plays at the next visit to the office.
+
+After chapter 12, the real ending plays (05, section 5.3). Then section 6 is right: a last scene, a bright town and thanks.
+
+### 11.5 When is a batch finished and tested?
+
+All points must be true, with evidence in `docs/evidence/`. "Nearly" is not finished.
+
+| # | What must be true | Evidence |
+|---|---|---|
+| BT1 | **Everything is there.** The counts of 11.1 are met. No placeholder picture, text or sound. | Count report of the studio tool |
+| BT2 | **Fair.** Every file passes S1–S10. The similarity gate passes over all built files, old and new together. No lazy robot is right more than about 40% of the time. | Studio report |
+| BT3 | **Read.** A second reader has read every story, cold and odd file. The AI reader has solved every file. | Reader lists |
+| BT4 | **Played by people.** A person has played every story, cold and odd file, and at least 10% of the house files and parcels. For batch 1 this is about 13½ hours of play. If more than 1 of 10 is bad, the whole group goes back. | Play notes |
+| BT5 | **Real hours are measured.** We know the real minutes for each layer. If batch 1 gives less than about 45 hours, we tell the owner. We do not make cases slower. | Time table |
+| BT6 | **Not boring.** New players, who did not see earlier versions, still say "one more" near the end of the batch. Nobody, or almost nobody, names two files that were "the same case". | Tests P4 and P5 of section 7.2, on the real game |
+| BT7 | **The economy holds** with only the built content (11.7). | Checks T1–T14 of 07, set to the last built chapter |
+| BT8 | **The end screens of 11.4 work.** A save from this batch opens correctly in the next one. | Test with stored saves |
+| BT9 | **The phone is happy.** Size, speed and memory are inside the budgets of 03. | Measured on a cheap phone |
+| BT10 | **No serious bug is open.** Four Players and a UI reviewer have finished. | QA report |
+| BT11 | **Documents are current.** The numbers of this section are replaced by measured ones. | Director's check |
+| BT12 | **The owner has played it and says yes** to the next batch. | Owner inbox |
+
+BT4, BT6 and BT12 need real people. AI players do not get bored, so they cannot answer BT6.
+
+**Extra points for each batch**
+
+| Batch | Also true |
+|---|---|
+| 1 | Gate 2 (chapter 1 alone) was passed first. The owner has said yes to the Memory glass, or chapter 4 uses the plan without it. |
+| 2 | "Who is it?" has a full answer after case 8. The filters and the second wand feel new to players of batch 1. |
+| 3a | The whole ending works. Nothing in the seven-beat mystery stays open (05, section 5.4). |
+| 3b, 4, 5 | The design of the new chapters was written and approved **before** the building started. The new case shapes and tricks passed a paper test. |
+
+### 11.6 The honest size of 200, 300 and 500 hours
+
+**What today's plan gives: about 164 hours.** Not 200. Everything below is a first calculation. It multiplies the numbers of today's plan. **It is a guess, not a design.**
+
+| Total amounts | Today's plan | Batch 3 (about 200 h) | Batch 4 (about 300 h) | Batch 5 (about 500 h) |
+|---|---|---|---|---|
+| Chapters | 12 | 16 | 24 | **36** |
+| Hours | 163.8 | 218.4 | 327.6 | **491.4** |
+| Story cases | 12 | 16 | 24 | **36** |
+| House files | 240 | 320 | 480 | **720** |
+| Cold files | 36 | 48 | 72 | **108** |
+| Odd files | 24 | 32 | 48 | **72** |
+| Parcels | 300 | 400 | 600 | **900** |
+| Cabinet puzzles | 320 | 428 | 644 | **968** |
+| Separate things to solve | 933 | 1,245 | 1,869 | **2,805** |
+| Addresses (5 house files each) | 48 | 64 | 96 | **144** |
+| Streets (about 6 houses each) | 8 | about 11 | about 16 | **about 24** |
+| Kit rooms | 24 | 32 | 48 | **72** |
+| Special and shared rooms | 18 | 24 | 36 | **54** |
+| Different room pictures | 141 | about 187 | about 279 | **about 417** |
+| Words | 282,000 | about 375,000 | about 561,000 | **about 840,000** |
+| Art hours, human scale (**old guess, made for Blender; to be measured in task F-36**) | 1,230 | about 1,600 | about 2,400 | **about 3,600** |
+| Hours to play everything once | 164 | 218 | 328 | **491** |
+| Download, by the table in 03, section 8.3 | 182 MB | about 227 MB | about 317 MB | **about 452 MB** |
+
+All art hours in this section are an old guess, made for Blender; to be measured in task F-36.
+
+**What 500 hours means, compared with today's plan**
+- **24 more** story cases, 480 more house files, 72 more cold files, 48 more odd files, 600 more parcels and 648 more cabinet puzzles.
+- **96 more addresses**, about 16 more streets, and 96 more house histories.
+- **About 276 more room pictures**: 240 dressed rooms from 48 new kit rooms, 24 special rooms and 12 shared places.
+- **About 2,300 more hours of art** and about 560,000 more words. All words together are about as long as nine novels.
+- At 25 hours a week, 3,600 hours of art are about 140 weeks, so **more than 2½ years** for one person. The AI team may be much faster. We have not measured it.
+- **720 to 840 more tasks** for content and art, if a chapter needs 30–35 tasks (04, section 9). New tools and repairs come on top.
+- A second and a third big mystery. The seven beats end in chapter 12, and nothing of them stays open. The new mysteries must be new ideas. The story bible has nothing for them yet.
+- The download is too large for today's rule. 03 aims for less than 200 MB and stops the build at 250 MB. Batch 3b already passes the aim. From batch 4 on, the architect needs another way of packing, and offline play must still work.
+
+**Repetition is the real limit, not the amount of work**
+
+A player feels the *case shape together with the key trick* (section 3.8). Today we have 12 shapes × 33 tricks. If about 40% work, this is about 160 ideas.
+
+| Total | Case files (house, cold, odd) | Each idea appears, with today's 160 ideas | Does the gate allow it? (at most 3 times) |
+|---|---|---|---|
+| Today, 12 chapters | 300 | about 2 times | Yes |
+| Batch 3, 16 chapters | 400 | 2.5 times | Yes, but it is tighter |
+| Batch 4, 24 chapters | 600 | 3.8 times | **No** |
+| Batch 5, 36 chapters | 900 | 5.6 times | **No** |
+
+**So today's kinds of thinking are enough for about 480 files.** That is about 19 chapters, or about 260 hours. After this, the gate stops us. This is good. It is the reason why we have it.
+
+To keep each idea at about 2 times, we would need (guess):
+
+| Total | Ideas needed | For example | New shapes / new tricks |
+|---|---|---|---|
+| Batch 3 | about 200 | 14 shapes × 36 tricks | 2 / 3 |
+| Batch 4 | about 300 | 18 × 42 | 6 / 9 |
+| Batch 5 | about 450 | 22 × 51 | **10 / 18** |
+
+(New shapes and tricks are counted from today's plan, not from the batch before.) A new part for a tool gives about 3 tricks. So 500 hours needs about 6 new tool parts. **I do not know if 10 more really different case shapes exist.** This is the largest open question for 500 hours. More houses and more names do not solve it.
+
+**The cabinet has the same limit.** Today 16 puzzle types have 20 boards each. With the same rule, 968 puzzles need about 48 types. I do not believe that we find 48 good ones. In later batches the cabinet should probably grow more slowly, and the total hours would then be a little lower.
+
+**How the rules protect the player**
+
+| Rule | What it stops |
+|---|---|
+| Similarity gate (3.8): a shape and trick pair at most 3 times and far apart, never the same shape + trick + gap | The same case with new wallpaper |
+| Gate over **all** batches together | A new batch that repeats an old one |
+| Lazy robots (S9) | One easy trick that solves everything |
+| Case rules CR1–CR5 (02, section 7.8) | Cases that one paper or one tool can solve |
+| CR13–CR15 | Double meanings, empty cards and refusals without a reason |
+| One human detail in every seed (3.3) | Files that feel like forms |
+| Tests P4 and P5, and point BT6 in 11.5 | Our own wrong belief that it is still fun |
+
+**The gate cannot feel boredom.** It counts. A player can be tired of ghosts after 150 hours, even if every case is different. Only people can tell us.
+
+**A tight place in batch 1.** The gate wants 60 house files between two uses of the same pair. So the first 60 house files (chapters 1–3) need 60 different pairs. But chapters 1–3 have only 4 shapes and about 19 tricks. If 40% work, this gives only about 30 pairs. Chapter 1 alone needs 20 pairs from 2 shapes and about 15 tricks, and 40% of those is only 12. So one of the two guesses must change. **My proposal:** before K-01, the designer writes a list of all pairs that really work in chapters 1–4. This costs only paper. If there are enough, the rule stays. If not, the distance in batch 1 becomes about 25 house files, and test P4 must show that players do not notice. If P4 fails, batch 1 gets fewer house files.
+
+**My advice:** plan batches 1, 2 and 3a in full. Decide about 3b after the players of batch 2. Treat batches 4 and 5 as a direction, not as a promise. If players still want more at 160 hours, that is the best reason to build more.
+
+### 11.7 Does the economy work with batch 1 alone?
+
+**Yes.** I used the numbers of 07, sections 2 to 7. The player is the normal player of 07, section 6.4.
+
+| Chapters 1–4 | Points |
+|---|---|
+| Income: 7,450 + 7,270 + 8,490 + 8,490 | 31,700 |
+| Hints: 4 × 500 | −2,000 |
+| All goods: 6,050 + 3 × 6,300 | −24,950 |
+| **Left on day 52** | **4,750** |
+
+- **Does the player run out of things to buy?** Only near the end. The last goods of batch 1 appear on day 39. The player owns everything on about **day 44 of 52**.
+- Then "new colours" opens (07, section 7). Batch 1 has 20 decorations × 2 colour sets × 100 = **4,000 points**. The player can pay for all of them and has about **750** left. So the points have a use until the end.
+- **Does the player drown in points?** The normal player does not. A player who watches every optional ad, or who bought "Remove ads", has at most about 9,990 points left before the new colours. That is too many. It is the same weak point as in 07, section 6.4. It starts on about day 39 here. The rule that hides A2 and A3 when everything is bought makes it smaller.
+- **A player who never opens the cabinet** gets 4,320 points less. They can still buy everything, with about 430 left.
+- **A struggling player who never pays for hints** can also buy everything.
+- **When batch 2 arrives,** the normal player starts chapter 5 with up to 4,750 points. This is exactly the number in 07. So batch 1 does not break the later plan.
+- After the end of the built content, only the letter pays: 10 points a day, and 20 more with its optional ad. This is no problem.
+
+**What in 07 must scale with each batch**
+
+| 07, section | What changes |
+|---|---|
+| 2.3 | The cabinet split 80 / 160 / 80. Batch 1: 27 / 54 / 27. |
+| 2.5 | The table "everything in the game": one table for each batch total |
+| 3.2 | The three price steps fit chapters 1–4, 5–8 and 9–12, so they already fit batches 1, 2 and 3a. **From chapter 13 on, prices must stop rising.** A new chapter pays about 8,190 points, and hints take about 1,000. So the goods of one new chapter may cost about 7,200, not more. |
+| 3.2 | 5 decorations for each chapter give 80, 120 and 180 pieces in batches 3b, 4 and 5. **The office has 3 rooms. 180 pieces do not fit.** Later batches need new places, or fewer and different goods. |
+| 5, rule 7 | "Owns everything" means everything that is **built**. When a new batch brings new goods, A2 and A3 come back. |
+| 5, I1 rule 3 | "The end of the game" also means the end of the built content |
+| 6.4 | The table goes to the last built chapter. Calculate it again with measured minutes after each batch. |
+| 7 | New colours: 4,000 points in batch 1, 8,000 after batch 2, 12,000 after 3a. The text "You own everything here" must stay true: "everything that exists today". |
+| 9, "After letter 200" | After the last **built** letter: number 72 in batch 1 |
+| 11, T4 and T8 | "Chapter 12" becomes "the last built chapter". T8 for batch 1: the normal player owns all goods before the end of chapter 4 and has 0–10,000 points left. |
+
+**What does not change:** 10 points for one minute, the total of each file, the hint prices, patience, the ad places and their limits.

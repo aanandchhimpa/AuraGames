@@ -1,6 +1,25 @@
 # Game design
 
-Version 2.1, 2026-12-27. Written by the Game Designer. Version 1 was 2026-12-26.
+Version 2.4, 2026-12-27. Written by the Game Designer. Version 1 was 2026-12-26.
+
+**Changes in version 2.4** (contradictions between the documents, decided by the director)
+- 10.2 and 17.2: puzzle codes are fixed in version 1.0. Hints may be fixed text. Changing codes are a "Later" idea (17.4).
+- 9.3 and 9.4: a Farewell can be with a living person (story case 9).
+- 13.1: the settings have a vibration switch. 13.2: the right column needs 1016 px.
+
+**Changes in version 2.3** (numbers and wording only, from `07_ECONOMY.md` section 12.2)
+- 9.5, 10.2–10.5, 11.1, 11.3, 11.6, 14.1, 14.2 and 14.4 now show the amounts, prices and limits of 07. If the two ever differ, 07 is right.
+- 11.7: `08_SERVICES.md` already uses the list of 30 achievements in this document. The old note about a shorter list is gone.
+
+**Changes in version 2.2** (from `06_CASES.md` 2.1 and `08_SERVICES.md` 2)
+- 13.1: screen 29 "Save conflict" is removed. The game merges saves without asking (08, section 2.3).
+- 7.5: if only one wrong answer is open, the lantern shows only the line of that answer.
+- 7.5: a refusal is never a counted try when the only open wrong answer needs one more witness.
+- 7.4 and 11.4: a step of the big board may use proofs of one kind only.
+- 6.2: law 6 of the story bible is in the handbook from chapter 1.
+- 4.1: an optional finding does not count in the 6–8 findings.
+- 14 and 9.5: `07_ECONOMY.md` section 5 is the only list of ad places. The table of ad places here is now only a short pointer. The old note about 10 minutes in 08 is gone.
+- 13.2: `09_UI_STYLE.md` checked the two side columns. They fit.
 
 **What changed in version 2.1** (after the second paper playtest, `research/T2_paper_playtest.md`)
 1. **The worked example is repaired** (7.7). Pane 2 has only one fair answer now. The night of the death is exact. Three cards without a job are gone. 16 cards, not 19.
@@ -19,7 +38,7 @@ Version 2.1, 2026-12-27. Written by the Game Designer. Version 1 was 2026-12-26.
 **How to read this document**
 - The fixed decisions are in `STUDIO_LOOP.md` section 2. This document does not change them.
 - `10_CONTENT_SCALE.md` is called "10" here. When it holds the detail, this document only gives a summary.
-- No real person has played this yet. Numbers marked **(start value)** are guesses to test. All amounts, hours and play times are start values, even where the mark is missing. Point amounts are set later in `07_ECONOMY.md`.
+- No real person has played this yet. Numbers marked **(start value)** are guesses to test. All amounts, hours and play times are start values, even where the mark is missing. Point amounts come from `07_ECONOMY.md` (called "07" here).
 - Names of people, tools and objects are **working names**. No name has been checked for trademarks yet.
 - Where I am not sure that something is fun, I say so. The tests are listed in section 12.4.
 
@@ -193,6 +212,8 @@ A house file in time:
 | Lantern panes | 3 | 3 | 3 | 3 | 1–3 | 1 |
 | Beliefs in the goodbye | 2 | 3 | 1 | 2 | 1–2 | a closing line |
 
+**An optional finding** (the one for the kind truth, 9.4) is extra. It does not count in the 6–8 findings of a story or cold file.
+
 The close-up and bag numbers for files are new start values. The other numbers come from 10, section 2.5.
 
 **The same address comes back.** The town has 48 addresses. A player sees each one about 7–8 times, always with another person, another time and other objects. We say this openly and use it: the player learns the life of a house. What must change on each visit is in 10, section 4.5.
@@ -324,6 +345,7 @@ At least two thirds of the readings in a case must pass the full test. The other
 
 - **One ghost can feel different things about different objects.** It can miss a ring and blame itself about a lamp. The beats stay the same.
 - **The strongest strip in the case shows why the ghost stays.** The handbook says this. A strong Promise means unfinished work. A strong Guilt means that the ghost blames itself.
+- **A ghost reaches only the place where it is now. Its things in another house are silent** (law 6 in `05_STORY_BIBLE.md`, section 3). The handbook says this from chapter 1, on the page "Silence". So a zero in another house clears nobody.
 
 **Beats only when they matter.** If no finding, answer or board step of a file needs the beats, its strips show no number, and the game does not ask for it. This keeps the player's head free. Cases that teach beats (chapter 1), cases with two ghosts and the seven-beat strips always show them.
 
@@ -653,7 +675,7 @@ The case has a brass lantern with glass panes. All panes are dark at the start. 
 To light a pane:
 1. Choose an answer from 3–6 choices. The choices are people or short sentences. Choices of a closed pane are never shown.
 2. Put **two proofs** under it. A proof is a card or a finding.
-3. The two proofs together must cover **at least two different kinds of proof**: things and papers, meter, light, radio, or Memory glass. A finding counts for every kind it was made from.
+3. The two proofs together must cover **at least two different kinds of proof**: things and papers, meter, light, radio, or Memory glass. A finding counts for every kind it was made from. **One exception:** a step of the big board (11.4) may use proofs of one kind only. The case file names it.
 4. The two proofs together must **cross out every other answer**. This is what "valid proof" means in all our documents (10, S3).
 5. Press **Light it**.
 
@@ -674,7 +696,9 @@ The lit lantern is then used in the ending. It is the light that leads the ghost
 2. The game checks the two proofs together. A plate that they cross out gets a chalk line. A small picture of the card that did it hangs on the plate.
 3. Plates that are not crossed out stay clear. The line says: **"Your proofs leave open: Nell, Tobin."**
 4. Under each proof place is a short note: "crosses out: Ivo" or "crosses out: nobody yet".
-5. The detective gives **one reason** for the weaker card: "The ghost misses this glove. So might a friend."
+5. The detective gives **one reason**. It belongs to a wrong answer that is still open, not to a card: "The ghost misses this glove. So might a friend."
+   - If the chosen answer is wrong and still open, the game uses its line. If not, it uses the first wrong answer that is open.
+   - **If only one wrong answer is open, only the line of that answer shows.** The note "crosses out: nobody yet" is then hidden.
 6. Both cards stay in place. The player changes one and tries again at once. When a card is removed, its chalk lines go away.
 
 **Why this does not give the answer away**
@@ -685,6 +709,7 @@ The lit lantern is then used in the ending. It is the light that leads the ghost
 | What happened | What the game does | Does it count as a try? |
 |---|---|---|
 | The proofs leave more than one answer open | Shows the open plates and one reason | **The first time in each pane: no.** After that: yes. |
+| Only one wrong answer is open, and it needs **one more witness** (for example: only the ghost knows if it asked for help). The case file marks these answers. | Shows one fixed line that names the missing point: "Did the owner ask for this? One witness knows." | **Never,** also not the second time. The Clear Mind seal is safe. |
 | The proofs cross out the chosen answer itself | "This card speaks against Tobin himself." The card is shown. | Yes |
 | Both proofs of one kind | "Both are meter strips. Bring one other kind of proof." The missing icon place blinks. | No |
 | The two proofs are the halves of one finding | They fold into the finding. The open plates are shown. "Add one more proof." | No |
@@ -1105,9 +1130,13 @@ It is an interactive scene, not a film. There is no timer.
 
 The same shared gesture does not come back within the next 12 files (start value).
 
+**A Farewell with a living person.** Some cases have no ghost, for example story case 9. Then the goodbye is with the living client.
+- **What changes on screen:** the living person is in the room, not a ghost. There is no mint light and no fading. The beliefs are the person's own. After a wrong card the person looks down and says why it does not help.
+- **What stays:** the steps and the number of beliefs for this form, the cards as answers, the choice, the gesture and the kind truth. The player still earns it with proofs from the case, and it still cannot fail.
+
 ### 9.4 Outcomes
 
-Every ghost finds peace. **There is no failed ending** (decided by the owner). But the endings differ:
+Every ghost finds peace. **There is no failed ending** (decided by the owner). But the endings differ. In a case without a ghost, the living client finds peace, with the same outcomes (9.3):
 
 | Outcome | How to get it | What is different | Where |
 |---|---|---|---|
@@ -1130,15 +1159,17 @@ Every ghost finds peace. **There is no failed ending** (decided by the owner). B
 | **Clear Mind** | All panes lit without a counted wrong try (7.5), and without a Level 3 hint on a pane | Yes | Yes | - |
 | **Kind Heart** | The kind truth found | Yes | - | - |
 
-- Points, listed one by one, so the player sees why.
+- Points, listed one by one, so the player sees why. The amounts are in 07, section 2.2. Each seal pays 20 points.
 - The keepsake with one sentence.
 - No time, no ranking and no "you are slower than others". Nothing is locked behind seals.
-- One optional rewarded ad (section 14).
+- One optional rewarded ad (A2 in `07_ECONOMY.md`, section 5).
 - One button: **Back to the office**. There is **no "Next case" button here**. This keeps the ad away from the start of a case.
 
 **Small results screen (house and odd files):** one stamp, the Clear Mind seal, the points, and one new line for the house history. One optional rewarded ad. One button: **Back to the office**. It takes about 15 seconds.
 
-**Parcels, cabinet puzzles and letters:** a small paper note with the points, on the same screen. No ad of any kind.
+**Parcels, cabinet puzzles, second-hand objects, board steps and letters:** a small paper note with the points, on the same screen. No forced ad and no results-screen ad. (The letter box has its own optional ad, A3. See 14.2.)
+
+**Achievements and handbook notes pay no points** (07, section 2.3). They are their own reward.
 
 ### 9.6 Hook to the next case
 
@@ -1158,37 +1189,40 @@ A hint exists for every goal, puzzle, finding, pane and Farewell belief. The hin
 |---|---|---|---|---|
 | 0 Look | "Show what I can tap" | Outlines for 2 seconds | - | Always free |
 | **1 Nudge** | Where to look, or which tool | "The price list on the wall has marks." | "One thing here was worn every day, and it is silent." | **Always free** |
-| **2 Rule** | How the thing works | "Three prices are circled. The poster shows the order of the stops." | "A ghost keeps a pulse on its own everyday things. Whose thing is silent? Then look who was still alive after Friday." | Points, or one rewarded ad, or patience |
-| **3 Answer** | The full answer with the reason | "4, 7, 2: landing, island, mill." | "It is Nell. The silent coat rules out Tobin. The pay book rules out Ivo." | More points, or one rewarded ad, or patience |
+| **2 Rule** | How the thing works | "Three prices are circled. The poster shows the order of the stops." | "A ghost keeps a pulse on its own everyday things. Whose thing is silent? Then look who was still alive after Friday." | **30 points** in files, **15** in small content. Or one rewarded ad, or patience. |
+| **3 Answer** | The full answer with the reason | "4, 7, 2: landing, island, mill." | "It is Nell. The silent coat rules out Tobin. The pay book rules out Ivo." | **80 points** in files, **40** in small content. Or one rewarded ad, or patience. |
 
-- Levels open in order.
+- "Files" are story, cold, odd and house files. "Small content" is parcels, cabinet puzzles, second-hand objects and board steps.
+- Levels open in order. So a **full answer** (Level 2 and 3) costs 110 points in a file and 55 in small content. In the tutorial all hints are free.
 - An opened hint is **saved forever**. It never costs again, also after a new phone with cloud save.
-- A hint about a random or changing code reads the real code of this player. It is never fixed text.
+- **Puzzle codes are fixed for each case in version 1.0** (03, section 5.7). So a hint may be fixed text, written with the case. A reader can check every hint.
 - Level 3 also explains **why**. The player should learn for the next time.
-- **Hints for files are made from the solver's reasons.** Level 1 is the place of the next useful card. Level 2 is the rule that connects two cards. Level 3 is the answer with the reasons. So a hint can never be wrong or show an old code. A person reads a sample of the texts.
+- **Hints for files are made from the solver's reasons.** Level 1 is the place of the next useful card. Level 2 is the rule that connects two cards. Level 3 is the answer with the reasons. So a hint always fits the solution. A person reads a sample of the texts.
 
 ### 10.3 Patience is free (decided by the owner)
 
 Nobody ever has to pay or watch an ad. Two ways are always open. Short content has shorter times, because 10 minutes is longer than a whole parcel.
 
-| Hint (all start values) | Story and cold files | House files, odd files, parcels, cabinet puzzles, second-hand objects |
+| Hint (all start values) | Story and cold files | House files, odd files, parcels, cabinet puzzles, second-hand objects, board steps |
 |---|---|---|
 | Level 2 is free after | 4 active minutes on this goal, **or** 3 different honest tries | 2 active minutes on this goal, **or** 3 different honest tries |
 | Level 3 is free after | 10 active minutes on this goal, **or** 6 different honest tries | 5 active minutes on this goal, **or** 6 different honest tries |
 
 - "Active" means that the game is open and the player does things. It is not a waiting timer. The player keeps playing.
+- **The first refusal in a pane counts as a try for patience**, although it does not hurt the Clear Mind seal (7.5). Patience is always kind.
 - The button shows it honestly: "Free soon. Keep trying."
-- A player who finishes one **story case** also earns enough points for at least 3 Level 3 hints. A **house file** pays for about 1 (rule for `07_ECONOMY.md`).
+- A player who finishes one **story case** also earns enough points for at least 3 full answers (Level 2 and 3). A **house file** pays for about 1.5 full answers. The exact rules are in 07, sections 3.1 and 4.
 
 ### 10.4 Skip
 
 - Only puzzles can be skipped, not panes. A Level 3 hint already gives the answer to a pane.
-- Costs more than a Level 3 hint. **Free with patience** under the same rule as Level 3 (decided by the owner).
+- Costs **100 points** in files and **50** in small content. This is more than a Level 3 hint. **Free with patience** under the same rule as Level 3 (decided by the owner).
 - No ad for a skip. This keeps the number of ad buttons low.
 
 ### 10.5 The rewarded ad
 
 - Button text: **"Watch 1 ad: open this hint"**. One ad, one level, always.
+- If the hint is already free with patience, the ad button is hidden. Nobody should watch an ad for a free thing.
 - If no ad can be loaded, the button is hidden. The game never shows a dead button.
 - If the ad stops with an error after it started, the player gets the hint.
 - No cooldown on hints. A stuck player should not wait.
@@ -1219,26 +1253,33 @@ Working name: points. There is only one currency. It cannot be bought with money
 | Case finished, seals | Large | We pay for finishing |
 | Evidence cards | Small | We pay for care |
 | Letter of the day (11.6) | Small | A reason to return |
-| Second-hand mysteries (11.3) | Medium, once each | |
+| Second-hand mysteries (11.3) | 40 points, once each | |
 | Optional ad on the results screen | Small, fixed | |
 
-**Each layer has its own total, but points for one minute are about equal in all layers.** If parcels paid best, players would only play parcels.
+**All amounts are in 07, section 2.** Achievements, handbook notes, house histories and keepsakes pay **no points**.
 
-| Layer | Points in total |
+**Each layer has its own total, but points for one minute are about equal in all layers: about 10.** If parcels paid best, players would only play parcels.
+
+| Layer | Points in total (07) |
 |---|---|
-| Story case | Largest |
-| Cold file, odd file | Large |
-| House file | Medium |
-| Parcel, cabinet puzzle | Small |
-| Letter | Very small |
+| Tutorial | 180 |
+| Story case | 340, with all seals 400 |
+| Cold file | 270, with all seals 330 |
+| Odd file | 240, with the seal 260 |
+| House file | 170, with the seal 190 |
+| Parcel, board step | 60 |
+| Cabinet puzzle | 25, 40 or 55 (easy, medium, hard) |
+| Second-hand object | 40 |
+| Letter | 10 |
 
-| Sinks | Size |
+| Sinks | Price in points (07, section 3) |
 |---|---|
-| Hint Level 2, Level 3, skip | Small, medium, medium+ |
-| Second-hand objects for the office | Medium |
-| Decorations: lamps, wallpaper, rugs, frames | Small to large |
+| Hint Level 2 / Level 3 / skip, in files | 30 / 80 / 100 |
+| Hint Level 2 / Level 3 / skip, in small content | 15 / 40 / 50 |
+| Second-hand objects for the office | 600 each |
+| Decorations: frames, lamps, rugs, wallpaper | 250 to 3,400 (11.3) |
 
-**Balance rules:** playing one story case gives much more than one day of ads. Ads are help, never the main income. `07_ECONOMY.md` must plan all six months, because about 930 items pay points. No case and no puzzle opens for points.
+**Balance rules:** playing one story case gives much more than one day of ads. Ads are help, never the main income. `07_ECONOMY.md` plans all six months, because about 930 items pay points. No case and no puzzle opens for points.
 
 ### 11.2 The office
 
@@ -1265,7 +1306,18 @@ These are 10 things. A new one appears only when its content opens, so the first
 - **Second-hand objects** are bought with points: an old clock, a doll's house, a sewing box. Each one has a **tiny mystery**: 1 strip, 1 UV photo or 1 radio line, and one question with two proofs. It takes 3–4 minutes. The reward is a one-page story, and the object then changes a little, for example the clock starts to tick.
 - This makes a sink that is also **content**. It uses the same systems, and needs one object, one close-up and about 200 words.
 - For release: **12 of them**, one for each chapter.
-- **Simple decorations** change the look only: wallpaper, lamp, rug. They never give power. About 60 (start value), most made by changing colours and patterns. Some appear only after a chapter.
+- **Simple decorations** change the look only: wallpaper, lamp, rug. They never give power. 60 in total (start value), 5 for each chapter, most made by changing colours and patterns. New ones appear when their chapter opens.
+
+| Class (07, section 3.2) | Each chapter | Chapters 1–4 | Chapters 5–8 | Chapters 9–12 |
+|---|---|---|---|---|
+| Small thing (frame, cushion, plant) | 2 | 250 | 300 | 350 |
+| Lamp | 1 | 800 | 900 | 1,000 |
+| Rug or curtains | 1 | 1,400 | 1,600 | 1,800 |
+| Wallpaper and floor for one office room | 1 | 3,000 | 3,200 | 3,400 |
+| Second-hand object, with its mystery | 1 | 600 | 600 | 600 |
+
+- The first small thing is a gift in the tutorial.
+- **New colours:** when the player owns everything in the catalogue, an owned decoration can get another colour set for 100 points (07, section 7).
 - The office remembers. A solved story case changes a small detail, for example a new photo or a flower.
 
 ### 11.4 The linking mystery
@@ -1273,6 +1325,7 @@ These are 10 things. A new one appears only when its content opens, so the first
 - In every story case, there is **one thing that gives a strip with seven beats.** Ghosts in our cases have 2 to 6 beats. Nobody has seven.
 - The seven-beat strip has nothing to do with the case. The detective notes it, and it goes to the big board.
 - The player can find the tools' origin, the last tenant and the seven beats on this board. It uses the same table: MATCH and CONFLICT between cards **from different cases**.
+- A board step may use proofs of **one kind only**, for example only meter strips. This is the one exception to the rule of two kinds (7.4).
 - The board grows slowly, in **12 steps**: 1 strip and 1 question for each story case.
 - It has **three parts of 4 cases**. Each part ends with a real answer: after case 4, after case 8 and after case 12. In chapter 12 the beats begin to change, and the mystery becomes the main case. It ends there.
 - The writer decides who or what it is. Design needs: (a) it is discovered **with a tool skill**, not told in a film, (b) each case gives one real answer, not only new questions, (c) the release finishes it.
@@ -1290,13 +1343,13 @@ These are 10 things. A new one appears only when its content opens, so the first
 ### 11.6 Daily reward: the letter of the day
 
 - One letter in the letter box each day. It has one strip, trace or wave, and one question: "What is this?" It takes up to 1 minute.
-- Right or wrong, the player gets the same fixed small reward. A right answer also adds progress to the handbook notes. It shows the explanation.
+- Right or wrong, the player gets the same fixed reward: **10 points**. A right answer also adds progress to the handbook notes. It shows the explanation.
 - **Missed days are kept:** up to 3 letters wait. There is no streak, no calendar and no "you will lose".
-- There is a **fixed set of 200 letters**, made and checked in the studio. After that, old letters come back and are **marked as old**.
+- There is a **fixed set of 200 letters**, made and checked in the studio. After that, old letters come back and are **marked as old**. They pay the same 10 points.
 
 ### 11.7 Achievements
 
-Rules from Google: at least 10, at least 4 that every player can reach in the first hour, each with its own icon. We plan about **30** (start value), spread over all chapters. The final list and points are in `08_SERVICES.md`, which still has the older, shorter list and must be updated.
+Rules from Google: at least 10, at least 4 that every player can reach in the first hour, each with its own icon. We plan **30** (start value), spread over all chapters. **The list below is the only list.** `08_SERVICES.md` section 2.2 uses it. It adds the Google Play Games points, the counting goals and the icon rules. Achievements pay no points in our game.
 
 | # | Working title | Earned by | First hour? |
 |---|---|---|---|
@@ -1443,8 +1496,7 @@ T2, T3, P4 and P5 are the most important. T2 and T3 test the heart of the game. 
 | 25 | Catalogue | Spend points | Objects, prices in points |
 | 26 | Workbench | Practise | Tools, handbook, 5 practice objects |
 | 27 | Shop page | One purchase | "Remove ads", exactly what it does, price, Restore |
-| 28 | Settings | Comfort | Sound, music, text size, comfort options, left-handed, language, Play Games, cloud save, privacy options, privacy policy, credits |
-| 29 | Save conflict | Phone and cloud differ | Two cards with case, play time and date. The player chooses. |
+| 28 | Settings | Comfort | Sound, music, vibration (on / off), text size, comfort options, left-handed, language, Play Games, cloud save, privacy options, privacy policy, credits |
 | 30 | Achievements | Google's own screen | Opened from Settings and the office |
 | 31 | Town map | See the town grow | One street at a time, houses with warm windows, story marks |
 | 32 | Desk | Choose the next file | Up to 6 house files, plus cold and odd files. Each shows address, one line and length. |
@@ -1454,7 +1506,7 @@ T2, T3, P4 and P5 are the most important. T2 and T3 test the heart of the game. 
 | 36 | House history | Know one house | 5 pages, years, people, mark for the cold file |
 | 37 | Tool view: Memory glass | See one past moment | Framed plate, shutter (only if the owner says yes) |
 
-Filters, second wand and long aerial are parts inside screens 10, 11 and 12. They need no new screens.
+Filters, second wand and long aerial are parts inside screens 10, 11 and 12. They need no new screens. Number 29 is not used any more. The other numbers stay the same.
 
 ### 13.2 The room screen
 
@@ -1469,7 +1521,7 @@ Landscape. The middle of the picture stays free (R7: middle 1600 px). Large butt
 
 **Tool bag.** The game may get a fourth tool in chapter 4, and four tools do not fit in the column. So there is one tool bag button from the start. A tap opens the tools as large pictures. The last used tool stays in the column and needs only one tap. With two tools in the hands, both are shown on one split button. This layout never changes later, so the player does not have to learn it twice.
 
-Left: five elements of 150 px with gaps of 20 px need 830 px of 1080. Right: six elements need 1000 px. The right side fits, but it is tight. `09_UI_STYLE.md` must check both with a real picture. New parts for old tools (filter, second wand, aerial) are small switches inside the tool view.
+Left: five elements of 150 px with gaps of 20 px need 830 px of 1080. Right: Settings, the 4 bag slots and Hint need 1016 px. `09_UI_STYLE.md` section 5.1 checked both. They fit. The right side is tight. New parts for old tools (filter, second wand, aerial) are small switches inside the tool view.
 
 ### 13.3 Flow
 
@@ -1492,14 +1544,16 @@ The Android Back button closes the top screen. In a room it goes to the pause me
 
 ## 14. Ads and purchase
 
+**`07_ECONOMY.md` section 5 is the only list of ad places, amounts and limits.** This section gives the idea. If the two differ, 07 is right.
+
 ### 14.1 The one forced ad
 
 It can appear at **one place only:** after the results screen, when the player leaves it with **Back to the office**, and before the office opens. **All** of these must be true:
 
 | Rule | |
 |---|---|
-| Kind of file | After a **story, cold, odd or house file**. **Never** after a parcel, a cabinet puzzle or a letter. |
-| Tutorial | Never |
+| Kind of file | After a **story, cold, odd or house file**. **Never** after a parcel, a cabinet puzzle, a letter, a second-hand object or a board step. |
+| Tutorial | Never. The first 20 minutes start at the end of the tutorial. |
 | Distance | At least **20 active minutes** since the last full-screen ad of any kind, also a rewarded one (start value, the owner must confirm). "Active" is the same as in 10.3. The count continues after the game was closed. |
 | Replays | Never after a replay |
 | Loading | If the ad is not already loaded, there is no ad. The player never waits for one. |
@@ -1509,13 +1563,16 @@ So a player who watched the rewarded ad on the results screen never gets a force
 
 ### 14.2 Rewarded ads (all optional)
 
-| # | Place | Button text | Fixed reward | Limit |
-|---|---|---|---|---|
-| A1 | Hint screen, Level 2 or 3 | "Watch 1 ad: open this hint" | Exactly this hint level | One ad per level |
-| A2 | Results screen of a **story, cold, odd or house file** | "Watch 1 ad: +N points" | Fixed N for each kind of file, shown on the button | Once per file, not on replays |
-| A3 | Letter box | "Watch 1 ad: +N points" | Fixed N | Once per day |
+There are three places: **A1** in the hint window, **A2** on the results screen of a story, cold, odd or house file, and **A3** at the letter box. The button texts and all rules are in `07_ECONOMY.md`, section 5.
 
-- **A2 never appears** after parcels, cabinet puzzles or letters, and never in the tutorial.
+| Place | Reward | Limit |
+|---|---|---|
+| **A1** | Exactly this one hint level | One ad for each level. No daily limit. |
+| **A2** | Story 40, cold 30, odd 25, house 20 points | Once for each file, not on replays, and **5 a day** |
+| **A3** | 20 points | 1 a day |
+
+- **A2 never appears** after parcels, cabinet puzzles, letters, second-hand objects or board steps, and never in the tutorial.
+- **A2 and A3 are hidden** when the player owns everything in the catalogue and has 1,000 points or more.
 - No other places. No ad button in a room, in the journal, at the lantern or in the Farewell.
 - Saying no is one tap. There is no second question.
 - No random rewards.
@@ -1534,9 +1591,9 @@ Why: a known complaint is "I paid and I still see ads for hints". A buyer never 
 
 ### 14.4 An honest note about income
 
-- A player who plays 1 hour a day will see **about 2 forced ads a day** with the 20-minute rule. This is an estimate from the length of the files. Players may finish faster or stop.
+- A player who plays 1 hour a day will see **about 1.6 forced ads a day** in our example week (07, section 6.1), with the 20-minute rule. This is an estimate from the length of the files. Players may finish faster or stop.
 - We do not know how much this earns. We need real numbers from a test.
-- `08_SERVICES.md` still says 10 minutes. It must be changed to the number that the owner confirms.
+- `08_SERVICES.md` now uses the same 20 active minutes.
 - I do not advise more ads. A game for six months lives from players who stay.
 
 ---
@@ -1720,7 +1777,7 @@ More about risks 9–15: 10, section 7.1. If we must cut, the order is in 10, se
 **Open for the director**
 1. Who runs the third paper test, with the example of version 2.1? The players must not know the older versions. The test sheet must show the open answers after each refusal (7.5).
 2. Can P2–P6 be done before the generator is built?
-3. Codes that change in each new game: Ghost Case does this. I propose fixed codes in the release, because a changing clue needs text drawn on top of pictures. Is this OK?
+3. **Closed. Decided by the director (2026-12-27):** puzzle codes are fixed for each case in version 1.0, and hints may be fixed text. Reason: this is simpler, it can be tested, and a reader can check every hint. Codes that change for each player are in the Later list (17.4).
 4. The forced ad starts after the tap on "Back to the office". R2 allows the order results, ad, menu. Please read the Google page again before release, to be sure that this moment is safe.
 5. The side columns and the tool bag (13.2) must be tested on a 16:9 phone.
 6. Is a 7th file allowed on the desk? I say: the desk never holds more than 6 house files. When 4 are finished, 4 new ones come. 10, section 2.2 can also be read as "6 new ones".
@@ -1762,7 +1819,7 @@ The full list is in 10, section 9. A researcher must check all lines with * befo
 - Voice acting
 - A tool to make cases for players
 - Tablet layout with journal and room side by side
-- Changing codes in a new game
+- Codes that change for each player or each new game. Hints must then read the real code of this player.
 
 ---
 

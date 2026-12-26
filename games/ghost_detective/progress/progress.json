@@ -3,7 +3,7 @@
   "game": "Ghost Detective (working title)",
   "tagline": "Cozy-spooky 2D ghost detective game for Android",
   "updated": "2026-12-27 05:20",
-  "now": "First code is merged. The case data model is being written, and the UI style document is in progress.",
+  "now": "Design documents are complete and wait for your review. Code: the case data model. Art: the room picture pipeline.",
   "phases": [
     {
       "n": 0,
@@ -68,7 +68,7 @@
       "name": "Design",
       "goal": "Full game design, story, cases, points economy, services plan and UI style.",
       "gate": "Gate 1: you read and approve the design, and answer the open questions.",
-      "state": "doing",
+      "state": "done",
       "tasks": [
         {
           "id": "D1",
@@ -165,8 +165,15 @@
           "id": "D9",
           "title": "UI style: buttons, cards, fonts, screens, with a rendered proof",
           "role": "Designer",
-          "state": "doing",
-          "note": ""
+          "state": "done",
+          "note": "Accepted. \"House-Call Case\" look: enamel signs, leather, paper, brass. Proof picture checked. Nora's portrait must be redrawn older."
+        },
+        {
+          "id": "D10",
+          "title": "Make all design documents agree with each other",
+          "role": "Game designer",
+          "state": "done",
+          "note": "An editor found 15 contradictions; all decided and applied. The features table is rebuilt with a batch column."
         }
       ]
     },
@@ -203,14 +210,21 @@
           "title": "Case data model: rooms, cards, readings, findings, lantern panes, whole case file",
           "role": "Developer",
           "state": "doing",
-          "note": "On its own branch. A different agent reviews it before merge."
+          "note": "470 tests pass. Review: the model could not yet hold the tutorial case (3 serious points). Being fixed before merge."
         },
         {
           "id": "B1",
           "title": "Map the content batches (50, 100, 200, 300, 500 hours) onto chapters",
           "role": "Designer",
-          "state": "todo",
-          "note": ""
+          "state": "done",
+          "note": "Batch 1 = tutorial + chapters 1-4, about 53 hours. Batch 2 to 108 h. Today's plan ends at 164 h; 300 and 500 hours are not designed and need new kinds of cases."
+        },
+        {
+          "id": "F-36",
+          "title": "Art pipeline: turn code-drawn rooms into the picture files the game ships, proven on the office",
+          "role": "Artist",
+          "state": "doing",
+          "note": "Also fixes the known faults of the test room."
         }
       ]
     },
@@ -360,6 +374,13 @@
       "advice": "Yes. Good ratings first.",
       "when": "Morning",
       "answer": "Director's choice for now: Yes. Good ratings first. You can change this."
+    },
+    {
+      "n": 16,
+      "q": "When should the game go to Google Play: after batch 1 (about 53 hours), batch 2 (about 108 hours), or only when 6 months of play exist (about 180 hours)?",
+      "advice": "Closed test after batch 1 to get real numbers, public release after batch 2. A release before about 180 hours changes your \"no update for 6 months\" rule.",
+      "when": "Before release",
+      "answer": ""
     }
   ],
   "rules": [
@@ -373,6 +394,9 @@
     "Content is built in batches: about 50 hours of play first, then 100, 200, 300 and 500. One batch is finished and tested before the next starts."
   ],
   "log": [
+    "27 Dec: Documents cleaned: old engine and art notes removed, 15 contradictions settled, download estimate now about 182 MB.",
+    "27 Dec: Batch plan accepted. Batch 1 is the tutorial and chapters 1-4, about 53 hours of play.",
+    "27 Dec: UI style document accepted, with a rendered picture of the real buttons, cards and hint window.",
     "27 Dec: First code merged (build script with lock, core rules package, conditions). Reviewed by a separate agent; tests pass.",
     "27 Dec: Case plans accepted. Code review done; fixes in progress. UI style started.",
     "27 Dec: First code written and tested; in review. Fixed cases passed a fresh reader with small fixes left.",

@@ -7,6 +7,7 @@ Version 1, 2026-12-26. Written by the Economy Designer.
 - "02", "08" and "10" are `02_GAME_DESIGN.md`, `08_SERVICES.md` and `10_CONTENT_SCALE.md`.
 - "Active minute" means: the game is open and the player is doing things. The exact rule is in section 4.
 - **L1, L2, L3** are hint levels 1, 2 and 3. A **full answer** is L2 and L3 together, because levels open in order.
+- **Batches:** the content is built in batches. What must scale here for each batch is listed in `10_CONTENT_SCALE.md`, section 11.7.
 - The only list of ads is in section 5. If another document says something different, section 5 is right.
 
 **The economy in one minute**
@@ -156,7 +157,7 @@ Achievements, handbook notes, house histories and keepsakes pay **no points**. T
 
 **Why these prices**
 - **A story case pays for 3 full answers:** 3 × 110 = 330. The case gives 340 without any seal.
-- **A house file pays for about 1:** 170 ÷ 110 = 1.5 full answers.
+- **A house file pays for about 1.5 full answers:** it gives 170 without the seal, and 170 ÷ 110 = 1.55. So it pays for one full answer, and 60 points are left.
 - **A small thing pays for about 1:** a parcel gives 60, a full answer costs 55. A medium cabinet puzzle gives 40, so a full answer there costs a little more than it pays.
 - L2 is cheap, because it teaches the rule. We want players to try it before L3.
 - A skip costs more than L3 (02, section 10.4). It costs a little less than a full answer, but the player also loses the puzzle points. In a file: 100 + 10 = 110, the same as a full answer. So the skip is never the clever way to save points.
@@ -204,7 +205,7 @@ There are 60 decorations: 5 in each chapter. There is 1 second-hand object in ea
 | Second-hand object | 4 min | 2 **or** 3 tries | 5 **or** 6 tries | no skip needed |
 | Board step | 6 min | 2 **or** 3 tries | 5 **or** 6 tries | no skip needed |
 
-These are the numbers of 02, section 10.3. Board steps were missing there. I put them in the short group.
+These are the numbers of 02, section 10.3. Board steps are in the short group in both documents.
 
 **Exact rules**
 1. **One clock for each goal.** It starts when the goal becomes open. L2 and L3 use the same clock. If the player buys L2 in minute 1, L3 is still free in minute 5 (or 10).
@@ -611,6 +612,8 @@ The balance is **calculated**: earned − spent + forgiven debt. It is not a sin
 
 ### 12.1 `08_SERVICES.md`: exact changes
 
+**All done** in 08, version 2. The table stays as a record. "Now" means version 1 of 08.
+
 | # | Place | Now | Change to |
 |---|---|---|---|
 | 1 | 3.1 table | Placements A, B, C, D | Remove the table. Write: "The only list is in `07_ECONOMY.md` section 5: A1, A2, A3, I1." |
@@ -628,9 +631,9 @@ The balance is **calculated**: earned − spent + forgiven debt. It is not a sin
 | 13 | 5.3 shop text | "Reward buttons give your reward at once... Daily limits stay." | Keep. Add one line: "Puzzle skips still cost points, or are free after some tries." |
 | 14 | 9 open questions | "points price of hints and skips, daily limits" | Answered here. Remove. |
 
-`08` also still talks about Unity. That is a different task and is not listed here.
-
 ### 12.2 `02_GAME_DESIGN.md`: exact changes
+
+**All done** in 02, version 2.3. The table stays as a record.
 
 | # | Place | Change |
 |---|---|---|

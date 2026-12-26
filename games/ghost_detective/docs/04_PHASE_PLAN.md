@@ -1,6 +1,6 @@
 # Phase plan and status
 
-Version 1, 2026-12-26. Written by the Lead Engineer. No code exists yet.
+Version 1, 2026-12-26. Written by the Lead Engineer. Updated 2026-12-27: code exists. Tasks F-01 to F-04 are done.
 
 **How to read this plan**
 - The phases and gates come from `STUDIO_LOOP.md` section 6. The engine is Flutter. The structure is in `03_ARCHITECTURE.md` (called "03").
@@ -498,3 +498,103 @@ After chapters 3 and 6 the director asks again: do new players still want one mo
 | Director | May the paper track start now, before Phase 2 is done? My advice: yes. | Now |
 | Director | Is this split right: 2 odd files in chapter 1, and an early owner test after the tutorial? | Now |
 | Designer | The open points of 03, section 13.3 | F-13 for the half-findings, milestone 4.0 for the switches |
+
+---
+
+## 12. Batches: what is "systems", what is batch 1, what comes later
+
+Added 2026-12-27 by the Game Designer. This section only adds. No task, state or gate above has changed. The full batch table, the hours and the rules for "finished and tested" are in 10, section 11.
+
+**The owner's rule:** systems first. Then batch 1, about 50 hours. A new batch starts only when the one before is finished and tested.
+
+| Step | What | Where in this plan |
+|---|---|---|
+| 1 | **Systems** | Phase 2, and parts of 3A and 3B |
+| 2 | **Batch 1:** tutorial and chapters 1–4, about 53 hours | The rest of 3A and 3B, then milestones 4.0–4.3, then BM-1 |
+| 3 | **Batch 2:** chapters 5–8, total about 108 hours | Milestones 4.4–4.7, then BM-2 |
+| 4 | **Batch 3a:** chapters 9–12, total about 164 hours | Milestones 4.8–4.12, then BM-3a |
+| 5 | **Batches 3b, 4, 5:** chapters 13–36, total about 218, 328 and 491 hours | Not planned yet. See 12.4. |
+
+### 12.1 Systems
+
+Systems are the rules, tools, screens and studio programs. They work for every case.
+
+| Phase | Tasks that are systems | Count |
+|---|---|---|
+| 2 | F-01 to F-40, all | 40 |
+| 3A | V-06, V-07, V-16, V-17 to V-38, V-40, V-41 | 27 |
+| 3B | K-11 to K-24, K-30, K-44 to K-53 | 25 |
+| **Together** | | **92** |
+| 5 | Milestones 5.1–5.4: consent and ads, purchase, sign-in, cloud save | milestones |
+
+- K-23 and K-24 are programs that also make the first cabinet boards. They count as systems.
+- Some systems need a first picture or a first case to be tested. So the tutorial is built together with them. **The tutorial is the test of the systems.** The order of the tasks above stays right.
+- The paper test track (PT-01 to PT-10) is neither. It decides if the generator is built, and how large the batches may be.
+- **Systems of later chapters are not built now.** The filters, second wand, long aerial and new puzzle types are built at the start of the batch that needs them. For batch 1 these are: the Memory glass, and the puzzle types put in order, rings on the plan, overlay, who was where, and symbol lock.
+
+### 12.2 Batch 1
+
+| Part | Tasks or milestones | Count |
+|---|---|---|
+| Tutorial content and tests | V-01 to V-05, V-08 to V-15, V-39, V-42 to V-49 | 22 tasks |
+| Chapter 1 content and tests, up to **Gate 2** | K-01 to K-10, K-25 to K-29, K-31 to K-43, K-54 to K-63 | 38 tasks |
+| Plan again | 4.0 | milestone |
+| Chapters 2, 3 and 4 | 4.1, 4.2, 4.3 | milestones |
+| **BM-1: close batch 1** | See below | milestone |
+
+Large amounts of content (K-25 to K-29 and K-31 to K-43) wait until the systems that they need are done. The column "Needs" already says this for each task. Writing seeds (K-01 to K-10) may run beside the systems.
+
+**BM-1: close batch 1.** It comes after 4.3 and before 4.4. It has five parts:
+
+| Part | What | Evidence |
+|---|---|---|
+| BM-1a | The two screens for the end of the built content, and the rules for hidden numbers (10, sections 11.3 and 11.4) | Goldens, and a test: no ad, no timer, case 5 opens at once when batch 2 is added |
+| BM-1b | Economy, letters and achievements set to the last built chapter (10, section 11.7) | 07, T1–T14 for chapters 1–4 |
+| BM-1c | Services with test ids (5.1–5.4) work with batch 1 | The evidence of Phase 5 |
+| BM-1d | Whole batch played and measured: Phase 6, points 6.1–6.5, for chapters 1–4 | Real hours, play notes, no serious bug |
+| BM-1e | **Batch check by the owner.** All 12 points of 10, section 11.5 are true. | Answer in the owner inbox |
+
+The loop stops at BM-1e, as at a gate.
+
+**One step before K-01.** The similarity gate may be too strict for chapters 1–3, because few case shapes are open there (10, section 11.6). The designer should first list all pairs of shape and trick that really work in chapters 1–4.
+
+### 12.3 Batch 2 and batch 3a
+
+| Milestone | Content | Story | Ends with |
+|---|---|---|---|
+| 4.4–4.7, **BM-2** | Chapters 5–8: 80 house, 14 cold, 8 odd files, 100 parcels, 108 cabinet puzzles, 18 addresses | Cases 5–8 | "Who is it?" is answered. The same five closing parts as BM-1. |
+| 4.8–4.12, **BM-3a** | Chapters 9–12: 80 house, 14 cold, 8 odd files, 100 parcels, 104 cabinet puzzles, 12 houses in another age | Cases 9–12 | The end of the big mystery. The same five closing parts. |
+
+After BM-3a, everything that is planned today is built.
+
+### 12.4 Later batches (milestones only)
+
+These are not designed. The amounts are guesses from 10, section 11.6.
+
+| Milestone | Content | Must happen first |
+|---|---|---|
+| **BM-3b** (total about 218 hours) | Chapters 13–16: 4 story cases, 80 house, 12 cold, 8 odd files, 100 parcels, about 108 cabinet puzzles, 16 addresses | The owner says yes after BM-3a. A second big mystery is written. 2 new case shapes and 3 new tricks pass a paper test. |
+| **BM-4** (total about 328 hours) | Chapters 17–24: 8 story cases, 160 house, 24 cold, 16 odd files, 200 parcels, about 216 cabinet puzzles, 32 addresses | 4 more shapes and 6 more tricks. New places for decorations. A new packing plan, because the app passes 250 MB. |
+| **BM-5** (total about 491 hours) | Chapters 25–36: 12 story cases, 240 house, 36 cold, 24 odd files, 300 parcels, about 324 cabinet puzzles, 48 addresses | 4 more shapes and 9 more tricks. A third mystery. Real people who still want more after 300 hours. |
+
+If a chapter needs 30–35 tasks (section 9), chapters 13–36 need about 720–840 tasks, plus new systems. This is a guess.
+
+### 12.5 How to read the older sections with this rule
+
+- **Phase 4, entry and exit:** they describe chapters 2–12 together. With batches, work stops at BM-1 and BM-2 on the way.
+- **Phase 5** does not wait for all chapters. It must be done, with test ids, before BM-1 is closed. Gate 3 (real ids) can come later.
+- **Phase 6** says "Phases 4 and 5 are done". Points 6.1–6.5 are now done for each batch. Gate 4 (the owner plays the whole game) stays at the end, before the release.
+- **Phase 7:** the batches do not decide the release date. The fixed decision is a full release with about 6 months of play. **Only the owner can decide to publish earlier.**
+- The question after chapters 3 and 6 ("do new players still want one more file?") stays.
+
+---
+
+## 13. Notes from the document clean-up (2026-12-27)
+
+This section only adds. No task or state above has changed.
+
+| Note | For | What |
+|---|---|---|
+| N-1 | F-26 | The smoke test must include `audioplayers` (08, sections 1.2 and 6.1). Check its version and licence, and write them into 08, section 6.1 and 03, section 10.5. |
+| N-2 | New task needed, Writer, after K-29 | **Letters 15–72.** Batch 1 needs 72 letters (10, section 11.2). K-29 makes 14, so 58 have no task. Make them during milestones 4.1–4.3. They must be ready before BM-1b. Done means: all pass the rule check. |
+| N-3 | New tasks needed, Writer, later | **Letters 73–200.** 128 letters for batches 2 and 3a also have no task. Plan them with BM-2 and BM-3a. Milestone 4.12 checks all 200. |

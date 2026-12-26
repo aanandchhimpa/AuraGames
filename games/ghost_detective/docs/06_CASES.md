@@ -620,7 +620,7 @@ The mint light becomes warm. The sleeve bands are the last thing to fade. The ro
 **Limit:** CONFLICT is used only once in the tutorial, because the design gives it no help on purpose. Story case 1 uses it again.
 
 ## 1.23 What I could not do fully
-1. **UV line changed.** 05 has: "A.'s last day. Cake at six. Do not tell him, or he will hide." The word "him" crosses out Alma before pane 1 and joins the ghost with the event (CR1, CR4). I wrote: "Six o'clock. Not a word, or A. will hide." The cake is now only on the bill, so the party is found by joining two cards.
+1. **UV line changed.** 05 had: "A.'s last day. Cake at six. Do not tell him, or he will hide." The word "him" crosses out Alma before pane 1 and joins the ghost with the event (CR1, CR4). **Done:** 05, version 1.1 has the new line. I wrote: "Six o'clock. Not a word, or A. will hide." The cake is now only on the bill, so the party is found by joining two cards.
 2. **CR1 is close.** V1 still has the first letter of the ghost. The letter fits two of three people, so it is a planned false lead (L8). The director allows it, because M2 with C1 clearly rules Alma out.
 3. **All pairs of pane 1 contain M2,** and all pairs of pane 3 contain V2. W2 is in all pairs of pane 2. 02, section 7.6 allows this, because the pane opens only when the card is found.
 4. **The zero reading** is a chapter 1 skill in 02, section 6.6. But 05 and 02, section 12.2 need the silent apron in the tutorial. So it is shown here with full help, and used alone in story case 1.
@@ -1205,7 +1205,7 @@ She takes off her cap and hangs it on the empty pot hook. The light turns warm. 
 - **Table step:** M4 + B1, stamp MATCH: "The bench was held until Berta left. Now it is silent."
 - **Then:** the player taps the answer and lays F3 and B1 under it.
 - **Written on the board:** "Not the ghost of the case. Somebody was with her."
-- **EXCEPTION for the designer:** all these proofs are meter cards. The director allows a simpler proof with **one** kind on the board step. 02, section 7.4 should say so.
+- **EXCEPTION for the designer:** all these proofs are meter cards. The director allows a simpler proof with **one** kind on the board step. **Done:** 02, sections 7.4 and 11.4 say so.
 
 ## 2.19 Goals and hints
 
@@ -1340,13 +1340,13 @@ Panes 1 and 3 accept the pair that I expect most: M3 + C3, and F8 + W2. Pane 2 a
 
 ## 2.24 What I could not do fully
 
-1. **Seven-beat board step.** The proof is meter cards only. The director allows one kind of proof here. It is an exception, and 02 should name it.
-2. **"Gave it her number."** 05 says that Rufus gave the pot *her* number. Here Berta had already hung the tag, and he put the pot on **her place**. If his hand were on the tag, one card (V4) would show the name and the event together (CR1).
+1. **Seven-beat board step.** The proof is meter cards only. The director allows one kind of proof here. It is an exception. **Done:** 02, sections 7.4 and 11.4 name it.
+2. **"Gave it her number."** 05 said that Rufus gave the pot *her* number. **Done:** 05, version 1.1 now says "her place". Here Berta had already hung the tag, and he put the pot on **her place**. If his hand were on the tag, one card (V4) would show the name and the event together (CR1).
 3. **All pairs of pane 1 contain M3.** A second card that clears Rufus before pane 1 would make the meter not needed (CR5). This is allowed by 02, section 7.6, and pane 1 waits until M3 is printed.
 4. **F1 is no proof for an answer.** The third paper test (T3) did not like this in the old example. Here F1 opens two rooms, is needed for pane 2, and points to Rufus.
-5. **Law 6** is in the handbook from chapter 1 (decided by the director). See 2.25.
+5. **Law 6** is in the handbook from chapter 1 (decided by the director). See 2.25. **Done:** 02, section 6.2 says the same.
 6. **The client's call** says that the pots jump when she cooks soup. This leans a little to answer c of pane 3. 05 needs this sign. F8 and V5 clear c.
-7. **F7 + F1, F7 + C6, C6 + V3 and C6 + F5 are refused in pane 2** (decided by the director). Only the ghost knows if it asked. If they were accepted, no pane would need the radio, and CR5 would be broken. The refusal has one fixed line and never counts. This is new for 02, section 7.5.
+7. **F7 + F1, F7 + C6, C6 + V3 and C6 + F5 are refused in pane 2** (decided by the director). Only the ghost knows if it asked. If they were accepted, no pane would need the radio, and CR5 would be broken. The refusal has one fixed line and never counts. **Done:** 02, section 7.5 has this rule.
 
 ## 2.25 Handbook pages that open in this case
 
@@ -1600,15 +1600,15 @@ No case shape and no knot comes too often in a row (10, section 3.8). Four of si
 | Rufus has a line across his thumb, from tying sacks | Part 2, seed 4 |
 | Oriel Pane lent the ladle and later gave it away | Part 2 |
 | The lamp in the office belonged to Jory | Part 1 |
-| Rufus put the pot on Berta's **place**. He did not touch her number tag. 05, case 1 should be updated. | Part 2 |
-| The lost line in the day book has other words than in 05, case T | Part 1 |
+| Rufus put the pot on Berta's **place**. He did not touch her number tag. **Done:** 05, case 1 says the same (version 1.1). | Part 2 |
+| The lost line in the day book has new words. **Done:** 05, case T has the same words (version 1.1). | Part 1 |
 | Minor names, not searched: Hanna Quist, Bruno Tansy, Tilda Groat, Ludo Penhall, Conrad Wisp, Edda Moor, Frida Oster, Dorian Peck, The Lane Bakery | Parts 1–3 |
 
 ## 4.3 Decisions and open questions
 
 **Decided by the director**
 - "A." is allowed as a planned false lead.
-- The board step may use one kind of proof. This is an exception that 02 must name.
+- The board step may use one kind of proof. This is an exception. **Done:** 02, sections 7.4 and 11.4 name it.
 - Law 6 is in the handbook from chapter 1.
 - The optional finding counts outside the 6–8.
 - Jory's cap is silent because he is not in this place. It is not a spare cap.
@@ -1619,11 +1619,11 @@ No case shape and no knot comes too often in a row (10, section 3.8). Four of si
 - Reason lines belong to the open answer.
 
 **Open for the designer**
-1. 02 needs updates: the board exception, law 6 in section 6.2, the optional finding in section 4.1, and in section 7.5 the reason lines by open answer and the refusal that never counts.
+1. **Done** (02, version 2.2): the board exception (7.4, 11.4), law 6 (6.2), the optional finding (4.1), the reason lines by open answer and the refusal that never counts (7.5).
 2. Do doors and side arrows count as tappable things? I count a door in the picture, but not an arrow.
 
 **Open for the director**
 1. Five real people should give one pair for panes 2 and 3 of story case 1, on paper, before they see a reply.
-2. Case 12 must bring the fact that Jory wore this cap every day. Please keep this for the writer of case 12.
+2. Case 12 must bring the fact that Jory wore this cap every day. **Done:** 05, section 6, case 12 has it under "Must show".
 3. Should P2 leave the tutorial? The second reader advises it if the tutorial is too long.
 4. The titles and all names still need a search.
