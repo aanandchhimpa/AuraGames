@@ -1,6 +1,11 @@
 # Story bible
 
-Version 1, 2026-12-27. Written by the Lead Writer.
+Version 1.1, 2026-12-27. Written by the Lead Writer.
+
+**Changes in version 1.1** (from `06_CASES.md` 2.1, which has the final texts)
+- Tutorial: the lost UV line of the day book is now "Six o'clock. Not a word, or A. will hide." The cake is only on the bill.
+- Case 1: Rufus put the pot on Berta's **place**. He did not give it her number.
+- Case 12: it must show that Jory wore his cap every day.
 
 **How to read this document**
 - `STUDIO_LOOP.md` section 2 is fixed. This document follows it.
@@ -394,7 +399,7 @@ Each case becomes a full plan in `06_CASES.md`. Here is the heart of each. All m
 - **Place:** Nora's new office, back room and stairs.
 - **Ghost:** Ambrose Tilley (1897–1968), clerk of Tarn & Pell for 17 years. Extremely shy. He hides behind the coat stand. Shape: a high collar and sleeve bands. 2 beats.
 - **He believes:** on Friday 28 June 1968, his last working day, everybody forgot him. "They all left at five. Nobody said goodbye."
-- **The truth:** he sat down in the back room, fell asleep and died quietly, 71 years old. The others had left only to fetch his cake. Water damaged one line in the day book. UV shows it: "A.'s last day. Cake at six. Do not tell him, or he will hide." (G6: the message never reached him.)
+- **The truth:** he sat down in the back room, fell asleep and died quietly, 71 years old. The others had left only to fetch his cake. Water damaged one line in the day book. UV shows it: "A.'s last day. Six o'clock. Not a word, or A. will hide." The line does not speak of a cake. The torn bill does, so the player joins the two. (G6: the message never reached him.)
 - **The three people to choose from:** Ambrose Tilley, Alma Tarn, Jory Pell. So the player hears the two big names on the first evening, without knowing why they matter. **Alma's apron and Jory's cap are silent.** This is correct (law 6) and will matter in chapter 12.
 - **Skill:** hum and Longing, old UV layer, one voice, the first CONFLICT.
 - **How it fits 02:** the lamp gives Longing with 2 beats: he lit it every evening. The first soft light is behind the coat stand. The torn note is the bill for a cake.
@@ -404,7 +409,7 @@ Each case becomes a full plan in `06_CASES.md`. Here is the heart of each. All m
 
 ### 1. The Soup Prize
 
-The old **Lane Kitchen** will open again, but the pots rattle and jump whenever anybody cooks soup. **Ghost:** Berta Crumm (1876–1934), cook, loud and proud. On the evening of the Soup Prize, Saturday 10 November 1934, she felt weak and sat down in the store room. Through the door she saw her rival Rufus Vint carry her pot away. She died in the chair. **She believes** that he stole her soup and won with it. **The truth:** he carried it to the judges because she could not, and gave it *her* number. Berta won. Rufus came second, and clapped the loudest. **Gap G2** (she saw one half), **knot** unfinished work: she must hear the result. People to choose from: Berta, Rufus, the judge Oriel Pane. **New skill:** counting beats, a zero as proof (the apron that Rufus wore every day), comparing hands on the pot. Two feelings: Promise on the ladle, Fear on the empty pot hook. **Mood:** comic. **Goodbye:** the player lifts the lid, and she tastes with her eyes closed. "More salt. But yes." **Keepsake:** wooden spoon with a prize ribbon. **Seven-beat object:** the oven bench. **Kind truth:** Rufus entered no soup in 1935. He left an empty bowl at the table for her.
+The old **Lane Kitchen** will open again, but the pots rattle and jump whenever anybody cooks soup. **Ghost:** Berta Crumm (1876–1934), cook, loud and proud. On the evening of the Soup Prize, Saturday 10 November 1934, she felt weak and sat down in the store room. Through the door she saw her rival Rufus Vint carry her pot away. She died in the chair. **She believes** that he stole her soup and won with it. **The truth:** he carried it to the judges because she could not, and put it on *her* place at the table. Her number tag was already on the pot. Berta won. Rufus came second, and clapped the loudest. **Gap G2** (she saw one half), **knot** unfinished work: she must hear the result. People to choose from: Berta, Rufus, the judge Oriel Pane. **New skill:** counting beats, a zero as proof (the apron that Rufus wore every day), comparing hands on the pot. Two feelings: Promise on the ladle, Fear on the empty pot hook. **Mood:** comic. **Goodbye:** the player lifts the lid, and she tastes with her eyes closed. "More salt. But yes." **Keepsake:** wooden spoon with a prize ribbon. **Seven-beat object:** the oven bench. **Kind truth:** Rufus entered no soup in 1935. He left an empty bowl at the table for her.
 
 ### 2. The Umbrella Shop
 
@@ -449,7 +454,7 @@ Coal dust falls on the floor, and somebody whistles badly, in three houses on th
 
 ### 12. Our Place
 
-See section 5.3. **Places:** office, station, post office, records room, and short visits to three old houses. **Ghosts:** Alma Tarn (3) and Jory Pell (4). **They believe** that they lost all ten and lost each other (**G2**, and **G6** for the lost advertisement). **New skill:** beats that change, one object with two different readings in two places. **Keepsake:** 212 screws in a glass jar. **Seven-beat object:** Nora's red mitten.
+See section 5.3. **Places:** office, station, post office, records room, and short visits to three old houses. **Ghosts:** Alma Tarn (3) and Jory Pell (4). **They believe** that they lost all ten and lost each other (**G2**, and **G6** for the lost advertisement). **New skill:** beats that change, one object with two different readings in two places. **Keepsake:** 212 screws in a glass jar. **Seven-beat object:** Nora's red mitten. **Must show:** Jory wore his cap **every day**. In the tutorial the cap is silent, but no card says how often it was worn. Case 12 needs a card with this fact, and then the cap is measured again (06, sections 1.8 and 4.3).
 
 ---
 

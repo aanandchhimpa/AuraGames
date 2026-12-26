@@ -1,6 +1,16 @@
 # Game design
 
-Version 2.1, 2026-12-27. Written by the Game Designer. Version 1 was 2026-12-26.
+Version 2.2, 2026-12-27. Written by the Game Designer. Version 1 was 2026-12-26.
+
+**Changes in version 2.2** (from `06_CASES.md` 2.1 and `08_SERVICES.md` 2)
+- 13.1: screen 29 "Save conflict" is removed. The game merges saves without asking (08, section 2.3).
+- 7.5: if only one wrong answer is open, the lantern shows only the line of that answer.
+- 7.5: a refusal is never a counted try when the only open wrong answer needs one more witness.
+- 7.4 and 11.4: a step of the big board may use proofs of one kind only.
+- 6.2: law 6 of the story bible is in the handbook from chapter 1.
+- 4.1: an optional finding does not count in the 6–8 findings.
+- 14 and 9.5: `07_ECONOMY.md` section 5 is the only list of ad places. The table of ad places here is now only a short pointer. The old note about 10 minutes in 08 is gone.
+- 13.2: `09_UI_STYLE.md` checked the two side columns. They fit.
 
 **What changed in version 2.1** (after the second paper playtest, `research/T2_paper_playtest.md`)
 1. **The worked example is repaired** (7.7). Pane 2 has only one fair answer now. The night of the death is exact. Three cards without a job are gone. 16 cards, not 19.
@@ -193,6 +203,8 @@ A house file in time:
 | Lantern panes | 3 | 3 | 3 | 3 | 1–3 | 1 |
 | Beliefs in the goodbye | 2 | 3 | 1 | 2 | 1–2 | a closing line |
 
+**An optional finding** (the one for the kind truth, 9.4) is extra. It does not count in the 6–8 findings of a story or cold file.
+
 The close-up and bag numbers for files are new start values. The other numbers come from 10, section 2.5.
 
 **The same address comes back.** The town has 48 addresses. A player sees each one about 7–8 times, always with another person, another time and other objects. We say this openly and use it: the player learns the life of a house. What must change on each visit is in 10, section 4.5.
@@ -324,6 +336,7 @@ At least two thirds of the readings in a case must pass the full test. The other
 
 - **One ghost can feel different things about different objects.** It can miss a ring and blame itself about a lamp. The beats stay the same.
 - **The strongest strip in the case shows why the ghost stays.** The handbook says this. A strong Promise means unfinished work. A strong Guilt means that the ghost blames itself.
+- **A ghost reaches only the place where it is now. Its things in another house are silent** (law 6 in `05_STORY_BIBLE.md`, section 3). The handbook says this from chapter 1, on the page "Silence". So a zero in another house clears nobody.
 
 **Beats only when they matter.** If no finding, answer or board step of a file needs the beats, its strips show no number, and the game does not ask for it. This keeps the player's head free. Cases that teach beats (chapter 1), cases with two ghosts and the seven-beat strips always show them.
 
@@ -653,7 +666,7 @@ The case has a brass lantern with glass panes. All panes are dark at the start. 
 To light a pane:
 1. Choose an answer from 3–6 choices. The choices are people or short sentences. Choices of a closed pane are never shown.
 2. Put **two proofs** under it. A proof is a card or a finding.
-3. The two proofs together must cover **at least two different kinds of proof**: things and papers, meter, light, radio, or Memory glass. A finding counts for every kind it was made from.
+3. The two proofs together must cover **at least two different kinds of proof**: things and papers, meter, light, radio, or Memory glass. A finding counts for every kind it was made from. **One exception:** a step of the big board (11.4) may use proofs of one kind only. The case file names it.
 4. The two proofs together must **cross out every other answer**. This is what "valid proof" means in all our documents (10, S3).
 5. Press **Light it**.
 
@@ -674,7 +687,9 @@ The lit lantern is then used in the ending. It is the light that leads the ghost
 2. The game checks the two proofs together. A plate that they cross out gets a chalk line. A small picture of the card that did it hangs on the plate.
 3. Plates that are not crossed out stay clear. The line says: **"Your proofs leave open: Nell, Tobin."**
 4. Under each proof place is a short note: "crosses out: Ivo" or "crosses out: nobody yet".
-5. The detective gives **one reason** for the weaker card: "The ghost misses this glove. So might a friend."
+5. The detective gives **one reason**. It belongs to a wrong answer that is still open, not to a card: "The ghost misses this glove. So might a friend."
+   - If the chosen answer is wrong and still open, the game uses its line. If not, it uses the first wrong answer that is open.
+   - **If only one wrong answer is open, only the line of that answer shows.** The note "crosses out: nobody yet" is then hidden.
 6. Both cards stay in place. The player changes one and tries again at once. When a card is removed, its chalk lines go away.
 
 **Why this does not give the answer away**
@@ -685,6 +700,7 @@ The lit lantern is then used in the ending. It is the light that leads the ghost
 | What happened | What the game does | Does it count as a try? |
 |---|---|---|
 | The proofs leave more than one answer open | Shows the open plates and one reason | **The first time in each pane: no.** After that: yes. |
+| Only one wrong answer is open, and it needs **one more witness** (for example: only the ghost knows if it asked for help). The case file marks these answers. | Shows one fixed line that names the missing point: "Did the owner ask for this? One witness knows." | **Never,** also not the second time. The Clear Mind seal is safe. |
 | The proofs cross out the chosen answer itself | "This card speaks against Tobin himself." The card is shown. | Yes |
 | Both proofs of one kind | "Both are meter strips. Bring one other kind of proof." The missing icon place blinks. | No |
 | The two proofs are the halves of one finding | They fold into the finding. The open plates are shown. "Add one more proof." | No |
@@ -1133,7 +1149,7 @@ Every ghost finds peace. **There is no failed ending** (decided by the owner). B
 - Points, listed one by one, so the player sees why.
 - The keepsake with one sentence.
 - No time, no ranking and no "you are slower than others". Nothing is locked behind seals.
-- One optional rewarded ad (section 14).
+- One optional rewarded ad (A2 in `07_ECONOMY.md`, section 5).
 - One button: **Back to the office**. There is **no "Next case" button here**. This keeps the ad away from the start of a case.
 
 **Small results screen (house and odd files):** one stamp, the Clear Mind seal, the points, and one new line for the house history. One optional rewarded ad. One button: **Back to the office**. It takes about 15 seconds.
@@ -1273,6 +1289,7 @@ These are 10 things. A new one appears only when its content opens, so the first
 - In every story case, there is **one thing that gives a strip with seven beats.** Ghosts in our cases have 2 to 6 beats. Nobody has seven.
 - The seven-beat strip has nothing to do with the case. The detective notes it, and it goes to the big board.
 - The player can find the tools' origin, the last tenant and the seven beats on this board. It uses the same table: MATCH and CONFLICT between cards **from different cases**.
+- A board step may use proofs of **one kind only**, for example only meter strips. This is the one exception to the rule of two kinds (7.4).
 - The board grows slowly, in **12 steps**: 1 strip and 1 question for each story case.
 - It has **three parts of 4 cases**. Each part ends with a real answer: after case 4, after case 8 and after case 12. In chapter 12 the beats begin to change, and the mystery becomes the main case. It ends there.
 - The writer decides who or what it is. Design needs: (a) it is discovered **with a tool skill**, not told in a film, (b) each case gives one real answer, not only new questions, (c) the release finishes it.
@@ -1444,7 +1461,6 @@ T2, T3, P4 and P5 are the most important. T2 and T3 test the heart of the game. 
 | 26 | Workbench | Practise | Tools, handbook, 5 practice objects |
 | 27 | Shop page | One purchase | "Remove ads", exactly what it does, price, Restore |
 | 28 | Settings | Comfort | Sound, music, text size, comfort options, left-handed, language, Play Games, cloud save, privacy options, privacy policy, credits |
-| 29 | Save conflict | Phone and cloud differ | Two cards with case, play time and date. The player chooses. |
 | 30 | Achievements | Google's own screen | Opened from Settings and the office |
 | 31 | Town map | See the town grow | One street at a time, houses with warm windows, story marks |
 | 32 | Desk | Choose the next file | Up to 6 house files, plus cold and odd files. Each shows address, one line and length. |
@@ -1454,7 +1470,7 @@ T2, T3, P4 and P5 are the most important. T2 and T3 test the heart of the game. 
 | 36 | House history | Know one house | 5 pages, years, people, mark for the cold file |
 | 37 | Tool view: Memory glass | See one past moment | Framed plate, shutter (only if the owner says yes) |
 
-Filters, second wand and long aerial are parts inside screens 10, 11 and 12. They need no new screens.
+Filters, second wand and long aerial are parts inside screens 10, 11 and 12. They need no new screens. Number 29 is not used any more. The other numbers stay the same.
 
 ### 13.2 The room screen
 
@@ -1469,7 +1485,7 @@ Landscape. The middle of the picture stays free (R7: middle 1600 px). Large butt
 
 **Tool bag.** The game may get a fourth tool in chapter 4, and four tools do not fit in the column. So there is one tool bag button from the start. A tap opens the tools as large pictures. The last used tool stays in the column and needs only one tap. With two tools in the hands, both are shown on one split button. This layout never changes later, so the player does not have to learn it twice.
 
-Left: five elements of 150 px with gaps of 20 px need 830 px of 1080. Right: six elements need 1000 px. The right side fits, but it is tight. `09_UI_STYLE.md` must check both with a real picture. New parts for old tools (filter, second wand, aerial) are small switches inside the tool view.
+Left: five elements of 150 px with gaps of 20 px need 830 px of 1080. Right: six elements need 1000 px. `09_UI_STYLE.md` section 5.1 checked both. They fit. The right side is tight. New parts for old tools (filter, second wand, aerial) are small switches inside the tool view.
 
 ### 13.3 Flow
 
@@ -1492,6 +1508,8 @@ The Android Back button closes the top screen. In a room it goes to the pause me
 
 ## 14. Ads and purchase
 
+**`07_ECONOMY.md` section 5 is the only list of ad places, amounts and limits.** This section gives the idea. If the two differ, 07 is right.
+
 ### 14.1 The one forced ad
 
 It can appear at **one place only:** after the results screen, when the player leaves it with **Back to the office**, and before the office opens. **All** of these must be true:
@@ -1509,11 +1527,7 @@ So a player who watched the rewarded ad on the results screen never gets a force
 
 ### 14.2 Rewarded ads (all optional)
 
-| # | Place | Button text | Fixed reward | Limit |
-|---|---|---|---|---|
-| A1 | Hint screen, Level 2 or 3 | "Watch 1 ad: open this hint" | Exactly this hint level | One ad per level |
-| A2 | Results screen of a **story, cold, odd or house file** | "Watch 1 ad: +N points" | Fixed N for each kind of file, shown on the button | Once per file, not on replays |
-| A3 | Letter box | "Watch 1 ad: +N points" | Fixed N | Once per day |
+There are three places: **A1** in the hint window, **A2** on the results screen of a story, cold, odd or house file, and **A3** at the letter box. The rewards, limits, button texts and all rules are in `07_ECONOMY.md`, section 5.
 
 - **A2 never appears** after parcels, cabinet puzzles or letters, and never in the tutorial.
 - No other places. No ad button in a room, in the journal, at the lantern or in the Farewell.
@@ -1536,7 +1550,7 @@ Why: a known complaint is "I paid and I still see ads for hints". A buyer never 
 
 - A player who plays 1 hour a day will see **about 2 forced ads a day** with the 20-minute rule. This is an estimate from the length of the files. Players may finish faster or stop.
 - We do not know how much this earns. We need real numbers from a test.
-- `08_SERVICES.md` still says 10 minutes. It must be changed to the number that the owner confirms.
+- `08_SERVICES.md` now uses the same 20 active minutes.
 - I do not advise more ads. A game for six months lives from players who stay.
 
 ---
