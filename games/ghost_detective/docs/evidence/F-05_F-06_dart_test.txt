@@ -1,0 +1,31 @@
+Tasks F-05 and F-06, package case_core. Run on 2026-12-27 on the code of commit e2f2bc7.
+
+$ dart analyze
+Analyzing case_core...
+No issues found!
+exit code: 0
+
+$ dart test -r expanded   (the last 12 lines)
+00:01 +459: test\model_places_test.dart: a mood that does not exist names its key
+00:01 +460: test\model_readings_test.dart: GlassView the example has every required field
+00:01 +461: test\model_places_test.dart: a colour matrix must have 20 numbers
+00:01 +462: test\model_readings_test.dart: GlassView JSON there and back
+00:01 +463: test\model_readings_test.dart: GlassView a missing field gives file and place, if it is required
+00:01 +464: test\model_readings_test.dart: GlassView a wrong type gives file and place
+00:01 +465: test\model_readings_test.dart: GlassView an unknown key gives file and place
+00:01 +466: test\model_readings_test.dart: GlassView an error deep in a file names the whole place
+00:01 +467: test\model_readings_test.dart: the fields hold what the file says
+00:01 +468: test\model_readings_test.dart: the example of 03, section 5.6 loads and comes back the same
+00:01 +469: test\model_readings_test.dart: errors inside lists name the whole place
+00:01 +470: All tests passed!
+exit code: 0
+
+Tests in each file (dart test <file>, last line):
+test/basics_test.dart            +3: All tests passed!
+test/case_file_test.dart         +148: All tests passed!
+test/case_links_test.dart        +129: All tests passed!
+test/condition_test.dart         +34: All tests passed!
+test/ids_test.dart               +7: All tests passed!
+test/json_reader_test.dart       +13: All tests passed!
+test/model_places_test.dart      +79: All tests passed!
+test/model_readings_test.dart    +57: All tests passed!

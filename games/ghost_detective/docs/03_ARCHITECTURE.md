@@ -1,6 +1,6 @@
 # Architecture
 
-Version 1, 2026-12-26. Written by the Lead Engineer. No code exists yet.
+Version 1, 2026-12-26. Written by the Lead Engineer. Updated 2026-12-27: code exists. Tasks F-01 to F-04 are done.
 
 **How to read this document**
 - `STUDIO_LOOP.md` section 2 is fixed. This document follows it.
@@ -165,6 +165,14 @@ We do **not** use a Dart workspace. The three packages point to each other by pa
 | Parcel | `p001`–`p300` | Room picture | `r_kl2_parlour_a` |
 
 Inside a case, ids are short: `C4`, `M2`, `V1`, `W2`, `F3`, `P1` (pane), `Z1` (puzzle). Outside, the full id is `h017/C4`.
+
+**What the code checks** (`case_core/lib/src/model/ids.dart`)
+- Every id in a data file has only letters, digits and `_`. Reading refuses anything else: `f.json: id is not a valid id: "a b"`.
+- `ContentIdKind` knows the numbered ids of the table: one letter and a fixed count of digits. `h017` is a house file. `h17` and `h0017` are not.
+- An address is small letters and then digits: `kl2`. A room picture is `r_`, the address, one or more words, and one letter: `r_kl2_back_room_b`.
+- A full id is two ids with one `/` between them.
+
+**Ids in tests.** A case that exists only for tests has a word as its id, not a number: `ferry_house` (the example case of 02, section 7.7) and `small_case` (`packages/case_core/test/fixtures/small_case.json`). Such an id is valid in a data file and in a full id (`ferry_house/C4`). But `ContentIdKind.of` gives null for it, so it can never be taken for released content. A test case is never shipped. In tests of error messages the file is named `f.json` or `h017.json`. These files do not exist. The name is only there to prove that the message carries it.
 
 ---
 
@@ -370,6 +378,34 @@ class HasEquipment extends Cond { final Equipment id; }
 ```
 
 `{}` means always. **There is no NOT.** Everything except a switch only grows. So a thing that was open never closes again, and a player cannot lock themself out. A switch can always be moved back.
+
+**The exact JSON.** A condition is an object with exactly one key, or `{}`.
+
+| Class | JSON | The value is |
+|---|---|---|
+| `Always` | `{}` | - |
+| `AllOf` | `{"all": [ ... ]}` | a list of conditions |
+| `AnyOf` | `{"any": [ ... ]}` | a list of conditions |
+| `HasItem` | `{"hasItem": "small_key"}` | an id |
+| `HasCard` | `{"hasCard": "W2"}` | an id |
+| `HasFinding` | `{"hasFinding": "F4"}` | an id |
+| `PaneLit` | `{"paneLit": "P1"}` | an id |
+| `PuzzleDone` | `{"puzzleDone": "Z1"}` | an id |
+| `SwitchIs` | `{"switchIs": ["wall_light", false]}` | a list of two: the id, and on or off |
+| `RoomVisited` | `{"roomVisited": "hall"}` | an id |
+| `TriggerFired` | `{"triggerFired": "t1"}` | an id |
+| `FarewellStep` | `{"farewellStep": 2}` | a whole number: this step or a later one |
+| `FileFinished` | `{"fileFinished": "h017"}` | an id |
+| `ChapterOpen` | `{"chapterOpen": 3}` | a whole number |
+| `FinishedAtAddress` | `{"finishedAtAddress": ["kl2", 4]}` | a list of two: the address, and at least this many files |
+| `HasEquipment` | `{"hasEquipment": "uv"}` | a name of `Equipment` |
+
+- Two keys in one object are an error. An unknown key is an error. So is a list that does not have exactly two values, for `switchIs` and `finishedAtAddress`.
+- **Empty lists.** `{"all": []}` is always true, the same as `{}`. `{"any": []}` is never true. Both load without an error. A writer should use `{}` for "always".
+- `all` and `any` may hold each other, to any depth.
+- Two conditions are equal if they are written the same. `{"all": [a, b]}` and `{"all": [b, a]}` are not equal, but they hold in the same cases.
+- A condition does not read the state of the game itself. It asks the interface `CondFacts`: `holds(facts)`. The engine, the solver and the tests each give their own `CondFacts`.
+- A test (`condition_test`) proves with random trees that only a `switchIs` can go from true to false.
 
 ### 5.3 Shared small types
 
@@ -655,7 +691,7 @@ abstract interface class PuzzleRules<L, S, M> {
 
 The class `Puzzle` does not look inside `layout` and `solutions`. It only keeps them, and it makes them unchangeable. `layout` must be an object. A solution may be any JSON value, such as `[4, 1, 7]`.
 
-One folder in `case_core/puzzles/` and one in `app/puzzles/` for each type. A new type never changes the engine. Each twist is a named rule inside its type. Codes are fixed in 1.0, so a hint can be fixed text and is still checked against `solutions`.
+One folder in `case_core/puzzles/` and one in `app/puzzles/` for each type. A new type never changes the engine. Each twist is a named rule inside its type. Codes are fixed for each case in 1.0 (decided by the director, 02, section 17.2), so a hint can be fixed text and is still checked against `solutions`. Codes that change for each player are a later idea (02, section 17.4).
 
 ### 5.8 Findings and the table
 
@@ -1323,7 +1359,7 @@ The switches are `--dart-define` values, as in 08. We use no Android flavors. Th
 | Package | Why | Version |
 |---|---|---|
 | `path_provider` | The folder for saves | 2.1.7 in 08 (pin) |
-| `audioplayers` | Sound. AuraLink ships with it. | 6.8.1 is on this PC (pin) |
+| `audioplayers` | Sound. AuraLink ships with it. | 6.8.1 is on this PC (pin). Licence to verify in F-26. Also in 08, section 6.1. |
 | `google_mobile_ads`, `in_app_purchase`, `games_services` | Chosen and explained in 08 | 08, section 6.1 (pin) |
 | `meta` | Marks for `case_core` | (pin) |
 | `yaml`, `args` | Only in `studio` | (pin) |
@@ -1377,14 +1413,17 @@ Not used: Flame, Firebase, a state package, a router package, a JSON code genera
 Agents cannot see a phone. So they look at pictures of the real screens.
 
 ```bash
-tool/fl.sh shots room_uv_old           # one scene, three phones
-tool/fl.sh shots all                   # every scene
+tool/fl.sh <who> shots room_uv_old           # one scene, three phones
+tool/fl.sh <who> shots all                   # every scene
+tool/fl.sh <who> shots strip room_first_clue # 6 pictures in a row
 ```
 
-- It runs `flutter test tool/shots/shots_test.dart`. Pictures go to `builds/shots/<scene>__<phone>__<text>.png`, plus one overview picture for each scene.
+- `<who>` is the name of the caller, such as `developer` or `qa`. It is the first argument of every `fl.sh` call (section 12.2). It is written into the lock and into the name of the log.
+- It runs `flutter test --concurrency=1 tool/shots/shots_test.dart` in `app/`, under the build lock. The scene is given with `--dart-define=SHOTS_SCENE=<scene>`. For `all`, the value is `all`. For a strip, `--dart-define=SHOTS_STRIP=true` is added. `shots_test.dart` reads these two values. (The test file comes with task F-28.)
+- Pictures go to `builds/shots/<scene>__<phone>__<text>.png`, plus one overview picture for each scene.
 - **A scene** is one entry in `lib/dev/scenes.dart`: an id, a fixed case, a list of actions, settings, tool position and time. The engine plays the actions, and the screen is drawn.
 - Goldens and screenshots use the same list. A new screen is not done without a scene.
-- `shots strip room_first_clue` makes 6 pictures in a row. So a reviewer can judge a movement.
+- `<who> shots strip room_first_clue` makes 6 pictures in a row. So a reviewer can judge a movement.
 
 ```dart
 Scene('lantern_open_plates',
@@ -1440,18 +1479,47 @@ We add no emulator. This PC has too little memory.
 `games/ghost_detective/tool/fl.sh` runs every heavy Flutter command.
 
 ```bash
-tool/fl.sh <who> test  [path]        # flutter test --concurrency=1
-tool/fl.sh <who> apk   dev           # APK for a gate
-tool/fl.sh <who> aab   store
-tool/fl.sh <who> shots <scene>
+tool/fl.sh <who> test  [path]             # flutter test --concurrency=1
+tool/fl.sh <who> apk   dev|test|store     # flutter build apk --release
+tool/fl.sh <who> aab   dev|test|store     # flutter build appbundle --release
+tool/fl.sh <who> shots <scene>|all        # section 11.4
+tool/fl.sh <who> shots strip <scene>
 ```
 
-1. It takes the lock by making the folder `D:\games\tools\.flutter-build-lock` (`mkdir` can succeed only once). It writes its process number and name into it.
-2. If the lock is taken, it waits, up to 9 minutes. Then it stops with code 75: "busy".
-3. If the owner of the lock no longer runs, it takes the lock over.
-4. It does not start an APK or AAB build while `D:\games\tools\.unity-lock` exists, or with less than 1.2 GB of free memory (SV). It says so and stops with code 75. It never closes another program.
-5. It writes a log to `builds/logs/`, prints the time, the lowest free memory, and the result line.
-6. It always removes its own lock at the end, also after an error.
+`<who>` is the name of the caller, such as `developer`, `qa` or `director`. It is required. Only `apk` and `aab` count as a build in the rules below.
+
+**The lock**
+1. It takes the lock by making the folder `D:\games\tools\.flutter-build-lock` (`mkdir` can succeed only once). It writes three small files into it: `pid` (its own process number), `owner` (who, and the command) and later `child` (the process number of the Flutter command that it started).
+2. If the lock is taken, it looks again every 5 seconds, up to 9 minutes. Then it stops with code 75: "busy", and names the owner.
+3. A lock is dead only if **both** processes are gone: the script and its Flutter command. The command can live on after the script was killed hard, so the script alone is not enough. A lock without a `pid` file is dead after one minute. Before that, its owner may still be writing the file.
+4. A waiting caller removes a dead lock and takes it. Only one caller at a time may remove it. For this it first makes a second folder, `.flutter-build-lock.takeover`. Without it, two waiting callers could both remove the lock, and the second would remove the new lock of the first.
+5. It always removes its own lock at the end, also after an error, Ctrl-C (code 130) or a stop signal (code 143). It removes the lock only if the `pid` file still holds its own number.
+
+**Before a build starts**
+6. It does not start an APK or AAB build while `D:\games\tools\.unity-lock` exists, or with less than 1228 MB (1.2 GB) of free memory (SV). It says so and stops with code 75. It never closes another program. Tests and screenshots do not have this check.
+7. A build gets its ids with `--dart-define-from-file`: `app/config/service_ids.local.json` if the owner wrote one, else `service_ids.example.json`.
+8. **The ADS_MODE guard.** A `test` build must never show real ads (08, section 6.3). So for `apk test` and `aab test` the script reads `ADS_MODE` in that ids file. If the value is not exactly `"test"`, or there is no ids file, it stops with code 65 and starts nothing. This check runs before the lock is taken.
+9. The switches of section 10.4 are set by the script: `dev` gets `SERVICES=fake`, `test` and `store` get `SERVICES=plugin`. A `dev` or `test` APK is built for `android-arm64` only. A `store` APK and every AAB hold all processor types.
+
+**While it runs and after**
+10. It writes a log to `builds/logs/<date>_<time>_<who>_<kind>_<pid>.log`. It measures the free memory every 5 seconds.
+11. Before a build, it deletes the old build file in `app/build/`. So an old file can never pass for the new one. After a good build, it copies the file to `builds/ghost_<variant>_<number>.apk` or `.aab`. The number is the build number in `app/pubspec.yaml`.
+12. At the end it prints the time, the time it waited, the lowest free memory, the path of the log and one result line. After an error it also prints the last 30 lines of the log.
+
+**Exit codes**
+
+| Code | Meaning |
+|---|---|
+| 0 | The command worked |
+| 64 | Wrong call. The usage line is printed. |
+| 65 | The ids file is not allowed for this build (the ADS_MODE guard) |
+| 66 | There is no `app/` folder |
+| 70 | The build said "good", but there is no build file, or it could not be copied to `builds/` |
+| 75 | Busy: the lock stayed taken for 9 minutes, Unity is working, or too little memory is free. Try later. |
+| 130, 143 | Stopped by Ctrl-C or by a stop signal |
+| other | The exit code of the Flutter command itself |
+
+`tool/test_fl.sh` proves these rules with a fake Flutter command. It never touches the real lock. The `FL_*` variables in the script exist only for this test.
 
 **Without the lock:** `dart test` and `dart run` in `case_core` and `studio`, and `dart analyze`. They are light. All APK and AAB builds run in the background, because they take longer than 2 minutes.
 
@@ -1517,7 +1585,7 @@ Builds, APK, AAB. Keystore and `key.properties`. `service_ids.local.json`. `goog
 
 ### 13.3 Decisions for the director and the designer
 
-1. **No Flame in 1.0** (3.1). Please confirm. The owner named it as an option "where it helps".
+1. **Closed:** no Flame in 1.0 (decided by the director).
 2. Half-findings in the lantern before the table (5.9): "Take these two to the table first." Designer confirms.
 3. The list of 12 odd-rule switches (5.14). Designer confirms before Phase 4.
 4. Chapter 1 has 2 odd files in 02 and 07, but not in the Gate 2 text of `STUDIO_LOOP.md`. The phase plan includes them.
