@@ -34,13 +34,20 @@ Write every document in short, plain English sentences. The owner reads them all
 - Hints have 3 levels (nudge, explain the rule, give the answer). The first is free. Opened hints
   stay saved.
 - Google Play Games: sign-in, achievements, cloud save. No Facebook login.
+- **Budget is zero (owner, 2026-12-26).** No hired artist, no paid packs, no paid tools or subscriptions.
+  Use only free things: Unity Personal, free SDKs, CC0 or free-licence assets with the licence recorded.
+- **All art is made in-house by the AI team.** Rooms, items, characters, ghosts, UI, icon and store images.
+  Main tool: Blender (through the Blender MCP tools, or Blender in background mode from a script).
+  Blender on this PC is shared with another session that builds a car racing game. Before using it,
+  check that it is free; never change or close another session's scene. If Blender is busy, do art work
+  that does not need it (2D UI and icons drawn in code as SVG and exported to PNG) or do other tasks.
+  No AI image generators. Research real art technique first, pick a style the tools can do well, and
+  judge every picture from the rendered image at phone size. If it looks cheap, it is not done.
 - The owner's research is in `01_RESEARCH.md` Part A. It is **not verified** and has no install numbers.
 
 Open questions for the owner (put them in the Owner inbox at the right gate, with facts and your advice):
 - Does the target audience include children under 13? This decides whether Google's Families policy
   applies to ads and data. Current advice: family-friendly content, aimed at 13+.
-- Where does the art come from? Players in the research punish visible AI art. Compare real options
-  (free CC0 packs, bought packs, a hired artist, art made in-house) with cost and time.
 - The final game name.
 
 ## 3. Where things are
