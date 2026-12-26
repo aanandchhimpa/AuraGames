@@ -2,7 +2,7 @@
   "title": "Ghost Detective progress",
   "game": "Ghost Detective (working title)",
   "tagline": "Cozy-spooky 2D ghost detective game for Android",
-  "updated": "2026-12-27 04:45",
+  "updated": "2026-12-27 05:20",
   "now": "Night shift. Engine is now Flutter. Game design is version 2.1 and gets a third paper playtest. The story bible and the 3D art test were cut off by the network and are restarted.",
   "phases": [
     {
@@ -102,8 +102,8 @@
           "id": "D5",
           "title": "Full case plans: tutorial, story case 1, six house files",
           "role": "Writer",
-          "state": "doing",
-          "note": ""
+          "state": "review",
+          "note": "Written: tutorial The Quiet Clerk, story case 1 The Soup Prize, six house-file seeds. An independent reader is testing them now."
         },
         {
           "id": "D6",
@@ -146,6 +146,13 @@
           "role": "Lead engineer",
           "state": "done",
           "note": "Accepted. Ads, purchase, Play Games and cloud save planned for Flutter. Cloud save needs a small piece of our own Android code so two phones merge safely."
+        },
+        {
+          "id": "T4",
+          "title": "Second reader tests the tutorial and story case 1",
+          "role": "Player",
+          "state": "doing",
+          "note": ""
         }
       ]
     },
@@ -154,7 +161,7 @@
       "name": "Architecture",
       "goal": "How the code is organised, and every task small enough for one sitting.",
       "gate": "",
-      "state": "todo",
+      "state": "doing",
       "tasks": [
         {
           "id": "A0",
@@ -167,8 +174,15 @@
           "id": "A1",
           "title": "Architecture and phase plan (Flutter)",
           "role": "Lead engineer",
+          "state": "done",
+          "note": "Accepted. Three code parts, 40 foundation tasks, then 112 tasks to the first chapter."
+        },
+        {
+          "id": "F-01..04",
+          "title": "First code: repo clean-up, build lock, core package, conditions",
+          "role": "Developer",
           "state": "doing",
-          "note": "How the code, the case data and the studio generator are built, and every task in order."
+          "note": "On its own branch. A different agent reviews it before it is merged."
         }
       ]
     },
@@ -330,6 +344,7 @@
     "Engine: Flutter. Art: Claude 3D Builds and code-drawn, no Blender."
   ],
   "log": [
+    "27 Dec: Architecture and phase plan accepted. Case plans written and in test. First code started.",
     "27 Dec: Art test passed: the code-drawn office room looks like a real game room. This is now the art method.",
     "27 Dec: Services plan for Flutter accepted.",
     "27 Dec: Points economy accepted. Full case plans started.",

@@ -1,6 +1,6 @@
 # Architecture
 
-Version 1, 2026-12-27. Written by the Lead Engineer. No code exists yet.
+Version 1, 2026-12-26. Written by the Lead Engineer. No code exists yet.
 
 **How to read this document**
 - `STUDIO_LOOP.md` section 2 is fixed. This document follows it.
@@ -115,13 +115,16 @@ AuraGames/games/ghost_detective/
 │  ├─ test/
 │  └─ reports/               reports of accepted content, in git
 ├─ content/                  what people and writers edit (YAML)
-│  ├─ town/  histories/  names/
+│  ├─ town/  histories/  names/  text/  catalogue.yaml
+│  ├─ paper/                 printed test cases, never shipped
 │  ├─ seeds/ch01/  cases/  parcels/ch01/  cabinet/ch01/  letters/
 │  ├─ economy.yaml  gate_rules.yaml  difficulty.yaml
 │  └─ accepted/ch01/         frozen cases that passed everything
 ├─ art/                      Python scripts, palettes, room and object recipes
 ├─ tool/                     fl.sh (build lock), check_all.sh
-├─ docs/  progress/  assets/  marketing/
+├─ spikes/services_smoke/    throw-away app for the package test (F-26)
+├─ docs/                     also docs/evidence/: QA, UI and phone reports
+├─ progress/  assets/  marketing/
 └─ builds/                   APK, AAB, logs, screenshots. Never in git.
 ```
 
@@ -1003,7 +1006,7 @@ The gate compares `StudioNotes` of all accepted files in their order. The number
 
 The player chooses from 6 files on the desk. So the real order can differ from the list by a few places. The report shows the worst possible case too.
 
-*A problem to know:* with only 20 house files in chapter 1, "60 apart" means that no pair of shape and trick may repeat in this chapter. Chapter 1 has two shapes. So it needs about 10 tricks for each. The writer must plan this before writing seeds (task K-02).
+*A problem to know:* with only 20 house files in chapter 1, "60 apart" means that no pair of shape and trick may repeat in this chapter. Chapter 1 has two shapes. So it needs about 10 tricks for each. The writer must plan this before writing seeds (task K-01).
 
 ### 7.8 Reports and shipping
 
@@ -1065,7 +1068,7 @@ Google's help page says (read on 2026-12-26 through a summarising tool; read it 
 | Fonts | | 2 |
 | **Total** | | **about 182** |
 
-This is close to the limit. If we pass 200 MB, we act in this order: WebP quality from 88 to 80; close-ups at 1600 pixels; fewer state patches. Task K-52 measures the real size of chapter 1 and calculates again.
+This is close to the limit. If we pass 200 MB, we act in this order: WebP quality from 88 to 80; close-ups at 1600 pixels; fewer state patches. Task K-56 measures the real size of chapter 1 and calculates again.
 
 **Packing decision:** everything goes into the base app. We do **not** use Flutter's deferred components. They are downloaded after the install, and then a player without internet could meet a missing chapter. This would break "no update needed".
 
@@ -1334,7 +1337,7 @@ We add no emulator. This PC has too little memory.
 
 ### 12.2 One heavy job at a time
 
-`games/ghost_detective/tool/fl.sh` runs every heavy Flutter command. It works like the Unity runner of the owner's other project.
+`games/ghost_detective/tool/fl.sh` runs every heavy Flutter command.
 
 ```bash
 tool/fl.sh <who> test  [path]        # flutter test --concurrency=1
@@ -1394,7 +1397,7 @@ Builds, APK, AAB. Keystore and `key.properties`. `service_ids.local.json`. `goog
 | 1 | The painted rooms do not look good enough | **Very high** | Art test before any screen work. The app reads finished pictures, so the way of painting can change. |
 | 2 | The generator makes fair but dull cases | **Very high** | Paper tests P2–P6 before the generator is built. Writers write every person. |
 | 3 | This PC runs out of memory during a build | High | Lock, small Gradle memory, no emulator. Smoke build in the first tasks. |
-| 4 | Agents judge from pictures and miss what a hand feels | High | Owner tests at F-35 and V-49, not only at the end |
+| 4 | Agents judge from pictures and miss what a hand feels | High | Owner tests at F-39 and V-49, not only at the end |
 | 5 | The packages for ads, store and Play Games do not build together | High | F-26, early |
 | 6 | Our own cloud bridge has a fault and loses progress (9.4) | High | Local save always kept, merge tests, two-phone test, fallback in 08 |
 | 7 | Download grows above 200 MB | Medium | Budget, size test, order of cuts (8.3) |
