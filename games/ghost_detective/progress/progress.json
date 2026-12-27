@@ -282,8 +282,8 @@
           "id": "C-02",
           "title": "Story case 2 \"The Umbrella Shop\": full written plan",
           "role": "Game designer and writer",
-          "state": "doing",
-          "note": "Batch 1. An independent reader checks it afterwards."
+          "state": "review",
+          "note": "Written: 6 rooms, 24 clue cards, 5 puzzles, 3 lantern questions. An independent reader is testing it now."
         },
         {
           "id": "C-03",
@@ -458,6 +458,7 @@
     "Content is built in batches: about 50 hours of play first, then 100, 200, 300 and 500. One batch is finished and tested before the next starts."
   ],
   "log": [
+    "27 Dec: Story case 2 \"The Umbrella Shop\" is written and in independent testing.",
     "27 Dec: The tutorial and the example case now exist as real game data and load without errors.",
     "27 Dec: Art polish accepted: Nora's six expressions, a ghost hiding behind the coat stand, much smaller ghost files.",
     "27 Dec: Case model gaps, town data and economy numbers merged (767 tests).",
