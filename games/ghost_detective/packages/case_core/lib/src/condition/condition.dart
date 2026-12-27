@@ -106,6 +106,14 @@ sealed class Cond {
 
   bool holds(CondFacts facts);
 
+  /// Whether this condition can only hold while [part] holds: it is
+  /// [part], or an `all` with such a part, or an `any` whose parts all are.
+  bool requires(Cond part) => switch (this) {
+    AllOf(:final of) => of.any((c) => c.requires(part)),
+    AnyOf(:final of) => of.isNotEmpty && of.every((c) => c.requires(part)),
+    _ => this == part,
+  };
+
   Map<String, Object?> toJson();
 
   /// Two conditions are equal if they are written the same.

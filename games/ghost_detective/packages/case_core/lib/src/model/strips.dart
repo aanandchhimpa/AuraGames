@@ -4,6 +4,7 @@ library;
 import 'basics.dart';
 import 'case_file.dart';
 import 'data.dart';
+import 'readings.dart';
 
 /// The truth about one strip card. The case file holds it. The stamp of
 /// the player is in the state of the game. If the stamp is right is never
@@ -39,18 +40,27 @@ class StripTruth extends ModelData {
 ///
 /// The beats are those of the source, or those of its ghost. A strip with
 /// hum shows only square teeth, so it has no feeling and no beats.
+///
+/// Two sources may give the same card, if their truth is the same. The
+/// link check holds this.
 StripTruth? stripTruth(CaseFile c, String card) {
   for (final source in c.emf) {
-    if (source.humCard == card) return const StripTruth(hum: true);
-    if (source.card != card) continue;
-    if (source.feeling == null) return const StripTruth();
-    var beats = source.beats;
-    if (beats == null) {
-      for (final ghost in c.ghosts) {
-        if (ghost.id == source.ghost) beats = ghost.beats;
-      }
-    }
-    return StripTruth(feeling: source.feeling, beats: beats);
+    if (source.humCard == card) return sourceTruth(c, source, hum: true);
+    if (source.card == card) return sourceTruth(c, source, hum: false);
   }
   return null;
+}
+
+/// What a right stamp says of a strip that [source] prints, with the [hum]
+/// on or off.
+StripTruth sourceTruth(CaseFile c, EmfSource source, {required bool hum}) {
+  if (hum) return const StripTruth(hum: true);
+  if (source.feeling == null) return const StripTruth();
+  var beats = source.beats;
+  if (beats == null) {
+    for (final ghost in c.ghosts) {
+      if (ghost.id == source.ghost) beats = ghost.beats;
+    }
+  }
+  return StripTruth(feeling: source.feeling, beats: beats);
 }

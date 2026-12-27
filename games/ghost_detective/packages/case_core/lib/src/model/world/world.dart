@@ -17,6 +17,7 @@ class Chapter extends ModelData {
     this.parcels = const [],
     this.cabinet = const [],
     this.addresses = const [],
+    this.otherAges = const [],
     this.gives = const [],
   });
 
@@ -37,6 +38,7 @@ class Chapter extends ModelData {
       parcels: ids('parcels'),
       cabinet: ids('cabinet'),
       addresses: ids('addresses'),
+      otherAges: r.list('otherAges', AgedAddress.read),
       gives: List.unmodifiable(gives),
     );
   });
@@ -56,6 +58,9 @@ class Chapter extends ModelData {
   /// The addresses that are new in this chapter.
   final List<String> addresses;
 
+  /// Addresses of an earlier chapter that come back here in another age.
+  final List<AgedAddress> otherAges;
+
   /// The equipment that the player gets in this chapter. A set: each tool
   /// once. It is written in the order of the enum.
   final List<Equipment> gives;
@@ -72,9 +77,27 @@ class Chapter extends ModelData {
       'parcels': ?unlessEmpty(parcels),
       'cabinet': ?unlessEmpty(cabinet),
       'addresses': ?unlessEmpty(addresses),
+      'otherAges': ?jsonOf(otherAges),
       'gives': ?unlessEmpty([for (final tool in tools) tool.name]),
     };
   }
+}
+
+/// An address in one of its other ages.
+class AgedAddress extends ModelData {
+  const AgedAddress({required this.address, required this.age});
+
+  static AgedAddress read(JsonNode node) => node.object(
+    (r) => AgedAddress(address: r.id('address'), age: r.integer('age')),
+  );
+
+  final String address;
+
+  /// A key of `Address.otherAges`.
+  final int age;
+
+  @override
+  Map<String, Object?> toJson() => {'address': address, 'age': age};
 }
 
 /// One house of the town.
@@ -87,6 +110,7 @@ class Address extends ModelData {
     required this.electricSince,
     this.rooms = const [],
     this.otherAges = const {},
+    required this.plannedFiles,
     this.houseFiles = const [],
     this.coldFile,
   });
@@ -97,8 +121,10 @@ class Address extends ModelData {
     final ages = <int, List<String>>{};
     for (final e in r.map('otherAges', (v) => v).entries) {
       final age = int.tryParse(e.key);
-      if (age == null) {
-        e.value.fail('is not an age. The key must be a year such as 1900');
+      if (age == null || !roomAges.contains(age)) {
+        e.value.fail(
+          'is not an age. The key must be one of: ${roomAges.join(', ')}',
+        );
       }
       ages[age] = ids(e.value);
     }
@@ -110,6 +136,7 @@ class Address extends ModelData {
       electricSince: r.integer('electricSince'),
       rooms: r.list('rooms', (item) => item.id),
       otherAges: Map.unmodifiable(ages),
+      plannedFiles: r.integer('plannedFiles'),
       houseFiles: r.list('houseFiles', (item) => item.id),
       coldFile: r.maybe('coldFile')?.id,
     );
@@ -133,7 +160,12 @@ class Address extends ModelData {
   /// The room pictures of the house in another age. The key is the age.
   final Map<int, List<String>> otherAges;
 
-  /// The house files of this address.
+  /// How many house files this house has when it is complete. The house
+  /// history never says "complete" before so many are finished, also if
+  /// fewer are built yet (10, rule BR4).
+  final int plannedFiles;
+
+  /// The house files of this address that exist.
   final List<String> houseFiles;
 
   /// The cold file that opens when all house files here are finished.
@@ -149,6 +181,7 @@ class Address extends ModelData {
     'rooms': ?unlessEmpty(rooms),
     if (otherAges.isNotEmpty)
       'otherAges': {for (final e in otherAges.entries) '${e.key}': e.value},
+    'plannedFiles': plannedFiles,
     'houseFiles': ?unlessEmpty(houseFiles),
     'coldFile': ?coldFile,
   };
@@ -160,6 +193,7 @@ class World extends ModelData {
     this.format = currentFormat,
     this.chapters = const [],
     this.addresses = const [],
+    this.sharedRooms = const [],
   });
 
   /// Reads the text of the whole file.
@@ -178,6 +212,7 @@ class World extends ModelData {
       format: format.integer,
       chapters: r.list('chapters', Chapter.read),
       addresses: r.list('addresses', Address.read),
+      sharedRooms: r.list('sharedRooms', (item) => item.id),
     );
   });
 
@@ -188,11 +223,17 @@ class World extends ModelData {
   final List<Chapter> chapters;
   final List<Address> addresses;
 
+  /// The room pictures that belong to no address: shared places of the
+  /// town, special rooms of story cases, the office. Such as
+  /// `r_town_records_a`.
+  final List<String> sharedRooms;
+
   @override
   Map<String, Object?> toJson() => {
     'format': format,
     'chapters': ?jsonOf(chapters),
     'addresses': ?jsonOf(addresses),
+    'sharedRooms': ?unlessEmpty(sharedRooms),
   };
 }
 
@@ -308,6 +349,13 @@ class _WorldLinks {
         }
       }
 
+      if (address.houseFiles.length > address.plannedFiles) {
+        problem(
+          '$at.plannedFiles',
+          'is ${address.plannedFiles}, but the address has '
+              '${address.houseFiles.length} house files',
+        );
+      }
       rooms('$at.rooms', address.rooms);
       for (final e in address.otherAges.entries) {
         rooms('$at.otherAges.${e.key}', e.value);
@@ -334,6 +382,47 @@ class _WorldLinks {
     for (final e in inChapter.entries) {
       if (!addresses.containsKey(e.key)) {
         problem(e.value, 'names "${e.key}", but there is no such address');
+      }
+    }
+    final shared = <Object, String>{};
+    for (var i = 0; i < w.sharedRooms.length; i++) {
+      final id = w.sharedRooms[i];
+      define('sharedRooms[$i]', id, shared);
+      if (!isSharedRoomPictureId(id)) {
+        problem(
+          'sharedRooms[$i]',
+          'is "$id", but a room picture without an address looks like '
+              'r_town_records_a',
+        );
+      }
+    }
+    // An old address comes back in an age that it has, in a later chapter.
+    final aged = <Object, String>{};
+    for (var i = 0; i < w.chapters.length; i++) {
+      final list = w.chapters[i].otherAges;
+      for (var j = 0; j < list.length; j++) {
+        final at = 'chapters[$i].otherAges[$j]';
+        final id = list[j].address;
+        define(at, '$id in ${list[j].age}', aged);
+        final address = w.addresses.where((a) => a.id == id).firstOrNull;
+        if (address == null) {
+          problem('$at.address', 'names "$id", but there is no such address');
+          continue;
+        }
+        if (!address.otherAges.containsKey(list[j].age)) {
+          problem(
+            '$at.age',
+            'is ${list[j].age}, but address "$id" has no rooms of this age',
+          );
+        }
+        final newIn = w.chapters.where((c) => c.addresses.contains(id));
+        final here = w.chapters[i];
+        if (newIn.any((c) => identical(c, here) || c.number > here.number)) {
+          problem(
+            '$at.address',
+            'is "$id", but this address is not from an earlier chapter',
+          );
+        }
       }
     }
     // A house file and a cold file belong to one house.

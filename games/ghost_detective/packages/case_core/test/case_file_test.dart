@@ -249,7 +249,7 @@ void main() {
         PortraitKind.letter,
       ]);
       expect(c.ghosts.single.falseBeliefCard, 'W2');
-      expect(c.people.first.facts.single.shownByCard, 'C3');
+      expect(c.people.first.facts.single.shownBy, 'C3');
       expect(c.rooms.map((r) => r.id), ['hall', 'study']);
       expect(c.closeUps.single.parentRoom, 'hall');
       expect(c.items, hasLength(5));
@@ -585,7 +585,7 @@ void main() {
       'id': 'ada',
       'portrait': 'photo',
       'facts': [
-        {'id': 'wound_clock', 'shownByCard': 'C3'},
+        {'id': 'wound_clock', 'shownBy': 'C3'},
       ],
     },
     required: {'id', 'portrait'},
@@ -593,8 +593,8 @@ void main() {
   );
   checkModel(
     'PersonFact',
-    full: {'id': 'wound_clock', 'shownByCard': 'C3'},
-    required: {'id', 'shownByCard'},
+    full: {'id': 'wound_clock', 'shownBy': 'C3'},
+    required: {'id', 'shownBy'},
     read: PersonFact.read,
   );
   checkModel(

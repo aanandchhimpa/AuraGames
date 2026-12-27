@@ -382,6 +382,8 @@ class CloseUp extends ModelData {
     required this.id,
     required this.picture,
     required this.parentRoom,
+    this.states = const [],
+    this.statesOn = const [],
     this.hotspots = const [],
   });
 
@@ -390,6 +392,8 @@ class CloseUp extends ModelData {
       id: r.id('id'),
       picture: r.string('picture'),
       parentRoom: r.id('parentRoom'),
+      states: r.list('states', Patch.read),
+      statesOn: r.list('statesOn', StateRule.read),
       hotspots: r.list('hotspots', Hotspot.read),
     ),
   );
@@ -397,6 +401,13 @@ class CloseUp extends ModelData {
   final String id;
   final String picture;
   final String parentRoom;
+
+  /// The state patches of this picture, such as `drawer_open` or
+  /// `key_gone`. A close-up has no room picture, so they are here.
+  final List<Patch> states;
+
+  /// Which of [states] are on, and when.
+  final List<StateRule> statesOn;
   final List<Hotspot> hotspots;
 
   @override
@@ -404,6 +415,8 @@ class CloseUp extends ModelData {
     'id': id,
     'picture': picture,
     'parentRoom': parentRoom,
+    'states': ?jsonOf(states),
+    'statesOn': ?jsonOf(statesOn),
     'hotspots': ?jsonOf(hotspots),
   };
 }
@@ -450,6 +463,26 @@ class Hotspot extends ModelData {
   final Cond needs;
   final String? needsItem;
   final List<Gain> gives;
+
+  /// The puzzle whose end closes this hotspot: the target of a lock or a
+  /// machine. Null for every other hotspot.
+  String? get closedByPuzzle =>
+      kind == HotspotKind.lock || kind == HotspotKind.machine ? target : null;
+
+  /// Whether a tap can still reach this hotspot. A lock or machine whose
+  /// puzzle is solved or skipped takes no more taps. So a thing behind it,
+  /// on the same area, gets them.
+  bool takesTaps(CondFacts facts) {
+    final puzzle = closedByPuzzle;
+    return puzzle == null || !facts.puzzleDone(puzzle);
+  }
+
+  /// Whether this hotspot is the thing behind [other]: it is active only
+  /// when the puzzle of that lock or machine is done.
+  bool isBehind(Hotspot other) {
+    final puzzle = other.closedByPuzzle;
+    return puzzle != null && activeWhen.requires(PuzzleDone(puzzle));
+  }
 
   @override
   Map<String, Object?> toJson() => {

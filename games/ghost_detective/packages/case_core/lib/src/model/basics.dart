@@ -34,6 +34,9 @@ enum Equipment {
 
 enum Mood { evening, night, morning }
 
+/// The ages in which a room picture can be drawn.
+const List<int> roomAges = [1900, 1930, 1960, 2005];
+
 enum Gap { g1, g2, g3, g4, g5, g6, g7, g8 }
 
 enum Knot { wrongBelief, unfinishedWork, hiddenSecret, missedGoodbye, guarding }
@@ -47,6 +50,13 @@ class Area {
   );
 
   final int x, y, w, h;
+
+  /// Whether this area and [other] share at least one pixel.
+  bool overlaps(Area other) =>
+      x < other.x + other.w &&
+      other.x < x + w &&
+      y < other.y + other.h &&
+      other.y < y + h;
 
   Map<String, Object?> toJson() => {'x': x, 'y': y, 'w': w, 'h': h};
 

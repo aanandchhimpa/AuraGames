@@ -177,6 +177,26 @@ Map<String, Object?> letter() => {
   'right': 'sorry',
 };
 
+/// A trace and a wave as a letter holds them.
+Map<String, Object?> trace() => {
+  'id': 'U1',
+  'place': 'letter',
+  'frame': area,
+  'card': 'l001',
+  'activeWhen': always,
+};
+
+Map<String, Object?> wave() => {
+  'id': 'R1',
+  'isStation': true,
+  'pieces': [
+    {'id': 1, 'dial': 40, 'leftEnd': 0, 'rightEnd': 0},
+    {'id': 2, 'dial': 44, 'leftEnd': 0, 'rightEnd': 0},
+  ],
+  'order': [1, 2],
+  'activeWhen': always,
+};
+
 Map<String, Object?> cabinet() => {
   'id': 'z001',
   'chapter': 1,
@@ -222,7 +242,7 @@ void main() {
       expect(first.addresses, ['kl1', 'kl2']);
       expect(first.gives, isEmpty);
       expect(world.chapters.last.gives, [Equipment.uv, Equipment.memoryGlass]);
-      expect(world.chapters.last.coldFiles, ['c01']);
+      expect(world.chapters.last.coldFiles, ['c001']);
       final house = world.addresses[1];
       expect(house.id, 'kl2');
       expect(house.street, 'lane');
@@ -235,7 +255,7 @@ void main() {
       });
       expect(house.houseFiles, ['h003']);
       expect(house.coldFile, isNull);
-      expect(world.addresses.first.coldFile, 'c01');
+      expect(world.addresses.first.coldFile, 'c001');
     });
 
     test('nothing that was read can be changed', () {
@@ -305,8 +325,44 @@ void main() {
       expect(
         errorOf(() => readWorld(json)),
         '$worldFile: addresses[1].otherAges.old is not an age. The key '
-        'must be a year such as 1900',
+        'must be one of: 1900, 1930, 1960, 2005',
       );
+      // A year that no room picture is drawn in.
+      setAt(json, 'addresses[1].otherAges', {
+        '1950': ['r_kl2_parlour_b'],
+      });
+      expect(
+        errorOf(() => readWorld(json)),
+        '$worldFile: addresses[1].otherAges.1950 is not an age. The key '
+        'must be one of: 1900, 1930, 1960, 2005',
+      );
+      for (final age in roomAges) {
+        setAt(json, 'addresses[1].otherAges', {
+          '$age': ['r_kl2_parlour_b'],
+        });
+        expect(readWorld(json).addresses[1].otherAges.keys, [age]);
+      }
+    });
+
+    test('an old address comes back in a later chapter, in another age', () {
+      final world = World.parse(worldText(), file: worldFile);
+      final back = world.chapters.last.otherAges.single;
+      expect(back.address, 'kl2');
+      expect(back.age, 1900);
+      expect(world.chapters.first.otherAges, isEmpty);
+      expect(
+        () => world.chapters.last.otherAges.clear(),
+        throwsUnsupportedError,
+      );
+    });
+
+    test('rooms without an address, and the planned files of a house', () {
+      final world = World.parse(worldText(), file: worldFile);
+      expect(world.sharedRooms, ['r_town_records_a', 'r_story_light_room_a']);
+      expect(() => world.sharedRooms.clear(), throwsUnsupportedError);
+      // Two files are built, five are planned: the house is not complete.
+      expect(world.addresses.first.houseFiles, hasLength(2));
+      expect(world.addresses.first.plannedFiles, 5);
     });
   });
 
@@ -383,7 +439,65 @@ void main() {
       [
         'chapters[1].addresses[1] is "kl2", but this is already used at '
             'chapters[0].addresses[1]',
+        'chapters[1].otherAges[0].address is "kl2", but this address is not '
+            'from an earlier chapter',
       ],
+    );
+    check(
+      'another age that the address does not have',
+      (j) => setAt(j, 'chapters[1].otherAges[0].age', 1960),
+      [
+        'chapters[1].otherAges[0].age is 1960, but address "kl2" has no '
+            'rooms of this age',
+      ],
+    );
+    check(
+      'another age of an address that does not exist, and one twice',
+      (j) => setAt(j, 'chapters[1].otherAges', [
+        {'address': 'zz9', 'age': 1900},
+        {'address': 'kl2', 'age': 1900},
+        {'address': 'kl2', 'age': 1900},
+      ]),
+      [
+        'chapters[1].otherAges[0].address names "zz9", but there is no such '
+            'address',
+        'chapters[1].otherAges[2] is "kl2 in 1900", but this is already '
+            'used at chapters[1].otherAges[1]',
+      ],
+    );
+    check(
+      'another age in the chapter in which the address is new',
+      (j) {
+        setAt(j, 'chapters[0].otherAges', [
+          {'address': 'kl2', 'age': 1900},
+        ]);
+        setAt(j, 'chapters[1].otherAges', null);
+      },
+      [
+        'chapters[0].otherAges[0].address is "kl2", but this address is not '
+            'from an earlier chapter',
+      ],
+    );
+    check(
+      'a shared room in a wrong form, and one twice',
+      (j) => setAt(j, 'sharedRooms', [
+        'r_town_records_a',
+        'r_kl2_parlour_a',
+        'records',
+        'r_town_records_a',
+      ]),
+      [
+        for (final (i, id) in [(1, 'r_kl2_parlour_a'), (2, 'records')])
+          'sharedRooms[$i] is "$id", but a room picture without an address '
+              'looks like r_town_records_a',
+        'sharedRooms[3] is "r_town_records_a", but this is already used at '
+            'sharedRooms[0]',
+      ],
+    );
+    check(
+      'more house files than the house plans',
+      (j) => setAt(j, 'addresses[0].plannedFiles', 1),
+      ['addresses[0].plannedFiles is 1, but the address has 2 house files'],
     );
     check(
       'an address id twice, and in a wrong form',
@@ -408,6 +522,8 @@ void main() {
             'this address looks like r_Market_1_parlour_a',
         'chapters[0].addresses[1] names "kl2", but there is no such address',
         'chapters[1].addresses[0] names "sm1", but there is no such address',
+        'chapters[1].otherAges[0].address names "kl2", but there is no such '
+            'address',
       ],
     );
     check(
@@ -438,14 +554,14 @@ void main() {
     check(
       'a cold file without its house',
       (j) => setAt(j, 'addresses[0].coldFile', null),
-      ['chapters[1].coldFiles[0] is "c01", but no address has this file'],
+      ['chapters[1].coldFiles[0] is "c001", but no address has this file'],
     );
     check(
       'a cold file that is not one',
       (j) => setAt(j, 'addresses[1].coldFile', 'h001'),
       [
         'addresses[1].coldFile is "h001", but the id of a cold file looks '
-            'like c01',
+            'like c001',
         'addresses[1].coldFile is "h001", but this is already used at '
             'addresses[0].houseFiles[0]',
       ],
@@ -462,8 +578,15 @@ void main() {
   );
   checkModel(
     'Address',
-    full: {...address as Map<String, Object?>, 'coldFile': 'c02'},
-    required: {'id', 'street', 'number', 'built', 'electricSince'},
+    full: {...address as Map<String, Object?>, 'coldFile': 'c002'},
+    required: {
+      'id',
+      'street',
+      'number',
+      'built',
+      'electricSince',
+      'plannedFiles',
+    },
     read: Address.read,
   );
   checkModel(
@@ -473,26 +596,14 @@ void main() {
     read: World.read,
   );
   checkModel(
+    'AgedAddress',
+    full: {'address': 'kl2', 'age': 1900},
+    required: {'address', 'age'},
+    read: AgedAddress.read,
+  );
+  checkModel(
     'Letter',
-    full: {
-      ...letter(),
-      'trace': {
-        'id': 'U1',
-        'place': 'letter',
-        'frame': area,
-        'card': 'V1',
-        'activeWhen': always,
-      },
-      'wave': {
-        'id': 'R1',
-        'isStation': true,
-        'pieces': [
-          {'id': 1, 'dial': 40, 'leftEnd': 0, 'rightEnd': 0},
-        ],
-        'order': [1],
-        'activeWhen': always,
-      },
-    },
+    full: {...letter(), 'trace': trace(), 'wave': wave()},
     required: {'id', 'right'},
     read: Letter.read,
   );
@@ -810,20 +921,143 @@ void main() {
         'letters.json: the top level has 0 readings, but a letter has '
             'exactly one: a strip, a trace or a wave',
       ]);
+      expect(problems({...letter(), 'trace': trace()}), [
+        'letters.json: the top level has 2 readings, but a letter has '
+            'exactly one: a strip, a trace or a wave',
+      ]);
+    });
+
+    Map<String, Object?> with_(String reading, Map<String, Object?> parts) {
+      final base = switch (reading) {
+        'strip' => letter()['strip'] as Map<String, Object?>,
+        'trace' => trace(),
+        _ => wave(),
+      };
+      return {
+        ...letter()..remove('strip'),
+        reading: {...base, ...parts},
+      };
+    }
+
+    test('a trace or a wave alone is good', () {
+      expect(problems(with_('trace', {})), isEmpty);
+      expect(problems(with_('wave', {})), isEmpty);
+      expect(problems(with_('wave', {'card': 'l001'})), isEmpty);
+      expect(problems(with_('strip', {'card': 'l001'})), isEmpty);
+    });
+
+    test('the place of a reading is the sheet, its card is the letter', () {
+      expect(problems(with_('strip', {'place': 'kitchen', 'card': 'M1'})), [
+        'letters.json: strip.place is "kitchen", but the place of a reading '
+            'in a letter is "letter"',
+        'letters.json: strip.card is "M1", but in a letter it is the id of '
+            'the letter, "l001"',
+      ]);
+      expect(problems(with_('trace', {'place': 'K1', 'card': 'V1'})), [
+        'letters.json: trace.place is "K1", but the place of a reading in a '
+            'letter is "letter"',
+        'letters.json: trace.card is "V1", but in a letter it is the id of '
+            'the letter, "l001"',
+      ]);
+      expect(problems(with_('wave', {'card': 'W1'})), [
+        'letters.json: wave.card is "W1", but in a letter it is the id of '
+            'the letter, "l001"',
+      ]);
+    });
+
+    test('nothing in a letter waits for a condition', () {
+      for (final reading in ['strip', 'trace', 'wave']) {
+        expect(
+          problems(
+            with_(reading, {
+              'activeWhen': {'hasCard': 'C1'},
+            }),
+          ),
+          [
+            'letters.json: $reading.activeWhen must be {}: nothing in a '
+                'letter waits for a condition',
+          ],
+          reason: reading,
+        );
+      }
+    });
+
+    test('a letter has no ghost, circuit, person or room', () {
       expect(
-        problems({
-          ...letter(),
-          'trace': {
-            'id': 'U1',
-            'place': 'letter',
-            'frame': area,
-            'card': 'V1',
-            'activeWhen': always,
-          },
-        }),
+        problems(
+          with_('strip', {
+            'ghost': 'clerk',
+            'humCircuit': 'c1',
+            'humHeight': 2,
+            'humCard': 'M2',
+          }),
+        ),
         [
-          'letters.json: the top level has 2 readings, but a letter has '
-              'exactly one: a strip, a trace or a wave',
+          'letters.json: strip.ghost is given, but a letter has no ghost',
+          'letters.json: strip.humCircuit is given, but a letter has no '
+              'circuit',
+          'letters.json: strip.humCard is given, but a letter has no cards',
+        ],
+      );
+      expect(
+        problems(
+          with_('trace', {
+            'layers': [
+              {
+                'form': 'print',
+                'person': 'rufus',
+                'file': 'u1',
+                'stuff': 'hand',
+              },
+            ],
+          }),
+        ),
+        [
+          'letters.json: trace.layers[0].person is given, but a letter has '
+              'no people',
+        ],
+      );
+      expect(
+        problems(
+          with_('wave', {
+            'ghost': 'clerk',
+            'isStation': false,
+            'rooms': ['hall'],
+            'weakRooms': ['attic'],
+          }),
+        ),
+        [
+          'letters.json: wave.ghost is given, but a letter has no ghost',
+          'letters.json: wave.rooms is given, but a letter has no rooms',
+          'letters.json: wave.weakRooms is given, but a letter has no rooms',
+        ],
+      );
+    });
+
+    test('the reading itself is checked as in a case', () {
+      // A feeling needs beats. A letter has no ghost to give them.
+      expect(problems(with_('strip', {'beats': null})), [
+        'letters.json: strip.feeling is given, but both ghost and beats are '
+            'missing',
+      ]);
+      expect(problems(with_('strip', {'height': 0})), [
+        'letters.json: strip.feeling is given, but the height is 0: a '
+            'silent thing has no feeling',
+      ]);
+      expect(problems(with_('strip', {'humHeight': 2})), [
+        'letters.json: strip.humHeight is given, but humCircuit is missing',
+      ]);
+      expect(
+        problems(
+          with_('wave', {
+            'order': [2, 2, 3],
+          }),
+        ),
+        [
+          'letters.json: wave.order[1] is 2, but this piece is already at '
+              'wave.order[0]',
+          'letters.json: wave.order[2] names 3, but there is no such piece',
+          'letters.json: wave.order does not hold piece 1',
         ],
       );
     });
@@ -875,11 +1109,91 @@ void main() {
       ]);
     });
 
+    test('it is always open', () {
+      final json = cabinet();
+      (json['puzzle'] as Map<String, Object?>)['opensWhen'] = {
+        'chapterOpen': 2,
+      };
+      expect(problems(json), [
+        'ch01.json: puzzle.opensWhen must be {}: a cabinet puzzle of an '
+            'open chapter is always free',
+      ]);
+    });
+
     test('its id is that of a cabinet puzzle', () {
       expect(problems(cabinet()..['id'] = 'p001'), [
         'ch01.json: id is "p001", but the id of a cabinet puzzle looks like '
             'z001',
       ]);
+    });
+  });
+
+  group('things with a price', () {
+    Map<String, Object?> lamp([Map<String, Object?> parts = const {}]) => {
+      'id': 'green_lamp',
+      'chapter': 2,
+      'kind': 'lamp',
+      'place': 'desk_left',
+      'price': 800,
+      ...parts,
+    };
+
+    test('a decoration has one of the classes of the catalogue', () {
+      for (final kind in DecorationKind.values) {
+        expect(Decoration.read(node(lamp({'kind': kind.name}))).kind, kind);
+      }
+      expect(
+        errorOf(() => Decoration.read(node(lamp({'kind': 'statue'})))),
+        'f.json: kind is "statue", but must be one of: small, lamp, rug, '
+        'wallpaper',
+      );
+    });
+
+    test('a price is not negative', () {
+      expect(Decoration.read(node(lamp({'price': 0}))).price, 0);
+      expect(
+        errorOf(() => Decoration.read(node(lamp({'price': -1})))),
+        'f.json: price is -1, but a price must not be negative',
+      );
+      expect(
+        errorOf(
+          () => SecondHand.read(
+            node({
+              'id': 'g01',
+              'chapter': 1,
+              'price': -600,
+              'mystery': parcel('g01'),
+            }),
+          ),
+        ),
+        'f.json: price is -600, but a price must not be negative',
+      );
+    });
+
+    test('the ids of the catalogue are used once', () {
+      List<String> problems(List<Map<String, Object?>> list) => texts(
+        findDecorationProblems([
+          for (final json in list) Decoration.read(node(json)),
+        ], file: 'catalogue.json'),
+      );
+      expect(
+        problems([
+          lamp(),
+          lamp({'id': 'red_rug', 'kind': 'rug'}),
+        ]),
+        isEmpty,
+      );
+      expect(
+        problems([
+          lamp(),
+          lamp({'id': 'red_rug'}),
+          lamp(),
+        ]),
+        [
+          'catalogue.json: [2].id is "green_lamp", but this id is already '
+              'used at [0].id',
+        ],
+      );
     });
   });
 }

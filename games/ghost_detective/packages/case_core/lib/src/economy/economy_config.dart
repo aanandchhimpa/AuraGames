@@ -33,6 +33,83 @@ int _amount(JsonReader r, String key) {
 
 const int _none = 0;
 
+/// A kind of content that has a hint price and a patience clock.
+enum ContentKind {
+  tutorial('tutorial'),
+  story('story'),
+  house('house'),
+  cold('cold'),
+  odd('odd'),
+  parcel('parcel'),
+  cabinet('cabinet'),
+  secondHand('second_hand'),
+  boardStep('board_step');
+
+  const ContentKind(this.key);
+
+  /// The name in the file.
+  final String key;
+
+  /// The kind of content of a case file of this [kind].
+  static ContentKind ofCase(CaseKind kind) => switch (kind) {
+    CaseKind.tutorial => tutorial,
+    CaseKind.story => story,
+    CaseKind.house => house,
+    CaseKind.cold => cold,
+    CaseKind.odd => odd,
+    CaseKind.parcel => parcel,
+  };
+}
+
+/// The price group of a kind of content.
+enum PriceGroup { file, small, free }
+
+/// The time group of a kind of content.
+enum TimeGroup { long, short, free }
+
+/// Reads `kinds`: for each group, its kinds. Every kind of content must be
+/// in exactly one group.
+Map<ContentKind, G> _groups<G extends Enum>(JsonNode node, List<G> groups) =>
+    node.object((r) {
+      final of = <ContentKind, G>{};
+      for (final group in groups) {
+        for (final item in r.node(group.name).list) {
+          final name = item.string;
+          final kind = ContentKind.values
+              .where((k) => k.key == name)
+              .firstOrNull;
+          if (kind == null) {
+            item.fail(
+              'is "$name", but must be one of: '
+              '${ContentKind.values.map((k) => k.key).join(', ')}',
+            );
+          }
+          if (of.containsKey(kind)) {
+            item.fail('is "$name", but this kind is already in a group');
+          }
+          of[kind] = group;
+        }
+      }
+      for (final kind in ContentKind.values) {
+        if (!of.containsKey(kind)) {
+          node.fail('does not hold the kind "${kind.key}" in any group');
+        }
+      }
+      return Map.unmodifiable(of);
+    });
+
+/// Writes `kinds` again, in the order of the kinds.
+Map<String, Object?> _groupsJson<G extends Enum>(
+  Map<ContentKind, G> of,
+  List<G> groups,
+) => {
+  for (final group in groups)
+    group.name: [
+      for (final e in of.entries)
+        if (e.value == group) e.key.key,
+    ],
+};
+
 /// All numbers of the economy.
 class EconomyConfig extends ModelData {
   const EconomyConfig({
@@ -42,8 +119,13 @@ class EconomyConfig extends ModelData {
     required this.earnSmall,
     required this.hintFile,
     required this.hintSmall,
+    required this.priceGroups,
     required this.patienceLong,
     required this.patienceShort,
+    required this.activeTimeoutSeconds,
+    required this.movesPerTry,
+    required this.timeGroups,
+    required this.maxWaitingLetters,
     required this.ads,
     required this.afterAll,
   });
@@ -54,18 +136,29 @@ class EconomyConfig extends ModelData {
 
   static EconomyConfig read(JsonNode node) => node.object((r) {
     final earnFile = r.node('earn_file');
-    final (hintFile, hintSmall) = r
+    final (hintFile, hintSmall, priceGroups) = r
         .node('hint_price')
         .object(
-          (h) =>
-              (HintPrice.read(h.node('file')), HintPrice.read(h.node('small'))),
+          (h) => (
+            HintPrice.read(h.node('file')),
+            HintPrice.read(h.node('small')),
+            _groups(h.node('kinds'), PriceGroup.values),
+          ),
         );
-    final (patienceLong, patienceShort) = r
+    final (patienceLong, patienceShort, timeout, moves, timeGroups) = r
         .node('patience')
         .object(
-          (p) =>
-              (Patience.read(p.node('long')), Patience.read(p.node('short'))),
+          (p) => (
+            Patience.read(p.node('long')),
+            Patience.read(p.node('short')),
+            _amount(p, 'active_timeout_s'),
+            _amount(p, 'moves_per_try'),
+            _groups(p.node('kinds'), TimeGroup.values),
+          ),
         );
+    final maxWaiting = r
+        .node('letters')
+        .object((l) => _amount(l, 'max_waiting'));
     return EconomyConfig(
       version: r.integer('economy_version'),
       earnFile: earnFile.object(
@@ -78,8 +171,13 @@ class EconomyConfig extends ModelData {
       earnSmall: SmallPoints.read(r.node('earn_small')),
       hintFile: hintFile,
       hintSmall: hintSmall,
+      priceGroups: priceGroups,
       patienceLong: patienceLong,
       patienceShort: patienceShort,
+      activeTimeoutSeconds: timeout,
+      movesPerTry: moves,
+      timeGroups: timeGroups,
+      maxWaitingLetters: maxWaiting,
       ads: AdRules.read(r.node('ads')),
       afterAll: AfterAll.read(r.node('after_all')),
     );
@@ -113,8 +211,52 @@ class EconomyConfig extends ModelData {
   /// The prices of hints in small content.
   final HintPrice hintSmall;
 
+  /// The price group of every kind of content, from the file.
+  final Map<ContentKind, PriceGroup> priceGroups;
+
   /// When help becomes free in long files, and in short content.
   final Patience patienceLong, patienceShort;
+
+  /// After so many seconds without a touch the player is "not active".
+  final int activeTimeoutSeconds;
+
+  /// So many moves in a puzzle count as one try.
+  final int movesPerTry;
+
+  /// The time group of every kind of content, from the file.
+  final Map<ContentKind, TimeGroup> timeGroups;
+
+  /// So many letters can wait in the letter box.
+  final int maxWaitingLetters;
+
+  /// The kinds that have no skip (07, section 4, and the note under the
+  /// JSON of section 10). The file has no key for this yet.
+  static const Set<ContentKind> noSkipKinds = {
+    ContentKind.secondHand,
+    ContentKind.boardStep,
+  };
+
+  /// The prices of hints for this [kind]. Null if its hints are free.
+  HintPrice? hintPriceOf(ContentKind kind) => switch (priceGroups[kind]!) {
+    PriceGroup.file => hintFile,
+    PriceGroup.small => hintSmall,
+    PriceGroup.free => null,
+  };
+
+  /// Whether a goal of this [kind] can be skipped at all.
+  bool hasSkip(ContentKind kind) => !noSkipKinds.contains(kind);
+
+  /// The price of a skip for this [kind]. Null if the kind has no skip, or
+  /// if its help is free.
+  int? skipPriceOf(ContentKind kind) =>
+      hasSkip(kind) ? hintPriceOf(kind)?.skip : null;
+
+  /// When help becomes free for this [kind]. Null if it is free at once.
+  Patience? patienceOf(ContentKind kind) => switch (timeGroups[kind]!) {
+    TimeGroup.long => patienceLong,
+    TimeGroup.short => patienceShort,
+    TimeGroup.free => null,
+  };
   final AdRules ads;
   final AfterAll afterAll;
 
@@ -126,11 +268,19 @@ class EconomyConfig extends ModelData {
     },
     'earn_part': earnPart.toJson(),
     'earn_small': earnSmall.toJson(),
-    'hint_price': {'file': hintFile.toJson(), 'small': hintSmall.toJson()},
+    'hint_price': {
+      'file': hintFile.toJson(),
+      'small': hintSmall.toJson(),
+      'kinds': _groupsJson(priceGroups, PriceGroup.values),
+    },
     'patience': {
       'long': patienceLong.toJson(),
       'short': patienceShort.toJson(),
+      'active_timeout_s': activeTimeoutSeconds,
+      'moves_per_try': movesPerTry,
+      'kinds': _groupsJson(timeGroups, TimeGroup.values),
     },
+    'letters': {'max_waiting': maxWaitingLetters},
     'ads': ads.toJson(),
     'after_all': afterAll.toJson(),
   };
@@ -283,14 +433,24 @@ class Patience extends ModelData {
     required this.level3Tries,
   });
 
-  static Patience read(JsonNode node) => node.object(
-    (r) => Patience(
+  static Patience read(JsonNode node) => node.object((r) {
+    final patience = Patience(
       level2Minutes: _amount(r, 'l2_min'),
       level2Tries: _amount(r, 'l2_tries'),
       level3Minutes: _amount(r, 'l3_min'),
       level3Tries: _amount(r, 'l3_tries'),
-    ),
-  );
+    );
+    // The third hint is never free before the second.
+    if (patience.level2Minutes > patience.level3Minutes) {
+      r
+          .node('l2_min')
+          .fail(
+            'is ${patience.level2Minutes}, but l3_min is '
+            '${patience.level3Minutes}: the second hint is free first',
+          );
+    }
+    return patience;
+  });
 
   final int level2Minutes, level2Tries, level3Minutes, level3Tries;
 
@@ -314,6 +474,7 @@ class AdRules extends ModelData {
     required this.letterBoxPoints,
     required this.letterBoxPerDay,
     required this.forcedKinds,
+    required this.forcedPerFile,
     required this.forcedGapActiveMinutes,
   });
 
@@ -335,14 +496,24 @@ class AdRules extends ModelData {
     final (letterBoxPoints, letterBoxPerDay) = r
         .node('A3')
         .object((a) => (_amount(a, 'points'), _amount(a, 'per_day')));
-    final (forcedKinds, forcedGap) = r.node('I1').object((a) {
+    final (forcedKinds, forcedPerFile, forcedGap) = r.node('I1').object((a) {
       final kinds = <CaseKind>[];
       for (final item in a.node('kinds').list) {
         final kind = item.oneOf(CaseKind.values);
         if (kinds.contains(kind)) item.fail('is listed twice: "${kind.name}"');
+        if (neverForced.contains(kind)) {
+          item.fail(
+            'is "${kind.name}", but a full-screen ad never comes after '
+            'this kind',
+          );
+        }
         kinds.add(kind);
       }
-      return (List<CaseKind>.unmodifiable(kinds), _amount(a, 'gap_active_min'));
+      return (
+        List<CaseKind>.unmodifiable(kinds),
+        _amount(a, 'per_file'),
+        _amount(a, 'gap_active_min'),
+      );
     });
     return AdRules(
       hintReward: hintReward,
@@ -353,9 +524,14 @@ class AdRules extends ModelData {
       letterBoxPoints: letterBoxPoints,
       letterBoxPerDay: letterBoxPerDay,
       forcedKinds: forcedKinds,
+      forcedPerFile: forcedPerFile,
       forcedGapActiveMinutes: forcedGap,
     );
   });
+
+  /// After these kinds a full-screen ad never comes (07, check T10). The
+  /// file may not name them for I1.
+  static const Set<CaseKind> neverForced = {CaseKind.tutorial, CaseKind.parcel};
 
   /// The kinds of file whose results page has the ad A2.
   static const List<CaseKind> resultKinds = [
@@ -383,6 +559,9 @@ class AdRules extends ModelData {
   /// I1: after which kinds of file a full-screen ad may come.
   final List<CaseKind> forcedKinds;
 
+  /// I1: how often for one file.
+  final int forcedPerFile;
+
   /// I1: the active minutes that must lie between two full-screen ads.
   final int forcedGapActiveMinutes;
 
@@ -397,6 +576,7 @@ class AdRules extends ModelData {
     'A3': {'points': letterBoxPoints, 'per_day': letterBoxPerDay},
     'I1': {
       'kinds': [for (final kind in forcedKinds) kind.name],
+      'per_file': forcedPerFile,
       'gap_active_min': forcedGapActiveMinutes,
     },
   };

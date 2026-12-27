@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:case_core/case_core.dart';
 import 'package:test/test.dart';
 
+import 'model_check.dart' show node;
 import 'small_case.dart';
 
 /// The link problems of the small case after [change], as text.
@@ -33,7 +34,7 @@ void addCopy(
 const links = <String, String>{
   'startRoom': 'room',
   'ghosts[0].personId': 'person',
-  'people[0].facts[0].shownByCard': 'card',
+  'people[0].facts[0].shownBy': 'card or finding',
   'rooms[0].right': 'room',
   'rooms[1].left': 'room',
   'rooms[0].hotspots[0].target': 'close-up',
@@ -127,6 +128,9 @@ const links = <String, String>{
   'rooms[0].hotspots[4].needs.hasCard': 'card',
   'rooms[1].hotspots[1].activeWhen.puzzleDone': 'puzzle',
   'closeUps[0].hotspots[0].needs.hasItem': 'item',
+  'closeUps[0].statesOn[0].patch': 'state patch in this close-up',
+  'closeUps[0].statesOn[0].when.puzzleDone': 'puzzle',
+  'emf[3].card': 'card',
   'voices[0].activeWhen.roomVisited': 'room',
   'answers[2].activeWhen.hasFinding': 'finding',
   'puzzles[1].opensWhen.hasItem': 'item',
@@ -320,11 +324,14 @@ void main() {
           ),
         );
         // A copy of a room or close-up also has copies of its hotspots.
-        // A copy of an EMF source also gives the same strip cards again.
+        // A copy of a hotspot lies on the area of the first.
+        // A copy of an EMF source, and only that, gives the hum strip of
+        // the first as its clean strip is given.
         final others = problems.where(
           (p) =>
               (list.endsWith('hotspots') || !p.contains('.hotspots[')) &&
-              !p.contains('gives this card already'),
+              !p.contains('.area overlaps the area of ') &&
+              !(list == 'emf' && p.contains('gives this card already')),
         );
         expect(others, hasLength(1));
       });
@@ -336,6 +343,8 @@ void main() {
         [
           'small_case.json: closeUps[0].hotspots[0].id is "coat", '
               'but this id is already used at rooms[0].hotspots[2].id',
+          'small_case.json: closeUps[0].hotspots[0].needsItem is "winder", '
+              'but this item does not name "coat" in usedAt',
           'small_case.json: items[3].usedAt[0] names "clock_works", '
               'but there is no such hotspot',
         ],
@@ -348,6 +357,7 @@ void main() {
         setAt(j, 'rooms[0].hotspots[0].target', 'study');
         setAt(j, 'uv[0].place', 'study');
         setAt(j, 'emf[2].place', 'study');
+        setAt(j, 'emf[3].place', 'study');
       });
       expect(problems, [
         'small_case.json: closeUps[0].id is "study", '
@@ -503,6 +513,8 @@ void main() {
       'rooms[].picture',
       'rooms[].swapsOn[]',
       'rooms[].statesOn[].patch',
+      'closeUps[].states[].group',
+      'closeUps[].states[].file',
       'rooms[].objects[].object',
       'rooms[].objects[].slot',
       'closeUps[].picture',
@@ -553,6 +565,7 @@ void main() {
       'circuits[1].id',
       'emf[0].id',
       'emf[2].id',
+      'emf[3].id',
       'triggers[1].id',
       'farewell.beliefs[1].id',
     };
@@ -648,7 +661,16 @@ void main() {
     check('a lock with a key and no puzzle is good', (j) {
       setAt(j, 'rooms[1].hotspots[3].needs', <String, Object?>{});
       setAt(j, 'rooms[1].hotspots[3].needsItem', 'small_key');
+      setAt(j, 'items[0].usedAt', ['desk_lock', 'violet_box']);
     }, []);
+    check(
+      'a hotspot needs an item that is not used there',
+      (j) => setAt(j, 'rooms[1].hotspots[3].needsItem', 'small_key'),
+      [
+        'rooms[1].hotspots[3].needsItem is "small_key", but this item does '
+            'not name "violet_box" in usedAt',
+      ],
+    );
     check('a lock with a puzzle is good', (j) {
       setAt(j, 'rooms[1].hotspots[3].needs', <String, Object?>{});
       setAt(j, 'rooms[1].hotspots[3].target', 'Z1');
@@ -671,7 +693,10 @@ void main() {
     );
     check(
       'the seven-beat source must have 7 beats: another number',
-      (j) => setAt(j, 'emf[1].beats', 6),
+      (j) {
+        setAt(j, 'emf[1].beats', 6);
+        setAt(j, 'emf[3].beats', 6);
+      },
       [
         'ending.sevenBeatSource names "E2", but the beats of this EMF '
             'source are 6, not 7',
@@ -832,12 +857,246 @@ void main() {
     check(
       'a strip card comes from one source',
       (j) => setAt(j, 'emf[1].card', 'M2'),
-      ['emf[1].card is "M2", but emf[0].card gives this card already'],
+      [
+        'emf[1].card is "M2", but emf[0].card gives this card already, with '
+            'another feeling, other beats or another hum',
+      ],
     );
+    test('two sources with the same truth may give one strip card', () {
+      // The small case has this: E2 in the study and E4 in the close-up.
+      final c = smallCaseJson();
+      expect(valueAt(c, 'emf[1].card'), valueAt(c, 'emf[3].card'));
+      expect(problemsAfter((_) {}), isEmpty);
+      // The beats of a ghost and the same beats of the source are one truth.
+      expect(
+        problemsAfter((j) {
+          setAt(j, 'emf[3].card', 'M2');
+          setAt(j, 'emf[3].feeling', 'promise');
+          setAt(j, 'emf[3].beats', 3);
+        }),
+        isEmpty,
+      );
+    });
+    check(
+      'the second source of a strip card has other beats',
+      (j) => setAt(j, 'emf[3].beats', 5),
+      [
+        'emf[3].card is "M3", but emf[1].card gives this card already, with '
+            'another feeling, other beats or another hum',
+      ],
+    );
+    check(
+      'the second source of a strip card has another feeling',
+      (j) => setAt(j, 'emf[3].feeling', 'guilt'),
+      [
+        'emf[3].card is "M3", but emf[1].card gives this card already, with '
+            'another feeling, other beats or another hum',
+      ],
+    );
+    check(
+      'a hum strip is not the clean strip of another source',
+      (j) => setAt(j, 'emf[3].card', 'M1'),
+      [
+        'emf[3].card is "M1", but emf[0].humCard gives this card already, '
+            'with another feeling, other beats or another hum',
+      ],
+    );
+    check(
+      'the strip of a ghost shows a feeling',
+      (j) => setAt(j, 'emf[0].feeling', null),
+      [
+        'emf[0].feeling is missing: the strip of a ghost with height 4 '
+            'shows a feeling',
+      ],
+    );
+    check(
+      'a silent thing has no feeling',
+      (j) {
+        setAt(j, 'emf[1].height', 0);
+        setAt(j, 'emf[3].height', 0);
+      },
+      [
+        for (final i in [1, 3])
+          'emf[$i].feeling is given, but the height is 0: a silent thing '
+              'has no feeling',
+      ],
+    );
+    check('a silent thing of a ghost needs no feeling', (j) {
+      setAt(j, 'emf[0].height', 0);
+      setAt(j, 'emf[0].feeling', null);
+    }, []);
+    check(
+      'a room twice in the weak rooms',
+      (j) => setAt(j, 'voices[0].weakRooms', ['hall', 'hall']),
+      ['voices[0].weakRooms[1] is "hall", but this room is already in the list'],
+    );
+    check(
+      'weak rooms without a room in which the voice is clear',
+      (j) => setAt(j, 'voices[0].rooms', null),
+      [
+        'voices[0].weakRooms is given, but rooms is empty: a voice is clear '
+            'in at least one room',
+      ],
+    );
+    check(
+      'an item twice in the Farewell',
+      (j) => setAt(j, 'farewell.items', ['winder', 'winder']),
+      ['farewell.items[1] is "winder", but this item is already in the list'],
+    );
+    check(
+      'two answers of one ghost to one question about one card',
+      (j) => addCopy(j, 'answers[0]', (a) => a['card'] = null),
+      [
+        'answers[3] asks ghost "g1" the question whose about "C2", but '
+            'answers[0] answers this already',
+      ],
+    );
+    check(
+      'another question about the same card is another answer',
+      (j) => addCopy(j, 'answers[0]', (a) => a['question'] = 'whatHappened'),
+      [],
+    );
+    check(
+      'a fact of a person is shown by a card or by a finding',
+      (j) => setAt(j, 'people[0].facts[0].shownBy', 'F1'),
+      [],
+    );
+    check(
+      'the radio as a main tool needs a ghost with a false belief',
+      (j) {
+        setAt(j, 'mainTools', ['emf', 'radio']);
+        setAt(j, 'ghosts[0].falseBeliefCard', null);
+      },
+      [
+        'ghosts has no falseBeliefCard, but the radio is a main tool: at '
+            'least one ghost must have one',
+      ],
+    );
+    check('the radio as a main tool, with a false belief', (j) {
+      setAt(j, 'mainTools', ['emf', 'radio']);
+    }, []);
+    check('no radio as a main tool, no false belief', (j) {
+      setAt(j, 'ghosts[0].falseBeliefCard', null);
+    }, []);
+    check(
+      'a state of a close-up is used twice',
+      (j) => addCopy(j, 'closeUps[0].states[0]'),
+      [
+        'closeUps[0].states[1].id is "works_open", but this id is already '
+            'used at closeUps[0].states[0].id',
+      ],
+    );
+
+    group('two hotspots on one area:', () {
+      // The handle box of the study, moved onto the lock of the desk.
+      void onTheLock(Map<String, Object?> j) => setAt(
+        j,
+        'rooms[1].hotspots[1].area',
+        valueAt(j, 'rooms[1].hotspots[0].area'),
+      );
+      const overlap =
+          'small_case.json: rooms[1].hotspots[1].area overlaps the area of '
+          '"desk_lock" at rooms[1].hotspots[0]. Only a lock or machine and '
+          'the thing behind its puzzle may share an area';
+
+      test('the thing behind the puzzle of a lock may lie on the lock', () {
+        expect(problemsAfter(onTheLock), isEmpty);
+        expect(
+          problemsAfter((j) {
+            onTheLock(j);
+            setAt(j, 'rooms[1].hotspots[1].activeWhen', {
+              'all': [
+                {'puzzleDone': 'Z1'},
+                {'hasCard': 'C2'},
+              ],
+            });
+          }),
+          isEmpty,
+        );
+      });
+
+      test('a thing that is active before the puzzle is done may not', () {
+        for (final when in [
+          <String, Object?>{},
+          {'puzzleDone': 'Z2'},
+          {'hasCard': 'C2'},
+          {
+            'any': [
+              {'puzzleDone': 'Z1'},
+              {'hasCard': 'C2'},
+            ],
+          },
+        ]) {
+          expect(
+            problemsAfter((j) {
+              onTheLock(j);
+              setAt(j, 'rooms[1].hotspots[1].activeWhen', when);
+            }),
+            [overlap],
+            reason: '$when',
+          );
+        }
+      });
+
+      test('a lock without a puzzle hides nothing', () {
+        expect(
+          problemsAfter((j) {
+            onTheLock(j);
+            setAt(j, 'rooms[1].hotspots[0].target', null);
+          }),
+          [overlap],
+        );
+      });
+
+      test('areas that only touch do not overlap', () {
+        expect(
+          problemsAfter(
+            (j) => setAt(j, 'rooms[1].hotspots[1].area', {
+              'x': 1150,
+              'y': 600,
+              'w': 100,
+              'h': 200,
+            }),
+          ),
+          isEmpty,
+        );
+        const lock = Area(900, 600, 250, 200);
+        expect(lock.overlaps(const Area(1150, 600, 100, 200)), isFalse);
+        expect(lock.overlaps(const Area(900, 800, 100, 200)), isFalse);
+        expect(lock.overlaps(const Area(1149, 799, 100, 200)), isTrue);
+        expect(lock.overlaps(const Area(950, 650, 10, 10)), isTrue);
+        expect(const Area(950, 650, 10, 10).overlaps(lock), isTrue);
+      });
+
+      test('a room and its close-up are two pictures', () {
+        // The works in the close-up lie on the area of the clock in the
+        // hall. That is no problem.
+        final j = smallCaseJson();
+        final clock = Area.read(node(valueAt(j, 'rooms[0].hotspots[0].area')));
+        final works = Area.read(
+          node(valueAt(j, 'closeUps[0].hotspots[0].area')),
+        );
+        expect(clock.overlaps(works), isTrue);
+        expect(problemsAfter((_) {}), isEmpty);
+      });
+
+      test('the model can say which hotspot is behind which', () {
+        final c = CaseFile.parse(smallCaseText(), file: 'small_case.json');
+        final lock = c.rooms[1].hotspots[0];
+        final box = c.rooms[1].hotspots[1];
+        expect(lock.closedByPuzzle, 'Z1');
+        expect(box.closedByPuzzle, isNull);
+        expect(box.isBehind(lock), isTrue);
+        expect(lock.isBehind(box), isFalse);
+      });
+    });
     check(
       'the clean strip and the hum strip are two cards',
       (j) => setAt(j, 'emf[0].humCard', 'M2'),
-      ['emf[0].humCard is "M2", but emf[0].card gives this card already'],
+      [
+        'emf[0].humCard is "M2", but emf[0].card gives this card already, '
+            'with another feeling, other beats or another hum',
+      ],
     );
     check(
       'an item of the Farewell must be an item of the case',

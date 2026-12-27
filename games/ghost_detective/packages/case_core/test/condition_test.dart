@@ -319,4 +319,104 @@ void main() {
       expect(turnedTrue, greaterThan(500), reason: 'the test must do work');
     });
   });
+
+  group('a condition that needs another:', () {
+    const done = PuzzleDone('Z1');
+    Cond read(Object? json) =>
+        Cond.read(JsonNode.parse(jsonEncode(json), file: 'f.json'));
+
+    test('the condition itself', () {
+      expect(done.requires(done), isTrue);
+      expect(read({'puzzleDone': 'Z1'}).requires(done), isTrue);
+      expect(read({'puzzleDone': 'Z2'}).requires(done), isFalse);
+      expect(read({'hasCard': 'Z1'}).requires(done), isFalse);
+      expect(const Always().requires(done), isFalse);
+    });
+
+    test('an "all" with such a part', () {
+      expect(
+        read({
+          'all': [
+            {'hasCard': 'C1'},
+            {'puzzleDone': 'Z1'},
+          ],
+        }).requires(done),
+        isTrue,
+      );
+      expect(
+        read({
+          'all': [
+            {'hasCard': 'C1'},
+            {'hasCard': 'C2'},
+          ],
+        }).requires(done),
+        isFalse,
+      );
+    });
+
+    test('an "any" only if every part needs it', () {
+      expect(
+        read({
+          'any': [
+            {'puzzleDone': 'Z1'},
+            {
+              'all': [
+                {'puzzleDone': 'Z1'},
+                {'hasCard': 'C1'},
+              ],
+            },
+          ],
+        }).requires(done),
+        isTrue,
+      );
+      expect(
+        read({
+          'any': [
+            {'puzzleDone': 'Z1'},
+            {'hasCard': 'C1'},
+          ],
+        }).requires(done),
+        isFalse,
+      );
+    });
+  });
+
+  group('a lock or machine whose puzzle is done takes no more taps:', () {
+    Hotspot hotspot(String kind, {String? target}) => Hotspot.read(
+      JsonNode.parse(
+        jsonEncode({
+          'id': 'h',
+          'area': {'x': 0, 'y': 0, 'w': 10, 'h': 10},
+          'kind': kind,
+          'target': ?target,
+          'activeWhen': <String, Object?>{},
+          'needs': <String, Object?>{},
+        }),
+        file: 'f.json',
+      ),
+    );
+
+    test('a lock and a machine with a puzzle', () {
+      for (final kind in ['lock', 'machine']) {
+        final h = hotspot(kind, target: 'Z1');
+        final facts = Facts();
+        expect(h.closedByPuzzle, 'Z1');
+        expect(h.takesTaps(facts), isTrue, reason: kind);
+        facts.puzzles.add('Z2');
+        expect(h.takesTaps(facts), isTrue, reason: kind);
+        facts.puzzles.add('Z1');
+        expect(h.takesTaps(facts), isFalse, reason: kind);
+      }
+    });
+
+    test('a lock without a puzzle, and every other kind', () {
+      final facts = Facts()..puzzles.add('Z1');
+      expect(hotspot('lock').takesTaps(facts), isTrue);
+      expect(hotspot('lock').closedByPuzzle, isNull);
+      // The target of a container is a close-up, not a puzzle.
+      final box = hotspot('container', target: 'Z1');
+      expect(box.closedByPuzzle, isNull);
+      expect(box.takesTaps(facts), isTrue);
+    });
+  });
 }

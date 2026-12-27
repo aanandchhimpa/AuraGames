@@ -31,12 +31,13 @@ void main() {
     test('a silent thing has no feeling', () {
       final silent = CaseFile.parse(
         smallCaseText().replaceFirst(
-          '"activeWhen": {"cardStamped": "M2"}}',
-          '"card": "C4", "activeWhen": {"cardStamped": "M2"}}',
+          '"height": 2,\n     "activeWhen": {"cardStamped": "M2"}}',
+          '"height": 0, "card": "C4", "activeWhen": {"cardStamped": "M2"}}',
         ),
         file: smallCaseFile,
       );
-      expect(silent.emf[2].height, 2);
+      expect(silent.emf[2].height, 0);
+      expect(findLinkProblems(silent, file: smallCaseFile), isEmpty);
       expect(stripTruth(silent, 'C4'), const StripTruth());
       expect(stripTruth(silent, 'C4')!.hum, isFalse);
     });
@@ -82,5 +83,19 @@ void main() {
         isFalse,
       );
     });
+  });
+
+  test('two sources of one card: the truth is that of both', () {
+    final c = CaseFile.parse(smallCaseText(), file: smallCaseFile);
+    expect(c.emf[1].card, c.emf[3].card);
+    expect(
+      sourceTruth(c, c.emf[1], hum: false),
+      sourceTruth(c, c.emf[3], hum: false),
+    );
+    expect(
+      stripTruth(c, 'M3'),
+      const StripTruth(feeling: Feeling.longing, beats: 7),
+    );
+    expect(sourceTruth(c, c.emf[0], hum: true), const StripTruth(hum: true));
   });
 }

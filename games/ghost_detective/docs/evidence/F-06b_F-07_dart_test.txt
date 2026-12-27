@@ -1,4 +1,4 @@
-Tasks F-06b and F-07, package case_core. Run on 2026-12-27 in the worktree of the developer, on top of d617ae9 (F-06b) with the F-07 changes.
+Tasks F-06b and F-07 with the fixes of the first review, package case_core. Run on 2026-12-27 in the worktree of the developer, after the merge of main (0b811ba).
 
 $ dart analyze
 Analyzing case_core...
@@ -6,33 +6,33 @@ No issues found!
 exit code: 0
 
 $ dart test -r expanded   (the last 12 lines)
-00:03 +680: test\case_links_test.dart: fields that belong together: a ghost may be without a false belief card
-00:03 +681: test\case_links_test.dart: fields that belong together: a ghost may be without a false belief card
-00:03 +682: test\world_test.dart: a cabinet puzzle its id is that of a cabinet puzzle
-00:03 +683: test\case_links_test.dart: fields that belong together: an item that opens a puzzle needs a hotspot for it
-00:03 +684: test\case_links_test.dart: fields that belong together: a voice is clear or weak in a room, not both
-00:03 +685: test\case_links_test.dart: fields that belong together: a station is not weak anywhere
-00:03 +686: test\case_links_test.dart: fields that belong together: a strip card comes from one source
-00:03 +687: test\case_links_test.dart: fields that belong together: the clean strip and the hum strip are two cards
-00:03 +688: test\case_links_test.dart: fields that belong together: an item of the Farewell must be an item of the case
-00:03 +689: test\case_links_test.dart: fields that belong together: with two ghosts each belief names the ghost that speaks
-00:03 +690: test\case_links_test.dart: a problem has file, place and text, like an error of reading
-00:03 +691: All tests passed!
+00:04 +756: test\case_links_test.dart: fields that belong together: a state of a close-up is used twice
+00:04 +757: test\case_links_test.dart: fields that belong together: two hotspots on one area: the thing behind the puzzle of a lock may lie on the lock
+00:04 +758: test\case_links_test.dart: fields that belong together: two hotspots on one area: a thing that is active before the puzzle is done may not
+00:04 +759: test\case_links_test.dart: fields that belong together: two hotspots on one area: a lock without a puzzle hides nothing
+00:04 +760: test\case_links_test.dart: fields that belong together: two hotspots on one area: areas that only touch do not overlap
+00:04 +761: test\case_links_test.dart: fields that belong together: two hotspots on one area: a room and its close-up are two pictures
+00:04 +762: test\case_links_test.dart: fields that belong together: two hotspots on one area: the model can say which hotspot is behind which
+00:04 +763: test\case_links_test.dart: fields that belong together: the clean strip and the hum strip are two cards
+00:04 +764: test\case_links_test.dart: fields that belong together: an item of the Farewell must be an item of the case
+00:04 +765: test\case_links_test.dart: fields that belong together: with two ghosts each belief names the ghost that speaks
+00:04 +766: test\case_links_test.dart: a problem has file, place and text, like an error of reading
+00:04 +767: All tests passed!
 exit code: 0
 
 Tests in each file (dart test <file>, last line):
 test/basics_test.dart              +3: All tests passed!
 test/case_file_test.dart           +151: All tests passed!
-test/case_links_test.dart          +187: All tests passed!
-test/condition_test.dart           +38: All tests passed!
-test/economy_config_test.dart      +22: All tests passed!
+test/case_links_test.dart          +214: All tests passed!
+test/condition_test.dart           +43: All tests passed!
+test/economy_config_test.dart      +30: All tests passed!
 test/ids_test.dart                 +7: All tests passed!
 test/json_reader_test.dart         +13: All tests passed!
-test/model_places_test.dart        +81: All tests passed!
+test/model_places_test.dart        +82: All tests passed!
 test/model_readings_test.dart      +57: All tests passed!
-test/strips_test.dart              +8: All tests passed!
-test/text_keys_test.dart           +17: All tests passed!
-test/world_test.dart               +97: All tests passed!
-test/written_cases_test.dart       +10: All tests passed!
+test/strips_test.dart              +9: All tests passed!
+test/text_keys_test.dart           +27: All tests passed!
+test/world_test.dart               +119: All tests passed!
+test/written_cases_test.dart       +12: All tests passed!
 
-Before these tasks: 525 tests.
+Before these tasks: 525 tests. After F-06b and F-07: 691. After the review fixes: 767.

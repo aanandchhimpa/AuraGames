@@ -334,19 +334,21 @@ class Person extends ModelData {
   };
 }
 
-/// A fact about a person. The journal shows it when the player has the card.
+/// A fact about a person. The journal shows it when the player has the card
+/// or the finding.
 class PersonFact extends ModelData {
-  const PersonFact(this.id, {required this.shownByCard});
+  const PersonFact(this.id, {required this.shownBy});
 
-  static PersonFact read(JsonNode node) => node.object(
-    (r) => PersonFact(r.id('id'), shownByCard: r.id('shownByCard')),
-  );
+  static PersonFact read(JsonNode node) =>
+      node.object((r) => PersonFact(r.id('id'), shownBy: r.id('shownBy')));
 
   final String id;
-  final String shownByCard;
+
+  /// A card or a finding.
+  final String shownBy;
 
   @override
-  Map<String, Object?> toJson() => {'id': id, 'shownByCard': shownByCard};
+  Map<String, Object?> toJson() => {'id': id, 'shownBy': shownBy};
 }
 
 /// An electric circuit with its switch. A condition asks with `switchIs`.

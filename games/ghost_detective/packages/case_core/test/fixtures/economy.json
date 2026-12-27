@@ -14,17 +14,30 @@
   },
   "hint_price": {
     "file":  {"l2": 30, "l3": 80, "skip": 100},
-    "small": {"l2": 15, "l3": 40, "skip": 50}
+    "small": {"l2": 15, "l3": 40, "skip": 50},
+    "kinds": {
+      "file":  ["story", "cold", "odd", "house"],
+      "small": ["parcel", "cabinet", "second_hand", "board_step"],
+      "free":  ["tutorial"]
+    }
   },
   "patience": {
     "long":  {"l2_min": 4, "l2_tries": 3, "l3_min": 10, "l3_tries": 6},
-    "short": {"l2_min": 2, "l2_tries": 3, "l3_min": 5,  "l3_tries": 6}
+    "short": {"l2_min": 2, "l2_tries": 3, "l3_min": 5,  "l3_tries": 6},
+    "active_timeout_s": 60,
+    "moves_per_try": 10,
+    "kinds": {
+      "long":  ["story", "cold"],
+      "short": ["house", "odd", "parcel", "cabinet", "second_hand", "board_step"],
+      "free":  ["tutorial"]
+    }
   },
+  "letters": {"max_waiting": 3},
   "ads": {
     "A1": {"reward": "hint_level", "per_level": 1},
     "A2": {"story": 40, "cold": 30, "odd": 25, "house": 20, "per_file": 1, "per_day": 5},
     "A3": {"points": 20, "per_day": 1},
-    "I1": {"kinds": ["story", "cold", "odd", "house"], "gap_active_min": 20}
+    "I1": {"kinds": ["story", "cold", "odd", "house"], "per_file": 1, "gap_active_min": 20}
   },
   "after_all": {"colour_set": 100, "hide_point_ads_above": 1000}
 }

@@ -1,6 +1,6 @@
 # Architecture
 
-Version 1, 2026-12-26. Written by the Lead Engineer. Updated 2026-12-27: code exists. Tasks F-01 to F-06 are built. F-06b (the gaps of the case model) and F-07 (world, economy numbers) are built and in review.
+Version 1, 2026-12-26. Written by the Lead Engineer. Updated 2026-12-27: code exists. Tasks F-01 to F-06 are built. F-06b (the gaps of the case model) and F-07 (world, economy numbers) are built. The fixes of their first review are in.
 
 **How to read this document**
 - `STUDIO_LOOP.md` section 2 is fixed. This document follows it.
@@ -160,7 +160,7 @@ We do **not** use a Dart workspace. The three packages point to each other by pa
 | Tutorial | `t00` | Cabinet puzzle | `z001`–`z320` |
 | Story case | `s01`–`s12` | Letter | `l001`–`l200` |
 | House file | `h001`–`h240` | Second-hand object | `g01`–`g12` |
-| Cold file | `c01`–`c36` | Board step | `b01`–`b12` |
+| Cold file | `c001`–`c999` | Board step | `b01`–`b12` |
 | Odd file | `o01`–`o24` | Address | `kl2` (Kettle Lane 2) |
 | Parcel | `p001`–`p300` | Room picture | `r_kl2_parlour_a` |
 
@@ -169,7 +169,9 @@ Inside a case, ids are short: `C4`, `M2`, `V1`, `W2`, `F3`, `P1` (pane), `Z1` (p
 **What the code checks** (`case_core/lib/src/model/ids.dart`)
 - Every id in a data file has only letters, digits and `_`. Reading refuses anything else: `f.json: id is not a valid id: "a b"`.
 - `ContentIdKind` knows the numbered ids of the table: one letter and a fixed count of digits. `h017` is a house file. `h17` and `h0017` are not.
-- An address is small letters and then digits: `kl2`. A room picture is `r_`, the address, one or more words, and one letter: `r_kl2_back_room_b`.
+- A cold file has three digits. 10, section 11.6 plans 108 of them, so two digits are not enough.
+- An address is small letters and then digits: `kl2`. A room picture is `r_`, the address, one or more words, and one letter: `r_kl2_back_room_b` (`isRoomPictureId`).
+- **A room picture without an address** has a second form: `r_`, a group word without digits, one or more words, and one letter: `r_town_records_a` (`isSharedRoomPictureId`). The group is `town` for a place that many cases share, `story` for the special room of one story case, and `office` for the office and the workbench. An address always has a digit and a group never has one, so the two forms cannot be mixed up. These pictures are listed in `World.sharedRooms` (section 5.13).
 - A full id is two ids with one `/` between them.
 
 **Ids in tests.** A case that exists only for tests has a word as its id, not a number: `ferry_house` (the example case of 02, section 7.7) and `small_case` (`packages/case_core/test/fixtures/small_case.json`). Such an id is valid in a data file and in a full id (`ferry_house/C4`). But `ContentIdKind.of` gives null for it, so it can never be taken for released content. A test case is never shipped. In tests of error messages the file is named `f.json` or `h017.json`. These files do not exist. The name is only there to prove that the message carries it.
@@ -406,37 +408,16 @@ class HotspotTapped extends Cond { final String id; }  // tapped once while acti
 | `HotspotTapped` | `{"hotspotTapped": "desk_lamp"}` | an id |
 
 - Two keys in one object are an error. An unknown key is an error. So is a list that does not have exactly two values, for `switchIs` and `finishedAtAddress`.
-- `CardStamped` and `HotspotTapped` were added for the written cases (06): "the back room opens after M1 is stamped", "the desk is active after the lamp was tapped". Both only grow, like all others. 02, section 16.2 does not list them yet.
+- `CardStamped` and `HotspotTapped` were added for the written cases (06): "the back room opens after M1 is stamped", "the desk is active after the lamp was tapped". Both only grow, like all others. 02, section 16.2 lists them.
 - **Empty lists.** `{"all": []}` is always true, the same as `{}`. `{"any": []}` is never true. Both load without an error. A writer should use `{}` for "always".
 - `all` and `any` may hold each other, to any depth.
 - Two conditions are equal if they are written the same. `{"all": [a, b]}` and `{"all": [b, a]}` are not equal, but they hold in the same cases.
 - A condition does not read the state of the game itself. It asks the interface `CondFacts`: `holds(facts)`. The engine, the solver and the tests each give their own `CondFacts`.
 - A test (`condition_test`) proves with random trees that only a `switchIs` can go from true to false.
 - **NOT was asked for again, and is still refused** (task F-06b). The written cases have a meter source that "falls to 0 after the goodbye", and a board card that is made from this silence. Neither needs a NOT:
-  - *After the goodbye every source of the case is silent.* This is one rule of the engine, not data: when the gesture of the Farewell is done, the meter reads 0 everywhere and makes no card. The case is over then, so nothing can be lost.
-  - *The board card is a card of the board step, not of the case.* A `BoardStep` has its own file with one room (section 5.13). The same picture is used again, and the source there has `height` 0 and gives the card. `world_test` has this example.
-
-### 5.3 Shared small types
-
-```dart
-enum CaseKind { tutorial, story, house, cold, odd, parcel }
-enum ProofKind { thing, meter, light, radio, glass }
-enum CardKind { call, object, paper, strip, uvPhoto, radioLine, glassView }
-enum Feeling { longing, promise, fear, guilt }
-enum ToolId { emf, uv, radio, glass }
-enum Stamp { match, conflict }
-enum StampRule { match, conflict, both }
-enum Question { whose, whatHappened, when }
-enum Equipment { emf, uv, radio, memoryGlass, lightFilters, secondWand, longAerial, findingSlot }
-enum Mood { evening, night, morning }
-enum Gap { g1, g2, g3, g4, g5, g6, g7, g8 }
-enum Knot { wrongBelief, unfinishedWork, hiddenSecret, missedGoodbye, guarding }
-
-class Area { final int x, y, w, h; }                    // stage pixels
-class When { final String day; final int? hour; final int? minute; final String? toDay; }
-```
-
-`When.toDay` is for a night that crosses midnight (CR9): `{"day": "1934-11-08", "toDay": "1934-11-09"}`.
+  - *The meter after the goodbye is one rule of the engine, not data* (02, section 9.4). When the gesture of the Farewell is done, a source reads 0 if it is tied to a ghost (`EmfSource.ghost`) or is the `sevenBeatSource`, **and its strip is already printed** (the player has its `card`). A source whose strip was never printed keeps its old reading until the player prints it once. So no evidence is lost by saying goodbye: the case file stays open, and a seal that is found later still pays (07, section 2.2). Strips that are printed stay as they are. The hum of the house (a source without a ghost, and every `humCircuit`) is never silenced. The whole rule is off in a file with the odd rule `goodbyeFirst`. The rule reads only things that grow (the Farewell step, the cards), so it is no NOT in the data.
+  - *A source that goes silent in the middle of a case* is a hidden circuit. The case has a `Circuit` that no hotspot switches. The source has `activeWhen: {"switchIs": ["bench_live", true]}`. A `Trigger` turns it off with `setSwitch`. A switch is the one thing that may go from true to false, so this is inside the rule.
+  - *The board card is a card of the board step, not of the case.* A `BoardStep` has its own file with one room (section 5.13). The step does not measure the silence again. What the player brings from the story case, such as the finding F3 of story case 1, is written there as a card with `startsKnown`. `world_test` has a step with a silent thing (`height` 0) as an example of the form.
 
 ### 5.4 The case
 
@@ -485,7 +466,7 @@ class GhostInfo { final String id; final String personId; final int beats; final
                   final String? falseBeliefCard; }  // the radio card with the one thing it has wrong
 class Person { final String id; final PortraitKind portrait; final List<PersonFact> facts; }
 enum PortraitKind { photo, silhouette, painting, letter, voice }   // letter, voice: known only by that
-class PersonFact { final String id; final String shownByCard; }
+class PersonFact { final String id; final String shownBy; }   // a card or a finding
 class Circuit { final String id; final bool startsOn; }
 class Retired { final String id; final String? becomes; }    // section 5.12
 ```
@@ -494,7 +475,8 @@ class Retired { final String id; final String? becomes; }    // section 5.12
 - `CaseFile.parse(text, file: 'h017.json')` reads the text of a whole file.
 - `oddRules` and `mainTools` are lists in JSON. An entry that is listed twice is an error. They are written in the order of the enum. The values of `OddRule` are in section 5.14.
 - **The one false belief of a ghost** is a fact about the ghost: `falseBeliefCard`. It is a card that a voice or an answer of this ghost gives. In the tutorial it is the card of a voice (W1). In the Ferry House two answers give it (W3). So it cannot be a mark on one answer.
-- **`falseBeliefCard` may be missing.** 02, section 6.5 says that a ghost is wrong about one thing *only*: at most one, and every case has a gap (02, section 9.2). But the belief is not always a radio card of the file. A house file needs only two main tools, and an odd file or a parcel only one (02, CR5), so a file can be without the radio. The odd rule `radioSilent` says the same. A parcel has no ghost at all. If the field is given, the link check still wants a voice or an answer of this ghost that gives the card. **Left to S10:** a file with the radio as a main tool must give each ghost a `falseBeliefCard`.
+- **A fact of a person** is shown when the player has `shownBy`: a card or a finding. Story case 1 has "Carried the copper pot (F1)".
+- **`falseBeliefCard` may be missing.** 02, section 6.5 says that each ghost *can* be wrong about one thing: at most one. Every case has a gap (02, section 9.2), but the belief is not always a radio card of the file. A house file needs only two main tools, and an odd file or a parcel only one (02, CR5), so a file can be without the radio. The odd rule `radioSilent` says the same. A parcel has no ghost at all. If the field is given, the link check still wants a voice or an answer of this ghost that gives the card. **If the radio is in `mainTools` and the case has a ghost, at least one ghost must have a `falseBeliefCard`.** The link check refuses the file otherwise. With two ghosts, one of them may be right about everything.
 - A switch and a circuit are the same thing. `switchIs`, `setSwitch`, `humCircuit` and the target of a `switchKind` hotspot all name a `Circuit.id`.
 - `startRoom` must be a room of the case. **A parcel has exactly one room: its workbench** (section 5.13).
 - A complete small example is `packages/case_core/test/fixtures/small_case.json`. It has every field at least once.
@@ -536,7 +518,10 @@ class Room {
 }
 class StateRule { final String patch; final Cond when; }
 class PlacedObject { final String object; final String slot; final String? state; final Cond when; }
-class CloseUp { final String id; final String picture; final String parentRoom; final List<Hotspot> hotspots; }
+class CloseUp { final String id; final String picture; final String parentRoom;
+                final List<Patch> states;          // drawer_open, key_gone. A close-up has no RoomPicture.
+                final List<StateRule> statesOn;    // patch id + condition, like a room
+                final List<Hotspot> hotspots; }
 
 class Hotspot {
   final String id;
@@ -569,6 +554,8 @@ Notes on the JSON of these classes:
 - **A tool in a box:** `{"kind": "equipment", "id": "uv"}` in `gives`. Reading refuses an id that is not a name of `Equipment`.
 - `PlacedObject.object` is the picture of the object. `slot` is a slot of the room picture. `state` is the form that is shown, such as `open`. The object is seen while `when` holds.
 - `StateRule.patch` is a state patch of the room picture. It is on while `when` holds.
+- **A close-up has its own state patches.** It has no `RoomPicture`, so the patches are in the case: `states`. `statesOn` turns them on, as in a room. Examples of 06: the drawer is open, the lid is lifted and the key is gone, the candle is gone, the tag shows its back. The link check wants every `statesOn[].patch` to be a patch of the same close-up, and each patch id once. Two patches of one `group` are two pictures of the same thing; the last rule that holds wins.
+- **A box that gives a thing without a close-up** (tutorial H13) is a hotspot of kind `item`, not a `container`. A `container` always opens a close-up. The words "box" or "tin" in a written case do not choose the kind. What the tap does chooses it.
 - The model does not check sizes and counts (150 x 150, at most 8 hotspots, height 0–5). The studio tool does that (section 7.5, S10).
 
 **An item that opens a puzzle** (tutorial: the torn paper on the round table). The table is a `container` and stays one: a tap opens its close-up. The item names the table in `usedAt` and the puzzle in `opensPuzzle`. Used there, it opens the view of the puzzle. The puzzle has `opensWhen: {"hasItem": ...}`. Such an item leaves the bag when the puzzle is solved or skipped, not at the use. The link check wants a puzzle, and at least one hotspot in `usedAt`. The written "close-up K5" has no entry of its own: its only content is the puzzle.
@@ -587,7 +574,11 @@ Notes on the JSON of these classes:
 | "A lock, and a close-up behind it" | A `container` with `needs` or `needsItem`. The lock with its puzzle is a hotspot inside the close-up. What lies behind it has `activeWhen: {"puzzleDone": ...}`. |
 | "The table is a container, and the torn paper opens a puzzle on it" | `Item.opensPuzzle`, see above |
 
-If a later case needs a real change of kind, the answer is a new field with a test, not two hotspots on one area. Two active hotspots on the same area would make one of them a hidden NOT (section 5.2).
+**A lock or machine whose puzzle is done takes no more taps.** This is a rule of the engine, for every case. `Hotspot.closedByPuzzle` is the puzzle of a `lock` or `machine` with a `target`. `Hotspot.takesTaps(facts)` is false when that puzzle is solved or skipped. From then on a tap on the area goes to the thing behind it. So a lock and the drawer behind it may lie on one area, without a NOT: the lock stops by a rule that only grows, and the drawer starts with `activeWhen: {"puzzleDone": ...}`.
+
+**Two hotspots on one area are an error of the link check**, in the same room or the same close-up. The only exception is this pair: a lock or machine with a puzzle, and a hotspot that is *behind* it. `Hotspot.isBehind(other)` says so: its `activeWhen` can hold only when that puzzle is done (`Cond.requires`: the condition itself, an `all` with it, or an `any` whose parts all need it). A lock with a key and no puzzle hides nothing, so nothing may lie on it. Areas that only touch do not overlap. A room and its close-up are two pictures, so their areas are not compared.
+
+**`needsItem` and `usedAt` say the same thing twice, and must agree.** If a hotspot has `needsItem`, that item must name the hotspot in `usedAt`. The link check refuses the file otherwise, because the item would leave the bag too early or never.
 
 A **dressing** is one row in `content/town/rooms.yaml`: shell, wallpaper, floor, furniture for the places, window, door, mirror, age. The bake turns it into one `RoomPicture`. A check says that two dressings of the same shell differ in at least 4 of 5 points (10, 4.2).
 
@@ -649,6 +640,7 @@ class RadioAnswer {
   final String ghost; final String about;   // card or finding
   final Question question;
   final String? card;            // null: only a line of text. Two answers may give the same card.
+                                 // But one ghost, one `about` and one question have one answer.
   final Cond activeWhen;
 }
 
@@ -667,8 +659,9 @@ Rules that the link check holds (section 5.16):
 - A voice (`isStation` false) must have a `ghost` and a `card`. A station must not have a `ghost`.
 - `humCard` and `humHeight` need a `humCircuit`. Tutorial lamp: `height` 3, `humHeight` 5.
 - A `feeling` needs beats: a `ghost`, or `beats` of its own.
-- A strip card comes from one source: two sources, or `card` and `humCard` of one source, must not name the same card.
-- **A weak voice** (story case 1: clear in the store room, weak in the kitchen). `weakRooms` lists the rooms where the voice is weak. The pieces and their places on the dial are the same. The words are shown with gaps, and joining the pieces gives no card. How many letters are left (the writer says two thirds) is a number of the radio maths (F-10), not of the case. A room is in `rooms` or in `weakRooms`, never in both. A station has no `weakRooms`.
+- A strip card has one truth. Two sources may give the same card if their truth is the same: the same feeling and the same beats (those of the source, or of its ghost). Story case 1 has this: card M3 comes from a thing in the room and from the same thing in its close-up. Two sources with another truth, or `card` and `humCard` together, must not name the same card. `sourceTruth` in `model/strips.dart` is the truth of one source.
+- A strip of a ghost shows a feeling: a source with a `ghost`, a `card` and a height above 0 must have a `feeling`. A silent thing (height 0) has no feeling.
+- **A weak voice** (story case 1: clear in the store room, weak in the kitchen). `weakRooms` lists the rooms where the voice is weak. The pieces and their places on the dial are the same. The words are shown with gaps, and joining the pieces gives no card. How many letters are left (the writer says two thirds) is a number of the radio maths (F-10), not of the case. A room is in `rooms` or in `weakRooms`, never in both, and only once. A voice with `weakRooms` is clear in at least one room. A station has no `weakRooms`.
 - **The hum strip is its own `EvidenceCard`.** The clean strip names it with `replaces`. So the Ferry House file has 17 card entries for the 16 cards of the design. A rule such as "all evidence found" must skip a card that another card replaces.
 
 **Where "the stamp was right" lives.** Three places, and only one of them is stored:
@@ -848,6 +841,7 @@ class Goal {
   final String? placeRoom;       // shown on the map if known
 }
 // The three hint texts are in the text file: goals.G3.hint1, hint2, hint3.
+// A puzzle or a finding may have hints without a goal: puzzles.Z3.hint1, findings.F4.hint1.
 
 class Trigger {
   final String id;
@@ -876,6 +870,8 @@ In JSON an effect is an object with exactly one key, like a condition:
 | `FreeTaps` | `{"freeTaps": true}` | always `true` |
 
 No key, two keys or an unknown key is an error.
+
+**Hints without a goal line** (story case 1: puzzle P3 on an optional path, findings F4, F7 and FK). This is a naming rule, not a field. The text file may have `puzzles.<z>.hint1`–`hint3` and `findings.<f>.hint1`–`hint3`. The Hint button uses them in this order: (1) inside a puzzle, the hints of that puzzle, if it has them; (2) at the table, the hints of the first finding in the order of the file that the player does not have yet and whose `hint1` exists; (3) else the hints of the active goal. A goal about a puzzle or finding that has its own `goals.<g>.hint*` keeps them; the keys of the goal win. Prices and patience are those of the file (section 5.17). **Left to S10:** if one of the three keys exists, all three exist.
 
 `GoalFor.hotspot` and `GoalFor.card` are for goals of the written cases such as "Switch on the light" (a thing to tap) and "Measure the lamp" (a card to get). A goal about a puzzle, finding, pane or belief must have an `aboutId`.
 
@@ -928,18 +924,24 @@ Each gesture (turn down, close, ring, open, lift...) is one small widget in `app
 
 ```dart
 class Chapter { final int number; final String storyCase; final List<String> houseFiles, coldFiles, oddFiles,
-                parcels, cabinet; final List<String> addresses; final List<Equipment> gives; }
+                parcels, cabinet; final List<String> addresses;
+                final List<AgedAddress> otherAges;   // old addresses that come back in another age
+                final List<Equipment> gives; }
+class AgedAddress { final String address; final int age; }
 class Address { final String id; final String street; final int number; final int built; final int electricSince;
-                final List<String> rooms; final Map<int, List<String>> otherAges; final List<String> houseFiles;
-                final String? coldFile; }
+                final List<String> rooms; final Map<int, List<String>> otherAges;
+                final int plannedFiles;              // house files when the house is complete (10, BR4)
+                final List<String> houseFiles; final String? coldFile; }
 class Letter  { final String id; final EmfSource? strip; final UvTrace? trace; final RadioMessage? wave;
                 final List<String> answers; final String right; }
 class SecondHand { final String id; final int chapter; final int price; final CaseFile mystery; }   // kind parcel, 1 pane
 class BoardStep  { final String id; final String storyCase; final CaseFile puzzle; }   // kind parcel, 1 pane
 class CabinetPuzzle { final String id; final int chapter; final Puzzle puzzle; }
-class Decoration { final String id; final int chapter; final String kind; final String place;
+class Decoration { final String id; final int chapter; final DecorationKind kind; final String place;
                    final List<String> colourSets; final int price; final bool isGift; }
-class World { final int format; final List<Chapter> chapters; final List<Address> addresses; }   // world.json
+enum DecorationKind { small, lamp, rug, wallpaper }   // the classes of 07, section 3.2
+class World { final int format; final List<Chapter> chapters; final List<Address> addresses;
+              final List<String> sharedRooms; }   // world.json
 ```
 
 The code is in `case_core/lib/src/model/world/`: `world.dart` (chapters, addresses, `World`) and `small_content.dart` (the other five). All follow the rules of section 5.1. `World.parse(text, file: 'world.json')` reads the file of section 8.1. Its `format` is 1.
@@ -951,22 +953,26 @@ The order in `houseFiles` is the order on the desk: 6 lie there; after 4 are fin
 **Notes on these classes**
 - `Chapter.gives` is a set, like `mainTools`: each tool once, written in the order of the enum. `Chapter.addresses` are the addresses that are *new* in this chapter.
 - `Address.street` is the id of the street. Its name is text. There is no class for a street.
-- `Address.otherAges` has the age as its key: `{"1900": ["r_kl2_parlour_b"]}`. A key that is not a number is an error.
-- **Prices.** `Decoration.price`, `Decoration.isGift` and `SecondHand.price` are new here. 07, section 10 lists them as fields of the catalogue. So the amount is in `catalogue.json`, not in Dart.
-- **A board step is how a case gets a card "after the goodbye"** (story case 1: the bench is silent now). The step has its own file with one room. It uses the room picture of the story case again. The source there has `height` 0 and gives the new card. The cards that the player brings from the story case are entries with `startsKnown`. Its pane has `onlyKind` (section 5.9). So the story case file needs no NOT and no card that "does not count".
-- A `CabinetPuzzle` stands alone. Its puzzle has no `clueCards`, no `clueHotspots` and no `gives`. Its `level` chooses the points (section 5.17).
-- A `Letter` has exactly one reading: a strip, a trace or a wave.
+- `Address.otherAges` has the age as its key: `{"1900": ["r_kl2_parlour_b"]}`. The key must be one of the four ages in which rooms are drawn: 1900, 1930, 1960, 2005 (`roomAges`). Another key is an error of reading.
+- **An old address in a later chapter** (10, section 4.3). `Chapter.otherAges` lists pairs of address and age: `{"address": "kl2", "age": 1900}`. The address must be new in an earlier chapter, and must have rooms of that age in its own `otherAges`. Each pair is listed once.
+- **`Address.plannedFiles`** is the number of house files of the complete house. `houseFiles` holds only those that are built. The house history says "complete" only when so many files are finished, and it never shows the number before (10, rules BR2 and BR4). More built files than planned files is an error.
+- **`World.sharedRooms`** lists the room pictures that belong to no address: `r_town_records_a` (section 2.2). Each is listed once and has that form.
+- **Prices.** `Decoration.price`, `Decoration.isGift` and `SecondHand.price` are new here. 07, section 10 lists them as fields of the catalogue. So the amount is in `catalogue.json`, not in Dart. A price below 0 is an error of reading. `Decoration.kind` is one of the four classes of 07, section 3.2; another word is an error of reading.
+- **A board step has its own file with one room.** It may use the room picture of its story case again. The cards and findings that the player brings from the story case are entries with `startsKnown` (story case 1: the finding F3 about the silent bench is such a card in step `b01`). The step may also have things of its own to measure. Its pane has `onlyKind` (section 5.9). So the story case file needs no NOT and no card that "does not count".
+- A `CabinetPuzzle` stands alone. Its puzzle has no `clueCards`, no `clueHotspots` and no `gives`, and its `opensWhen` is `{}`: the chapter opens it, nothing else. Its `level` chooses the points (section 5.17).
+- A `Letter` has exactly one reading: a strip, a trace or a wave. **A letter is one sheet, and nothing else exists in it.** So in its reading `place` is always the word `letter` (`Letter.place`), and `card`, if it is given, is the id of the letter itself: the reading makes no card of a case, the id only names the strip or photo in the letter box. Every `activeWhen` is `{}`. A letter has no ghost, no circuit, no person and no rooms: a strip gets its beats from its own `beats`, a trace has layers without a `person`, a wave has no `rooms`.
 - The tutorial `t00` is in no chapter. `Chapter.storyCase` holds one id. Where the tutorial is listed (`index.json`, or a field of chapter 1) is open until the profile engine needs it (F-17).
 
 **The checks.** They work like the link check (section 5.16): nothing is thrown, a list comes back, each entry has file and place.
 
 | Function | Refused |
 |---|---|
-| `findWorldProblems(world, file:)` | A chapter number twice, or below 1. An id in a chapter list that is not of its kind (`ContentIdKind`): a story case is `s01`, a house file `h001`, and so on. A file, parcel or puzzle that is listed twice. An address id twice, or not in the form `kl2`. An address that no chapter lists, or that two chapters list. A chapter that names an address that does not exist. A room picture that does not have the form `r_<address>_..._a`. A house file or cold file of an address that no chapter lists, or that two addresses have. A house file or cold file of a chapter that no address has. |
-| `findLetterProblems` | An id that is not `l001`. No reading, or more than one. The same answer twice. `right` is not one of the answers. |
+| `findWorldProblems(world, file:)` | `Chapter.otherAges`: an address that does not exist, that is not from an earlier chapter, an age that the address does not have, a pair twice. `sharedRooms`: a wrong form, a picture twice. `plannedFiles` below the number of house files. A chapter number twice, or below 1. An id in a chapter list that is not of its kind (`ContentIdKind`): a story case is `s01`, a house file `h001`, and so on. A file, parcel or puzzle that is listed twice. An address id twice, or not in the form `kl2`. An address that no chapter lists, or that two chapters list. A chapter that names an address that does not exist. A room picture that does not have the form `r_<address>_..._a`. A house file or cold file of an address that no chapter lists, or that two addresses have. A house file or cold file of a chapter that no address has. |
+| `findLetterProblems` | An id that is not `l001`. No reading, or more than one. The same answer twice. `right` is not one of the answers. Inside the reading: a `place` that is not `letter`, a `card` that is not the id of the letter, an `activeWhen` that is not `{}`, a ghost, circuit, hum card, person or room. And the checks that a reading of a case gets too (`model/reading_checks.dart`): a feeling without beats, a feeling at height 0, `humHeight` without a circuit, a piece id twice, an `order` that misses a piece or holds one twice. |
 | `findSecondHandProblems` | An id that is not `g01`. A mystery that is not of kind `parcel`. Every link problem of the mystery, with `mystery.` before the place. |
 | `findBoardStepProblems` | An id that is not `b01`. A `storyCase` that is not `s01`. A puzzle that is not of kind `parcel`. Every link problem of the puzzle, with `puzzle.` before the place. Here, and only here, `onlyKind` is allowed. |
-| `findCabinetProblems` | An id that is not `z001`. `clueCards`, `clueHotspots` or `gives` in the puzzle. |
+| `findCabinetProblems` | An id that is not `z001`. `clueCards`, `clueHotspots` or `gives` in the puzzle. An `opensWhen` that is not `{}`. |
+| `findDecorationProblems(list, file:)` | An id that two things of the catalogue have. (An unknown class and a negative price are refused when the file is read.) |
 
 Not checked: that the files, puzzles and room pictures which the world names exist. They are in other files (S10). A test id such as `small_case` is refused in the world, because the world lists released content only.
 
@@ -1027,7 +1033,7 @@ h017.json: rooms[0].hotspots[2].target is missing: a hotspot of kind door must n
 
 A retired id must not be the id of a card, item or finding that still exists.
 
-**An id that points to nothing.** Every field that names a person, ghost, room, close-up, hotspot, item, card, finding, circuit, puzzle, pane, trigger, belief, answer or EMF source is checked, and the kind must be right. This includes `Item.opensPuzzle`, `RadioMessage.weakRooms` and `Farewell.items`. A door must name a room. A `container` must name a close-up. A `machine` must name a puzzle. A `switchKind` must name a circuit. A `lock` names a puzzle, or it has a `needsItem` or a `needs` (section 5.5). All conditions are checked too: `hasItem`, `hasCard`, `hasFinding`, `paneLit`, `puzzleDone`, `switchIs`, `roomVisited`, `triggerFired`, `cardStamped` and `hotspotTapped`.
+**An id that points to nothing.** Every field that names a person, ghost, room, close-up, hotspot, item, card, finding, circuit, puzzle, pane, trigger, belief, answer or EMF source is checked, and the kind must be right. This includes `Item.opensPuzzle`, `RadioMessage.weakRooms`, `Farewell.items`, `PersonFact.shownBy` (a card or a finding) and the `statesOn` of a close-up. A door must name a room. A `container` must name a close-up. A `machine` must name a puzzle. A `switchKind` must name a circuit. A `lock` names a puzzle, or it has a `needsItem` or a `needs` (section 5.5). All conditions are checked too: `hasItem`, `hasCard`, `hasFinding`, `paneLit`, `puzzleDone`, `switchIs`, `roomVisited`, `triggerFired`, `cardStamped` and `hotspotTapped`.
 
 A test changes every id of `small_case.json` to `nothing`, one at a time. Each change must give a problem or an error of reading. The only exceptions are the places listed under "left to S10" below, and they are written down in the test.
 
@@ -1039,14 +1045,16 @@ A test changes every id of `small_case.json` to `nothing`, one at a time. Each c
 | Finding | No pairs. A pair that holds the finding itself. |
 | Card | `replaces` or `nameChange` names the card itself |
 | Item | `combinesWith` without `makes`, and the reverse. An item combined with itself. Two partners that name each other but make different things. `opensPuzzle` without a hotspot in `usedAt`. |
-| Hotspot | A lock that nothing opens |
-| EMF source | `humCard` or `humHeight` without `humCircuit`. A `feeling` without `ghost` and without `beats`. A strip card that a second source, or the other field of the same source, gives already. |
-| Voice | No `ghost` or no `card` for a voice. A `ghost` for a station. An `order` that misses a piece, or holds a piece twice. A room that is in `rooms` and in `weakRooms`. `weakRooms` for a station. |
-| Ghost | `falseBeliefCard` is given, but is not a card that a voice or an answer of this ghost gives |
+| Hotspot | A lock that nothing opens. A `needsItem` whose item does not name the hotspot in `usedAt`. An area that overlaps the area of another hotspot of the same room or close-up, but for a lock or machine and the thing behind its puzzle (section 5.5). |
+| Close-up | A state patch id twice. A `statesOn` that names no patch of this close-up. |
+| EMF source | `humCard` or `humHeight` without `humCircuit`. A `feeling` without `ghost` and without `beats`. A `feeling` at height 0. No `feeling` for a source with a ghost, a card and a height above 0. A strip card that a second source gives with another truth, or that the other field of the same source gives. |
+| Voice | No `ghost` or no `card` for a voice. A `ghost` for a station. An `order` that misses a piece, or holds a piece twice. A room that is in `rooms` and in `weakRooms`, or twice in `weakRooms`. `weakRooms` without `rooms`. `weakRooms` for a station. |
+| Radio answer | Two answers with the same ghost, the same `about` and the same question |
+| Ghost | `falseBeliefCard` is given, but is not a card that a voice or an answer of this ghost gives. The radio is a main tool, and no ghost has a `falseBeliefCard`. |
 | Pane | A cross-out of the right answer. `onlyKind` in a case that is not the puzzle of a board step. |
 | Parcel (kind `parcel`) | Not exactly one room. Not exactly one pane. An `address`. A `farewell`. |
 | Goal | A goal about a puzzle, finding, pane or belief without `aboutId`. (A goal about a room, hotspot or card may be without.) |
-| Farewell | Neither a ghost nor a `livingPerson`, or both. A ghost named next to a `livingPerson`. Two or more ghosts, and a belief without a ghost. The same option twice in a set-up step. `right` is not one of the options. |
+| Farewell | Neither a ghost nor a `livingPerson`, or both. A ghost named next to a `livingPerson`. Two or more ghosts, and a belief without a ghost. The same option twice in a set-up step. `right` is not one of the options. The same item twice in `items`. |
 | Ending | `sevenBeatSource` names an EMF source whose `beats` is not 7 |
 
 **Left to S10** (the studio tool, section 7.5). The link check does not look at these:
@@ -1071,20 +1079,30 @@ class EconomyConfig {
   final PartPoints earnPart;                     // card, finding, pane, puzzle, seal
   final SmallPoints earnSmall;                   // parcel, cabinet x 3, second-hand, board step, letter
   final HintPrice hintFile, hintSmall;           // l2, l3, skip
+  final Map<ContentKind, PriceGroup> priceGroups;   // hint_price.kinds
   final Patience patienceLong, patienceShort;    // minutes and tries for level 2 and 3
-  final AdRules ads;                             // A1, A2, A3, I1
+  final int activeTimeoutSeconds, movesPerTry;   // patience.active_timeout_s, moves_per_try
+  final Map<ContentKind, TimeGroup> timeGroups;  // patience.kinds
+  final int maxWaitingLetters;                   // letters.max_waiting
+  final AdRules ads;                             // A1, A2, A3, I1 (with per_file)
   final AfterAll afterAll;                       // colour set, hide point ads above
 }
 class FileEarning { final int total; final List<Seal> seals; }
 enum Seal { sharpEye, clearMind, kindHeart }     // in the file: sharp_eye, clear_mind, kind_heart
+enum ContentKind { tutorial, story, house, cold, odd, parcel, cabinet, secondHand, boardStep }
+                                                 // in the file: second_hand, board_step
+enum PriceGroup { file, small, free }
+enum TimeGroup { long, short, free }
 ```
 
 - **No amount is written in Dart.** A test reads the source of `lib/src/economy/` and finds no number but the zero that no amount may be below.
 - **This file has its own two rules.** Its keys are those of 07, with `_` between the words, not `lowerCamelCase` (section 2.2). And **every key must be in the file**, also an empty list: nothing may be missing, and `toJson()` writes everything. So a number can never be lost without an error. An unknown key is an error, as everywhere.
 - An amount is a whole number and not below 0.
 - A parcel has no entry in `earn_file`. Its points are `earn_small.parcel`. `SmallPoints.cabinet(level)` gives the points of a cabinet puzzle by its `PuzzleLevel`.
-- The file does not say which kind of content uses `hintFile` or `hintSmall`, and `patienceLong` or `patienceShort`. That is a rule of 07, sections 3.1 and 4, not an amount. The engine task that needs it (F-14) writes it as one function.
-- **Numbers that 07 names but its JSON does not have** (reported to the economy designer, not invented): the 60 seconds after which a player is "not active", the 10 moves that count as one try, the 3 letters that can wait, the "1 forced ad for each finished file", and all prices of the catalogue. Tasks F-14 and F-17 need them. They must come into `economy.json` or `catalogue.json` first.
+- **Which kind uses which price and which clock is in the file**, not in Dart: `hint_price.kinds` and `patience.kinds`. Every `ContentKind` must be in exactly one group of each table. A kind that is missing, twice or unknown is an error of reading. `hintPriceOf(kind)` and `patienceOf(kind)` give the prices and the clock of a kind, or null for the group `free`. `ContentKind.ofCase(caseKind)` gives the kind of a case file.
+- **No skip for a second-hand object and a board step** (07, section 4, and the note under its JSON). `hasSkip(kind)` is false for them, and `skipPriceOf(kind)` is null. The two kinds are a constant in Dart (`EconomyConfig.noSkipKinds`), because the JSON of 07 has no key for them. It is a list of kinds, not an amount. If 07 gets a key, the constant goes.
+- **Checks of sense at reading.** In `patience`, `l2_min` must not be above `l3_min`: the second hint is free first. `ads.I1.kinds` must not name `tutorial` or `parcel`: a full-screen ad never comes after them (07, check T10).
+- **Still not in the JSON of 07:** the prices of the catalogue. They are in `catalogue.json` (07, section 10).
 - The closing bonus of a case is in its case file (`closingBonus`), written by the studio tool (07, section 10).
 
 ---
@@ -1368,14 +1386,27 @@ This is close to the limit. If we pass 200 MB, we act in this order: WebP qualit
 ### 8.4 Text and languages
 
 - The case file has no words for the player. A text is found by its place: `cards.C4.title`, `cards.C4.body`, `panes.P1.question`, `panes.P1.answers.nell`, `goals.G2.hint1`.
-- **The naming rule is code:** `expectedTextKeys(caseFile)` in `case_core/lib/src/model/text_keys.dart`. It gives two sets. `required`: the text file must have these. `optional`: it may have these. The studio tool will refuse a missing required key, and a key that is in neither set (S10, F-20). The function lists only keys that follow from an id of the case. Texts that every case has once (title, call, results, last words) come with their screens.
+- **The naming rule is code:** `expectedTextKeys(caseFile)` in `case_core/lib/src/model/text_keys.dart`. It gives two sets. `required`: the text file must have these. `optional`: it may have these. The studio tool will refuse a missing required key, and a key that is in neither set (S10, F-20). The function lists every text of a case: the keys that follow from an id, and the texts that a case has once (title, call, results, last words, letters).
 - A key is ids and fixed words with dots between. The table below is the whole rule. `<h>` is a hotspot id, `<c>` a card or finding id, and so on.
 
 | Key | Needed | When the game shows it |
 |---|---|---|
+| `case.title` | yes | Case file, shelf, results |
+| `case.letter` | yes. May, in the tutorial. Not in a parcel. | The letter of the client on the case file screen |
+| `case.deskLine` | may | The one line on the desk or the parcel table |
+| `case.call.1`–`case.call.6` | may | The screens of the first call, in this order |
+| `ending.results` | yes, not in a parcel | The text of the results page |
+| `ending.closing` | in a parcel | The closing line of a parcel. A parcel has no results page. |
+| `ending.lastWords`, `ending.letter` | if the case has a Farewell | The last words. The letter of the client after the case. |
+| `ending.keepsake`, `ending.housePage`, `ending.registerLine` | if `Ending` has that field | The line of the keepsake, of the house history, of the register of names |
+| `ending.kindTruth.letter`, `ending.kindTruth.missing` | if `hasKindTruth` | The second letter. The line beside the empty heart on the results page while the kind truth is not found. |
+| `ending.hook` | may, in a story case only | The hook to the next case (10, rule BR1: none while the next case is not built) |
 | `people.<p>.name`, `people.<p>.facts.<fact>` | yes | People page |
+| `people.<p>.role` | may | People page |
+| `closeUps.<k>.name`, `puzzles.<z>.name` | may | Title of the view |
+| `puzzles.<z>.hint1`–`hint3`, `findings.<f>.hint1`–`hint3` | may | Hints without a goal line (section 5.10) |
 | `rooms.<r>.name` | yes | Map |
-| `rooms.<r>.notYet` | if `opensWhen` is not `{}` | The way to a room that is still closed |
+| `rooms.<r>.notYet` | if `opensWhen` is not `{}`. May, if a door to the room has `needs` or `needsItem`. | The way to a room that is still closed: the side arrow, the map, and a door without a text of its own |
 | `hotspots.<h>.notYet` | if the hotspot has `needs` or `needsItem` | A tap while `needs` does not hold, or before the item was used |
 | `hotspots.<h>.tap` | for `story` and `item`. Others may have it. | The first tap that is allowed |
 | `hotspots.<h>.again` | may | Every later tap. If it is missing: `tap` again. |
@@ -1400,7 +1431,7 @@ This is close to the limit. If we pass 200 MB, we act in this order: WebP qualit
 | `panes.<p>.against.<a>` | for each wrong answer | The two proofs cross out the chosen answer `<a>` |
 | `panes.<p>.open.<a>` | for each wrong answer | `<a>` is still open (06, rule 6: the chosen answer if it is open, else the first open wrong answer in the order of the file) |
 | `panes.<p>.witness.<a>` | if the answer has `needsWitness` | `<a>` is the only wrong answer that is still open |
-| `panes.<p>.notes.<c>` | may | The note under card `<c>` in this pane. Shown only if the card crosses out nobody and two or more wrong answers are open. |
+| `panes.<p>.notes.<c>` | may | The note under card `<c>` in this pane. Shown if the card crosses out nobody and two or more wrong answers are open. Also shown when the pane refuses the two proofs because they are of one kind. |
 | `panes.<p>.note` | may | The same, for a card without its own note |
 | `panes.<p>.lit` | may | The pane was lit |
 | `goals.<g>.line` | yes | Goal line |
@@ -1411,9 +1442,15 @@ This is close to the limit. If we pass 200 MB, we act in this order: WebP qualit
 | `farewell.beliefs.<b>.says`, `.answer`, `.hint1`–`.hint3` | yes | The belief, the reply to a right card, the hints |
 | `farewell.beliefs.<b>.wrongFor.<c>` | may, for a card or finding that is not in `rightCards` | The player showed this wrong card |
 | `farewell.beliefs.<b>.wrong` | yes | The player showed any other wrong card |
-| `farewell.choices.<k>.label`, `.reply` | yes | The choice about kindness |
+| `farewell.choices.<k>.label`, `.reply` | yes | The choice about kindness, and what the ghost says to it |
+| `farewell.choices.<k>.letter`, `.diary` | yes | The one line of this choice in `ending.letter`. The note in the diary of the detective (02, section 9.4). |
+| `farewell.choices.<k>.kindTruth` | may, if `hasKindTruth` | One more line of the ghost if the kind truth was found |
+| `farewell.beliefs.<b>.after` | may | A line after the belief is answered |
+| `farewell.scene` | may | The words that open the scene |
 
-- **Text that changes with the state has no conditions of its own.** The engine picks the key by the fixed order of the table: `notYet` before `tap` before `again`; `wrongAt` before `wrong`; `notes.<c>` before `note`; `wrongFor.<c>` before `wrong`; `rooms.<r>.silent` before `emf.silent`. A line that must come when something has happened (a card was found, a room was visited) is a `Trigger` with `showDialogue`. **Not held:** a note that depends on the *other* card in the lantern. The tutorial has one (pane 3: one note "with V2", one "without V2"). A card has one note for each pane. The writer must choose one, or 06 must ask for a new field.
+- **Text that changes with the state has no conditions of its own.** The engine picks the key by the fixed order of the table: `notYet` before `tap` before `again`; `wrongAt` before `wrong`; `notes.<c>` before `note`; `wrongFor.<c>` before `wrong`; `rooms.<r>.silent` before `emf.silent`. A line that must come when something has happened (a card was found, a room was visited) is a `Trigger` with `showDialogue`.
+- **A door into a closed room: the door wins.** If the door has `needs` or `needsItem`, the tap shows `hotspots.<h>.notYet`, and only that key is required. `rooms.<r>.notYet` is then optional; it is used by the side arrow and the map, and a standard line stands in if it is missing. If the door has no condition of its own, the tap shows `rooms.<r>.notYet`, and that key is required.
+- **A note for a proof that the pane refuses.** When the lantern refuses two proofs because they are of one kind (CR5; tutorial pane 1 with M2 and M4), it also shows `panes.<p>.notes.<c>` of the two cards, if they exist. So a card can say what it lacks at the moment the player needs it. The note is the same text as in the row above: a card has one note for each pane.
 - A fixed word of the rule can never be taken for an id, because it never stands at a place where an id stands.
 - Each case has one text file for each language: `text/en/...`, later for example `text/hi/...`. Only the chosen language is loaded. If a text is missing in the second language, the English text is shown and logged.
 - A second language needs no change in the code and no change in the cases. It does need new checks for CR4, CR9 and CR12, because their word lists are English. It also needs fonts, and a new reader for CR13.

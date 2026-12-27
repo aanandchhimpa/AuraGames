@@ -10,6 +10,7 @@ import 'package:test/test.dart';
 const file = 'f.json';
 const always = <String, Object?>{};
 const area = {'x': 100, 'y': 100, 'w': 200, 'h': 200};
+const beside = {'x': 400, 'y': 100, 'w': 200, 'h': 200};
 
 Map<String, Object?> hotspot(
   String id,
@@ -19,9 +20,10 @@ Map<String, Object?> hotspot(
   Object? activeWhen,
   String? needsItem,
   List<Object?>? gives,
+  Map<String, int> at = area,
 }) => {
   'id': id,
-  'area': area,
+  'area': at,
   'kind': kind,
   'target': ?target,
   'activeWhen': activeWhen ?? always,
@@ -254,6 +256,7 @@ void main() {
           hotspot(
             'waste_tin',
             'item',
+            at: beside,
             gives: [
               {'kind': 'item', 'id': 'torn_paper'},
             ],
@@ -402,5 +405,72 @@ void main() {
             'answer of this ghost gives this card',
       ]);
     });
+  });
+
+  test('a source that goes silent in the middle of a case: a hidden '
+      'circuit', () {
+    final json = houseFile({
+      'cards': [card('M1', 'strip', 'meter'), card('C1', 'paper', 'thing')],
+      // No hotspot switches this circuit. Only the trigger does.
+      'circuits': [
+        {'id': 'bench_live', 'startsOn': true},
+      ],
+      'emf': [
+        {
+          'id': 'bench',
+          'place': 'office',
+          'x': 500,
+          'y': 500,
+          'reach': 300,
+          'height': 3,
+          'feeling': 'longing',
+          'ghost': 'g1',
+          'card': 'M1',
+          'activeWhen': {
+            'switchIs': ['bench_live', true],
+          },
+        },
+      ],
+      'triggers': [
+        {
+          'id': 'bench_stops',
+          'when': {'hasCard': 'C1'},
+          'effects': [
+            {
+              'setSwitch': ['bench_live', false],
+            },
+          ],
+        },
+      ],
+    });
+    expect(problems(json), isEmpty);
+    final c = read(json);
+    expect(c.emf.single.activeWhen, const SwitchIs('bench_live', true));
+    expect(c.circuits.single.startsOn, isTrue);
+    expect(c.toJson(), json);
+  });
+
+  test('a box that gives a thing without a close-up is of kind item', () {
+    Map<String, Object?> box(String kind) => houseFile({
+      'rooms': [
+        room('office', [
+          hotspot(
+            'tin_box',
+            kind,
+            gives: [
+              {'kind': 'item', 'id': 'fuse'},
+            ],
+          ),
+        ]),
+      ],
+      'items': [
+        {'id': 'fuse', 'picture': 'obj_fuse'},
+      ],
+    });
+    expect(problems(box('item')), isEmpty);
+    expect(problems(box('container')), [
+      '$file: rooms[0].hotspots[0].target is missing: a hotspot of kind '
+          'container must name a close-up',
+    ]);
   });
 }

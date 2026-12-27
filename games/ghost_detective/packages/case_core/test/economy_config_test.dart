@@ -135,7 +135,81 @@ void main() {
       expect(ads.letterBoxPoints, at('ads.A3.points'));
       expect(ads.letterBoxPerDay, at('ads.A3.per_day'));
       expect(ads.forcedKinds, AdRules.resultKinds);
+      expect(ads.forcedPerFile, at('ads.I1.per_file'));
       expect(ads.forcedGapActiveMinutes, at('ads.I1.gap_active_min'));
+    });
+
+    test('the clock of patience, and the letter box', () {
+      expect(config.activeTimeoutSeconds, at('patience.active_timeout_s'));
+      expect(config.movesPerTry, at('patience.moves_per_try'));
+      expect(config.maxWaitingLetters, at('letters.max_waiting'));
+    });
+
+    test('the groups of kinds come from the file', () {
+      final prices = at('hint_price.kinds') as Map<String, Object?>;
+      final times = at('patience.kinds') as Map<String, Object?>;
+      for (final kind in ContentKind.values) {
+        final price = config.priceGroups[kind]!;
+        final time = config.timeGroups[kind]!;
+        expect(prices[price.name], contains(kind.key), reason: kind.key);
+        expect(times[time.name], contains(kind.key), reason: kind.key);
+        expect(config.hintPriceOf(kind), switch (price) {
+          PriceGroup.file => config.hintFile,
+          PriceGroup.small => config.hintSmall,
+          PriceGroup.free => isNull,
+        }, reason: kind.key);
+        expect(config.patienceOf(kind), switch (time) {
+          TimeGroup.long => config.patienceLong,
+          TimeGroup.short => config.patienceShort,
+          TimeGroup.free => isNull,
+        }, reason: kind.key);
+      }
+      // As 07 has them today.
+      expect(config.hintPriceOf(ContentKind.house), config.hintFile);
+      expect(config.patienceOf(ContentKind.house), config.patienceShort);
+      expect(config.hintPriceOf(ContentKind.tutorial), isNull);
+      expect(config.patienceOf(ContentKind.tutorial), isNull);
+      expect(config.patienceOf(ContentKind.cold), config.patienceLong);
+    });
+
+    test('another file moves a kind to another group', () {
+      final json = economyJson();
+      parentOf(json, ['patience', 'kinds', 'long'])
+        ..['long'] = ['story', 'cold', 'house']
+        ..['short'] = ['odd', 'parcel', 'cabinet', 'second_hand', 'board_step'];
+      final other = readEconomy(json);
+      expect(other.patienceOf(ContentKind.house), other.patienceLong);
+      expect(other.toJson(), json);
+    });
+
+    test('no skip for a second-hand object and a board step', () {
+      for (final kind in ContentKind.values) {
+        final none = EconomyConfig.noSkipKinds.contains(kind);
+        expect(config.hasSkip(kind), !none, reason: kind.key);
+        if (none) expect(config.skipPriceOf(kind), isNull, reason: kind.key);
+      }
+      expect(EconomyConfig.noSkipKinds, {
+        ContentKind.secondHand,
+        ContentKind.boardStep,
+      });
+      expect(
+        config.skipPriceOf(ContentKind.parcel),
+        at('hint_price.small.skip'),
+      );
+      expect(
+        config.skipPriceOf(ContentKind.cabinet),
+        at('hint_price.small.skip'),
+      );
+      expect(config.skipPriceOf(ContentKind.story), at('hint_price.file.skip'));
+      // Free help has no price.
+      expect(config.skipPriceOf(ContentKind.tutorial), isNull);
+      expect(config.hasSkip(ContentKind.tutorial), isTrue);
+    });
+
+    test('every kind of case file is a kind of content', () {
+      for (final kind in CaseKind.values) {
+        expect(ContentKind.ofCase(kind).key, kind.name);
+      }
     });
 
     test('after everything is bought', () {
@@ -239,6 +313,9 @@ void main() {
         ['hint_price', 'file'],
         ['patience'],
         ['patience', 'short'],
+        ['patience', 'kinds'],
+        ['hint_price', 'kinds'],
+        ['letters'],
         ['ads'],
         ['ads', 'A1'],
         ['ads', 'A2'],
@@ -304,6 +381,59 @@ void main() {
       );
     });
 
+    test('a full-screen ad never comes after a tutorial or a parcel', () {
+      for (final kind in ['tutorial', 'parcel']) {
+        final json = economyJson();
+        parentOf(json, ['ads', 'I1', 'kinds'])['kinds'] = ['story', kind];
+        expect(
+          errorOf(() => readEconomy(json)),
+          '$economyFile: ads.I1.kinds[1] is "$kind", but a full-screen ad '
+          'never comes after this kind',
+        );
+      }
+    });
+
+    test('the second hint is free before the third', () {
+      final json = economyJson();
+      final short = parentOf(json, ['patience', 'short', 'l2_min']);
+      short['l2_min'] = (short['l3_min'] as int) + 1;
+      expect(
+        errorOf(() => readEconomy(json)),
+        '$economyFile: patience.short.l2_min is 6, but l3_min is 5: the '
+        'second hint is free first',
+      );
+      // The same minutes are allowed.
+      short['l2_min'] = short['l3_min'];
+      expect(readEconomy(json).patienceShort.level2Minutes, 5);
+    });
+
+    test('every kind of content is in exactly one group', () {
+      for (final table in ['hint_price', 'patience']) {
+        final json = economyJson();
+        final kinds = parentOf(json, [table, 'kinds', 'free']);
+        kinds['free'] = ['tutorial', 'story'];
+        expect(
+          errorOf(() => readEconomy(json)),
+          '$economyFile: $table.kinds.free[1] is "story", but this kind is '
+          'already in a group',
+        );
+        kinds['free'] = <Object?>[];
+        expect(
+          errorOf(() => readEconomy(json)),
+          '$economyFile: $table.kinds does not hold the kind "tutorial" in '
+          'any group',
+        );
+        kinds['free'] = ['tutorial', 'letter'];
+        expect(
+          errorOf(() => readEconomy(json)),
+          startsWith(
+            '$economyFile: $table.kinds.free[1] is "letter", but must be '
+            'one of: tutorial, story, ',
+          ),
+        );
+      }
+    });
+
     test('text that is not JSON', () {
       expect(
         errorOf(() => EconomyConfig.parse('{', file: economyFile)),
@@ -327,5 +457,7 @@ void main() {
       throwsUnsupportedError,
     );
     expect(() => config.ads.forcedKinds.clear(), throwsUnsupportedError);
+    expect(() => config.priceGroups.clear(), throwsUnsupportedError);
+    expect(() => config.timeGroups.clear(), throwsUnsupportedError);
   });
 }

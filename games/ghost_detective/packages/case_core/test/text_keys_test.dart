@@ -83,8 +83,19 @@ void main() {
     });
 
     test('a room that opens later has a text for "not yet"', () {
-      expect(keys.required, contains('rooms.study.notYet'));
+      // The door to the study has a "not yet" text of its own. That text
+      // wins, so the room needs none.
+      expect(keys.required, contains('hotspots.study_door.notYet'));
+      expect(keys.optional, contains('rooms.study.notYet'));
       expect(keys.allows('rooms.hall.notYet'), isFalse);
+      // A door that is always open: the text of the room is needed.
+      final json = smallCaseJson();
+      setAt(json, 'rooms[0].hotspots[4].needs', <String, Object?>{});
+      final open = expectedTextKeys(
+        CaseFile.parse(jsonEncode(json), file: 'f.json'),
+      );
+      expect(open.required, contains('rooms.study.notYet'));
+      expect(open.allows('hotspots.study_door.notYet'), isFalse);
     });
 
     test('a card that changes its name has the texts of before', () {
@@ -243,5 +254,159 @@ void main() {
       expect(none.required.where((k) => k.startsWith('farewell.')), isEmpty);
       expect(none.optional.where((k) => k.startsWith('farewell.')), isEmpty);
     });
+  });
+
+  group('what a case has once:', () {
+    test('title, letter, results, and the call screens', () {
+      expect(
+        keys.required,
+        containsAll(['case.title', 'case.letter', 'ending.results']),
+      );
+      expect(
+        keys.optional,
+        containsAll([
+          'case.deskLine',
+          for (var n = 1; n <= maxCallScreens; n++) 'case.call.$n',
+        ]),
+      );
+      expect(keys.allows('case.call.${maxCallScreens + 1}'), isFalse);
+      expect(keys.allows('ending.closing'), isFalse);
+    });
+
+    test('the tutorial may have no letter', () {
+      final tutorial = keysAfter((j) => j['kind'] = 'tutorial');
+      expect(tutorial.optional, contains('case.letter'));
+      expect(tutorial.allows('ending.hook'), isFalse);
+    });
+
+    test('only a story case may have a hook', () {
+      expect(keys.optional, contains('ending.hook'));
+      expect(
+        keysAfter((j) => j['kind'] = 'cold').allows('ending.hook'),
+        isFalse,
+      );
+    });
+
+    test(
+      'keepsake, house page and line of the register, if the case has them',
+      () {
+        expect(
+          keys.required,
+          containsAll([
+            'ending.keepsake',
+            'ending.housePage',
+            'ending.registerLine',
+          ]),
+        );
+        final none = keysAfter((j) {
+          (j['ending'] as Map<String, Object?>)
+            ..remove('keepsake')
+            ..remove('housePage')
+            ..remove('registerLine');
+        });
+        for (final key in ['keepsake', 'housePage', 'registerLine']) {
+          expect(none.allows('ending.$key'), isFalse, reason: key);
+        }
+      },
+    );
+
+    test('the kind truth has a letter, and a line while it is missing', () {
+      expect(
+        keys.required,
+        containsAll(['ending.kindTruth.letter', 'ending.kindTruth.missing']),
+      );
+      expect(
+        keys.optional,
+        containsAll([
+          'farewell.choices.tell_all.kindTruth',
+          'farewell.choices.tell_little.kindTruth',
+        ]),
+      );
+      final none = keysAfter((j) {
+        (j['ending'] as Map<String, Object?>)
+          ..remove('hasKindTruth')
+          ..['kindTruthWhen'] = <String, Object?>{};
+      });
+      expect(none.allows('ending.kindTruth.letter'), isFalse);
+      expect(none.allows('farewell.choices.tell_all.kindTruth'), isFalse);
+    });
+
+    test('a Farewell has last words and a letter', () {
+      expect(keys.required, containsAll(['ending.lastWords', 'ending.letter']));
+      expect(keys.optional, contains('farewell.scene'));
+      final none = keysAfter((j) {
+        j.remove('farewell');
+        (j['goals'] as List<Object?>).removeAt(4);
+      });
+      expect(none.allows('ending.lastWords'), isFalse);
+      expect(none.allows('ending.letter'), isFalse);
+    });
+
+    test('every choice changes the letter and the diary', () {
+      for (final choice in ['tell_all', 'tell_little']) {
+        expect(
+          keys.required,
+          containsAll([
+            'farewell.choices.$choice.label',
+            'farewell.choices.$choice.reply',
+            'farewell.choices.$choice.letter',
+            'farewell.choices.$choice.diary',
+          ]),
+        );
+      }
+    });
+
+    test('a parcel has a closing line, and no results page', () {
+      final parcel = expectedTextKeys(
+        CaseFile.parse(
+          jsonEncode({
+            'format': 1,
+            'id': 'p001',
+            'rev': 1,
+            'kind': 'parcel',
+            'chapter': 1,
+            'year': 1930,
+            'mood': 'evening',
+            'minutes': 6,
+            'opensWhen': <String, Object?>{},
+            'mainTools': ['emf'],
+            'askingOpens': <String, Object?>{},
+            'startRoom': 'bench',
+            'ending': {'kindTruthWhen': <String, Object?>{}},
+            'closingBonus': 0,
+          }),
+          file: 'p001.json',
+        ),
+      );
+      expect(parcel.required, {'case.title', 'ending.closing'});
+      expect(parcel.allows('ending.results'), isFalse);
+      expect(parcel.allows('case.letter'), isFalse);
+    });
+  });
+
+  group('hints that have no goal line:', () {
+    test('a puzzle and a finding may have three hints of their own', () {
+      expect(
+        keys.optional,
+        containsAll([
+          for (final at in ['puzzles.Z1', 'puzzles.Z3', 'findings.F1'])
+            for (var level = 1; level <= 3; level++) '$at.hint$level',
+        ]),
+      );
+      expect(keys.allows('puzzles.Z1.hint4'), isFalse);
+      expect(keys.allows('cards.C2.hint1'), isFalse);
+    });
+  });
+
+  test('a belief may have a line after it, a person a role', () {
+    expect(
+      keys.optional,
+      containsAll([
+        'farewell.beliefs.B1.after',
+        'people.ada.role',
+        'closeUps.closeup_clock.name',
+        'puzzles.Z1.name',
+      ]),
+    );
   });
 }

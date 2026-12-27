@@ -6,6 +6,7 @@
 library;
 
 import '../condition/condition.dart';
+import 'basics.dart';
 import 'case_file.dart';
 import 'goals.dart';
 import 'places.dart';
@@ -27,13 +28,49 @@ class TextKeys {
   bool allows(String key) => required.contains(key) || optional.contains(key);
 }
 
+/// The call of a client has at most this many screens.
+const int maxCallScreens = 6;
+
+/// The three hint texts of the thing at [at].
+void _hints(Set<String> into, String at) {
+  for (var level = 1; level <= 3; level++) {
+    into.add('$at.hint$level');
+  }
+}
+
 /// The text keys of [c]: which must exist and which may exist.
 ///
-/// It lists only keys that follow from an id of the case. Texts that every
-/// case has once, such as its title, are not listed.
+/// It lists every text of a case: the keys that follow from an id, and the
+/// texts that a case has once, such as its title and its last words.
 TextKeys expectedTextKeys(CaseFile c) {
   final required = <String>{};
   final optional = <String>{};
+
+  // What a case has once.
+  required.add('case.title');
+  for (var screen = 1; screen <= maxCallScreens; screen++) {
+    optional.add('case.call.$screen');
+  }
+  // The line on the desk or on the parcel table.
+  optional.add('case.deskLine');
+  if (c.kind == CaseKind.parcel) {
+    // A parcel has no client and no results page, only a closing line.
+    required.add('ending.closing');
+  } else {
+    // The tutorial starts with a call and may have no letter.
+    (c.kind == CaseKind.tutorial ? optional : required).add('case.letter');
+    required.add('ending.results');
+  }
+  if (c.kind == CaseKind.story) optional.add('ending.hook');
+  if (c.ending.keepsake != null) required.add('ending.keepsake');
+  if (c.ending.housePage != null) required.add('ending.housePage');
+  if (c.ending.registerLine != null) required.add('ending.registerLine');
+  if (c.ending.hasKindTruth) {
+    required
+      ..add('ending.kindTruth.letter')
+      ..add('ending.kindTruth.missing');
+  }
+
   final hotspots = [
     for (final room in c.rooms) ...room.hotspots,
     for (final closeUp in c.closeUps) ...closeUp.hotspots,
@@ -45,6 +82,7 @@ TextKeys expectedTextKeys(CaseFile c) {
 
   for (final person in c.people) {
     required.add('people.${person.id}.name');
+    optional.add('people.${person.id}.role');
     for (final fact in person.facts) {
       required.add('people.${person.id}.facts.${fact.id}');
     }
@@ -52,12 +90,24 @@ TextKeys expectedTextKeys(CaseFile c) {
 
   for (final room in c.rooms) {
     required.add('rooms.${room.id}.name');
-    // The way to a room that is still closed.
-    if (room.opensWhen is! Always) required.add('rooms.${room.id}.notYet');
+    // The way to a room that is still closed. A door with its own "not
+    // yet" text says that text, so the room needs none.
+    if (room.opensWhen is! Always) {
+      final doorSpeaks = hotspots.any(
+        (h) =>
+            h.kind == HotspotKind.door &&
+            h.target == room.id &&
+            (h.needs is! Always || h.needsItem != null),
+      );
+      (doorSpeaks ? optional : required).add('rooms.${room.id}.notYet');
+    }
     // The meter finds nothing in this room.
     optional.add('rooms.${room.id}.silent');
   }
   optional.add('emf.silent');
+  for (final closeUp in c.closeUps) {
+    optional.add('closeUps.${closeUp.id}.name');
+  }
 
   for (final hotspot in hotspots) {
     final at = 'hotspots.${hotspot.id}';
@@ -103,6 +153,7 @@ TextKeys expectedTextKeys(CaseFile c) {
   }
   for (final finding in c.findings) {
     required.add('findings.${finding.id}.body');
+    _hints(optional, 'findings.${finding.id}');
   }
 
   for (final source in c.emf) {
@@ -129,6 +180,8 @@ TextKeys expectedTextKeys(CaseFile c) {
 
   for (final puzzle in c.puzzles) {
     required.add('puzzles.${puzzle.id}.how');
+    optional.add('puzzles.${puzzle.id}.name');
+    _hints(optional, 'puzzles.${puzzle.id}');
   }
   for (final note in c.pairNotes) {
     if (note.line != null) required.add('pairs.${note.line}');
@@ -155,11 +208,7 @@ TextKeys expectedTextKeys(CaseFile c) {
   for (final goal in c.goals) {
     required.add('goals.${goal.id}.line');
     // The hints of a goal about a belief are those of the belief.
-    if (goal.about != GoalFor.belief) {
-      for (var level = 1; level <= 3; level++) {
-        required.add('goals.${goal.id}.hint$level');
-      }
-    }
+    if (goal.about != GoalFor.belief) _hints(required, 'goals.${goal.id}');
   }
   for (final trigger in c.triggers) {
     for (final effect in trigger.effects) {
@@ -169,6 +218,10 @@ TextKeys expectedTextKeys(CaseFile c) {
 
   final farewell = c.farewell;
   if (farewell != null) {
+    required
+      ..add('ending.lastWords')
+      ..add('ending.letter');
+    optional.add('farewell.scene');
     for (final step in farewell.setup) {
       final at = 'farewell.setup.${step.id}';
       required.add('$at.wrong');
@@ -182,9 +235,8 @@ TextKeys expectedTextKeys(CaseFile c) {
         ..add('$at.says')
         ..add('$at.answer')
         ..add('$at.wrong');
-      for (var level = 1; level <= 3; level++) {
-        required.add('$at.hint$level');
-      }
+      optional.add('$at.after');
+      _hints(required, at);
       for (final proof in proofs) {
         if (!belief.rightCards.contains(proof)) {
           optional.add('$at.wrongFor.$proof');
@@ -194,7 +246,12 @@ TextKeys expectedTextKeys(CaseFile c) {
     for (final choice in farewell.choices) {
       required
         ..add('farewell.choices.${choice.id}.label')
-        ..add('farewell.choices.${choice.id}.reply');
+        ..add('farewell.choices.${choice.id}.reply')
+        ..add('farewell.choices.${choice.id}.letter')
+        ..add('farewell.choices.${choice.id}.diary');
+      if (c.ending.hasKindTruth) {
+        optional.add('farewell.choices.${choice.id}.kindTruth');
+      }
     }
   }
 

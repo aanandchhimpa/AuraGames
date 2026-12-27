@@ -16,7 +16,7 @@
   "askingOpens": {"paneLit": "P1"},
   "startRoom": "hall",
   "people": [
-    {"id": "ada", "portrait": "photo", "facts": [{"id": "wound_clock", "shownByCard": "C3"}]},
+    {"id": "ada", "portrait": "photo", "facts": [{"id": "wound_clock", "shownBy": "C3"}]},
     {"id": "bram", "portrait": "silhouette"},
     {"id": "cole", "portrait": "painting"},
     {"id": "dora", "portrait": "letter"}
@@ -61,6 +61,12 @@
   "closeUps": [
     {
       "id": "closeup_clock", "picture": "cu_clock", "parentRoom": "hall",
+      "states": [
+        {"id": "works_open", "group": "works", "file": "cu_clock_works_open", "x": 1000, "y": 400}
+      ],
+      "statesOn": [
+        {"patch": "works_open", "when": {"puzzleDone": "Z2"}}
+      ],
       "hotspots": [
         {"id": "clock_works", "area": {"x": 1000, "y": 400, "w": 400, "h": 400}, "kind": "machine",
          "target": "Z2", "activeWhen": {}, "needs": {"hasItem": "winder"}, "needsItem": "winder"}
@@ -97,7 +103,9 @@
     {"id": "E2", "place": "study", "x": 400, "y": 700, "reach": 500, "height": 3,
      "feeling": "longing", "beats": 7, "card": "M3", "activeWhen": {}},
     {"id": "E3", "place": "closeup_clock", "x": 1200, "y": 600, "reach": 300, "height": 2,
-     "activeWhen": {"cardStamped": "M2"}}
+     "activeWhen": {"cardStamped": "M2"}},
+    {"id": "E4", "place": "closeup_clock", "x": 1100, "y": 500, "reach": 300, "height": 3,
+     "feeling": "longing", "beats": 7, "card": "M3", "activeWhen": {}}
   ],
   "uv": [
     {"id": "U1", "place": "closeup_clock",

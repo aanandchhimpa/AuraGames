@@ -9,6 +9,8 @@ import 'case_file.dart';
 import 'deduction.dart';
 import 'goals.dart';
 import 'places.dart';
+import 'reading_checks.dart';
+import 'strips.dart';
 
 /// All id problems of [caseFile]. Empty if there is none. It also checks a
 /// few rules about fields that belong together, such as: a finding has at
@@ -301,15 +303,21 @@ class _Links {
         );
       }
     }
+    // With the radio as a main tool, the conflict of memory and trace
+    // needs a belief that the radio gives.
+    if (c.mainTools.contains(ToolId.radio) &&
+        c.ghosts.isNotEmpty &&
+        c.ghosts.every((g) => g.falseBeliefCard == null)) {
+      problem(
+        'ghosts',
+        'has no falseBeliefCard, but the radio is a main tool: at least '
+            'one ghost must have one',
+      );
+    }
     for (var i = 0; i < c.people.length; i++) {
       final facts = c.people[i].facts;
       for (var j = 0; j < facts.length; j++) {
-        link(
-          'people[$i].facts[$j].shownByCard',
-          facts[j].shownByCard,
-          cards,
-          'card',
-        );
+        proof('people[$i].facts[$j].shownBy', facts[j].shownBy);
       }
     }
     final kept = {...proofs, ...items};
@@ -341,6 +349,22 @@ class _Links {
     for (var i = 0; i < c.closeUps.length; i++) {
       final closeUp = c.closeUps[i];
       link('closeUps[$i].parentRoom', closeUp.parentRoom, rooms, 'room');
+      final seenPatches = <String, String>{};
+      final patches = <String>{};
+      for (var j = 0; j < closeUp.states.length; j++) {
+        define(
+          'closeUps[$i].states[$j].id',
+          closeUp.states[j].id,
+          seenPatches,
+          patches,
+        );
+      }
+      for (var j = 0; j < closeUp.statesOn.length; j++) {
+        final rule = closeUp.statesOn[j];
+        final at = 'closeUps[$i].statesOn[$j]';
+        link('$at.patch', rule.patch, patches, 'state patch in this close-up');
+        cond('$at.when', rule.when);
+      }
       checkHotspots('closeUps[$i]', closeUp.hotspots);
     }
     for (var i = 0; i < c.items.length; i++) {
@@ -419,7 +443,31 @@ class _Links {
       cond('$at.activeWhen', hotspot.activeWhen);
       cond('$at.needs', hotspot.needs);
       link('$at.needsItem', hotspot.needsItem, items, 'item');
+      for (final item in c.items) {
+        if (item.id == hotspot.needsItem && !item.usedAt.contains(hotspot.id)) {
+          problem(
+            '$at.needsItem',
+            'is "${item.id}", but this item does not name "${hotspot.id}" '
+                'in usedAt',
+          );
+        }
+      }
       gains('$at.gives', hotspot.gives);
+      // Two things on one area: a tap could reach only one of them. The
+      // exception is a lock or machine and the thing behind it.
+      for (var k = 0; k < j; k++) {
+        final other = list[k];
+        if (hotspot.area.overlaps(other.area) &&
+            !hotspot.isBehind(other) &&
+            !other.isBehind(hotspot)) {
+          problem(
+            '$at.area',
+            'overlaps the area of "${other.id}" at $place.hotspots[$k]. '
+                'Only a lock or machine and the thing behind its puzzle '
+                'may share an area',
+          );
+        }
+      }
     }
   }
 
@@ -439,44 +487,32 @@ class _Links {
     }
     // A strip card comes from one source. So what a right stamp says is
     // known (stripTruth).
-    final stripFrom = <String, String>{};
-    void strip(String place, String? card) {
+    final stripFrom = <String, (String, StripTruth)>{};
+    void strip(String place, String? card, StripTruth truth) {
       if (card == null) return;
       final first = stripFrom[card];
-      if (first != null) {
-        problem(place, 'is "$card", but $first gives this card already');
-      } else {
-        stripFrom[card] = place;
+      if (first == null) {
+        stripFrom[card] = (place, truth);
+      } else if (first.$2 != truth) {
+        problem(
+          place,
+          'is "$card", but ${first.$1} gives this card already, with '
+          'another feeling, other beats or another hum',
+        );
       }
     }
 
     for (var i = 0; i < c.emf.length; i++) {
       final source = c.emf[i];
       final at = 'emf[$i]';
-      strip('$at.card', source.card);
-      strip('$at.humCard', source.humCard);
+      strip('$at.card', source.card, sourceTruth(c, source, hum: false));
+      strip('$at.humCard', source.humCard, sourceTruth(c, source, hum: true));
       link('$at.place', source.place, places, 'room or close-up');
       link('$at.ghost', source.ghost, ghosts, 'ghost');
       link('$at.humCircuit', source.humCircuit, circuits, 'circuit');
       link('$at.card', source.card, cards, 'card');
       link('$at.humCard', source.humCard, cards, 'card');
-      if (source.humCircuit == null) {
-        if (source.humCard != null) {
-          problem('$at.humCard', 'is given, but humCircuit is missing');
-        }
-        if (source.humHeight != null) {
-          problem('$at.humHeight', 'is given, but humCircuit is missing');
-        }
-      }
-      // A feeling needs beats: those of a ghost, or its own.
-      if (source.feeling != null &&
-          source.ghost == null &&
-          source.beats == null) {
-        problem(
-          '$at.feeling',
-          'is given, but both ghost and beats are missing',
-        );
-      }
+      checkSourceAlone(source, at, problem);
       cond('$at.activeWhen', source.activeWhen);
     }
     for (var i = 0; i < c.uv.length; i++) {
@@ -509,7 +545,21 @@ class _Links {
       }
       linkAll('$at.rooms', voice.rooms, rooms, 'room');
       linkAll('$at.weakRooms', voice.weakRooms, rooms, 'room');
+      if (voice.weakRooms.isNotEmpty && voice.rooms.isEmpty) {
+        problem(
+          '$at.weakRooms',
+          'is given, but rooms is empty: a voice is clear in at least one '
+              'room',
+        );
+      }
       for (var j = 0; j < voice.weakRooms.length; j++) {
+        if (voice.weakRooms.indexOf(voice.weakRooms[j]) < j) {
+          problem(
+            '$at.weakRooms[$j]',
+            'is "${voice.weakRooms[j]}", but this room is already in the '
+                'list',
+          );
+        }
         if (voice.isStation) {
           problem(
             '$at.weakRooms',
@@ -524,46 +574,27 @@ class _Links {
           );
         }
       }
-      final pieces = <int, String>{};
-      for (var j = 0; j < voice.pieces.length; j++) {
-        final id = voice.pieces[j].id;
-        final first = pieces[id];
-        if (first != null) {
-          problem(
-            '$at.pieces[$j].id',
-            'is $id, but this id is already used at $first',
-          );
-        } else {
-          pieces[id] = '$at.pieces[$j].id';
-        }
-      }
-      // The order holds every piece exactly once.
-      final ordered = <int, int>{};
-      for (var j = 0; j < voice.order.length; j++) {
-        final id = voice.order[j];
-        final first = ordered[id];
-        if (!pieces.containsKey(id)) {
-          problem('$at.order[$j]', 'names $id, but there is no such piece');
-        } else if (first != null) {
-          problem(
-            '$at.order[$j]',
-            'is $id, but this piece is already at $at.order[$first]',
-          );
-        } else {
-          ordered[id] = j;
-        }
-      }
-      for (final id in pieces.keys) {
-        if (!ordered.containsKey(id)) {
-          problem('$at.order', 'does not hold piece $id');
-        }
-      }
+      checkVoiceAlone(voice, at, problem);
       link('$at.card', voice.card, cards, 'card');
       cond('$at.activeWhen', voice.activeWhen);
     }
+    final asked = <String, String>{};
     for (var i = 0; i < c.answers.length; i++) {
       final answer = c.answers[i];
       final at = 'answers[$i]';
+      final question =
+          '${answer.ghost}/${answer.about}/${answer.question.name}';
+      final first = asked[question];
+      if (first != null) {
+        problem(
+          at,
+          'asks ghost "${answer.ghost}" the question '
+          '${answer.question.name} about "${answer.about}", but $first '
+          'answers this already',
+        );
+      } else {
+        asked[question] = at;
+      }
       link('$at.ghost', answer.ghost, ghosts, 'ghost');
       proof('$at.about', answer.about);
       link('$at.card', answer.card, cards, 'card');
@@ -730,6 +761,14 @@ class _Links {
         );
       }
       linkAll('farewell.items', farewell.items, items, 'item');
+      for (var i = 0; i < farewell.items.length; i++) {
+        if (farewell.items.indexOf(farewell.items[i]) < i) {
+          problem(
+            'farewell.items[$i]',
+            'is "${farewell.items[i]}", but this item is already in the list',
+          );
+        }
+      }
       link('farewell.ghost', farewell.ghost, ghosts, 'ghost');
       if (living != null && farewell.ghost != null) {
         problem(
