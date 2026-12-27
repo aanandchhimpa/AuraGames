@@ -83,9 +83,22 @@ void main() {
     );
   });
 
-  test('an empty list or map may be missing or null', () {
+  test('an empty list or map may be missing, but not null', () {
     expect(readPanes('{}'), isEmpty);
-    expect(readPanes('{"panes": null}'), isEmpty);
+    expect(readPanes('{"panes": []}'), isEmpty);
+    expect(
+      errorOf(() => readPanes('{"panes": null}')),
+      'h017.json: panes must be a list, but is null',
+    );
+    expect(
+      errorOf(
+        () => JsonNode.parse(
+          '{"m": null}',
+          file: 'f.json',
+        ).object((r) => r.map('m', (v) => v.integer)),
+      ),
+      'f.json: m must be an object, but is null',
+    );
     final map = JsonNode.parse(
       '{}',
       file: 'f.json',
@@ -145,6 +158,31 @@ void main() {
       ),
       'f.json: i must be a whole number, but is a number with a fraction',
     );
+  });
+
+  test('a true-or-false field that is false may be missing', () {
+    bool read(String s) =>
+        JsonNode.parse(s, file: 'f.json').object((r) => r.flag('optional'));
+    expect(read('{}'), isFalse);
+    expect(read('{"optional": false}'), isFalse);
+    expect(read('{"optional": true}'), isTrue);
+    expect(
+      errorOf(() => read('{"optional": null}')),
+      'f.json: optional must be true or false, but is null',
+    );
+    expect(
+      errorOf(() => read('{"optional": "yes"}')),
+      'f.json: optional must be true or false, but is a string',
+    );
+  });
+
+  test('a list or map that was read cannot be changed', () {
+    final values = JsonNode.parse('{"l": [1], "m": {"a": 1}}', file: 'f.json')
+        .object(
+          (r) => (r.list('l', (v) => v.integer), r.map('m', (v) => v.integer)),
+        );
+    expect(() => values.$1.add(2), throwsUnsupportedError);
+    expect(() => values.$2['b'] = 2, throwsUnsupportedError);
   });
 
   test('enums are read by name', () {

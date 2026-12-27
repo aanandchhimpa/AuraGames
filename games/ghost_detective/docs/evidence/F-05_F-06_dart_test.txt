@@ -1,0 +1,31 @@
+Tasks F-05 and F-06 with the review fixes, package case_core. Run on 2026-12-27, after the merge of main (60b020b) into the branch.
+
+$ dart analyze
+Analyzing case_core...
+No issues found!
+exit code: 0
+
+$ dart test -r expanded   (the last 12 lines)
+00:01 +514: test\case_links_test.dart: fields that belong together: a goal about a puzzle without its id
+00:01 +515: test\case_links_test.dart: fields that belong together: a goal about a room may be without an id
+00:01 +516: test\case_links_test.dart: fields that belong together: a cross-out of the right answer
+00:01 +517: test\case_links_test.dart: fields that belong together: the same option twice in a set-up step
+00:01 +518: test\case_links_test.dart: fields that belong together: a hum card and a hum height without a hum circuit
+00:01 +519: test\case_links_test.dart: fields that belong together: a feeling without a ghost and without beats
+00:01 +520: test\case_links_test.dart: fields that belong together: a feeling with its own beats and no ghost is good
+00:01 +521: test\case_links_test.dart: fields that belong together: the false belief must be a card that the ghost gives
+00:01 +522: test\case_links_test.dart: fields that belong together: the false belief may be the card of a voice
+00:01 +523: test\case_links_test.dart: fields that belong together: with two ghosts each belief names the ghost that speaks
+00:01 +524: test\case_links_test.dart: a problem has file, place and text, like an error of reading
+00:01 +525: All tests passed!
+exit code: 0
+
+Tests in each file (dart test <file>, last line):
+test/basics_test.dart            +3: All tests passed!
+test/case_file_test.dart         +151: All tests passed!
+test/case_links_test.dart        +175: All tests passed!
+test/condition_test.dart         +38: All tests passed!
+test/ids_test.dart               +7: All tests passed!
+test/json_reader_test.dart       +13: All tests passed!
+test/model_places_test.dart      +81: All tests passed!
+test/model_readings_test.dart    +57: All tests passed!

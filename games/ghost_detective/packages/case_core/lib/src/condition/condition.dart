@@ -31,6 +31,13 @@ abstract interface class CondFacts {
   bool chapterOpen(int number);
   int finishedAtAddress(String address);
   bool hasEquipment(Equipment id);
+
+  /// The player has put a stamp on this card, right or wrong.
+  bool cardStamped(String id);
+
+  /// The player has tapped this hotspot at least once while it was active.
+  /// For a container, a lock or a door this means: opened.
+  bool hotspotTapped(String id);
 }
 
 /// A condition. In JSON it is an object with one key, or `{}` for always.
@@ -47,9 +54,13 @@ sealed class Cond {
     final value = r.node(key);
     switch (key) {
       case 'all':
-        return AllOf([for (final item in value.list) Cond.read(item)]);
+        return AllOf(
+          List.unmodifiable([for (final item in value.list) Cond.read(item)]),
+        );
       case 'any':
-        return AnyOf([for (final item in value.list) Cond.read(item)]);
+        return AnyOf(
+          List.unmodifiable([for (final item in value.list) Cond.read(item)]),
+        );
       case 'hasItem':
         return HasItem(value.id);
       case 'hasCard':
@@ -78,6 +89,10 @@ sealed class Cond {
         return FinishedAtAddress(pair[0].id, pair[1].integer);
       case 'hasEquipment':
         return HasEquipment(value.oneOf(Equipment.values));
+      case 'cardStamped':
+        return CardStamped(value.id);
+      case 'hotspotTapped':
+        return HotspotTapped(value.id);
       default:
         value.fail('is an unknown key');
     }
@@ -305,4 +320,30 @@ final class HasEquipment extends Cond {
 
   @override
   Map<String, Object?> toJson() => {'hasEquipment': id.name};
+}
+
+/// The player has stamped this card. It does not ask if the stamp is right.
+final class CardStamped extends Cond {
+  const CardStamped(this.id);
+
+  final String id;
+
+  @override
+  bool holds(CondFacts facts) => facts.cardStamped(id);
+
+  @override
+  Map<String, Object?> toJson() => {'cardStamped': id};
+}
+
+/// The player has tapped this hotspot, or opened it.
+final class HotspotTapped extends Cond {
+  const HotspotTapped(this.id);
+
+  final String id;
+
+  @override
+  bool holds(CondFacts facts) => facts.hotspotTapped(id);
+
+  @override
+  Map<String, Object?> toJson() => {'hotspotTapped': id};
 }

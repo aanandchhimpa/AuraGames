@@ -18,6 +18,8 @@ class Facts implements CondFacts {
   final Set<int> chapters = {};
   final Map<String, int> atAddress = {};
   final Set<Equipment> equipment = {};
+  final Set<String> stamped = {};
+  final Set<String> tapped = {};
 
   @override
   int farewellStep = 0;
@@ -46,6 +48,10 @@ class Facts implements CondFacts {
   int finishedAtAddress(String address) => atAddress[address] ?? 0;
   @override
   bool hasEquipment(Equipment id) => equipment.contains(id);
+  @override
+  bool cardStamped(String id) => stamped.contains(id);
+  @override
+  bool hotspotTapped(String id) => tapped.contains(id);
 }
 
 Cond read(Object? json) =>
@@ -99,6 +105,12 @@ final growing = <(Map<String, Object?>, Cond, void Function(Facts))>[
     {'hasEquipment': 'uv'},
     const HasEquipment(Equipment.uv),
     (f) => f.equipment.add(Equipment.uv),
+  ),
+  ({'cardStamped': 'M1'}, const CardStamped('M1'), (f) => f.stamped.add('M1')),
+  (
+    {'hotspotTapped': 'lamp'},
+    const HotspotTapped('lamp'),
+    (f) => f.tapped.add('lamp'),
   ),
 ];
 
@@ -176,6 +188,19 @@ void main() {
     expect(read(<String, Object?>{}), const Always());
     expect(const Always().toJson(), isEmpty);
     expect(const Always().holds(Facts()), isTrue);
+    // The parts of a condition that was read cannot be changed.
+    final all = read({
+      'all': [
+        {'hasCard': 'a'},
+      ],
+    }) as AllOf;
+    final any = read({
+      'any': [
+        {'hasCard': 'a'},
+      ],
+    }) as AnyOf;
+    expect(() => all.of.add(const Always()), throwsUnsupportedError);
+    expect(() => any.of.clear(), throwsUnsupportedError);
     expect(const AllOf([]).holds(Facts()), isTrue);
     expect(const AnyOf([]).holds(Facts()), isFalse);
     expect(read({'all': <Object>[]}), const AllOf([]));
