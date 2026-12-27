@@ -1,6 +1,17 @@
 # Cases
 
-Version 2.2, 2026-12-27. Written by the Case Writer.
+Version 2.3, 2026-12-27. Written by the Case Writer. Version 2.3 is by the Game Designer (task D12).
+
+**Version 2.3 changes** (task D12: the faults found when the two cases were written as data, `evidence/F-08_findings.md`. The full list is in `evidence/D12_changes.md`.)
+1. Ids. The tutorial is `t00`. Story case 1 is `s01`. Puzzles are Z1, Z2... Panes are P1, P2, P3. "P" never means a puzzle now.
+2. The hum strip is its own card entry. The tutorial has 12 cards and the hum strip. Story case 1 has 21 cards and 2 hum strips.
+3. A lantern reply can belong to one pair of proofs. A pair line wins. Every table reply has a kind: known already, seems to fit, own line, or to the lantern.
+4. The radio answers 3 questions per visit. Each voice has one rest line.
+5. Every goal has "active when" and "done when". In the tutorial G5 now comes after G7, because it needs the table. Some goals are optional.
+6. The wooden case H4 is active from the first tap on the lamp. "After M1" now always says "stamped".
+7. Four things moved, because a 16:9 screen cuts the edges of the room: H5, H8, H15, H16, and the meter sources of the cap and the sign.
+8. Things inside close-ups have ids, kinds and tap texts. Handbook pages have an opening condition. New tables list the free lines.
+9. **No story, truth, card meaning or valid proof pair changed.**
 
 **Version 2.2 change:** the cases can now be stored as data (hotspot kinds, notes, set-up options, four goals, default replies). No solution and no card changed.
 
@@ -9,7 +20,7 @@ Version 2.2, 2026-12-27. Written by the Case Writer.
 2. Story case 1, pane 2: the question also asks "Did the owner ask for it?" W2 says "I never asked him to". F6 says "The owner never asked". If only the asking is open, one fixed line is shown and it never counts as a try.
 3. Story case 1, pane 3: F8 + W2 and V5 + W2 are accepted (8 valid pairs). Answer d has no "really".
 4. C6 and H20 say "one cook, one number". C0 says that Rufus cooked. Table replies no longer give the kind answer away.
-5. Berta heard the clapping, so she has a reason for her wrong belief. F1, F7, V3 and card E of P5 say less.
+5. Berta heard the clapping, so she has a reason for her wrong belief. F1, F7, V3 and card E of Z5 say less.
 6. Tutorial: W2 says "the office door". F3 speaks of the missed goodbye. Ambrose says that he was already gone.
 
 **Version 2 changes** (after the second reader, `research/T4_second_reader.md`)
@@ -48,21 +59,40 @@ Version 2.2, 2026-12-27. Written by the Case Writer.
 | V | UV photo |
 | W | Radio card |
 | F | Finding |
-| P | Puzzle |
+| M1h | A hum strip: the first strip of a source, with house hum on it. The clean strip (M1) replaces it. |
+| Z | Puzzle (Z1, Z2...) |
+| P | Pane of the lantern (P1 is pane 1). Never a puzzle. |
 | H | Hotspot |
 | K | Close-up view |
+| K1_letter | A thing inside a close-up: the close-up, then a word |
 | I | Item |
 | G | Goal |
+| T | Trigger (a small event that happens once) |
 
 **Rules that count for both cases**
 1. The answer to a listed pair on the table does **not** depend on the stamp. So two true cards that only follow each other in time never get the reply "wrong stamp". Only a finding needs the right stamp.
-2. A known fact from the call (C0) needs no proof place. C0 can still be laid on the table.
+2. A known fact from the call (C0) needs no proof place. C0 can still be laid on the table. In story case 1 the call card is known from the start. **In the tutorial C0 is also the call card, but it is found:** it lies in the desk (K1) and is read in the second guided step. The rule counts from that moment.
 3. The pane tables say for **every** card which answers it crosses out. The open answers for any pair are: all answers, minus what card 1 crosses out, minus what card 2 crosses out. So the game can answer every possible pair.
 4. "Halves" means the two cards of one finding. They fold into it (02, section 7.4).
-5. Positions are the middle of the touch area, in percent of the room picture (from the left / from the top). They are start values for the artist.
+5. Positions are the middle of the touch area, in percent of the room picture (from the left / from the top). They are start values for the artist. **The screen rule:** the room picture is 2400 wide, and a 16:9 screen shows only x from 240 to 2160. So every thing that the player must tap or measure lies fully inside x 300 to 2100 (decided by the director). The tutorial keeps every area inside x 400 to 2000, the "middle 1600" of 03, section 3.2, so both rules hold. With an area of 160 px this means: the middle is between 20 % and 80 % of the width.
 6. **The reason line in the lantern belongs to the open answer, not to a card.** If the chosen answer is wrong and still open, the game uses the line of that answer. If not, it uses the first open wrong answer in the order a, b, c, d (in pane 1: the order of the names). A card that crosses out nobody has a small note of its own. The note shows only when two or more wrong answers are still open. **If only one is open, the game shows only the line of that answer.** One exception: if both proofs are of one kind, the game shows "Bring one other kind of proof." and the note of the card, if it has one (02, section 7.5).
+   **A pair line.** A reply of the lantern may also belong to **one pair of proofs**. If the pair that the player laid has a pair line, the game shows the pair line and not the line of the open answer. Every pane section below has a row "Pair lines". Most panes have none.
 7. The way back to a room you know is a side arrow. Side arrows are not hotspots.
 8. **Default texts.** The row "All other pairs" (table), "All others" (lantern notes) and "Wrong: all others" (Farewell) is the default. It is stored once and used when nothing else fits. Every other reply is stored pair by pair. A short form such as "M1 or M3 + M2 or M4" means each pair: M1 + M2, M1 + M4, M3 + M2, M3 + M4.
+9. **The four kinds of table reply.** Every listed pair has one kind, in the column "Kind".
+
+| Kind | Meaning | What opens |
+|---|---|---|
+| Known already | The pair is true, and it tells nothing new. | Nothing |
+| Seems to fit | The pair looks like a match, but the match is false. The line shows the weak point. | Nothing |
+| Own line | The detective says a line of her own about this pair. It is not "known already" and not "seems to fit". | Nothing |
+| To the lantern | The pair is a valid proof for a pane. | Nothing. The line sends the player to the lantern. |
+
+10. **Printed, found, stamped.** "Printed" and "found" mean: the player has the card. "Stamped" means: the player has chosen a feeling for the strip, right or wrong. A silent strip and a hum strip are never stamped. "Done" for a puzzle means: solved or skipped. "Lit" is for a pane. No rule in this document says only "after M1".
+11. **Goals.** Every goal has "active when" and "done when". The goal line shows the first goal, in the order of the table, that is active, not done and not optional. An **optional** goal is shown only in the journal, as an open question. A goal is about one thing: a hotspot, a card, a puzzle, a finding, a pane, or the whole Farewell.
+12. **The radio.** A voice answers 3 questions per visit. Then it rests and says its rest line. A new visit starts when the player finds a new card, or comes into the room again. The limit and the rest line are stored with the voice (02, section 6.4).
+13. **Showing a card in the Farewell.** Each belief has one "show" action with one tool. It is the action of the first right card. If the player gives another accepted card, the game accepts it and plays the same action.
+14. **Set-up steps of the Farewell** have one kind each: light (a lamp or switch is on or off), door, window, place, or object (a thing is put somewhere, opened or closed). A thing that is carried to a place and is also on is one step of the kind "object". That it is on is part of the picture.
 
 ---
 
@@ -72,20 +102,22 @@ Version 2.2, 2026-12-27. Written by the Case Writer.
 
 | Field | Value |
 |---|---|
-| id | `case_t_quiet_clerk` |
+| id | `t00` (03, section 2.2. No title in an id.) |
 | Kind | tutorial |
+| Chapter | 1. The tutorial is played before story case 1. |
 | Place | No. 1 Kettle Lane. Evening of Monday 3 October 2005. |
 | Length label | evening (18 min) |
 | Ghost | Ambrose Tilley, 1897–1968, clerk. 71 years old when he died. |
 | Shape sign | High collar and sleeve bands. He hides behind the coat stand. |
 | Beats | 2, shown on every strip |
+| Light mood | Evening. The back stairs (R3) have their own mood: night. |
 | Knot / gap | Wrong belief / G6, a message never reached it |
 | Case shape | Memory against a trace |
 | Mood | Shy, warm, funny |
 | Main tools | Meter, light, radio |
-| Asking opens | After pane 1 |
+| Asking opens | When pane 1 (P1) is lit |
 | Keepsake | The sign "Back in 5 minutes" |
-| Size | 3 rooms, 5 close-ups, 4 items, 12 cards, 2 puzzles, 3 findings, 3 panes, 2 beliefs |
+| Size | 3 rooms, 5 close-ups, 4 items, 12 cards and the hum strip, 2 puzzles, 3 findings, 3 panes, 2 beliefs |
 | Ads | None. All hints are free. |
 
 ## 1.2 Truth sheet (never shown to the player)
@@ -122,13 +154,15 @@ Alma and Ambrose have the same first letters, A.T. This is a **planned** false l
 
 ## 1.4 Rooms
 
-| Id | Room | Opens | Ways | Circuit | Light |
-|---|---|---|---|---|---|
-| R1 | Office | Start | R2 | `front`: lamp and wall light, wall switch H2 | Evening. Street lamp through the window, so the room stays readable with the switch off. |
-| R2 | Back room | After M1 is stamped | R1, R3 | `back`: a ceiling light, no switch. It is far from every source, so there is no hum here. | Warm |
-| R3 | Back stairs | After pane 2 is lit. The lock clicks by itself. | R2 | None | Early night, a pale window |
+| Id | Room | Opens | Ways | Circuit | Light | Light mood (stored) |
+|---|---|---|---|---|---|---|
+| R1 | Office | Start | R2 | `front`: lamp and wall light, wall switch H2. Off at the start. The first tap on the lamp turns it on. | Street lamp through the window, so the room stays readable with the switch off. | Evening (the mood of the case) |
+| R2 | Back room | When M1 is stamped | R1, R3 | `back`: a ceiling light, no switch. It is far from every source, so there is no hum here. | Warm | Evening (the mood of the case) |
+| R3 | Back stairs | When pane 2 (P2) is lit. The lock clicks by itself. | R2 | None | Early night, a pale window | **Night. This room has its own mood.** |
 
 R3 goes down to the yard. The stairs door is in R2, and its small window has the sign in it.
+
+**"After M1" in this case always means: M1 is stamped,** right or wrong. This is the moment when the guided part ends: the door H8 opens, room R2 opens, and H5, H6, H7, the rent book and the meter source of the cap become active. Only the wall switch H2 is earlier: it is active when the hum strip M1h is printed.
 
 ## 1.5 Hotspots
 
@@ -136,14 +170,18 @@ R3 goes down to the yard. The stairs door is in R2, and its small window has the
 
 | H | Name | Position | Kind | A tap says | Gives | Active when |
 |---|---|---|---|---|---|---|
-| H1 | Desk lamp | 40 / 52 | Story thing | Start: the lamp goes on. Then it goes off and on by itself. Nora: "That is not the wiring. I hope." Later: "J.P. is scratched on the foot." | Source of M1 | Start. At first it is the only active thing. |
-| H2 | Wall switch | 22 / 45 | Switch | "Click. No more electricity in this room." / "Click. Light." | Circuit `front` off or on | After the first strip of the lamp |
-| H3 | Desk | 52 / 70 | Container | Opens K1 | K1 | After H1 |
-| H4 | Wooden case | 68 / 38 | Lock | Locked: "Locked. The keyhole is small and made of brass." Open: "One meter. One handbook. No dust on them." | EMF meter, handbook | After the key I1 is taken |
-| H5 | Coat stand | 80 / 55 | Story thing | "One round postman's cap. The stand turns a little, as if it is shy." | Source of M4 | After M1 |
-| H6 | Three wall clocks | 54 / 22 | Story thing | "Three stopped clocks. A small gear on each tag. 1: four o'clock. 2: nine. 3: two." | Clue for P2 | After M1 |
-| H7 | Window | 30 / 28 | Story thing | "Kettle Lane. Everybody has curtains. Everybody is looking." | - | After M1 |
-| H8 | Door to the back room | 90 / 45 | Door | Closed: "It does not open yet. Somebody is thinking about it." Open: goes to R2. | R2 | Opens after M1 |
+| H1 | Desk lamp | 40 / 52 | Story thing | Start: the lamp goes on (trigger T1 turns the circuit `front` on). Then it goes off and on by itself. Nora: "That is not the wiring. I hope." Later: "J.P. is scratched on the foot." | Source of M1 | Start. At first it is the only active thing. |
+| H2 | Wall switch | 22 / 45 | Switch | "Click. No more electricity in this room." / "Click. Light." | Circuit `front` off or on | When the hum strip M1h is printed |
+| H3 | Desk | 52 / 70 | Container | Opens K1 | K1 | When H1 was tapped |
+| H4 | Wooden case | 68 / 38 | Lock with a key (I1) | Without the key in the hand: "Locked. The keyhole is small and made of brass." Opened with I1: "One meter. One handbook. No dust on them." | EMF meter | **When H1 was tapped** (the same moment as the desk). It stays locked until the key I1 is used on it. |
+| H5 | Coat stand | **70 / 62** | Story thing | "One round postman's cap. The stand turns a little, as if it is shy." | Source of M4 | When M1 is stamped |
+| H6 | Three wall clocks | 54 / 22 | Story thing | "Three stopped clocks. A small gear on each tag. 1: four o'clock. 2: nine. 3: two." | Clue for Z2 | When M1 is stamped |
+| H7 | Window | 30 / 28 | Story thing | "Kettle Lane. Everybody has curtains. Everybody is looking." | - | When M1 is stamped |
+| H8 | Door to the back room | **80 / 45** | Door | Closed: "It does not open yet. Somebody is thinking about it." Open: goes to R2. | R2 | Active when H1 was tapped: a tap gives the "closed" line. **It opens when M1 is stamped.** |
+
+**H4, the wooden case.** It can be tapped as soon as the desk can. So the player may see the locked case before the key, and the "locked" line tells them what to look for: something small, of brass. The case never opens without the key. **The handbook is not a thing to get.** It is a tab of the journal (02, section 7.1). Its pages open one by one (1.21). The words "One handbook" in the tap text are only words. The case gives one thing: the EMF meter.
+
+**Moved in version 2.3:** H8 from 90 / 45 to 80 / 45, and H5 from 80 / 55 to 70 / 62, so that the door is not cut on a 16:9 screen and the coat stand does not lie on the door.
 
 ### R2 Back room (8)
 
@@ -155,8 +193,10 @@ R3 goes down to the yard. The stairs door is in R2, and its small window has the
 | H12 | Shelf with a teapot | 36 / 24 | Container | Opens K3 | K3 | Always |
 | H13 | Waste tin | 30 / 80 | Item | "Paper, torn into six pieces. Somebody did not want this to be read." | I2 | Always |
 | H14 | Violet box | 72 / 80 | Lock | Locked: "A flat box with a violet cross. It needs a small steel key." Open: "A lamp that shows what hands did." | UV light | Always |
-| H15 | Tall cupboard | 82 / 35 | Machine | "Three number wheels, and a small gear drawn on the door." Before pane 1: "Later. First I want to know who is here." | P2, then the radio | P2 opens after pane 1 |
-| H16 | Stairs door with a sign | 92 / 50 | Door | Closed: "The sign is painted on both sides: Back in 5 minutes. The door is locked." Open: goes to R3. | Source of M3 | Always. The door opens after pane 2. |
+| H15 | Tall cupboard | **70 / 33** | Machine | "Three number wheels, and a small gear drawn on the door." Before pane 1 is lit: "Later. First I want to know who is here." | Z2, then the radio | Always. Z2 opens when pane 1 (P1) is lit. |
+| H16 | Stairs door with a sign | **80 / 50** | Door | Closed: "The sign is painted on both sides: Back in 5 minutes. The door is locked." Open: goes to R3. | Source of M3 | Always. The door opens when pane 2 (P2) is lit. |
+
+**Moved in version 2.3:** H16 from 92 / 50 to 80 / 50, and H15 from 82 / 35 to 70 / 33. The meter source of the sign lies on the middle of H16, so it moved with the door. It was at 2208 of 2400, outside a 16:9 screen.
 
 ### R3 Back stairs (5)
 
@@ -172,46 +212,67 @@ R3 goes down to the yard. The stairs door is in R2, and its small window has the
 
 | K | Name | From | Things inside |
 |---|---|---|---|
-| K1 | Desk | H3 | Letter (C0). Drawer with I1. Rent book (C2), active after M1. Before that: "An old rent book. First the locked case." |
-| K2 | Round table | H9 | Day book (trace place of V1). Small cake with a note: "Welcome! C. Lamb." Tap on the cake: "A very small cake. I like her already." |
-| K3 | Shelf | H12 | Teapot. A tap lifts the lid: I3. Nora: "A key in a teapot. A tidy person had a bad day." |
+| K1 | Desk | H3 | Letter (C0). Drawer with I1. Rent book (C2). |
+| K2 | Round table | H9 | Day book (trace place of V1). Small cake with a note: "Welcome! C. Lamb." |
+| K3 | Shelf | H12 | Teapot with I3 under the lid |
 | K4 | Third stair | H17 | Stair and wall (trace place of V2). Candle stub (I4), lying in the corner. |
-| K5 | Torn paper | I2 on H9 | P1 |
+| K5 | Torn paper | I2 on H9 | Only the view of puzzle Z1. It has no things of its own, and no entry in the data (03, section 5.5). |
+
+**The things inside the close-ups (7).** Positions are in percent of the close-up picture.
+
+| Id | Close-up | Thing | Position | Kind | Active when | A tap says | Gives |
+|---|---|---|---|---|---|---|---|
+| `K1_letter` | K1 | Letter on the desk | 29 / 42 | Story thing | Always | "A letter with my name on it. Somebody knew that I was coming." | C0 |
+| `K1_drawer` | K1 | Drawer | 63 / 69 | Item | When C0 is found | "One brass key, alone in a large drawer. It looks proud." | I1 |
+| `K1_rent_book` | K1 | Rent book | 54 / 32 | Story thing | Always. Before M1 is stamped it only says: "An old rent book. First the locked case." | When M1 is stamped: "Twenty-eight years of rent. Always the same hand." | C2, when M1 is stamped |
+| `K2_day_book` | K2 | Day book | 38 / 50 | Story thing | Always | "Friday 28 June 1968. Tea fell on this page. The last line is washed out." | - (trace place of V1) |
+| `K2_cake` | K2 | Small cake | 71 / 46 | Story thing | Always | "A very small cake. I like her already." | - |
+| `K3_teapot` | K3 | Teapot | 50 / 50 | Item | Always | A tap lifts the lid. "A key in a teapot. A tidy person had a bad day." | I3 |
+| `K4_candle` | K4 | Candle stub | 79 / 81 | Item | Always | "A candle stub, small enough for a cake. I will keep it." | I4 |
+
+The stair and the wall in K4 are the trace place of V2. They are not a thing to tap. Pictures that change in a close-up: the drawer is open (after I1), the lid is lifted (after I3), the candle is gone (after I4).
 
 ## 1.6 Items
 
 | I | Name | Found | Examine (tap again) | Used at | Leaves the bag |
 |---|---|---|---|---|---|
 | I1 | Brass key | K1 drawer | Front: "Brass key." Turned: a paper label, "Case. Not the cupboard!" | H4 | After use |
-| I2 | Torn paper, six pieces | H13 | "Six pieces. On the back is a small drawing of a cake." | H9, opens K5 / P1 | When P1 is solved or skipped |
+| I2 | Torn paper, six pieces | H13 | "Six pieces. On the back is a small drawing of a cake." | H9, opens K5 / Z1 | When Z1 is solved or skipped |
 | I3 | Steel key | K3 | Front: "Small steel key." Turned: "Violet box. Do not look into the lamp." | H14 | After use |
-| I4 | Candle stub | K4 | "A cake candle. It burned for a long time. A little is left." Turned: a little sugar on the end. | Farewell | After the Farewell |
+| I4 | Candle stub | K4 | "A cake candle. It burned for a long time. A little is left." Turned: "A little cake sugar sticks to the end." | Farewell | After the Farewell |
 
 Two items hide something when they are turned: I1 and I3. No items are combined.
 Wrong use: I1 on H14: "Brass does not like this lock. It wants steel." I3 on H4: "Too thin. This is for another box." I2 anywhere else: "I need a flat table for this."
 
-## 1.7 Cards (12)
+## 1.7 Cards (12, and the hum strip)
 
 | Card | Name | Kind of proof | Exact text | Day and hour | Place, group | Names ghost / tells event | Job |
 |---|---|---|---|---|---|---|---|
-| C0 | Cora's letter | Paper | "Monday 3 October 2005. Dear Miss Quill, three people worked here: Alma Tarn, Ambrose Tilley and Jory Pell. One of them left the job on a Friday in June 1968, and died in the back room that same evening. The old owner forgot the name. The cake is for you. Cora Lamb" | 3 Oct 2005; a Friday in June 1968, evening | K1, group 1 | No / yes | The known facts |
+| C0 | Cora's letter | Paper | "Monday 3 October 2005. Dear Miss Quill, three people worked here: Alma Tarn, Ambrose Tilley and Jory Pell. One of them left the job on a Friday in June 1968, and died in the back room that same evening. The old owner forgot the name. The cake is for you. Cora Lamb" | **Two times.** 1: Monday 3 October 2005 (written). 2: June 1968, a Friday evening. The card gives no day, so only the month is stored. | K1, group 1 | No / yes | The call card. The known facts. |
 | C1 | Alma's apron | Paper and things | "Work apron. ALMA is sewn inside. The strings are worn thin by a knot that was tied every day." | - | H11, group 2 | No / no | Turns M2 into a proof. Without it M2 crosses out nobody. |
-| C2 | Rent book | Paper | "Rent book, No. 1 Kettle Lane. June 1951 to June 1979. Every month the same hand writes: 'Paid. J. Pell.'" | Until June 1979 | K1, group 2 | No / no | Pane 1: crosses out Jory |
-| C3 | Cake bill | Paper | "The Lane Bakery. Friday 28 June 1968, twenty to six in the evening. One small cake, one candle. Paid and taken: J. Pell." | 28 June 1968, 5.40 in the evening | P1, group 3 | No / part | F2 |
+| C2 | Rent book | Paper | "Rent book, No. 1 Kettle Lane. June 1951 to June 1979. Every month the same hand writes: 'Paid. J. Pell.'" | June 1951 to June 1979. Months only, no day. | K1, group 2 | No / no | Pane 1: crosses out Jory |
+| C3 | Cake bill | Paper | "The Lane Bakery. Friday 28 June 1968, twenty to six in the evening. One small cake, one candle. Paid and taken: J. Pell." | 28 June 1968, 5.40 in the evening | Z1, group 3 | No / part | F2 |
+| M1h | Lamp strip, first try (the hum strip) | Meter | "Desk lamp. Height 5. Even teeth, with something round on top." | - | H1, group 1 | No / no | Teaches the hum. M1 replaces it. It is not a proof. |
 | M1 | Lamp strip | Meter | "Desk lamp. J.P. is on the foot. Height 3. Longing: misses it. 2 beats." | - | H1, group 1 | No / no | F1. Points to Jory. Farewell. |
 | M2 | Alma's everyday apron | Meter | "Silent. Height 0. Alma wore this every day." *Before C1 is read, the name is "An apron" and the text is only "Silent. Height 0."* | - | H11, group 2 | No / no | Pane 1: crosses out Alma. Needed again in case 12. |
 | M3 | Sign strip | Meter | "Sign: Back in 5 minutes. Height 4. Longing: misses it. 2 beats." | - | H16, group 2 | No / no | F1. Opens W2. |
 | M4 | Jory's cap | Meter | "Silent. Height 0. Inside is written: J. PELL. Nothing here says how often it was worn." | - | H5, group 2 | No / no | False lead: a zero without the "every day" fact. Needed again in case 12. |
 | V1 | Day book, lost line | Light | "Friday 28 June 1968. Lost ink: 'A.'s last day. Six o'clock. Not a word, or A. will hide.'" | 28 June 1968, six in the evening | K2, group 3 | Part: one letter that fits two people / yes | F2, F3, panes 1 and 2, points to Alma, Farewell |
-| W1 | The voice | Radio | "The ghost believes: ...they all left at five... no goodbye... they forgot my last day..." | Five in the evening | R2, group 4 | No / yes | F3, pane 3 |
-| W2 | Asked about the sign | Radio | "The ghost believes: ...mine... at five I stood at my desk... they walked past me... I left the office door open..." | Five in the evening | R2, group 4 | No / yes | Panes 2 and 3 |
+| W1 | The voice | Radio | "The ghost believes: ...they all left at five... no goodbye... they forgot my last day..." | Friday 28 June 1968, five in the evening. The card says only "at five". The date is stored. | R2, group 4 | No / yes | F3, pane 3 |
+| W2 | Asked about the sign | Radio | "The ghost believes: ...mine... at five I stood at my desk... they walked past me... I left the office door open..." | Friday 28 June 1968, five in the evening. The card says only "at five". The date is stored. | R2, group 4 | No / yes | Panes 2 and 3 |
 | V2 | The third stair | Light | "Old layer: a ring of cake sugar, candle wax, and pencil on the wall: '28 June, half past six. *Back in 5 minutes* is still up. We wait.'" | 28 June, 6.30. By the sign, 1968. | K4, group 5 | No / yes | Pane 3, Farewell |
 
-**Replaced views (they are not extra cards).** The first strip of the lamp, with hum, becomes the back of M1. The "empty" line in the day book is only a tap text, see below.
+**The hum strip is its own card entry (M1h).** It is the first strip of the lamp, with hum. When the clean strip M1 is printed, M1 replaces it, and the hum strip becomes the back of M1 (02, section 7.1). So the data has 13 entries: **12 cards and the hum strip.** The hum strip is not counted as evidence: "all evidence found" skips it. It can never be a proof, because the table and the lantern open long after M1 has replaced it.
+
+**The "empty" line in the day book is not a card.** It is only a tap text, see below.
+
+**Kind of proof.** "Paper" and "Paper and things" in this table are one kind of proof: things and papers (02, section 7.4). A kind of its own for papers is left for later.
+
+**The call card.** C0 is the call card of this case, but the player does not know it at the start. It is found in the desk (rule 2).
 
 Tap on the day book before the UV light: "Friday 28 June 1968. Tea fell on this page. The last line is washed out."
 
-**Card groups (CR11):** 2, then 5, then 2, then 2, then 1. P1 is solved between group 2 and group 3. So there are never more than 7 new cards before something is solved.
+**Card groups (CR11):** 2, then 5, then 2, then 2, then 1. The hum strip M1h is a third entry in group 1, but M1 replaces it, so the player never holds more than 2 cards of group 1. Z1 is solved between group 2 and group 3. So there are never more than 7 new cards before something is solved.
 
 ## 1.8 Meter sources
 
@@ -220,10 +281,12 @@ Tap on the day book before the UV light: "Friday 28 June 1968. Tea fell on this 
 | H1 lamp | 3 clean. 5 with hum. | Longing | 2 | `front` | First strip: even teeth with something round on top. With H2 off: clean strip. |
 | H16 sign | 4 | Longing | 2 | none | After the goodbye: 0 |
 | H11 apron | 0 | none | - | none | - |
-| H5 cap | 0 | none | - | `front` (weak teeth, height 1, if H2 is on) | With H2 on: "Only house hum. Switch it off first." |
+| H5 cap | 0 | none | - | `front` (weak teeth, height 1, if H2 is on) | With H2 on: "Only house hum. Switch it off first." No strip is printed then. The source is active when M1 is stamped. |
 | Everything else | 0 | - | - | - | No card. Nora: "Quiet. Nobody is tied to this." |
 
 If the player measures the teapot, the armchair or the clocks, there is no card. So no other zero can look like proof.
+
+Each source lies on the middle of its hotspot. So the source of the cap is at 70 / 62 and the source of the sign at 80 / 50 (both moved in version 2.3).
 
 **The two zeros.** Both are silent for the same reason: Alma and Jory are not in this place (05, law 6). In case 12 the cap is measured again. The "worn every day" fact for the cap must come there, not here. If it were known now, two meter cards would rule out both wrong names (CR2).
 
@@ -263,7 +326,9 @@ Right order: a, b. No background sounds.
 | W1, W2 | "...those are my words..." |
 | V2 stairs | "...I heard nobody on the stairs... I had closed my eyes..." |
 
-The ghost answers 3 questions. Then: "...enough... I am not used to this..." It answers again after a new card or a room change.
+**Limit: 3 questions per visit** (rule 12). Then the voice rests. **Rest line of this voice:** "...enough... I am not used to this..." A new visit starts when the player finds a new card, or comes into the room again. The limit is stored with the voice.
+
+**Wave ends in the data** are whole numbers: 0 is flat, 2 is "two points". So W1-a is 0 / 2 and W1-b is 2 / 0.
 
 ## 1.11 Cover test
 
@@ -282,7 +347,7 @@ All 8 readings pass the full test. The hum strip is the one simple warm-up.
 
 ## 1.12 Puzzles
 
-### P1 The torn bill
+### Z1 The torn bill
 | | |
 |---|---|
 | Family | 4, torn things. Easy. |
@@ -294,7 +359,7 @@ All 8 readings pass the full test. The hum strip is the one simple warm-up.
 | How it works | "Drag a piece. Tap it to turn it. Pieces that fit stay together." |
 | Gives | C3 |
 
-### P2 The radio cupboard
+### Z2 The radio cupboard
 | | |
 |---|---|
 | Family | 1, number lock. Easy. 3 wheels, 0–9, start 0 0 0. |
@@ -314,35 +379,39 @@ All 8 readings pass the full test. The hum strip is the one simple warm-up.
 
 **Right pair, wrong stamp:** "These two belong on the same table. But do they agree?"
 
-**Listed replies for other pairs**
+**When the table opens.** In the tutorial the table cannot be used before V1 is found. Then it opens once by itself, with M1 already on it (1.22). No goal needs the table earlier (1.18). This lock is a part of the teaching script.
 
-| Pair | Reply |
-|---|---|
-| C1 + M2 | "Yes. Her apron, every day, and silent. The strip already says so." |
-| M1 + C2, M1 + C3 | "J.P. is Jory Pell. The ghost misses his lamp. That does not make it Jory." |
-| C2 + C3, C2 + M4, C3 + M4 | "Yes, all of this is Jory's. I knew that already." |
-| **M2 + C2, M2 + V1, M2 + F2** | "This is more than a note. Take these two to the lantern." |
-| M2 + M4 | "Two silent things. The apron was worn every day. Was the cap?" |
-| M1 or M3 + M2 or M4 | "One speaks and one is silent. That is only different. It is not a conflict." |
-| V1 + C1 | "A. can be Alma. It can also be Ambrose. What does the meter say about this apron?" |
-| V1 + C0, C3 + C0 | "The same Friday. Good. I knew that already." |
-| V1 + C2 | "Two facts about Jory. Take one of them to the lantern." |
-| **W1 + C3** (seems to fit) | "A cake is not yet a goodbye. What was it for? Look at the wiped line again." |
-| **M3 + V2** | "It is this sign. They saw it and they waited." |
-| W2 + M3, W1 + W2 | "Yes, that fits. The ghost speaks about its own evening." |
-| W2 + V1, W2 + F2, W2 + F3 | "This is more than a note. Take these two to the lantern." |
-| V2 + W1, V2 + W2, V2 + F3 | "This is more than a note. Take these two to the lantern." |
-| V2 + V1 | "Six o'clock in the plan. Half past six on the stairs. Yes, that fits." |
-| V2 + C3, V2 + F2 | "The cake from the bill is on the stairs. Yes, that fits." |
-| F2 + F3 | "Yes, a secret. Take it to the lantern. And where was the ghost at five?" |
-| F1 + C0, F1 + C1, F1 + C2, F1 + C3, F1 + M1, F1 + M2, F1 + M3, F1 + M4, F1 + V1, F1 + V2, F1 + W1, F1 + W2, F1 + F2, F1 + F3 (14 pairs, stored one by one) | "One ghost, two things. But this pair tells me nothing new." |
-| All other pairs (the default) | A standard "no link" line |
+**Listed replies for other pairs.** The column "Kind" is explained in rule 9. In this case, counted pair by pair: 11 known already, 1 seems to fit, 25 own line, 9 to the lantern (46 pairs).
+
+| Pair | Kind | Reply |
+|---|---|---|
+| C1 + M2 | Known already | "Yes. Her apron, every day, and silent. The strip already says so." |
+| M1 + C2, M1 + C3 | Own line | "J.P. is Jory Pell. The ghost misses his lamp. That does not make it Jory." |
+| C2 + C3, C2 + M4, C3 + M4 | Known already | "Yes, all of this is Jory's. I knew that already." |
+| **M2 + C2, M2 + V1, M2 + F2** | To the lantern | "This is more than a note. Take these two to the lantern." |
+| M2 + M4 | Own line | "Two silent things. The apron was worn every day. Was the cap?" |
+| M1 or M3 + M2 or M4 | Own line | "One speaks and one is silent. That is only different. It is not a conflict." |
+| V1 + C1 | Own line | "A. can be Alma. It can also be Ambrose. What does the meter say about this apron?" |
+| V1 + C0, C3 + C0 | Known already | "The same Friday. Good. I knew that already." |
+| V1 + C2 | Own line | "Two facts about Jory. Take one of them to the lantern." |
+| **W1 + C3** | Seems to fit | "A cake is not yet a goodbye. What was it for? Look at the wiped line again." |
+| **M3 + V2** | Own line | "It is this sign. They saw it and they waited." |
+| W2 + M3, W1 + W2 | Known already | "Yes, that fits. The ghost speaks about its own evening." |
+| W2 + V1, W2 + F2, W2 + F3 | To the lantern | "This is more than a note. Take these two to the lantern." |
+| V2 + W1, V2 + W2, V2 + F3 | To the lantern | "This is more than a note. Take these two to the lantern." |
+| V2 + V1 | Known already | "Six o'clock in the plan. Half past six on the stairs. Yes, that fits." |
+| V2 + C3, V2 + F2 | Known already | "The cake from the bill is on the stairs. Yes, that fits." |
+| F2 + F3 | Own line | "Yes, a secret. Take it to the lantern. And where was the ghost at five?" |
+| F1 + C0, F1 + C1, F1 + C2, F1 + C3, F1 + M1, F1 + M2, F1 + M3, F1 + M4, F1 + V1, F1 + V2, F1 + W1, F1 + W2, F1 + F2, F1 + F3 (14 pairs, stored one by one) | Own line | "One ghost, two things. But this pair tells me nothing new." |
+| All other pairs (the default) | Default | A standard "no link" line |
 
 ## 1.14 The lantern
 
-### Pane 1: "Who is the ghost?"
+The lines in the column "Line" and in the tables "Still open" belong to an open answer. A pair line belongs to one pair of proofs, and it wins (rule 6).
 
-Opens when: F1 is found, C1 is read, M2 is printed, and C2 or V1 is found. **M2 is already in the first proof place, with a chalk line over Alma.**
+### Pane 1 (P1): "Who is the ghost?"
+
+Opens when: F1 is found, C1 is found, M2 is printed, and C2 or V1 is found. **M2 is already in the first proof place, with a chalk line over Alma.**
 
 | Answer | | Card for it | Card against it | Line |
 |---|---|---|---|---|
@@ -368,11 +437,13 @@ Opens when: F1 is found, C1 is read, M2 is printed, and C2 or V1 is found. **M2 
 
 **M2 + M4** are two meter cards, so the kind rule refuses them and it is not a try. The game then shows **both** lines: "Bring one other kind of proof." and the note of M4: "Silent. But was it worn every day? Nothing here says so."
 
+**Pair lines:** none in this pane. The reply to M2 + M4 is the kind rule with the note of a card. It is not a pair line.
+
 **When the pane is lit:** a thin man with a high collar fades in behind the coat stand. Nora: "Good evening, Mr Tilley. You can stay behind the stand."
 
-### Pane 2: "Nobody said goodbye at five. Why?"
+### Pane 2 (P2): "Nobody said goodbye at five. Why?"
 
-Opens when: pane 1 is lit, W2 is heard and F3 is found.
+Opens when: pane 1 (P1) is lit, W2 is found and F3 is found.
 
 | Answer | | Card for it | Card against it | Line |
 |---|---|---|---|---|
@@ -396,11 +467,19 @@ Opens when: pane 1 is lit, W2 is heard and F3 is found.
 | C3 | nobody | "A cake. But this paper does not say what it was for." |
 | All others | nobody | "This does not speak about five o'clock." |
 
+**Pair lines (1):**
+
+| Pair | Pair line | Counts as a try? |
+|---|---|---|
+| W1 + V1 (the two halves of F3) | "They did not forget. Add one more proof." The two cards fold into F3, and one place is free again. | No |
+
+V1 + C3 (the halves of F2) fold with the standard line "Add one more proof." That is not a pair line.
+
 **When the pane is lit:** the lock of the stairs door clicks. Nora: "You opened it. Thank you."
 
-### Pane 3: "What does the ghost need?"
+### Pane 3 (P3): "What does the ghost need?"
 
-Opens when: pane 2 is lit and V2 is found.
+Opens when: pane 2 (P2) is lit and V2 is found.
 
 | Answer | | Card for it | Card against it | Line |
 |---|---|---|---|---|
@@ -423,6 +502,8 @@ Opens when: pane 2 is lit and V2 is found.
 | M1, M3, F1 | nobody | "It misses a thing. A shy ghost can miss a lamp and still want to be alone." |
 | V1, C3, F2 | nobody | "This was the plan. Did they really come?" |
 | All others | nobody | "This does not say what the ghost needs." |
+
+**Pair lines:** none in this pane.
 
 ## 1.15 Proof tables
 
@@ -480,7 +561,7 @@ Each tool has at least one zero. All three are needed.
 |---|---|---|
 | 1 | M2 (already there) + V1 | **Accepted** |
 | 1 | M2 + M1 or F1, "the ghost misses the lamp" | Refused, free. Two meter cards: "Bring one other kind of proof." The note of M1 or F1 shows, too. |
-| 2 | W1 + V1 | They fold into F3. "They did not forget. Add one more proof." Free. |
+| 2 | W1 + V1 | They fold into F3. Pair line: "They did not forget. Add one more proof." Free. |
 | 2 | F3 + W2 | **Accepted.** These are also the two newest cards, so a player can light the pane by luck. We accept that in the tutorial. |
 | 1 | M2 + C2 | **Accepted** |
 | 1 | M2 + M4, "two silent things" | Refused for the kind, with the line about the cap. Not a try. |
@@ -496,27 +577,39 @@ Only pane 2 refuses a natural pair for the right answer (F2 + F3). This is insid
 
 ## 1.18 Goals and hints
 
-All hints are free in the tutorial. Goal lines have 45 characters or less.
+All hints are free in the tutorial. Goal lines have 45 characters or less. Hints have 90 or less.
 
-| G | Goal line | Done when | 1 Nudge | 2 Rule | 3 Answer |
-|---|---|---|---|---|---|
-| G1 | "Switch on the light." | H1 tapped | "The lamp stands on the desk." | "Tap a thing to use it." | "Tap the lamp, because it is the only light here." |
-| G2 | "Find out what the last tenant left." | Meter taken | "Look in the desk. Then look at the wooden case." | "Take a key, tap it in the bag, then tap a lock." | "The brass key opens the wooden case, because its label says so." |
-| G3 | "Measure the lamp." | First strip | "Hold the brass wand near the lamp." | "Find the highest place. Then hold still for one second." | "Hold the wand over the lamp until a strip is printed." |
-| G4 | "Is there anything under the hum?" | M1 stamped | "There is a switch on the wall." | "Remove the electricity, then measure again." | "Switch it off and measure the lamp. The round hills are Longing." |
-| G5 | "What does it want with this lamp?" | F1 | "Another thing in the back room speaks to the meter." | "Each ghost keeps the same number of beats on all its things." | "Lay the lamp and the sign together: MATCH, because both have 2 beats." |
-| G6 | "Put the torn paper together." | P1 | "The pieces are in the waste tin. Use the round table." | "Turn the pieces around. The drawing on the back helps." | "Start with the two middle pieces, because they make the cake." |
-| G7 | "Read the wiped line." | V1 | "The violet box needs a key. Look on the shelf in the back room." | "Old traces need patience. Hold the light still for two seconds." | "The key is in the teapot. Light the last line, because its ink is only washed out." |
-| G7b | "What was the cake for?" | F2 (an open question, not a must) | "The bill and the day book have the same date." | "Two cards that share a day can be a MATCH." | "The bill and the lost line: MATCH, because both are about that Friday at six." |
-| G8 | "Who is here? Light the first pane." | Pane 1 | "Alma is crossed out. Who paid the rent after 1968?" | "Each proof must cross somebody out. Together they leave one name." | "Ambrose, because the apron rules out Alma and the rent book rules out Jory." |
-| G9 | "Open the tall cupboard." | P2 | "The gear on the door is also on something in the office." | "The tags 1, 2 and 3 give the order. The clocks give the numbers." | "4, 9, 2, because the clocks show four, nine and two." |
-| G10 | "Find the voice in the back room." | W1 | "Stand in the back room and turn the dial." | "A voice has gaps in its line. The torn ends of the two pieces fit." | "34 first, then 71, because their torn ends fit in this order." |
-| G11 | "Ask the ghost about one thing." | W2 | "One thing in this room hangs in a door and speaks to the meter." | "Put a card into the radio and ask: Whose is this?" | "Ask about the sign, because the ghost holds it." |
-| G12 | "Is the ghost right about that day?" | F3 | "Lay the voice on the table. What was written on that day?" | "CONFLICT means: these cannot both be true." | "The voice and the lost line: CONFLICT, because the day was written down." |
-| G13 | "Why did nobody say goodbye?" | Pane 2 | "Where was the ghost at five?" | "One proof must cross out 'forgot'. The other must cross out 'hid'." | "It was a secret, because the lost line rules out 'forgot', and the sign rules out 'hid'." |
-| G14 | "Look behind the stairs door." | V2 | "Look at the third stair." | "Hold the violet light still, also on the wall." | "The old pencil is on the wall beside the third stair." |
-| G15 | "What does the ghost need?" | Pane 3 | "Who sat on the stairs, and what did the ghost want?" | "One proof shows that somebody came. The other shows that the ghost wanted it." | "To learn that they came back, because it wanted a goodbye. Use the stairs and the voice." |
-| G16 | "Give the truth to Ambrose." | Farewell | See 1.19 | | |
+**How to read the table.** The rows are in the order of play. The goal line shows the first goal in this order that is active, not done and not optional (rule 11). "Found" and "printed" mean that the player has the card. "Stamped" means that the player has chosen a feeling for the strip, right or wrong.
+
+**Changed in version 2.3.** G5 now stands after G7. Its answer (F1) needs the table, and the table opens only when V1 is found. Before, G5 was shown at 3:50 and could not be done until 8:30. The numbers of the goals did not change, so no id changes. G6 has a new line, because it is now the first goal in the back room. G2 and G8 have a new first hint.
+
+| G | Goal line | Active when | Done when | About | 1 Nudge | 2 Rule | 3 Answer |
+|---|---|---|---|---|---|---|---|
+| G1 | "Switch on the light." | Always (the start) | H1 was tapped | Hotspot H1 | "The lamp stands on the desk." | "Tap a thing to use it." | "Tap the lamp, because it is the only light here." |
+| G2 | "Find out what the last tenant left." | H1 was tapped | The player has the EMF meter | Hotspot H4 | "Look in the desk. Read the letter, then try the drawer." | "Take a key, tap it in the bag, then tap a lock." | "The brass key opens the wooden case, because its label says so." |
+| G3 | "Measure the lamp." | The player has the EMF meter | The hum strip M1h is printed | Card M1h | "Hold the brass wand near the lamp." | "Find the highest place. Then hold still for one second." | "Hold the wand over the lamp until a strip is printed." |
+| G4 | "Is there anything under the hum?" | M1h is printed | M1 is stamped | Card M1 | "There is a switch on the wall." | "Remove the electricity, then measure again." | "Switch it off and measure the lamp. The round hills are Longing." |
+| G6 | "Find the torn paper. Put it together." | M1 is stamped | Z1 is done (solved or skipped) | Puzzle Z1 | "The pieces are in the waste tin. Use the round table." | "Turn the pieces around. The drawing on the back helps." | "Start with the two middle pieces, because they make the cake." |
+| G7 | "Read the wiped line." | Z1 is done | V1 is found | Card V1 | "The violet box needs a key. Look on the shelf in the back room." | "Old traces need patience. Hold the light still for two seconds." | "The key is in the teapot. Light the last line, because its ink is only washed out." |
+| G5 | "What does it want with this lamp?" | V1 is found. The table opens at the same moment. | F1 is found | Finding F1 | "Another thing in the back room speaks to the meter." | "Each ghost keeps the same number of beats on all its things." | "Lay the lamp and the sign together: MATCH, because both have 2 beats." |
+| G7b | "What was the cake for?" | **Optional.** V1 and C3 are found. | F2 is found | Finding F2 | "The bill and the day book have the same date." | "Two cards that share a day can be a MATCH." | "The bill and the lost line: MATCH, because both are about that Friday at six." |
+| G8 | "Who is here? Light the first pane." | F1 is found | Pane P1 is lit | Pane P1 | "Read and measure the apron on the hook. Who paid the rent after 1968?" | "Each proof must cross somebody out. Together they leave one name." | "Ambrose, because the apron rules out Alma and the rent book rules out Jory." |
+| G9 | "Open the tall cupboard." | Pane P1 is lit | Z2 is done | Puzzle Z2 | "The gear on the door is also on something in the office." | "The tags 1, 2 and 3 give the order. The clocks give the numbers." | "4, 9, 2, because the clocks show four, nine and two." |
+| G10 | "Find the voice in the back room." | Z2 is done | W1 is found | Card W1 | "Stand in the back room and turn the dial." | "A voice has gaps in its line. The torn ends of the two pieces fit." | "34 first, then 71, because their torn ends fit in this order." |
+| G11 | "Ask the ghost about one thing." | W1 is found | W2 is found | Card W2 | "One thing in this room hangs in a door and speaks to the meter." | "Put a card into the radio and ask: Whose is this?" | "Ask about the sign, because the ghost holds it." |
+| G12 | "Is the ghost right about that day?" | W2 is found | F3 is found | Finding F3 | "Lay the voice on the table. What was written on that day?" | "CONFLICT means: these cannot both be true." | "The voice and the lost line: CONFLICT, because the day was written down." |
+| G13 | "Why did nobody say goodbye?" | F3 is found | Pane P2 is lit | Pane P2 | "Where was the ghost at five?" | "One proof must cross out 'forgot'. The other must cross out 'hid'." | "It was a secret, because the lost line rules out 'forgot', and the sign rules out 'hid'." |
+| G14 | "Look behind the stairs door." | Pane P2 is lit | V2 is found | Card V2 | "Look at the third stair." | "Hold the violet light still, also on the wall." | "The old pencil is on the wall beside the third stair." |
+| G15 | "What does the ghost need?" | V2 is found | Pane P3 is lit | Pane P3 | "Who sat on the stairs, and what did the ghost want?" | "One proof shows that somebody came. The other shows that the ghost wanted it." | "To learn that they came back, because it wanted a goodbye. Use the stairs and the voice." |
+| G16 | "Give the truth to Ambrose." | Pane P3 is lit | The Farewell is finished | The whole Farewell | See 1.19: each belief has its own three hints | | |
+
+**Why each goal can be done when it is shown**
+- G2: the desk and the wooden case are both active. The hint no longer names the case. A player who taps the case first reads "Locked. The keyhole is small and made of brass."
+- G6 and G7 need only the back room, which is open.
+- G5 is shown when V1 is found, and the table opens at that moment. If the sign is not measured yet, hint 1 leads there.
+- G8: pane 1 opens only when the apron is read and measured (C1, M2). If the player has not done that, the new hint 1 leads there. The old hint said "Alma is crossed out", which is true only when the pane is open.
+- G7b is optional: F2 is one of three ways to cross out Jory, so no player needs it. It shows only in the journal.
+- A player who does things in another order is never stuck. A goal that is already done is skipped.
 
 ## 1.19 The Farewell
 
@@ -530,12 +623,14 @@ All hints are free in the tutorial. Goal lines have 45 characters or less.
 | The sign in the stairs door | "Taken down" | "Left in the door" | "While it hangs there, he is still on his break." |
 | Day book on the table | "Open" | "Closed" | "He needs to see the page." |
 
+All three steps are of the kind "object" (rule 14). The lamp is carried to the table and is on there: that is one step. No step is of the kind "light".
+
 **2 and 3. Listen and answer**
 
 | | Belief 1 | Belief 2 |
 |---|---|---|
 | Ambrose says | "They forgot my last day." | "I was not important to anybody." |
-| Right card | **V1** (F2 and F3 are also accepted and open V1) | **V2** |
+| Right card | **V1.** F2 and F3 are also accepted. Then the game plays the same action as for V1: the violet light on the day book (rule 13). | **V2** |
 | What the player does | Moves the violet light over the empty line. The words appear, and he reads them. | Holds the violet light on a photo of the stair. The pencil line appears. |
 | Ambrose answers | "Six o'clock. Not a word... Oh. That is why they looked at the floor." | "They sat on the stairs. Because of my sign. Oh dear." |
 | Wrong: M1, M3, F1 | "Yes, I miss it. But that is not what hurts." | the same |
@@ -558,7 +653,7 @@ After belief 2 Nora says: "They thought you would run away." Ambrose: "I would h
 > "That was a very long five minutes."
 > "Please tell Jory: I looked after his lamp."
 
-The mint light becomes warm. The sleeve bands are the last thing to fade. The room is brighter. The needle on lamp and sign falls to 0. Nora: "Silence is also an answer."
+The mint light becomes warm. The sleeve bands are the last thing to fade. The room is brighter. The needle on lamp and sign falls to 0. Nora: "Silence is also an answer." (a free line, see 1.21)
 
 **Explained here:** the lamp was Jory's. He lent it to Ambrose, because the clerk had bad light. So J.P. was a true clue, but it did not name the ghost.
 
@@ -574,20 +669,34 @@ The mint light becomes warm. The sleeve bands are the last thing to fade. The ro
 
 > "Dear Miss Quill, last night your lamp stayed off. I asked the baker's daughter. She remembers that Friday. The doctor said he fell asleep for good soon after five. On Monday two people brought back her plate. 'Nobody ate it. But we let the candle burn for a long time.' The rent is due on Friday. Cora Lamb"
 
-- **Seeds for the big story:** on the first handbook page is a note in Alma's hand: "Two to six beats. Never more. I do not know why." Nora's pencil taps seven times while she reads. Seven dots appear at the edge of the picture. Nobody speaks about it.
+- **Seeds for the big story:** on the first handbook page is a note in Alma's hand: "Two to six beats. Never more. I do not know why." Nora's pencil taps seven times while she reads. Seven dots appear at the edge of the picture. Nobody speaks about it. This happens once, in the office, when the Farewell is finished (a free line and a sign, see 1.21).
 - **Gift:** the first simple decoration (a paper lampshade) costs nothing.
 
-## 1.21 Handbook pages that open in this case
+## 1.21 Handbook pages and free lines
 
-| Page | Text (Alma's voice) |
-|---|---|
-| House hum | "Even teeth: house electricity. It has no feelings. I checked." |
-| Longing | "Round hills: it misses the thing. Like breathing, but older." |
-| Beats | "Count the hills in one group. One ghost, one number, always." |
-| Silence | "A silent everyday thing crosses its owner out." / "A pulse crosses nobody out." |
-| Fresh and old | "Bright is new. Pale is old. Pale needs patience. So do I." |
-| Voice | "A ghost never lies. But it can be wrong about one thing." |
-| Table | "MATCH: these fit together. CONFLICT: these cannot both be true." / "Only different is not a conflict." |
+**Handbook pages that open in this case.** The handbook is a tab of the journal. Each page has its own opening condition. A page opens once.
+
+| Page | Opens when | Text (Alma's voice) |
+|---|---|---|
+| House hum | The hum strip M1h is printed | "Even teeth: house electricity. It has no feelings. I checked." |
+| Longing | M1 is stamped | "Round hills: it misses the thing. Like breathing, but older." |
+| Beats | M3 is printed | "Count the hills in one group. One ghost, one number, always." |
+| Silence | The first zero: M2 or M4 is printed | "A silent everyday thing crosses its owner out." / "A pulse crosses nobody out." |
+| Fresh and old | The player has the UV light | "Bright is new. Pale is old. Pale needs patience. So do I." |
+| Table | V1 is found (the table opens) | "MATCH: these fit together. CONFLICT: these cannot both be true." / "Only different is not a conflict." |
+| Voice | W1 is found | "A ghost never lies. But it can be wrong about one thing." |
+
+**Free lines.** A free line belongs to no hotspot, card or pane. A trigger speaks it once.
+
+| Id | When | Who | Line or sign |
+|---|---|---|---|
+| `map_eye` | M1 is stamped | Text on the screen | "An open eye means: something is left." With it: the mint light behind the coat stand. |
+| `first_strip` | The hum strip M1h is printed | - | No line. The handbook opens on "House hum". |
+| `stand_turns` | F3 is found | - | No line. The table lamp flickers, and the coat stand turns around. |
+| `after_goodbye` | The Farewell is finished | Nora | "Silence is also an answer." |
+| `alma_note` | The Farewell is finished, then back in the office | A note in Alma's hand | "Two to six beats. Never more. I do not know why." With it: the sign "seven dots" at the edge of the picture. Nobody speaks. |
+
+Lines that already have a home are not free lines: the tap texts (1.5), the rest line of the voice (1.10), the pair line (1.14), the lines when a pane is lit (1.14) and all lines of the Farewell (1.19).
 
 ## 1.22 Teaching script
 
@@ -604,15 +713,15 @@ The mint light becomes warm. The sleeve bands are the last thing to fade. The ro
 | 1:50 | 3 | G3. Wand on the lamp. The handbook opens on "House hum". | Needle, hum | Help |
 | 2:40 | 3 | G4. Switch off, measure again. | Remove the false source | Help |
 | 3:20 | 4 | "What shape is this?" Two pictures: Hum or Longing. | Read a strip | Help (2 choices). **Alone** at the sign |
-| 3:35 | - | Mint light behind the coat stand. The door H8 opens. | - | - |
-| 3:50 | 5 | G5. The map button appears. One line: "An open eye means: something is left." | Door, map marks | Help |
+| 3:35 | - | M1 is stamped. Mint light behind the coat stand. The door H8 opens. | - | - |
+| 3:50 | 5 | G6. The map button appears. One line: "An open eye means: something is left." | Door, map marks | Help |
 | 4:10 | 6 | R2. Eight things. | Free search | **Alone** |
 | 5:00 | 6 | Sign, apron and cap can be measured. The page "Silence" opens at the first zero. | Zero | Help (one page) |
-| 6:00 | 7 | G6. P1. "How it works" opens once. | Puzzle buttons | Help |
+| 6:00 | 7 | Z1, the torn bill (still G6). "How it works" opens once. | Puzzle buttons | Help |
 | 7:00 | 8 | G7. Teapot, steel key, violet box, day book. One line: "There is something under it. Keep the light still." | Fresh and old layer | Help. **Alone** on the stairs |
-| 8:30 | 9 | The table opens. M1 already lies on it. The player adds M3 and chooses MATCH. | Table, MATCH | Help. **Alone** with F2 |
+| 8:30 | 9 | V1 is found, so the table opens and G5 is shown. M1 already lies on the table. The player adds M3 and chooses MATCH. | Table, MATCH | Help. **Alone** with F2 |
 | 9:30 | 10 | G8. Pane 1. M2 is already in place. | Two proofs, crossing out | Help. **Alone** in panes 2 and 3 |
-| 11:00 | - | G9. P2. | Clue in another room | **Alone** |
+| 11:00 | - | G9. Z2. | Clue in another room | **Alone** |
 | 12:00 | 11 | G10. Two pieces. Arrows at the dial. Then G11: one question. | Voice, asking | Help |
 | 13:30 | 12 | G12. CONFLICT. **No help.** | CONFLICT | **Alone** |
 | 14:30 | 13 | G13. Pane 2. The hint button glows once. | - | **Alone** |
@@ -622,12 +731,14 @@ The mint light becomes warm. The sleeve bands are the last thing to fade. The ro
 
 **Limit:** CONFLICT is used only once in the tutorial, because the design gives it no help on purpose. Story case 1 uses it again.
 
+**Not data yet.** The words "help" and "alone", the two shapes to choose from at the first stamp, the hint button that glows once and the table that opens with M1 on it are written here, but the data cannot hold them yet. The teaching script as data is left for later. What is data already: every "active when" in 1.5 and 1.18, the triggers, the handbook pages and the free lines.
+
 ## 1.23 What I could not do fully
 1. **UV line changed.** 05 had: "A.'s last day. Cake at six. Do not tell him, or he will hide." The word "him" crosses out Alma before pane 1 and joins the ghost with the event (CR1, CR4). **Done:** 05, version 1.1 has the new line. I wrote: "Six o'clock. Not a word, or A. will hide." The cake is now only on the bill, so the party is found by joining two cards.
 2. **CR1 is close.** V1 still has the first letter of the ghost. The letter fits two of three people, so it is a planned false lead (L8). The director allows it, because M2 with C1 clearly rules Alma out.
 3. **All pairs of pane 1 contain M2,** and all pairs of pane 3 contain V2. W2 is in all pairs of pane 2. 02, section 7.6 allows this, because the pane opens only when the card is found.
 4. **The zero reading** is a chapter 1 skill in 02, section 6.6. But 05 and 02, section 12.2 need the silent apron in the tutorial. So it is shown here with full help, and used alone in story case 1.
-5. **If the tutorial is too long,** the second reader advises to take out P2. The cupboard then opens when pane 1 is lit. This is not decided.
+5. **If the tutorial is too long,** the second reader advises to take out Z2. The cupboard then opens when pane 1 is lit. This is not decided.
 
 ---
 
@@ -637,7 +748,7 @@ The mint light becomes warm. The sleeve bands are the last thing to fade. The ro
 
 | Field | Value |
 |---|---|
-| id | `case_01_soup_prize` |
+| id | `s01` (03, section 2.2. No title in an id.) |
 | Kind | story, chapter 1 |
 | Place | Kettle Lane: the Lane Kitchen, No. 5, No. 6, and the records room |
 | Today | Evening of Wednesday 26 October 2005 |
@@ -649,10 +760,10 @@ The mint light becomes warm. The sleeve bands are the last thing to fade. The ro
 | Case shapes | Whose ghost? (pane 1) and The order of an evening (panes 2 and 3) |
 | Mood | Comic, proud |
 | Main tools | Meter, light, radio |
-| Asking opens | After pane 1. Listening is possible from the start. New question: "What happened?" |
+| Asking opens | When pane 1 (P1) is lit. Listening is possible from the start. New question: "What happened?" |
 | New skills | Promise, Fear, counting beats, a zero as proof (alone), comparing hands |
 | Keepsake | Wooden spoon with a prize ribbon |
-| Size | 6 rooms, 11 close-ups, 7 items, 21 cards (2 optional), 6 puzzles from 5 families, 7 findings and 1 optional finding, 3 panes, 3 beliefs |
+| Size | 6 rooms, 11 close-ups, 7 items, 21 cards (2 optional) and 2 hum strips, 6 puzzles from 5 families, 7 findings and 1 optional finding, 3 panes, 3 beliefs |
 
 **The client:** Hanna Quist (from the name list in 05, *not searched*), the new cook. She appears once.
 
@@ -699,18 +810,20 @@ The years of birth and death are **not shown** before pane 1.
 
 | Id | Room | Opens | Ways | Circuit |
 |---|---|---|---|---|
-| R1 | Lane Kitchen (special room) | Start | R2, R3 | `hood` and `cold`, see P1 |
-| R2 | Store room | After F1, the first finding. Before that a shelf of jumping pots blocks the swing door. Nora: "Not now. The pots are in a mood." | R1 | none |
+| R1 | Lane Kitchen (special room) | Start | R2, R3 | `hood` and `cold`, see Z1 |
+| R2 | Store room | When F1 is found. It is the first finding of the case. Before that a shelf of jumping pots blocks the swing door. Nora: "Not now. The pots are in a mood." | R1 | none |
 | R3 | Dining room | Same as R2 | R1 | none |
-| R4 | No. 5: Sylvie's kitchen | Pane 1 lit | Map | none |
-| R5 | No. 6: the shop of the Vints | Pane 1 lit | Map | none |
-| R6 | Records room | Pane 2 lit | Map | none |
+| R4 | No. 5: Sylvie's kitchen | When pane 1 (P1) is lit | Map | none |
+| R5 | No. 6: the shop of the Vints | When pane 1 (P1) is lit | Map | none |
+| R6 | Records room | When pane 2 (P2) is lit | Map | none |
 
 **Law 6 in this case.** The ghost is in the Lane Kitchen. It cannot reach No. 5, No. 6 or the records room. If the player measures there, no card is made, and Nora says: "Silent here. Of course. The ghost is in the Lane Kitchen, not in this house." The handbook page "Silence" gets this line. So a zero at No. 5 can never clear Berta by mistake.
 
 ## 2.5 Hotspots
 
-Positions are for the artist to choose. All areas follow 02, section 4.3. If one room has more than one thing at the wall, keep 150 px between the areas.
+Positions are for the artist to choose. All areas follow 02, section 4.3. If one room has more than one thing at the wall, keep 150 px between the areas. **The screen rule (rule 5):** every area and every meter source lies fully inside x 300 to 2100 of the 2400-wide picture, because a 16:9 screen shows only 240 to 2160. No position is written for this case yet, so nothing had to move.
+
+**Words in the column "Active when":** "Start" and "Always" mean the same here: the thing is active as soon as its room is open.
 
 ### R1 Lane Kitchen (8)
 
@@ -721,7 +834,7 @@ Positions are for the artist to choose. All areas follow 02, section 4.3. If one
 | H3 | Empty pot hook | Story thing | "An iron hook above the stove. The soup pot hung here, over the heat." | Source M2 | Start |
 | H4 | Oven bench | Story thing | "A bench beside the oven. Wide enough for two. It is warm." | Source M4 | Start |
 | H5 | Delivery door with an apron | Container | Opens K2 | C1, V2. Source M3, the same as in K2 (2.8). | Start |
-| H6 | Fuse board | Machine | Opens K3 | P1 | Start |
+| H6 | Fuse board | Machine | Opens K3 | Z1 | Start |
 | H7 | Key nail | Item | "Four old keys on one ring. No labels. How can people live like this?" | I1 | Start |
 | H8 | Sink | Item | "A clean cloth. Slightly wet." | I2 | Start |
 
@@ -733,7 +846,7 @@ Positions are for the artist to choose. All areas follow 02, section 4.3. If one
 | H10 | High shelf | Item | "Jars, string, and one good fuse." | I3 | Always |
 | H11 | Pot lids | Item | "One copper lid. It has the same shine as the pot." | I4 | Always |
 | H12 | Salt box | Item | "Salt. Still dry. A good box." | I5 | Always |
-| H13 | Locked cupboard | Lock | Opens K4 | P2, then C3 | Always |
+| H13 | Locked cupboard | Lock | Opens K4 | Z2, then C3 | Always |
 | H14 | Swing door | Story thing | "It never closes fully. It stops half open." | - | Always |
 | H15 | Small window | Story thing | "The yard. A cat looks in, and does not approve." | - | Always |
 
@@ -753,9 +866,9 @@ Positions are for the artist to choose. All areas follow 02, section 4.3. If one
 | H | Name | Kind | A tap says | Gives | Active when |
 |---|---|---|---|---|---|
 | H22 | Flour tin | Item | "No flour. Eight pieces of one letter. All of them were kept." | I6 | Always |
-| H23 | Kitchen table | Machine | Opens K6 | P3, then C4 | With I6 |
+| H23 | Kitchen table | Machine | Opens K6 | Z3, then C4 | When the player has I6 |
 | H24 | Tin tag on a nail | Container | Opens K7: "A tin tag with a 4. Somebody polished it for years." | V4 | Always |
-| H25 | Recipe box | Lock | Opens K8. Before C7: "Three wheels. A label: FIRST THE PAGE. THEN HER NUMBER." | P6, then I7 and V5 | P6 opens with C7 |
+| H25 | Recipe box | Lock | Opens K8. Before C7 is found: "Three wheels. A label: FIRST THE PAGE. THEN HER NUMBER." | Z6, then I7 and V5 | Always. Z6 opens when C7 is found. |
 | H26 | Tile stove | Story thing | "Every chair in this kitchen looks at the stove." | - | Always |
 | H27 | Photo of Sylvie | Story thing | "Sylvie Crumm. Eighty-one years in one house. She waves at the stove." | - | Always |
 
@@ -763,8 +876,8 @@ Positions are for the artist to choose. All areas follow 02, section 4.3. If one
 
 | H | Name | Kind | A tap says | Gives | Active when |
 |---|---|---|---|---|---|
-| H28 | Cash drawer | Lock | Opens K9 | P4, then C6 | Always |
-| H29 | Planting calendar | Story thing | "Months in the ground. Leek: 8. Carrot: 4. Onion: 6. Potato: 5." | Clue P4 | Always |
+| H28 | Cash drawer | Lock | Opens K9 | Z4, then C6 | Always |
+| H29 | Planting calendar | Story thing | "Months in the ground. Leek: 8. Carrot: 4. Onion: 6. Potato: 5." | Clue Z4 | Always |
 | H30 | Account book | Story thing | "1932: two copper pots, one maker. One for me, one for B. Crumm. Mine has straight feet." | - (no card) | Always |
 | H31 | Dark photograph | Container | Opens K11. Without I2: "Smoke on the glass. It needs a cloth." | C9 (optional) | Always |
 | H32 | Shop scales | Story thing | "They are two grams wrong. In favour of the customer." | - | Always |
@@ -774,8 +887,8 @@ Positions are for the artist to choose. All areas follow 02, section 4.3. If one
 
 | H | Name | Kind | A tap says | Gives | Active when |
 |---|---|---|---|---|---|
-| H34 | Box of announcement cards | Machine | Opens K10. Osric's note: "I dropped them. Please put the day in order. O.D." | P5 | Always |
-| H35 | Prize book | Lock with a rule | Before P5: a note from Osric: "First the cards, please. Then the book." After: C7. | C7, C8 (optional) | After P5 |
+| H34 | Box of announcement cards | Machine | Opens K10. Osric's note: "I dropped them. Please put the day in order. O.D." | Z5 | Always |
+| H35 | Prize book | Lock with a rule | Before Z5 is done: a note from Osric: "First the cards, please. Then the book." After: C7. | C7, C8 (optional) | Always. It opens when Z5 is done (solved or skipped). |
 | H36 | Osric's chair | Story thing | "A cushion, a blanket and a bell. The bell says: Ring softly." | - | Always |
 | H37 | Shelf four | Story thing | "1931. Wet year. It still smells of river." | - | Always |
 | H38 | Stove | Story thing | "Small, warm, and far away from the paper. Good." | - | Always |
@@ -787,49 +900,71 @@ Positions are for the artist to choose. All areas follow 02, section 4.3. If one
 |---|---|---|---|
 | K1 | Copper pot | H1 | Base with the name, three feet, two handles (trace place V1) |
 | K2 | Delivery apron | H5 | Name, pocket with slips, front of the pocket (trace place V2). Source M3, the same as H5. |
-| K3 | Fuse board | H6 | P1 |
-| K4 | Cupboard lock | H13 | P2, inside: C3 |
+| K3 | Fuse board | H6 | Z1 |
+| K4 | Cupboard lock | H13 | Z2, inside: C3 |
 | K5 | Judge's table | H16 | Table top with six places (trace place V3) |
-| K6 | Torn letter | H23 | P3 |
+| K6 | Torn letter | H23 | Z3 |
 | K7 | Tin tag | H24 | Front: 4. Back (trace place V4) |
-| K8 | Recipe box | H25 | P6, inside: I7 with ribbon (trace place V5) |
-| K9 | Cash drawer | H28 | P4, inside: C6 |
-| K10 | Announcement cards | H34 | P5 |
+| K8 | Recipe box | H25 | Z6, inside: I7 with ribbon (trace place V5) |
+| K9 | Cash drawer | H28 | Z4, inside: C6 |
+| K10 | Announcement cards | H34 | Z5 |
 | K11 | Dark photograph | H31 | C9 |
 
 UV places in the case: 5 (the limit in 02, section 17.1).
+
+**The things inside the close-ups (13).** New in version 2.3. The tap texts are final.
+
+**How a lock with a close-up is stored** (03, section 5.5). H13, H25 and H28 are written as "Lock, opens K". In the data the hotspot in the room opens the close-up, and the lock with its puzzle is the first thing inside. What lies behind the lock is active when the puzzle is done. K3, K6 and K10 hold only a puzzle. They are only the view of that puzzle, and have no things of their own.
+
+| Id | Close-up | Thing | Kind | Active when | A tap says | Gives |
+|---|---|---|---|---|---|---|
+| `K1_base` | K1 | Base of the pot | Story thing | Always | "B. CRUMM is stamped in the base. One of the three feet is bent." | C2 |
+| `K1_handles` | K1 | The two handles | Story thing | Always | "Two copper handles. Dark where hands have held them." | - (trace place of V1) |
+| `K2_name` | K2 | Name on the apron | Story thing | Always | "R. VINT, sewn in red. The pocket is full of delivery slips." | C1 |
+| `K2_pocket` | K2 | Front of the pocket | Story thing | Always | "The front of the pocket is worn smooth. Mostly in one place." | - (trace place of V2. The source of M3 lies on the apron.) |
+| `K4_lock` | K4 | Cupboard lock | Lock, puzzle Z2 | Always. Z2 opens when the player has the keys I1. | Without the keys: "A cupboard lock with old wax on it. I need keys to try." | Z2 |
+| `K4_letter` | K4 | Letter in the cupboard | Story thing | When Z2 is done | "One letter, folded twice. Good paper, and a tidy hand." | C3 |
+| `K5_top` | K5 | Table top | Story thing | Always | "A scrubbed table top. Six brass marks for six pots. Nothing else to see." | - (trace place of V3) |
+| `K7_tag` | K7 | Tin tag | Story thing | Always | A tap turns the tag around. "The back is dull. Nobody polished this side." | - (the back is the trace place of V4) |
+| `K8_wheels` | K8 | Three wheels | Lock, puzzle Z6 | Always. Z6 opens when C7 is found. | Before C7: the line of H25 | Z6 |
+| `K8_spoon` | K8 | Spoon with a ribbon | Item | When Z6 is done. It can be taken when V5 is found: first the photo, then the bag. | Before V5: "Wait. That ribbon had print on it once. First the light." Then: "A cook's spoon with a pale ribbon. Into my bag, carefully." | I7 (the ribbon is the trace place of V5) |
+| `K9_lock` | K9 | Three wheels on the drawer | Lock, puzzle Z4 | Always | The three pictures: leek, carrot, onion | Z4 |
+| `K9_certificate` | K9 | Certificate in the drawer | Story thing | When Z4 is done | "A certificate under the coin tray. Kept flat for seventy-one years." | C6 |
+| `K11_photo` | K11 | The photograph | Story thing | Always (K11 opens only with the cloth I2) | "The glass is clean now. A long table, pots, and one bowl." | C9 |
 
 ## 2.6 Items (7)
 
 | I | Name | Found | Examine | Used at | Leaves the bag |
 |---|---|---|---|---|---|
-| I1 | Ring of four keys | H7 | "Four keys. Each has other teeth." Turned: all four shapes large. | H13 (P2) | After P2 |
+| I1 | Ring of four keys | H7 | "Four keys. Each has other teeth." Turned: all four shapes large. | H13 (Z2) | When Z2 is done |
 | I2 | Damp cloth | H8 | "Clean and damp." | H31 | After use |
 | I3 | Fuse | H10 | "One good fuse. The label says: LIGHT." | H6, place D | After use |
 | I4 | Copper lid | H11 | "Heavy and round." Turned: inside somebody scratched "NOT YET." | Farewell | After the Farewell |
 | I5 | Salt box | H12 | "Salt." | Farewell | After the Farewell |
-| I6 | Eight pieces of a letter | H22 | "Torn once, in anger. Then kept, not in anger." | H23 (P3) | After P3 |
-| I7 | Wooden spoon with a ribbon | P6 | "A cook's spoon with a pale ribbon." Turned: B.C. is burned into the wood. | V5, Farewell | Goes to the keepsake shelf |
+| I6 | Eight pieces of a letter | H22 | "Torn once, in anger. Then kept, not in anger." | H23 (Z3) | When Z3 is done |
+| I7 | Wooden spoon with a ribbon | Z6 | "A cook's spoon with a pale ribbon." Turned: B.C. is burned into the wood. | V5, Farewell | Goes to the keepsake shelf |
 
 Hidden by turning: I4 and I7. No combinations. At most 6 items are carried at once.
 **Wrong use:** I1 on H25: "This box has wheels, no keyhole." I3 on H28: "That is a lock, not a lamp." I2 on H1: "First I look at the hands. Then I clean." I2 on H16: "Not the table! There may be traces." I5 on H1 before the Farewell: "I will not add salt to another cook's pot. Not yet."
 
-**P1 and the fuse:** the player can look at the fuse board from the start, but the fuse is in R2. F1 opens R2. F1 needs only things in R1, so there is no dead end.
+**Z1 and the fuse:** the player can look at the fuse board from the start, but the fuse is in R2. F1 opens R2. F1 needs only things in R1, so there is no dead end.
 
-## 2.7 Cards (21)
+## 2.7 Cards (21, and 2 hum strips)
 
 | Card | Name | Kind of proof | Exact text | Day and hour | Place, group | Names ghost / tells event | Job |
 |---|---|---|---|---|---|---|---|
 | C0 | Hanna's letter | Paper | "Monday 24 October 2005. Dear Miss Quill, three people were here on Soup Prize day, Saturday 10 November 1934: Rufus Vint, greengrocer and cook for the prize. Oriel Pane, judge. Berta Crumm, cook. One of them died quietly in the store room, between six and eight in the evening. The papers here do not say who. Hanna Quist" | 10 Nov 1934, 6–8 in the evening | Call, group 1 | No / yes | The known facts |
 | C1 | Delivery apron | Paper and things | "R. VINT is sewn on it. The pocket holds delivery slips for every working day of autumn 1934." | Autumn 1934 | K2, group 1 | No / no | Gives M3 its meaning |
 | C2 | Copper pot | Paper and things | "Soup pot. The base says B. CRUMM. One of its three feet is bent outwards. In a nailed crate since November 1934. Now back in this kitchen." | Nov 1934 | K1, group 1 | Yes / no | F5. Opens W2. Pane 3: crosses out b. |
-| C3 | Letter from the judge | Paper | "Monday 12 November 1934. To the Lane Kitchen. I am sorry to ask in these sad days. My ladle is still on your wall. Please send it back. Oriel Pane" | 12 Nov 1934 | P2, group 2 | No / no | Pane 1, F4 |
-| C4 | Torn letter | Paper | "Thursday 8 November 1934. Berta! This year your soup will never reach the judge. I promise. Rufus Vint" | 8 Nov 1934 | P3, group 3 | Yes / no | Points to pane 2 c. Goodbye. |
-| C6 | Certificate | Paper | "Soup Prize, Saturday 10 November 1934. One cook, one number. SECOND PRIZE: number 2, cabbage soup. R. Vint." | 10 Nov 1934 | P4, group 3 | No / no | F6 |
-| C7 | Prize book, page 38 | Paper | "Page 38. Saturday 10 November 1934, twenty to eight in the evening. First prize: number 4. Nobody came to the front. Loudest applause: R. Vint." | 10 Nov 1934, 7.40 in the evening | P5, group 4 | No / no | F8. Opens P6. Goodbye. |
+| C3 | Letter from the judge | Paper | "Monday 12 November 1934. To the Lane Kitchen. I am sorry to ask in these sad days. My ladle is still on your wall. Please send it back. Oriel Pane" | 12 Nov 1934 | Z2, group 2 | No / no | Pane 1, F4 |
+| C4 | Torn letter | Paper | "Thursday 8 November 1934. Berta! This year your soup will never reach the judge. I promise. Rufus Vint" | 8 Nov 1934 | Z3, group 3 | Yes / no | Points to pane 2 c. Goodbye. |
+| C6 | Certificate | Paper | "Soup Prize, Saturday 10 November 1934. One cook, one number. SECOND PRIZE: number 2, cabbage soup. R. Vint." | 10 Nov 1934 | Z4, group 3 | No / no | F6 |
+| C7 | Prize book, page 38 | Paper | "Page 38. Saturday 10 November 1934, twenty to eight in the evening. First prize: number 4. Nobody came to the front. Loudest applause: R. Vint." | 10 Nov 1934, 7.40 in the evening | Z5, group 4 | No / no | F8. Opens Z6. Goodbye. |
 | C8 | Prize book, page 39 (optional) | Paper | "Page 39. Saturday 9 November 1935. Number 2, R. Vint: no soup this year. He only brought a bowl." | 9 Nov 1935 | H35, group 4 | No / no | Kind truth |
 | C9 | Dark photograph (optional) | Paper and things | "Judge's table, 9 November 1935. Five pots. On place 4 stands an empty bowl with a clean spoon." | 9 Nov 1935 | K11, group 3 | No / no | Kind truth |
+| M1h | Ladle, first try (a hum strip) | Meter | "Ladle. Even teeth cover the strip. The shape cannot be read." | - | H2, group 2 | No / no | Shows that the hum must go first. M1 replaces it. Not a proof. |
 | M1 | Ladle | Meter | "Ladle. O. PANE is on the handle. Height 5. The strongest strip here. Promise: must finish. 5 beats." | - | H2, group 2 | No / no | Pane 3, F3, F4. Points to Oriel. |
+| M2h | Pot hook, first try (a hum strip) | Meter | "Pot hook. Even teeth cover the strip. The shape cannot be read." | - | H3, group 2 | No / no | The same. M2 replaces it. Not a proof. |
 | M2 | Empty pot hook | Meter | "Pot hook. Height 4. Fear: afraid. 5 beats." | - | H3, group 2 | No / no | F3. Points to Rufus and to pane 3 b. |
 | M3 | Rufus' everyday apron | Meter | "Silent. Height 0. Rufus Vint wore this every working day." | - | H5 or K2, group 1 | No / no | Pane 1: crosses out Rufus |
 | M4 | Oven bench | Meter | "Oven bench. Height 3. Promise: must finish. 7 beats." | - | H4, group 1 | No / no | The linking mystery |
@@ -846,16 +981,18 @@ Hidden by turning: I4 and I7. No combinations. At most 6 items are carried at on
 
 *W2 names Rufus and "my pot", so the player knows the ghost. It can only be heard after pane 1.*
 
-**Replaced view:** the first strip of the ladle, with hum, becomes the back of M1.
+**The hum strips are their own card entries (M1h, M2h).** Before Z1 is done, the hood covers the ladle and the hook with hum (2.8). A strip that is printed then is a hum strip. When the clean strip is printed, it replaces the hum strip, and the hum strip becomes the back of the clean card. So the data has 23 entries: **21 cards and 2 hum strips.** A player who solves Z1 first never sees a hum strip. A hum strip is not counted as evidence, crosses out nobody, and has no reply of its own at the table or in the radio.
 
-**Groups (CR11):** group 1 has 7 cards (C0, C1, C2, M3, M4, V1, V2). Then F1. Group 2 has 5 (M1, M2, C3, V3, W1), with P1 and P2 inside. Then pane 1. Group 3 has 6, with the optional photo (C4, C6, C9, V4, W2, W3). Then F6 and pane 2. Group 4 has 3 (C7, C8, V5). M1 and M2 cannot be read before P1, because the hum covers them.
+**Kind of proof.** "Paper" and "Paper and things" in this table are one kind of proof: things and papers (02, section 7.4).
+
+**Groups (CR11):** group 1 has 7 cards (C0, C1, C2, M3, M4, V1, V2). Then F1. Group 2 has 5 (M1, M2, C3, V3, W1), with Z1 and Z2 inside. Then pane 1. Group 3 has 6, with the optional photo (C4, C6, C9, V4, W2, W3). Then F6 and pane 2. Group 4 has 3 (C7, C8, V5). M1 and M2 cannot be read before Z1, because the hum covers them.
 
 ## 2.8 Meter sources
 
 | Source | Height | Feeling | Beats | Hum | Changes when |
 |---|---|---|---|---|---|
-| H2 ladle | 5 | Promise | 5 | `hood`: teeth over the strip. The shape cannot be read. | After P1: clean strip |
-| H3 pot hook | 4 | Fear | 5 | `hood`: same | After P1: clean strip |
+| H2 ladle | 5 | Promise | 5 | `hood`: teeth over the strip. The shape cannot be read. Hum strip M1h. | When Z1 is done (solved or skipped): clean strip M1 |
+| H3 pot hook | 4 | Fear | 5 | `hood`: the same. Hum strip M2h. | When Z1 is done: clean strip M2 |
 | H1 pot | Rises to 3, but the highest place is the hook above it. No card. Nora: "It climbs. Higher. The hook!" | - | - | `hood` | - |
 | H5 apron in R1, and the same apron in K2 | 0, card M3 in both places | - | - | none | - |
 | H4 oven bench | 3 | Promise | **7** | none | After the goodbye: **0** (board card B1) |
@@ -890,6 +1027,10 @@ Hidden by turning: I4 and I7. No combinations. At most 6 items are carried at on
 | W1-c | 83 | "...I only sat down for a moment..." | two points / flat |
 
 Order: a, b, c. Background: a pot lid that rattles, three times, shown as three small lids.
+
+**Wave ends in the data** are whole numbers: 0 is flat, 1 is "one step", 2 is "two points". So the pieces are 0 / 1, 1 / 2 and 2 / 0.
+
+**Limit: 3 questions per visit** (rule 12). **Rest line of this voice:** "...enough now... a soup does not stir itself..." A new visit starts when the player finds a new card, or comes into the room again.
 
 **Answers.** Cards marked * give a radio card.
 
@@ -930,14 +1071,14 @@ Order: a, b, c. Background: a pot lid that rattles, three times, shown as three 
 
 | P | Family, difficulty | Layout and start | Solution | Clue | How it works | Gives |
 |---|---|---|---|---|---|---|
-| **P1 Fuse board** (K3) | 5 Circuits, easy | Four switches. A feeds light and hood. B feeds light and cold store. C feeds hood and cold store. D feeds only the light, but its fuse is missing. A thing runs if at least one of its switches is on. Start: A, B and C on, D off. Goal on the board: "Light on. Hood off. Cold store off." | Fuse I3 in D. **A off, B off, C off, D on.** It is the only solution: hood off needs A and C off, cold store off needs B and C off, so only D can give light. | The lines are painted on the board. Label on the fuse: LIGHT. | "A switch can feed two things. A thing stops when all its switches are off." | Clean strips for M1 and M2 |
-| **P2 Which key?** (K4) | 9 Compare, easy | Wax on the lock shows a mark: three teeth, the middle one short. Keys: 1 = two teeth. 2 = three teeth, middle short. 3 = three equal teeth. 4 = three teeth, last short. | **Key 2** | The wax mark. It is in the lock. | "Slide a key over the mark. The right key covers it." | C3 |
-| **P3 Torn letter** (K6) | 4 Torn things, medium | 8 pieces, 4 wide and 2 high: 1 2 3 4 / 5 6 7 8. Start order: 6, 3, 8, 1, 5, 2, 7, 4. Turned: 3 and 5 by 90°, 8 by 180°. | 1 2 3 4 / 5 6 7 8, upright | The back has one drawing of a cabbage with a crown | "Drag a piece. Tap it to turn it. Turn all to see the back." | C4 |
-| **P4 Cash drawer** (K9) | 1 Number lock, medium | 3 wheels, 0–9, start 0 0 0. On the drawer are three small pictures: leek, carrot, onion. | **8 4 6** | The planting calendar (H29) has the same three pictures and one more, the potato. | "Turn each wheel to its number." | C6 |
-| **P5 The order of the day** (K10) | 3 Put in order, medium (early, easy form) | Five cards, start order: D, B, E, A, C. No clock times are on them. | **A B C D E** | The cards themselves, below | "Drag the cards onto the line, first to last." | Opens the prize book |
-| **P6 Recipe box** (K8) | 1 Number lock, medium: two clues | 3 wheels, start 0 0 0. Label: "FIRST THE PAGE. THEN HER NUMBER." | **3 8 4** | C7 gives page 38. V4 or C7 gives number 4. | "Turn each wheel. You need two facts." | I7, trace V5 |
+| **Z1 Fuse board** (K3) | 5 Circuits, easy | Four switches. A feeds light and hood. B feeds light and cold store. C feeds hood and cold store. D feeds only the light, but its fuse is missing. A thing runs if at least one of its switches is on. Start: A, B and C on, D off. Goal on the board: "Light on. Hood off. Cold store off." | Fuse I3 in D. **A off, B off, C off, D on.** It is the only solution: hood off needs A and C off, cold store off needs B and C off, so only D can give light. | The lines are painted on the board. Label on the fuse: LIGHT. | "A switch can feed two things. A thing stops when all its switches are off." | Clean strips for M1 and M2 |
+| **Z2 Which key?** (K4) | 9 Compare, easy | Wax on the lock shows a mark: three teeth, the middle one short. Keys: 1 = two teeth. 2 = three teeth, middle short. 3 = three equal teeth. 4 = three teeth, last short. | **Key 2** | The wax mark. It is in the lock. | "Slide a key over the mark. The right key covers it." | C3 |
+| **Z3 Torn letter** (K6) | 4 Torn things, medium | 8 pieces, 4 wide and 2 high: 1 2 3 4 / 5 6 7 8. Start order: 6, 3, 8, 1, 5, 2, 7, 4. Turned: 3 and 5 by 90°, 8 by 180°. | 1 2 3 4 / 5 6 7 8, upright | The back has one drawing of a cabbage with a crown | "Drag a piece. Tap it to turn it. Turn all to see the back." | C4 |
+| **Z4 Cash drawer** (K9) | 1 Number lock, medium | 3 wheels, 0–9, start 0 0 0. On the drawer are three small pictures: leek, carrot, onion. | **8 4 6** | The planting calendar (H29) has the same three pictures and one more, the potato. | "Turn each wheel to its number." | C6 |
+| **Z5 The order of the day** (K10) | 3 Put in order, medium (early, easy form) | Five cards, start order: D, B, E, A, C. No clock times are on them. | **A B C D E** | The cards themselves, below | "Drag the cards onto the line, first to last." | Opens the prize book |
+| **Z6 Recipe box** (K8) | 1 Number lock, medium: two clues | 3 wheels, start 0 0 0. Label: "FIRST THE PAGE. THEN HER NUMBER." | **3 8 4** | C7 gives page 38. V4 or C7 gives number 4. | "Turn each wheel. You need two facts." | I7, trace V5 |
 
-**The five cards of P5** (the judge's assistant read them out loud)
+**The five cards of Z5** (the judge's assistant read them out loud)
 - A: "Good morning, cooks. Take your numbers. The stoves are still cold."
 - B: "All pots on the table, please. The tasting has not begun."
 - C: "The judge is tasting now. Quiet, please. Also you, Rufus."
@@ -963,50 +1104,52 @@ Reason for each order step: cold stoves come first. Pots are ready before the ta
 
 *There is no F2. The number is free on purpose, so that M3 needs no finding.*
 
-**Listed replies for other pairs**
+**Listed replies for other pairs.** The column "Kind" is explained in rule 9.
 
-| Pair | Reply |
-|---|---|
-| C1 + M3 | "Worn every day, and silent. The strip already says so." |
-| C1 + V1 | "R. Vint and a broad hand. Maybe. Look for a mark of the same hand." |
-| C1 + V2, C1 + C6 | "Yes, all of this is Rufus. I knew that already." |
-| C2 + M2 | "The pot and its hook. Yes. But that a ghost is afraid for a pot does not say who it is." |
-| C2 + V1 | "The base says whose pot it was. The handles say who carried it after her." |
-| M3 + M1 or M2 | "One is silent and one speaks. Only different is not a conflict." |
-| M4 + M1, M4 + M2, M4 + F3 | "Seven beats here. Five there. This is somebody else. I will keep it for later." |
-| M1 + W1, W1 + W3, M1 + W3 | "Salt, ladle, soup. Yes, that fits." |
-| C3 + M3 | "This is more than a note. Take these two to the lantern." |
-| M3 + W1, M3 + F4 | "This is more than a note. Take these two to the lantern." |
-| **C4 + W2** (seems to fit) | "He wrote it, and then he took the pot. It looks bad. But where did the pot go?" |
-| **C4 + V1 or F1** (seems to fit) | "A promise and two hands. That is not yet a crime. Follow the pot." |
-| **C4 + V3 or F5** | "It was never to reach the judge. And where did it stand?" |
-| W2 + F1, W2 + V1 | "Yes. He carried it. The ghost saw that correctly." |
-| W2 + V4 | "Berta's pot, number 4. Yes, that fits." |
-| W2 + V3, W2 + F5 | "He took it, and it stood on place 4. Whose place was that?" |
-| W2 + F7, F6 + V3, F6 + F5, F6 + F7 | "This is more than a note. Take these two to the lantern." |
-| W2 + C7 | "The ghost thinks that Rufus won. Now, who was number 4?" |
-| W2 + F8, W2 + V5 | "This is more than a note. Take these two to the lantern." |
-| C2 + W1 | "Her pot, and a soup. But two people cooked that day." |
-| C2 + V4 | "One name, on the pot and on the tag. Yes, that fits." |
-| V4 + W1 | "Onion soup, twice. Yes, that fits." |
-| C4 + C6 | "A rude letter, and a second prize. He did not gain much from it." |
-| F1 + V3, F1 + F5 | "He carried it, and it stood before the judge. Whose number was 4?" |
-| F1 + F7, C6 + F7 | "He carried it, and it stood on the owner's place. Did the owner ask for this?" |
-| V3 + C7 | "Place 4, number 4. And whose pot was it?" |
-| C2 + F8, C2 + V5 | "This is more than a note. Take these two to the lantern." |
-| C6 + C7 | "First: number 4. Second: number 2. Good. Now, who was number 4?" |
-| C6 + V3, C6 + F5 | "Number 2 and number 4. Two pots, two places." |
-| V5 + C7, V5 + F8, V5 + V4 | "The same prize. I knew that already." |
-| V5 + M1, V5 + F3, F8 + M1, F8 + F3 | "This is more than a note. Take these two to the lantern." |
-| C9 + V3 | "The same table, one year later. Look at place 4." |
-| C9 + C6, C8 + C6 | "One year he is second. The next year he does not cook. Why?" |
-| All other pairs (the default) | A standard "no link" line |
+| Pair | Kind | Reply |
+|---|---|---|
+| C1 + M3 | Known already | "Worn every day, and silent. The strip already says so." |
+| C1 + V1 | Own line | "R. Vint and a broad hand. Maybe. Look for a mark of the same hand." |
+| C1 + V2, C1 + C6 | Known already | "Yes, all of this is Rufus. I knew that already." |
+| C2 + M2 | Own line | "The pot and its hook. Yes. But that a ghost is afraid for a pot does not say who it is." |
+| C2 + V1 | Own line | "The base says whose pot it was. The handles say who carried it after her." |
+| M3 + M1 or M2 | Own line | "One is silent and one speaks. Only different is not a conflict." |
+| M4 + M1, M4 + M2, M4 + F3 | Own line | "Seven beats here. Five there. This is somebody else. I will keep it for later." |
+| M1 + W1, W1 + W3, M1 + W3 | Known already | "Salt, ladle, soup. Yes, that fits." |
+| C3 + M3 | To the lantern | "This is more than a note. Take these two to the lantern." |
+| M3 + W1, M3 + F4 | To the lantern | "This is more than a note. Take these two to the lantern." |
+| **C4 + W2** | Seems to fit | "He wrote it, and then he took the pot. It looks bad. But where did the pot go?" |
+| **C4 + V1 or F1** | Seems to fit | "A promise and two hands. That is not yet a crime. Follow the pot." |
+| **C4 + V3 or F5** | Own line | "It was never to reach the judge. And where did it stand?" |
+| W2 + F1, W2 + V1 | Known already | "Yes. He carried it. The ghost saw that correctly." |
+| W2 + V4 | Known already | "Berta's pot, number 4. Yes, that fits." |
+| W2 + V3, W2 + F5 | Own line | "He took it, and it stood on place 4. Whose place was that?" |
+| W2 + F7, F6 + V3, F6 + F5, F6 + F7 | To the lantern | "This is more than a note. Take these two to the lantern." |
+| W2 + C7 | Own line | "The ghost thinks that Rufus won. Now, who was number 4?" |
+| W2 + F8, W2 + V5 | To the lantern | "This is more than a note. Take these two to the lantern." |
+| C2 + W1 | Own line | "Her pot, and a soup. But two people cooked that day." |
+| C2 + V4 | Known already | "One name, on the pot and on the tag. Yes, that fits." |
+| V4 + W1 | Known already | "Onion soup, twice. Yes, that fits." |
+| C4 + C6 | Own line | "A rude letter, and a second prize. He did not gain much from it." |
+| F1 + V3, F1 + F5 | Own line | "He carried it, and it stood before the judge. Whose number was 4?" |
+| F1 + F7, C6 + F7 | Own line | "He carried it, and it stood on the owner's place. Did the owner ask for this?" |
+| V3 + C7 | Own line | "Place 4, number 4. And whose pot was it?" |
+| C2 + F8, C2 + V5 | To the lantern | "This is more than a note. Take these two to the lantern." |
+| C6 + C7 | Own line | "First: number 4. Second: number 2. Good. Now, who was number 4?" |
+| C6 + V3, C6 + F5 | Own line | "Number 2 and number 4. Two pots, two places." |
+| V5 + C7, V5 + F8, V5 + V4 | Known already | "The same prize. I knew that already." |
+| V5 + M1, V5 + F3, F8 + M1, F8 + F3 | To the lantern | "This is more than a note. Take these two to the lantern." |
+| C9 + V3 | Own line | "The same table, one year later. Look at place 4." |
+| C9 + C6, C8 + C6 | Own line | "One year he is second. The next year he does not cook. Why?" |
+| All other pairs (the default) | Default | A standard "no link" line |
 
 ## 2.14 The lantern
 
-### Pane 1: "Who is the ghost?"
+The lines in the column "Line" and in the tables "Still open" belong to an open answer. A pair line belongs to one pair of proofs, and it wins (rule 6). **This case has no pair lines.** The fixed lines for "only d" and "only b" are lines of an open answer.
 
-Opens when: M1, M2 and M3 are printed, F1 is found, and C3 or W1 is found.
+### Pane 1 (P1): "Who is the ghost?"
+
+Opens when: the clean strips M1 and M2 and the strip M3 are printed, F1 is found, and C3 or W1 is found.
 
 | Answer | | Card for it | Card against it | Line |
 |---|---|---|---|---|
@@ -1036,9 +1179,9 @@ Opens when: M1, M2 and M3 are printed, F1 is found, and C3 or W1 is found.
 
 **When it is lit:** a large woman with a tall cap stands behind the stove. One lid jumps. Nora: "Good evening, Mrs Crumm. I came about the soup."
 
-### Pane 2: "Why did Rufus carry the pot away? Did the owner ask for it?"
+### Pane 2 (P2): "Why did Rufus carry the pot away? Did the owner ask for it?"
 
-Opens when: pane 1 is lit, and F1, W2 and F6 are found.
+Opens when: pane 1 (P1) is lit, and F1, W2 and F6 are found.
 
 | Answer | | Card for it | Card against it | Line |
 |---|---|---|---|---|
@@ -1074,9 +1217,9 @@ Opens when: pane 1 is lit, and F1, W2 and F6 are found.
 
 **When it is lit:** Berta's face becomes clear. She looks at the door to the dining room. The records room opens. Nora: "Somebody wrote down who won. Somebody always does."
 
-### Pane 3: "The pots jump. What does the ghost need?"
+### Pane 3 (P3): "The pots jump. What does the ghost need?"
 
-Opens when: pane 2 is lit, and F8 or V5 is found.
+Opens when: pane 2 (P2) is lit, and F8 or V5 is found.
 
 | Answer | | Card for it | Card against it | Line |
 |---|---|---|---|---|
@@ -1130,12 +1273,14 @@ Opens when: pane 2 is lit, and F8 or V5 is found.
 | Swing door to the store room | "Fully open" | "Half open" | "Half open. I have seen enough half things." |
 | Salt box I5 | "Beside the pot" | "Left in the bag" | "Something is missing. A cook knows." |
 
+Kinds of the three steps (rule 14): the pot is "object", the swing door is "door", the salt box is "object".
+
 **2 and 3. Listen and answer**
 
 | | Belief 1 | Belief 2 | Belief 3 |
 |---|---|---|---|
 | Berta says | "Rufus Vint stole my pot." | "Then he won first prize with my soup. I heard the clapping!" | "So I lost my last contest." |
-| Right card | **F7** (F5, V3 also accepted) | **C6** (F6 also accepted) | **F8** (C7, V5 also accepted) |
+| Right card (the first one gives the action, rule 13) | **F7** (F5, V3 also accepted) | **C6** (F6 also accepted) | **F8** (C7, V5 also accepted) |
 | What the player does | Lights place 4 of the table. The ring appears. Lays the tag 4 beside it. | Unrolls the certificate on the stove shelf. | Opens the prize book on page 38 and ties the ribbon to the spoon. |
 | Berta answers | "My foot. My number. He put it on MY place?" | "Second. With cabbage. ...Cabbage!" | "First. ...Say it again, dear. Slowly." |
 | Wrong: V1, V2, F1 | "I KNOW he carried it. I was there!" | "Hands do not win prizes." | "What do I care about hands?" |
@@ -1214,47 +1359,53 @@ She takes off her cap and hangs it on the empty pot hook. The light turns warm. 
 
 ## 2.19 Goals and hints
 
-| G | Goal line | Done when | 1 Nudge (free) | 2 Rule | 3 Answer |
-|---|---|---|---|---|---|
-| G1 | "Look at the pot that jumps." | C2, V1 | "The copper pot has two handles. Look at both." | "The violet light shows hands. Old hands need two seconds." | "Hold the light on both handles, because the broad hands lie on top." |
-| G2 | "Whose hands carried the pot?" | F1 | "An apron hangs at the delivery door." | "Slide one thumb mark over the other until the lines meet." | "Rufus Vint's hands, because his thumb has the same line across it." |
-| G3 | "Take the hum away from the stove." | P1 | "One fuse is missing. The store room has a high shelf." | "Hood and cold store must lose all their switches. The light needs its own." | "Fuse from the high shelf into D. A, B, C off, D on, because D feeds only the light." |
-| G4 | "What is held in this kitchen?" | M1, M2 | "Measure the ladle and the empty hook." | "Stairs mean: must finish. Needles mean: afraid. Count one group for the beats." | "Ladle: must finish, because it has stairs. Hook: afraid. Both have 5 beats." |
-| G5 | "How many ghosts are here?" | F3 | "Lay two strips on the table." | "One ghost keeps one number everywhere." | "Ladle and hook: MATCH, because both have 5 beats. The bench has 7." |
-| G6 | "Open the cupboard in the store room." | P2 | "The keys hang in the kitchen. The lock has wax on it." | "The wax shows the teeth of the right key." | "The second key, because its middle tooth is short." |
-| G7 | "Find the voice in the store room." | W1 | "Turn the dial in the store room." | "Three pieces. The torn ends show the order." | "The pieces are at 22, 58 and 83, in this order." |
-| G7b | "What does the judge want back?" | F4 (an open question, not a must) | "Whose ladle is it?" | "A letter can say who owns a thing, and when." | "The ladle and the letter: MATCH, because the letter asks for this ladle." |
-| G8 | "Who is the ghost?" | Pane 1 | "Something here was used every day, and it is silent." | "Rule out one person with silence. Rule out the other with a date or the voice." | "Berta, because the apron rules out Rufus and the Monday letter rules out Oriel." |
-| G9 | "Ask what happened to the pot." | W2 | "The radio has a new question." | "Put the pot into the slot and ask: What happened?" | "Ask about the copper pot, because the ghost watched it go." |
-| G10a | "What is in the cash drawer?" | C6 | "The cash drawer has three small pictures." | "The planting calendar has the same pictures, with numbers." | "8, 4, 6, because leek needs 8 months, carrot 4 and onion 6." |
-| G10b | "Whose number was 4?" | V4 | "At No. 5, turn the tin tag around." | "Old ink needs the violet light, held still for two seconds." | "Berta's, because her name is on the back of the tag." |
-| G10c | "Put the torn letter together." | P3 (not a must) | "Turn the pieces around." | "The crown is at the top of the drawing." | The pieces move into place. "This is the order, because now all the torn edges fit." |
-| G11 | "Is Berta right about the prize?" | F6 | "What does the paper in the drawer say?" | "CONFLICT means: these cannot both be true." | "Her words and the certificate: CONFLICT, because Rufus came second." |
-| G12 | "Where did the pot stand?" | F5 | "The judge's table was washed. The light can still read it." | "Look at the feet of the pot. Then look at the ring." | "On place 4. The ring has the same bent foot as Berta's pot." |
-| G12b | "Whose place did the pot stand on?" | F7 (an open question, not a must) | "Place 4 belonged to a person." | "Join the place with the name." | "The table and the tag: MATCH, because both carry the number 4." |
-| G13 | "Why did Rufus carry it away?" | Pane 2 | "Did anybody ask him? And where did he put the pot?" | "One proof shows what the ghost knows. The other shows where the pot stood." | "To help, unasked, because she never asked and the pot stood on her place." |
-| G14 | "Who won the Soup Prize?" | P5, C7 | "Osric's cards tell the day, step by step." | "Ask for each card: what must have happened before?" | "Cold stoves, pots, tasting, result, empty table, because each step needs the one before." |
-| G15 | "Open the box at No. 5." | P6, V5 | "The label asks for two facts." | "The page is in the prize book. Her number is on the tin tag." | "3, 8, 4, because the page is 38 and her number was 4." |
-| G16 | "Who won with number 4?" | F8 | "The prize book has a number. The tag and the pot have a name." | "Join the winner's number with a name." | "The prize book and the tag: MATCH, because number 4 was Berta Crumm." |
-| G16b | "What happened one year later?" | FK (optional) | "One year later, look at place 4." | "Two papers have the same date." | "The photograph and page 39: MATCH, because both show the bowl." |
-| G17 | "What does the ghost need?" | Pane 3 | "Which strip in the kitchen is the strongest? And where is the pot today?" | "The strongest strip shows why a ghost stays. Then add what really happened." | "To hear how the contest ended, because it must finish it, and it had already won." |
-| G18 | "Give the truth to Berta." | Farewell | See 2.16 | | |
+**How to read the table.** The rows are in the order of play. The goal line shows the first goal in this order that is active, not done and not optional (rule 11). "Found" and "printed" mean that the player has the card. "Stamped" means that the player has chosen a feeling for the strip. An optional goal shows only in the journal.
 
-**When the four extra goals open:** G7b with C3 and M1. G10c with the pieces I6. G12b with V3 and V4. G16b with C8 or C9, so nobody sees it before one of the two optional cards is found.
+| G | Goal line | Active when | Done when | About | 1 Nudge (free) | 2 Rule | 3 Answer |
+|---|---|---|---|---|---|---|---|
+| G1 | "Look at the pot that jumps." | Always (the start) | C2 and V1 are found | Hotspot H1 | "The copper pot has two handles. Look at both." | "The violet light shows hands. Old hands need two seconds." | "Hold the light on both handles, because the broad hands lie on top." |
+| G2 | "Whose hands carried the pot?" | C2 and V1 are found | F1 is found | Finding F1 | "An apron hangs at the delivery door." | "Slide one thumb mark over the other until the lines meet." | "Rufus Vint's hands, because his thumb has the same line across it." |
+| G3 | "Take the hum away from the stove." | F1 is found | Z1 is done (solved or skipped) | Puzzle Z1 | "One fuse is missing. The store room has a high shelf." | "Hood and cold store must lose all their switches. The light needs its own." | "Fuse from the high shelf into D. A, B, C off, D on, because D feeds only the light." |
+| G4 | "What is held in this kitchen?" | Z1 is done | M1 and M2 are both stamped | Card M1 | "Measure the ladle and the empty hook." | "Stairs mean: must finish. Needles mean: afraid. Count one group for the beats." | "Ladle: must finish, because it has stairs. Hook: afraid. Both have 5 beats." |
+| G5 | "How many ghosts are here?" | M1 and M2 are both stamped | F3 is found | Finding F3 | "Lay two strips on the table." | "One ghost keeps one number everywhere." | "Ladle and hook: MATCH, because both have 5 beats. The bench has 7." |
+| G6 | "Open the cupboard in the store room." | F3 is found | Z2 is done | Puzzle Z2 | "The keys hang in the kitchen. The lock has wax on it." | "The wax shows the teeth of the right key." | "The second key, because its middle tooth is short." |
+| G7 | "Find the voice in the store room." | Z2 is done | W1 is found | Card W1 | "Turn the dial in the store room." | "Three pieces. The torn ends show the order." | "The pieces are at 22, 58 and 83, in this order." |
+| G7b | "What does the judge want back?" | **Optional.** C3 and M1 are found. | F4 is found | Finding F4 | "Whose ladle is it?" | "A letter can say who owns a thing, and when." | "The ladle and the letter: MATCH, because the letter asks for this ladle." |
+| G8 | "Who is the ghost?" | W1 is found | Pane P1 is lit | Pane P1 | "Something here was used every day, and it is silent." | "Rule out one person with silence. Rule out the other with a date or the voice." | "Berta, because the apron rules out Rufus and the Monday letter rules out Oriel." |
+| G9 | "Ask what happened to the pot." | Pane P1 is lit | W2 is found | Card W2 | "The radio has a new question." | "Put the pot into the slot and ask: What happened?" | "Ask about the copper pot, because the ghost watched it go." |
+| G10a | "What is in the cash drawer?" | W2 is found | C6 is found | Card C6 | "The cash drawer has three small pictures." | "The planting calendar has the same pictures, with numbers." | "8, 4, 6, because leek needs 8 months, carrot 4 and onion 6." |
+| G10b | "Whose number was 4?" | C6 is found | V4 is found | Card V4 | "At No. 5, turn the tin tag around." | "Old ink needs the violet light, held still for two seconds." | "Berta's, because her name is on the back of the tag." |
+| G10c | "Put the torn letter together." | **Optional.** The player has the pieces I6. | Z3 is done | Puzzle Z3 | "Turn the pieces around." | "The crown is at the top of the drawing." | The pieces move into place. "This is the order, because now all the torn edges fit." |
+| G11 | "Is Berta right about the prize?" | V4 is found | F6 is found | Finding F6 | "What does the paper in the drawer say?" | "CONFLICT means: these cannot both be true." | "Her words and the certificate: CONFLICT, because Rufus came second." |
+| G12 | "Where did the pot stand?" | F6 is found | F5 is found, or pane P2 is lit | Finding F5 | "The judge's table was washed. The light can still read it." | "Look at the feet of the pot. Then look at the ring." | "On place 4. The ring has the same bent foot as Berta's pot." |
+| G12b | "Whose place did the pot stand on?" | **Optional.** V3 and V4 are found. | F7 is found | Finding F7 | "Place 4 belonged to a person." | "Join the place with the name." | "The table and the tag: MATCH, because both carry the number 4." |
+| G13 | "Why did Rufus carry it away?" | F6 is found, and F5 is found or pane P2 is lit | Pane P2 is lit | Pane P2 | "Did anybody ask him? And where did he put the pot?" | "One proof shows what the ghost knows. The other shows where the pot stood." | "To help, unasked, because she never asked and the pot stood on her place." |
+| G14 | "Who won the Soup Prize?" | Pane P2 is lit | Z5 is done and C7 is found | Puzzle Z5 | "Osric's cards tell the day, step by step." | "Ask for each card: what must have happened before?" | "Cold stoves, pots, tasting, result, empty table, because each step needs the one before." |
+| G15 | "Open the box at No. 5." | C7 is found | Z6 is done and V5 is found | Puzzle Z6 | "The label asks for two facts." | "The page is in the prize book. Her number is on the tin tag." | "3, 8, 4, because the page is 38 and her number was 4." |
+| G16 | "Who won with number 4?" | V5 is found | F8 is found, or pane P3 is lit | Finding F8 | "The prize book has a number. The tag and the pot have a name." | "Join the winner's number with a name." | "The prize book and the tag: MATCH, because number 4 was Berta Crumm." |
+| G16b | "What happened one year later?" | **Optional.** C8 or C9 is found. | FK is found | Finding FK | "One year later, look at place 4." | "Two papers have the same date." | "The photograph and page 39: MATCH, because both show the bowl." |
+| G17 | "What does the ghost need?" | V5 is found, and F8 is found or pane P3 is lit | Pane P3 is lit | Pane P3 | "Which strip in the kitchen is the strongest? And where is the pot today?" | "The strongest strip shows why a ghost stays. Then add what really happened." | "To hear how the contest ended, because it must finish it, and it had already won." |
+| G18 | "Give the truth to Berta." | Pane P3 is lit | The Farewell is finished | The whole Farewell | See 2.16: each belief has its own three hints | | |
+
+**The four optional goals** are G7b, G10c, G12b and G16b. Each has its own "active when" in the table. G16b needs C8 or C9, so nobody sees it before one of the two optional cards is found.
+
+**Two goals can be passed by.** Pane 2 can be lit with F6 + V3, without F5. Pane 3 can be lit with V5 + M1, without F8. So G12 and G16 are also done when their pane is lit. Then the goal line never asks for a finding that is no longer needed.
+
+**A goal with two cards or two steps** (G1, G4, G14, G15) is done when both parts are there. It is "about" the first one, so the map can show one place.
 
 ## 2.20 Order of play (check for S5 and S6)
 
 | Part | About | Rooms | What can be solved with what is open |
 |---|---|---|---|
 | 1 | 2 min | Call | - |
-| 2 | 12 min | R1, then R2 and R3 | F1 needs only R1. P1 needs the fuse from R2. P2 needs the keys from R1. F3, F4, F5 follow. |
+| 2 | 12 min | R1, then R2 and R3 | F1 needs only R1. Z1 needs the fuse from R2. Z2 needs the keys from R1. F3, F4, F5 follow. |
 | 3 | 3 min | R1–R3 | Pane 1 |
-| 4 | 9 min | R4, R5 | P3, P4, W2, W3, F6, F7 |
+| 4 | 9 min | R4, R5 | Z3, Z4, W2, W3, F6, F7 |
 | 5 | 3 min | - | Pane 2 |
-| 6 | 5 min | R6, then R4 again | P5, C7, P6, V5, F8, pane 3. The way back to R4 has a reason: C7 has changed what we know. |
+| 6 | 5 min | R6, then R4 again | Z5, C7, Z6, V5, F8, pane 3. The way back to R4 has a reason: C7 has changed what we know. |
 | 7 | 5 min | R1 | Farewell |
 
-About 39 minutes (start value). This is at the long end. If the test shows more than 42, take P3 out and give C4 as a whole letter (decided by the director).
+About 39 minutes (start value). This is at the long end. If the test shows more than 42, take Z3 out and give C4 as a whole letter (decided by the director).
 
 **No dead end:** no item is needed before it can be reached, no item can be lost, and every needed card has its own hint. C4, C8, C9 and W3 are not needed for progress.
 
@@ -1359,14 +1510,24 @@ Panes 1 and 3 accept the pair that I expect most: M3 + C3, and F8 + W2. Pane 2 a
 | Page | Opens when | Text (Alma's voice) |
 |---|---|---|
 | Same hand | V1 and V2 are found | "Slide one mark over the other. If the lines meet, it is one hand." |
-| Silence, second line | The first zero | "A ghost reaches only the place where it is. In another house its things are silent." |
-| Promise | M1 is printed clean | "Stairs that stop at the top: it must finish something." |
-| Fear | M2 is printed clean | "Thin needles, close together: it is afraid. Do not laugh." |
-| Beats, second line | M1, M2 or M4 is printed | "Two to six beats. More than six? Count again. Then sit down." |
+| Silence, second line | The first zero of this case: M3 is printed | "A ghost reaches only the place where it is. In another house its things are silent." |
+| Promise | The clean strip M1 is printed | "Stairs that stop at the top: it must finish something." |
+| Fear | The clean strip M2 is printed | "Thin needles, close together: it is afraid. Do not laugh." |
+| Beats, second line | M1, M2 or M4 is printed (a clean strip, not a hum strip) | "Two to six beats. More than six? Count again. Then sit down." |
 | **The strongest strip** | M1 and M2 are both stamped | "One ghost can feel many things. The strongest strip shows why it stays." |
 | What happened? | Pane 1 is lit | "Ask what happened. You get what it saw, and what it made of it." |
 
-The page "The strongest strip" is always read before pane 3, because pane 1 needs M1 and M2. A small bookmark on it shows when pane 3 opens.
+The page "The strongest strip" opens when G4 is done. So it is read before pane 3 by every player who follows the goals. A small bookmark on it shows when pane 3 opens.
+
+**Free lines of this case.** A trigger speaks each one once.
+
+| Id | When | Who | Line or sign |
+|---|---|---|---|
+| `seven_beats` | M4 is printed | Nora | "Seven? I counted twice. ...I will keep this one." The handbook line "Two to six beats" shows beside the strip. |
+| `lids_jump` | F6 is found | - | No line. All lids jump at once, then silence. |
+| `bench_again` | The Farewell is finished | Text on the screen | The player is asked to measure the oven bench once more (2.18). |
+
+Lines that already have a home are not free lines: the tap texts, the line of a meter source without a card ("It climbs. Higher. The hook!"), the rest line of the voice (2.10), the lines when a pane is lit, all lines of the Farewell and the hook (2.17).
 
 ---
 
@@ -1593,10 +1754,13 @@ No case shape and no knot comes too often in a row (10, section 3.8). Four of si
 | Full dates with a weekday | Script, real calendar: Parts 1 and 2, and the dates in the seeds | All fit |
 | Dates against 05, section 4.4 and section 8 | By hand | Kettle Lane built 1904, electricity 1921, office 1951–1979, Soup Prize 1927–1938 (so 1934 and 1935 are possible), gas lamps from 1902. Each ghost was alive and in the house on the day. |
 | Length of cards (30 words, letters 60), goals (45 characters), findings (15 words), hints (90 characters), number of things in a room | Script, Parts 1 and 2 | All inside the limits |
-| Puzzle solutions | By hand | P1 to P6 of story case 1 and P1, P2 of the tutorial have one solution each |
+| Puzzle solutions | By hand | Z1 to Z6 of story case 1 and Z1, Z2 of the tutorial have one solution each |
 | Law 6: no meter card outside the ghost's place | By hand | Fits. See 2.4. |
+| Version 2.3: the new lines | Script: length of the new goal line, hints, card and tap texts | All inside the limits |
+| Version 2.3: positions | Script: every tutorial area of 160 px, and both moved sources, against x 300 to 2100 and against x 400 to 2000 | All inside both |
+| Version 2.3: crossing tables and valid pairs | Compared with version 2.2, line by line | Not changed |
 
-**Not checked:** names (no search), closeness to other games, prices and daily objects of each year, the seeds with the solver, and the play time. No real person has read the cases. The changes of versions 2.1 and 2.2 have not been read again.
+**Not checked:** names (no search), closeness to other games, prices and daily objects of each year, the seeds with the solver, and the play time. No real person has read the cases. The changes of versions 2.1, 2.2 and 2.3 have not been read again by a second reader.
 
 ## 4.2 New facts that are not in 05
 
@@ -1618,18 +1782,41 @@ No case shape and no knot comes too often in a row (10, section 3.8). Four of si
 - Law 6 is in the handbook from chapter 1.
 - The optional finding counts outside the 6–8.
 - Jory's cap is silent because he is not in this place. It is not a spare cap.
-- If story case 1 is too long, puzzle P3 goes first.
+- If story case 1 is too long, puzzle Z3 goes first.
 
 - Pane 2 of story case 1 refuses F7 + F1, F7 + C6, C6 + V3 and C6 + F5 with one fixed line, and never counts it.
 - Pane 3 of story case 1 accepts F8 + W2, because all tools are still needed.
 - Reason lines belong to the open answer.
 
+**Decided by the director for version 2.3 (task D12)**
+- The ids `t00` and `s01`. Z for puzzles, P for panes.
+- The hum strip is its own card entry.
+- A lantern reply may belong to one pair of proofs. A pair line wins.
+- The table has the reply kind "own line".
+- The radio answers 3 questions per visit, and each voice has one rest line.
+- Every thing to tap or measure lies inside x 300 to 2100.
+
+**Decided by the designer in version 2.3** (the reasons are in `evidence/D12_changes.md`)
+- "After M1" in the tutorial always means: M1 is stamped.
+- H4 is active when H1 was tapped. The handbook is not a thing to get.
+- In the tutorial the table opens when V1 is found. G5 stands after G7.
+- C0 of the tutorial is the call card, but it is found in the desk.
+- All three set-up steps of the tutorial Farewell are of the kind "object".
+- A belief has one "show" action, that of its first right card.
+- In story case 1 the ladle and the hook each print a hum strip before Z1 is done.
+
+**Left for later**
+- The teaching script as data (1.22).
+- A kind of proof of its own for papers (1.7).
+
 **Open for the designer**
 1. **Done** (02, version 2.2): the board exception (7.4, 11.4), law 6 (6.2), the optional finding (4.1), the reason lines by open answer and the refusal that never counts (7.5).
 2. Do doors and side arrows count as tappable things? I count a door in the picture, but not an arrow.
+3. Story case 1 has no positions yet. When the artist sets them, the screen rule (rule 5) must be checked.
+4. The line "Silent here. Of course. The ghost is in the Lane Kitchen, not in this house." (2.4) is the reply to a measure in R4, R5 and R6. It needs a "silent" line for one room. The data model has one such line for the whole case. Not decided.
 
 **Open for the director**
 1. Five real people should give one pair for panes 2 and 3 of story case 1, on paper, before they see a reply.
 2. Case 12 must bring the fact that Jory wore this cap every day. **Done:** 05, section 6, case 12 has it under "Must show".
-3. Should P2 leave the tutorial? The second reader advises it if the tutorial is too long.
+3. Should Z2 leave the tutorial? The second reader advises it if the tutorial is too long.
 4. The titles and all names still need a search.

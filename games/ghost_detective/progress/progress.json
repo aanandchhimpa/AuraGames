@@ -3,7 +3,7 @@
   "game": "Lampwisp: Cozy Ghost Detective",
   "tagline": "Cozy-spooky 2D ghost detective game for Android",
   "updated": "2026-12-27 05:20",
-  "now": "Paused at your request after the running tasks. Design documents wait for your review. Code: 9 of 40 foundation tasks are merged.",
+  "now": "Paused at your request. Nothing is running. Design documents wait for your review. Code: 9 of 40 foundation tasks are merged.",
   "phases": [
     {
       "n": 0,
@@ -230,8 +230,22 @@
           "id": "F-08b, D12",
           "title": "Close the gaps the first real cases found, in the data format and in the documents",
           "role": "Developer, Game designer",
-          "state": "doing",
-          "note": "Data format: merged after an independent review with no serious findings, 860 tests pass. Documents: a designer is fixing them now."
+          "state": "done",
+          "note": "Data format merged after review (860 tests). Documents fixed: all 48 placeholder lines written, things moved inside the visible screen."
+        },
+        {
+          "id": "F-08c, F-08d",
+          "title": "Bring the two case data files in line with the fixed documents, and close the review's small points",
+          "role": "Developer",
+          "state": "todo",
+          "note": "Waits until work resumes."
+        },
+        {
+          "id": "F-09",
+          "title": "Game engine part 1: moving, tapping, items, switches",
+          "role": "Developer",
+          "state": "todo",
+          "note": "Next code task when work resumes."
         },
         {
           "id": "B1",
@@ -465,6 +479,7 @@
     "Content is built in batches: about 50 hours of play first, then 100, 200, 300 and 500. One batch is finished and tested before the next starts."
   ],
   "log": [
+    "27 Dec: Document fixes accepted. Work paused at the owner's request.",
     "27 Dec: Independent reader tested story case 2: ready after fixes.",
     "27 Dec: The data format now holds everything the first two cases need (860 tests).",
     "27 Dec: Story case 2 \"The Umbrella Shop\" is written and in independent testing.",

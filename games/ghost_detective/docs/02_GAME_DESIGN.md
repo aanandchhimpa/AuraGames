@@ -1,6 +1,16 @@
 # Game design
 
-Version 2.5, 2026-12-27. Written by the Game Designer. Version 1 was 2026-12-26.
+Version 2.6, 2026-12-27. Written by the Game Designer. Version 1 was 2026-12-26.
+
+**Changes in version 2.6** (task D12: the faults found when the first two cases were written as data, `evidence/F-08_findings.md`. The full list is in `evidence/D12_changes.md`.)
+- 7.7: the Ferry House is now also a complete test case: its kind, year and length, real dates, the rule for each pane, every tap text and every line of the goodbye. It has 16 cards and the hum strip. The story, the cards and the valid pairs did not change.
+- 7.5 and 7.7: a lantern reply may belong to one pair of proofs. A pair line wins over the line of the open answer.
+- 7.3: the table has a fourth reply, "a line of its own".
+- 6.4: the radio answers 3 questions per visit, and each voice has one rest line.
+- 3.4: which goal the goal line shows, and optional goals.
+- 2: the goal at 3:50 is now the torn paper (06, 1.18).
+- 9.3: one "show" action for each belief, and one kind for each set-up step.
+- 4.1, 7.1, 7.4, 16.1 and 16.2: small words for the hum strip, the opening rule of a pane and the new data.
 
 **Changes in version 2.5** (from the review of the data model): 7.5 (two proofs of one kind), 9.4 (the meter after the goodbye), 10.4 and 11.1 (no skip for second-hand objects and board steps), 16.2 (two new conditions).
 
@@ -113,9 +123,9 @@ Test every later decision against these. If an idea breaks a pillar, change the 
 | 3:05 | The hum is gone. The needle still rises. The strip shows slow, round waves in groups of two. | - | Something not electrical holds this lamp |
 | 3:20 | The strip becomes a card. The game asks: "What shape is this?" Two pictures: Hum, or Longing. Under Longing is the plain label "misses it". | Longing | I interpret the reading, not the game |
 | 3:35 | The strip is stamped. A soft mint light appears behind the coat stand, and fades. | - | Good work brings the ghost closer |
-| 3:50 | Goal: "What does it want with this lamp?" A door to the back room is now open. The map button appears. | Door | Rooms, map |
+| 3:50 | Goal: "Find the torn paper. Put it together." A door to the back room is now open. The map button appears. | Door | Rooms, map |
 | 4:10 | The back room. Eight things to tap. Free play begins. | Anything | I am free now |
-| 5:00 | The player has probably found a paper with a wiped line. The next goal points to the box with the UV light. | - | There is a second tool |
+| 5:00 | The player has probably found the torn paper and a paper with a wiped line. The next goal points to the box with the UV light. The goal "What does it want with this lamp?" comes later, when the table opens (06, 1.18). | - | There is a second tool |
 
 Rules for these 5 minutes:
 - No sign-in window. Play Games may sign in silently. A manual button is in Settings.
@@ -191,6 +201,8 @@ A house file in time:
 
 - **Length label:** every file shows its length before it opens: **short (6 min), evening (18 min), long (30+ min)**. An odd file has the label "evening or longer".
 - **Goal line:** one short sentence at the top. It shows for 4 seconds when it changes, then becomes a small paper tab. Tap the tab to see it again.
+- **Which goal is shown.** A case has a list of goals in the order of play. Each goal says when it is active and when it is done. The goal line shows the first goal of the list that is active and not done. A goal is never shown before it can be done.
+- **Optional goals.** A goal can be optional, for example the question that leads to an extra finding. It is never on the goal line. It shows only in the journal, as an open question.
 - **Journal, first page:** the main goal and up to 3 open questions, for example "Who used the lamp last?"
 - **Open questions are not orders.** The goal says what we need to know. It does not say which object to tap.
 - When the player returns after more than 6 hours, a short "Last time" card shows 3 lines and the current goal.
@@ -215,6 +227,8 @@ A house file in time:
 | Beliefs in the goodbye | 2 | 3 | 1 | 2 | 1–2 | a closing line |
 
 **An optional finding** (the one for the kind truth, 9.4) is extra. It does not count in the 6–8 findings of a story or cold file.
+
+**A hum strip** is extra, too. It is the first strip of a source, with house hum on it. In the data it is its own card entry, and the clean strip replaces it (7.1). We count it apart: "12 cards and the hum strip".
 
 The close-up and bag numbers for files are new start values. The other numbers come from 10, section 2.5.
 
@@ -483,7 +497,7 @@ The radio does two jobs: **listen** and **ask**.
 | **When was it?** | Chapter 2 | "...the bells... seven..." |
 
 3. A good question gives a radio card. A question about a thing the ghost does not know gives "...I never saw this..." This is also information.
-4. The ghost answers **3 questions**, then it gets quiet. It listens again when the player finds a new card **or** walks to another room. There is no clock. This stops the player from asking everything about everything, and it can never block the case.
+4. The ghost answers **3 questions per visit**. Then the voice rests, and it says its rest line, for example: "...enough... I am not used to this..." Each voice has one rest line. A new visit starts when the player finds a new card **or** comes into the room again. There is no clock. The limit is a number in the case file, stored with the voice. This stops the player from asking everything about everything, and it can never block the case.
 5. **From chapter 7, the player can also put a finding in the slot**, not only a card. The ghost then answers to a conclusion. This is a wider form of use R2.
 6. The ghost **never says its own name**. The case file says when asking opens: from the start, or after pane 1. The writer uses this so that one question cannot give away pane 1.
 
@@ -622,7 +636,7 @@ An open book on a desk. Five bookmarks:
 - **Pin:** the player can pin up to 4 cards (start value). Pinned cards always lie at the edge of the table and the lantern.
 - A card that has no more use gets a small folded corner and moves to the end. So the table does not get crowded.
 - Radio cards have the headline **"The ghost believes:"**. Papers have **"Written:"** and their day. UV photos have **"Trace:"**. This keeps belief and fact apart.
-- **A newer view replaces the older one.** A clean strip replaces the strip with hum. The UV photo of a page replaces the card of the "empty" page. The old view stays on the back of the card. So nobody has to ask if "empty" and "written" are a match or a conflict.
+- **A newer view replaces the older one.** A clean strip replaces the strip with hum. The UV photo of a page replaces the card of the "empty" page. The old view stays on the back of the card. So nobody has to ask if "empty" and "written" are a match or a conflict. In the data the old view is a card entry of its own, and the new card names it as the one it replaces.
 
 ### 7.2 Step 1: read the card
 
@@ -655,6 +669,7 @@ The first time the table opens, the handbook shows one picture example of each s
 | Right pair, wrong stamp | "These two belong on the same table. But do they agree?" |
 | **True, but nothing new** (the letters I.P. on the glove and the name on the duty sheet) | "Yes, that fits. I knew that already." It is not a mistake. |
 | **Seems to fit, but is false** (an empty line in the log + "the boat never came") | A special line that shows the weak point: "An empty line does not prove that nothing happened. Look at this page again." It is not a mistake. |
+| **A line of its own** (two silent things on the table) | The detective says one line about this pair: "Two silent things. The apron was worn every day. Was the cap?" It is not "I knew that already", and the pair is not false. Nothing opens. It is not a mistake. |
 | **These two answer a lantern question** | "This is more than a note. Take these two to the lantern." It does not say to which answer. |
 | One card is good, the other not | "This one matters. It needs a different partner." Only for the first try with this card, so it cannot be used to search. |
 | No link | "I see no link between these." Many different lines, so that it does not feel empty. Free. No penalty. |
@@ -671,6 +686,8 @@ The case has a brass lantern with glass panes. All panes are dark at the start. 
 | 1 | **Who is the ghost?** | The evidence for it can be found in open rooms and the player has at least one valid proof |
 | 2 | **What happened, and why does it stay?** | Pane 1 is lit. If the answer needs the ghost's word about the event, the main CONFLICT must be found too. |
 | 3 | **What does it need?** | Pane 2 is lit |
+
+**In the case file,** the opening rule of each pane is a plain condition, such as "at least 1 finding" or "F1 is found and M2 is printed". The writer chooses it so that the pane never opens before a valid proof can be reached. The example in 7.7 shows one rule for each pane.
 
 **The questions depend on the case shape.** For example, "Nobody is here" asks: Is there a ghost? What makes the signs? What does the client need? See 10, section 5.2.
 
@@ -701,6 +718,7 @@ The lit lantern is then used in the ending. It is the light that leads the ghost
 5. The detective gives **one reason**. It belongs to a wrong answer that is still open, not to a card: "The ghost misses this glove. So might a friend."
    - If the chosen answer is wrong and still open, the game uses its line. If not, it uses the first wrong answer that is open.
    - **If only one wrong answer is open, only the line of that answer shows.** The note "crosses out: nobody yet" is then hidden.
+   - **A pair line.** A reply may also belong to **one pair of proofs**. The writer gives such a line to a pair that many people will offer (CR15). If the pair on the two places has a pair line, the game shows it, and not the line of the open answer. **A pair line wins.** The plates and the counting of tries stay the same. The tables in 7.7 show pair lines.
 6. Both cards stay in place. The player changes one and tries again at once. When a card is removed, its chalk lines go away.
 
 **Why this does not give the answer away**
@@ -736,7 +754,26 @@ The lit lantern is then used in the ending. It is the light that leads the ghost
 
 ### 7.7 Worked example: "The Lamp at the Ferry House"
 
-This mini-case is invented for this document. It has 2 rooms and uses skills up to chapter 2. It shows every step. It is not a planned case. It has 16 cards. A real house file with 2 rooms has 9–13 cards.
+This mini-case is invented for this document. It has 2 rooms and uses skills up to chapter 2. It shows every step. It is not a planned case. It has 16 cards and the hum strip of the lamp. A real house file with 2 rooms has 9–13 cards.
+
+**It is also a test case for the data model.** It is never shipped. So it needs the fields of a real case:
+
+| Field | Value |
+|---|---|
+| id | `ferry_house`. A word, not a number, because it is only a test. |
+| Kind | cold. It has 2 beliefs and a set-up, which a house file must not have (9.3). It is smaller than a real cold file (4.1), and it has no choice about kindness and no kind truth. |
+| Chapter | 2 |
+| Year | 1930 |
+| Length | 15 minutes |
+| Light mood | Night |
+| Address | None |
+| Goals | **None.** The goal line stays empty in this test. |
+| Ghost | Nell Marrow. **The ghost has no beats,** because the case shows none (see "Beats" below). |
+| Main tools | Meter, light, radio |
+| Asking opens | When pane 1 is lit |
+| Size | 2 rooms, 2 close-ups, no items, 16 cards and the hum strip, 1 puzzle, 4 findings, 3 panes, 2 beliefs |
+
+**The night of the fog** is the night from Thursday 13 to Friday 14 November 1930. The cards themselves name only the days of the week. The dates are stored with the cards (see "Card times").
 
 *Changed in 2.1:* the ticket punch (C3, M3) and the doctor's note (C7) are gone, because no answer needed them. The numbers of the other cards stay the same.
 
@@ -755,20 +792,20 @@ The call is known from the start. It is always part of the thinking, so it does 
 
 #### The cards and their jobs
 
-**Group 1: Room 1** (8 cards)
+**Group 1: Room 1** (8 cards, and the hum strip M2h)
 
 | Card | Kind | What it says or shows | A careless player thinks | Its job |
 |---|---|---|---|---|
 | C2 Notice | Paper | "**Friday.** The house is closed. We have no ferryman. No boats." | "The ferryman died!" | Points to Tobin |
 | C4 Ferry coat | Thing | The letters T.A. Both elbows are thin. **Worn every day.** | "He never came back for it" | F1 |
 | C5 Work glove | Thing | Large. The letters I.P. A sewn patch on the thumb. | - | F3 |
-| M2 Lamp | Meter | First try: height 5, square teeth with something round on top. The player switches off the wall light and measures again: height 4, **Guilt (blames itself)**. The clean strip replaces the first one. | "Strong ghost here!" | Pane 3, F2 |
+| M2 Lamp | Meter | First try: height 5, square teeth with something round on top. The player switches off the wall light and measures again: height 4, **Guilt (blames itself)**. The clean strip replaces the first one. The first strip is the hum strip M2h. It is its own card entry, with the text: "Height 5. Square teeth with something round on top." | "Strong ghost here!" | Pane 3, F2 |
 | M4 Coat | Meter | **0.** Silent. | "The meter does not work here" | Pane 1, F1 |
 | M5 Glove | Meter | Height 2, **Longing (misses it)** | "So the ghost is Ivo" | Points to Ivo |
 | V1 Lamp key | Light | Hold still for 2 seconds. Below: small, pale prints. **On top:** one large print with a patch on the thumb. Over this print lies lamp smoke. So the lamp burned for hours **after** this hand. | "Ivo did something bad to the lamp" | Pane 2, F3 |
 | W1 Voice, Room 1 | Radio | 3 pieces to join: "Fog... so much fog... I cannot see the landing..." | "The ferryman was lost in the fog" | Points to Tobin, goodbye |
 
-After the first finding, the office door opens by itself.
+When the player has **at least one finding** (any of the four), the office door opens by itself. Pane 1 opens at the same moment.
 
 **Group 2: Room 2** (5 cards)
 
@@ -786,10 +823,57 @@ After the first finding, the office door opens by itself.
 
 | Card | Kind | The question | The answer | A careless player thinks | Its job |
 |---|---|---|---|---|---|
-| W2 The lamp | Radio | Lamp + "What happened?" | "I was ill. I lit the lamp and sat alone beside it until ten. Then I slept. I woke at half past ten. **The flame was out.**" | "And it stayed dark" | Pane 2 |
-| W3 The boat | Radio | Duty sheet or log + "What happened?" | "I waited and waited. The boat never came." | Writes it down as a fact | F4 |
+| W2 The lamp | Radio | A card of the lamp + "What happened?" The cards of the lamp are the strip M2 (also while it still shows the hum strip M2h) and the photo of the lamp key V1. | "I was ill. I lit the lamp and sat alone beside it until ten. Then I slept. I woke at half past ten. **The flame was out.**" | "And it stayed dark" | Pane 2 |
+| W3 The boat | Radio | Duty sheet or log + "What happened?" That is C1, or the log in its old view (C6) or its new view (V2). | "I waited and waited. The boat never came." | Writes it down as a fact | F4 |
 
-**Beats:** this case has one ghost, and no answer needs the beats. So the strips here do not show a number, and the game does not ask for it (6.2).
+**Beats:** this case has one ghost, and no answer needs the beats. So the strips here do not show a number, and the game does not ask for it (6.2). In the data the ghost has no beats at all.
+
+**The radio limit:** 3 questions per visit (6.4). **Rest line of this voice:** "...I am so tired... let me watch the water..."
+
+#### The things to tap (test data)
+
+The ids are those of the test file. Every area must lie fully inside x 300 to 2100 of the 2400-wide picture, because a 16:9 screen shows only 240 to 2160 (03, section 3.2).
+
+**Room 1, waiting room (`waiting`)**
+
+| Id | Thing | Kind | A tap says | Gives |
+|---|---|---|---|---|
+| `window_lamp` | Window lamp | Container | Opens the close-up of the lamp key | Source of M2 (hum strip M2h while the wall light is on). Trace V1 in the close-up. |
+| `wall_switch` | Switch of the wall light | Switch | On: "Click. The wall light hums a little." Off: "Click. No more hum from this wall." | Circuit `wall_light`, on at the start |
+| `coat` | Coat on a hook | Story thing | "A ferry coat on a hook. T.A. is sewn in the collar." | C4. Source of M4. |
+| `notice_board` | Notice board | Story thing | "One notice is still pinned up. The paper has gone brown." | C2 |
+| `tool_shelf` | Tool shelf | Story thing | "Tools, rope, and one large work glove." | C5. Source of M5. |
+| `office_door` | Door to the ticket office | Door | Closed: "Shut. I do not know enough to go in yet." Open: goes to the office. | Opens with at least one finding |
+
+**Room 2, ticket office (`office`)**
+
+| Id | Thing | Kind | A tap says | Gives |
+|---|---|---|---|---|
+| `duty_sheet` | Duty sheet | Story thing | "The duty sheet for the week of the fog. Very neat." | C1 |
+| `pay_book` | Pay book | Story thing | "The pay book. The last entry is a Saturday." | C8 |
+| `letter_rack` | Letter rack | Story thing | "One note is left in the rack. It came from the mill." | C9 |
+| `price_list` | Old price list | Story thing | "Old prices. Three have a ring: Mill 5, Island 2, Town 3." | Clue for the puzzle |
+| `poster` | Poster of the boat stops | Story thing | "Three stops down the river: Town, Mill, Island." | Clue for the puzzle |
+| `drawer` | Locked drawer | Lock, puzzle Z1 | The puzzle opens | Behind it, when Z1 is done: the close-up of the log |
+| `log_page` | Landing log, in the close-up | Story thing | "The landing log. Water got into the last page. Thursday and Friday look empty." | C6. Trace V2. |
+
+**Puzzle Z1, the drawer:** 3 wheels, 0–9, start 0 0 0. Solution **3 5 2**: the prices of Town, Mill and Island, in the order of the poster. How it works: "Turn each wheel. The drawer opens when all three are right."
+
+#### Card times (stored, with real dates)
+
+| Card | Time |
+|---|---|
+| C0 The call | The night from Thursday 13 to Friday 14 November 1930 |
+| C1 Duty sheet | Monday 10 to Sunday 16 November 1930 |
+| C2 Notice | Friday 14 November 1930 |
+| C8 Pay book | Saturday 15 November 1930 |
+| C9 Note from the mill | Thursday 13 November 1930, 11 at night |
+| V2 Landing log | **Two times.** Thursday 13 November 1930, 11.40 at night. Friday 14 November 1930, 8 in the morning. |
+| W2 The lamp | Thursday 13 November 1930, half past ten at night |
+| W3 The boat | Thursday 13 November 1930, at night. No hour. |
+| C4, C5, C6, M2, M2h, M4, M5, V1, W1 | No time |
+
+V1 and W1 have no time on purpose. The player must work out when the hand was on the key, and what the voice is looking for.
 
 #### The table
 
@@ -802,20 +886,30 @@ After the first finding, the office door opens by itself.
 
 F2 says two true things. It does **not** say that the ghost is Nell. A helper can also blame himself about a lamp.
 
-| Pair without a finding | Reply |
-|---|---|
-| C4 + C1, C5 + C1 (name letters), C5 + M5 (same glove), C8 + V2 (Ivo), C9 + V1 (lamp) | "Yes, that fits. I knew that already." |
-| C1 + F3 (Ivo's hand on Nell's night) | "Yes. Ivo helped on a night that was not his." |
-| C2 + V2 (no ferryman / Tobin landed) | "Look at the days. One is Thursday night. The other is Friday." |
-| C6 + W3 (seems to fit, but is false) | "An empty line does not prove that nothing happened. Look at this page again." |
-| W2 + C9, W2 + V1, W2 + F3 | "This is more than a note. Take these two to the lantern." |
+| Pair without a finding | Kind of reply (7.3) | Reply |
+|---|---|---|
+| C4 + C1, C5 + C1 (name letters), C5 + M5 (same glove), C8 + V2 (Ivo), C9 + V1 (lamp) | Known already | "Yes, that fits. I knew that already." |
+| C1 + F3 (Ivo's hand on Nell's night) | Known already, in its own words | "Yes. Ivo helped on a night that was not his." |
+| C2 + V2 (no ferryman / Tobin landed) | A line of its own | "Look at the days. One is Thursday night. The other is Friday." |
+| C6 + W3 (seems to fit, but is false) | Seems to fit | "An empty line does not prove that nothing happened. Look at this page again." |
+| W2 + C9, W2 + V1, W2 + F3 | To the lantern | "This is more than a note. Take these two to the lantern." |
 
 #### Pane 1: Who is the ghost? Ivo / Nell / Tobin
 
 - Answer: **Nell.** Tobin is crossed out by **M4** or **F1**: his everyday coat is silent. Ivo is crossed out by **C8** or **V2**: he was alive on Friday and Saturday.
 - **Valid pairs (4):** M4 + C8, M4 + V2, F1 + C8, F1 + V2. The coat strip is in all of them, so it is on the main path.
+- **Opens when:** the player has at least one finding.
 
-What the lantern shows for proofs that people will really offer:
+**Lines of the open answers** (7.5). They are used when the pair has no pair line.
+
+| Answer | If it is still open | If the proofs cross out this answer, and the player chose it |
+|---|---|---|
+| Ivo | "Ivo is still possible. Who was alive after that night?" | "This card speaks against Ivo himself." |
+| Tobin | "Tobin is still possible. What do we know about his own things?" | "This card speaks against Tobin himself." |
+
+Note under a card that crosses out nobody: "This crosses out nobody yet."
+
+**Pair lines (4).** What the lantern shows for proofs that people will really offer. Each line belongs to this one pair, and it wins over the line of the open answer.
 
 | Proofs | Crossed out | Still open | The detective says |
 |---|---|---|---|
@@ -826,7 +920,7 @@ What the lantern shows for proofs that people will really offer:
 
 #### Pane 2: What happened to the lamp in that night?
 
-It opens when pane 1 is lit, W2 is heard **and** F4 is found. Then the player knows the one thing that the ghost has wrong, and can trust the rest.
+**Opens when:** pane 1 is lit, W2 is found **and** F4 is found. Then the player knows the one thing that the ghost has wrong, and can trust the rest.
 
 - a) It burned from dusk until morning and never went out.
 - b) It went out before half past ten and stayed dark until morning.
@@ -834,6 +928,17 @@ It opens when pane 1 is lit, W2 is heard **and** F4 is found. Then the player kn
 - Answer: **c.** W2 crosses out a: the flame was out. C9 crosses out b: the lamp was bright at eleven.
 - V1 also crosses out b, together with W2. The ghost lit the lamp and sat **alone** beside it until ten. So the hand on top came after ten. After that hand, the lamp burned for hours. And nobody has lit it since that night (C0).
 - **Valid pairs (3):** W2 with C9, V1 or F3. The memory W2 is in all of them, so it is on the main path.
+
+**Lines of the open answers**
+
+| Answer | If it is still open | If the proofs cross out this answer, and the player chose it |
+|---|---|---|
+| a | "Did the lamp ever go out? One witness sat beside it." | "This card speaks against your answer. The flame was out." |
+| b | "Did it stay dark? Somebody saw the window later that night." | "This card speaks against your answer. The lamp was bright at eleven." |
+
+Note under a card that crosses out nobody: "This does not say what happened to the lamp."
+
+**Pair lines (2),** and one pair that the kind rule refuses:
 
 | Proofs | Crossed out | Still open | The detective says |
 |---|---|---|---|
@@ -849,6 +954,18 @@ It opens when pane 1 is lit, W2 is heard **and** F4 is found. Then the player kn
 - Answer: **b.** V2 crosses out a: the boat was never lost. M2 crosses out c: a promise has the shape of stairs, but the strongest strip here is Guilt. The handbook says that the strongest strip shows why a ghost stays.
 - **Valid pairs (4):** M2 or F2, together with V2 or F4. The lamp strip is in all of them, so it is on the main path.
 - **c is the real rival.** The letter says that the lamp burns each night exactly in the hours of her last work. Answer a is easy to cross out at this point. That is allowed, because one wrong answer is still alive (CR3).
+- **Opens when:** pane 2 is lit.
+
+**Lines of the open answers**
+
+| Answer | If it is still open | If the proofs cross out this answer, and the player chose it |
+|---|---|---|
+| a | "Is the boat still lost? One page of the log may know." | "This card speaks against your answer. The boat was never lost." |
+| c | "Does it want news, or does it want to finish its work? What does it feel at the lamp?" | "This card speaks against your answer. The strongest strip is not a promise." |
+
+Note under a card that crosses out nobody: "This does not say what the ghost needs."
+
+**Pair line (1),** and one pair that the kind rule refuses:
 
 | Proofs | Crossed out | Still open | The detective says |
 |---|---|---|---|
@@ -864,7 +981,31 @@ This small case has 2 beliefs.
    - Nell: "The boat never came." The player gives **V2** and moves the UV light over the empty line. The words appear, and she reads them herself. This is the strongest moment of the case.
 3. **Let go:** the player puts a finger on the lamp key and turns it down slowly, together with her. The lamp goes dark. The window stays bright, because it is morning.
 
+**The words of the goodbye**
+
+| Set-up step | Kind | Right option | Wrong option | Wrong try |
+|---|---|---|---|---|
+| Wall light | Light | "Off" | "On" | "Too bright. She cannot see her lamp." |
+| Landing log | Object | "Open on the counter" | "Closed" | "She cannot read a closed book." |
+| Work glove | Object | "Beside the lamp" | "On the tool shelf" | "It is too far away. She must see whose hand it was." |
+
+| | Belief 1 | Belief 2 |
+|---|---|---|
+| Nell says | "The flame was out." | "The boat never came." |
+| Right card | F3 | V2 |
+| Shown with | The hand: the player lays the glove beside the print. | The violet light on the empty line |
+| Nell answers | "A patched thumb. Ivo. ...He lit it again? For me?" | "Thursday, 11.40 at night. Landed. All safe. ...Oh. They came home." |
+| A wrong card | "I do not see it. The flame was out. I watched it go." | "That is kind of you. But I waited, and no boat came." |
+| Hint 1 | "Somebody touched the lamp after her." | "Something was written that night." |
+| Hint 2 | "Show her whose hand lit it again." | "Show her that the boat landed." |
+| Hint 3 | "The finding about Ivo's hand, because the lamp burned for hours after it." | "The log under the violet light, because it says: landed, all safe." |
+
+- **Last words:** "All safe. Then my work is done." / "Thank you, Ivo. Good night."
+- **Results text:** "Nell Marrow thought that the boat was lost. It landed at 11.40. All safe."
+
 **The thank-you letter** explains the last open thread: Tobin had gone up the river that Friday to tell Nell's sister. That is why there was no ferryman.
+
+> "Dear Miss Quill, last night the lamp was dark, for the first time. I asked at the mill about that Friday. Tobin Ashe, the ferryman, had gone up the river at first light, to tell Nell's sister. So there was no ferryman, and there were no boats. I polished the lamp anyway. It seemed right. The tenant of the Ferry House"
 
 #### Proof that the example follows the rules
 
@@ -913,7 +1054,7 @@ Each tool has at least one zero. So EMF, UV and radio are all needed (CR5). The 
 | CR8 | The only zero, the coat, crosses out Tobin. |
 | CR9 | The call, C1, C2, C8, C9 and V2 have a day or a week. All night hours say "at night" or name both days. |
 | CR10 | Pane 2 uses the ghost's word, so it waits for F4. |
-| CR11 | Groups of 8, 5 and 2 cards, and the call. The first finding comes in Room 1. |
+| CR11 | Groups of 8, 5 and 2 cards, and the call. The hum strip is a ninth entry in group 1, but the clean strip replaces it. The first finding comes in Room 1. |
 | CR14 | Every card has a job in the last column of the card tables. |
 | CR15 | Only pane 1 refuses the pair that most people offer first. Pane 2 accepts it. Pane 3 folds it into F4, and it is not a try. |
 
@@ -1119,6 +1260,8 @@ It is an interactive scene, not a film. There is no timer.
 - A wrong card: the ghost's light shakes, the pose changes to "upset", and it says why this does not help. Then try again. The scene never fails.
 - After two wrong cards for one belief, the right **kind** of card gets a soft edge, for example all UV photos.
 - The three beliefs come from the deduction. A player who understood the case will find them easy. This is on purpose. The thinking was before. Now it should feel good.
+- **One "show" action for each belief.** A belief can accept more than one card, for example a UV photo and a finding that was made from it. The first right card gives the action and the tool. If the player gives another accepted card, the game accepts it and plays the same action.
+- **A set-up step has one kind:** light (on or off), door, window, place, or object (a thing is put somewhere, opened or closed). A lamp that is carried to a table and burns there is one step of the kind "object".
 
 **Shorter versions**
 
@@ -1632,7 +1775,7 @@ This is for the writer and for the architect. It is not code. One case is one fi
 
 | Part | Fields the writer fills in |
 |---|---|
-| **Case** | id (never changes after release), **kind** (tutorial, story, house, cold, odd, parcel), title, client letter, palette, knot and gap (9.2), number of ghosts, beats of each ghost, keepsake, hook text (story only) |
+| **Case** | id (never changes after release), **kind** (tutorial, story, house, cold, odd, parcel), title, client letter, palette, knot and gap (9.2), number of ghosts, beats of each ghost (none, if the case shows no beats), keepsake, hook text (story only) |
 | **Place in the game** | chapter, address, **age** of the house, **light mood**, opens when, length label |
 | **Variety** (studio use) | seed id, case shape, key trick, difficulty 1–10, mood (sad, funny, proud...), goodbye gesture, key object |
 | **Main tools** | list for rule CR5 |
@@ -1640,20 +1783,22 @@ This is for the writer and for the architect. It is not code. One case is one fi
 | **Asking opens** | from the start, or after pane 1 |
 | **Truth** | The true story in 10 lines (3–6 events with time and place). What the ghost saw. What the ghost believes. The one difference. Not shown to players. |
 | **People** | id, name, role, picture type (photo, silhouette, painting), facts with the card that reveals each one |
-| **Rooms** | id, name, base picture, place on the map, neighbours, opens when, circuits, **swap groups** (which furniture and state patches are on) |
+| **Rooms** | id, name, base picture, place on the map, neighbours, opens when, circuits, **swap groups** (which furniture and state patches are on), its own light mood if it is not that of the case |
 | **Hotspots** | id, room or close-up, area, kind (4.3), text, needs, gives, picture change, active when |
 | **Items** | id, name, picture, examine text, combines with, used at, leaves the bag when |
-| **Cards** | id, name, picture, kind (object, paper, strip, UV photo, radio line), **kind of proof**, text, **day and hour**, room, group (CR11), replaces which card, names the ghost yes/no, tells the event yes/no (both for CR1), **job** (CR14), optional yes/no |
+| **Cards** | id, name, picture, kind (object, paper, strip, UV photo, radio line), **kind of proof**, text, **day and hour** (one time or two; a time can be a span, or only a month), room, group (CR11), replaces which card (a hum strip is its own entry), names the ghost yes/no, tells the event yes/no (both for CR1), **job** (CR14), optional yes/no |
 | **EMF sources** | position, height, feeling, ghost (gives the beats), hum circuit, changes when |
 | **UV traces** | close-up or room, layer (fresh, old), form, who, picture, frame area, active when |
-| **Radio messages** | rooms, dial position, pieces with wave ends, right order, background sounds |
+| **Radio messages** | rooms, dial position, pieces with wave ends, right order, background sounds, number of questions per visit, rest line |
 | **Radio answers** | card + question → text and radio card. Standard texts for all other cards. |
 | **Puzzles** | family, twist, layout, solution, clue cards, difficulty, gives, "how it works" text |
 | **Findings** | id, all valid card pairs, MATCH, CONFLICT or both, text, what it changes |
-| **Other pairs** | "nothing new" pairs, "seems to fit" pairs with their line, "take it to the lantern" pairs |
-| **Panes** | question, opens when, answers, right answer, valid proof pairs. For each wrong answer: one line, the card **for** it and the card **against** it. For each card and finding: which answers it crosses out. Natural pairs with their reason lines (CR15). |
+| **Other pairs** | "nothing new" pairs, "seems to fit" pairs with their line, pairs with a line of their own, "take it to the lantern" pairs |
+| **Panes** | question, opens when, answers, right answer, valid proof pairs. For each wrong answer: one line, the card **for** it and the card **against** it. For each card and finding: which answers it crosses out. Natural pairs with their reason lines (CR15). Pair lines: a reply for one pair of proofs (7.5). |
 | **Reader list** (studio use) | each key sentence, its other meanings, how each one is closed, who read it (CR13) |
-| **Goals** | id, text, active when, done when, three hint texts, stage of the ghost |
+| **Goals** | id, text, active when, done when, optional yes/no, what it is about (a hotspot, a card, a puzzle, a finding, a pane or the whole Farewell), three hint texts, stage of the ghost |
+| **Handbook pages** | page, opens when |
+| **Free lines** | a line that belongs to no thing, card or pane: id, when it is spoken (once), who speaks |
 | **Farewell** | scene setup, beliefs (0–3), right cards, texts for wrong cards, choice (story and cold), gesture, last words |
 | **Endings** | results text, letter for each choice, extra letter for the kind truth |
 | **Seven beats** | story cases only: which object, which strip, big board question |
@@ -1663,7 +1808,7 @@ This is for the writer and for the architect. It is not code. One case is one fi
 
 ### 16.2 Conditions
 
-"Active when", "needs" and "opens when" use one simple list of facts: has item, has card, card is stamped (right or wrong), hotspot was tapped, has finding, pane lit, puzzle solved, switch is on, room visited, file finished, chapter open, number of finished files at this address, has equipment. They can be combined with AND and OR. No scripts.
+"Active when", "needs" and "opens when" use one simple list of facts: has item, has card, card is stamped (right or wrong), hotspot was tapped, has finding, pane lit, puzzle solved, switch is on, room visited, file finished, chapter open, number of finished files at this address, has equipment, at least n findings, the Farewell is finished. They can be combined with AND and OR. No scripts.
 
 ### 16.3 One example entry
 
