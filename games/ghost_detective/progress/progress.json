@@ -269,8 +269,37 @@
       "name": "Content",
       "goal": "Chapters 2 to 12: story cases, house files, parcels, puzzles.",
       "gate": "",
-      "state": "todo",
-      "tasks": []
+      "state": "doing",
+      "tasks": [
+        {
+          "id": "C-02",
+          "title": "Story case 2 \"The Umbrella Shop\": full written plan",
+          "role": "Game designer and writer",
+          "state": "doing",
+          "note": "Batch 1. An independent reader checks it afterwards."
+        },
+        {
+          "id": "C-03",
+          "title": "Story case 3 \"The Last Ferry\": full written plan",
+          "role": "Game designer and writer",
+          "state": "todo",
+          "note": "Batch 1."
+        },
+        {
+          "id": "C-04",
+          "title": "Story case 4 \"Room Nine\": full written plan",
+          "role": "Game designer and writer",
+          "state": "todo",
+          "note": "Batch 1."
+        },
+        {
+          "id": "C-D",
+          "title": "Turn the written cases into game data",
+          "role": "Writer",
+          "state": "todo",
+          "note": "Waits for the data format test (F-08)."
+        }
+      ]
     },
     {
       "n": 5,
