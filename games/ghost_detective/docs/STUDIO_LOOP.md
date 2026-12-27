@@ -78,7 +78,7 @@ Write every document in short, plain English sentences. The owner reads them all
 - The owner's research is in `01_RESEARCH.md` Part A. It is **not verified** and has no install numbers.
 
 Open questions for the owner (put them in the Owner inbox at the right gate, with facts and your advice):
-- The final game name.
+- (Answered 2026-12-27) The game name is **Lampwisp**, subtitle "Cozy Ghost Detective". Run a direct Google Play and trademark register search before the store page. Never put the name in code or package names.
 
 - **Art method (decided 2026-12-27 after the art test):** rooms, props, ghosts and UI are drawn by code as 2D vector art (Python scripts that write SVG, like `assets/art_test/make_room_svg.py`), rendered to PNG/WebP with headless Chrome, and looked at by the director before acceptance. Claude 3D Builds is only an optional shape reference.
 
