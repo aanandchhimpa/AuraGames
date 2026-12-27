@@ -81,7 +81,7 @@ All 16 types are needed for the full release. There are 12 families and 4 types 
 | Feature | Design | Batch | State |
 |---|---|---|---|
 | Hints in 3 levels. Level 1 is free. Levels 2 and 3 cost points, or are free with patience | 02 §10; 07 §3, §4 | systems | planned |
-| Puzzle skip: 100 points in files, 50 in small content, or free with patience | 07 §3.1, §4 | systems | planned |
+| Puzzle skip: 100 points in files, 50 in parcels and cabinet puzzles, or free with patience | 07 §3.1, §4 | systems | planned |
 | Points: about 10 for one minute of play | 07 §2 | systems | planned |
 | Office as the home screen, with desk (up to 6 house files) and case shelf | 02 §3.3, §11.2 | systems | planned |
 | Parcel table and workbench, locked cabinet | 02 §11.2 | systems | planned |

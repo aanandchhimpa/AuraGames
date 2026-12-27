@@ -1,6 +1,8 @@
 # Story bible
 
-Version 1.1, 2026-12-27. Written by the Lead Writer.
+Version 1.2, 2026-12-27. Written by the Lead Writer.
+
+**Change in version 1.2:** Nora's scarf sits at the neck, so her mouth may show (2.4). Ambrose's look is written as drawn (6, case T).
 
 **Changes in version 1.1** (from `06_CASES.md` 2.1, which has the final texts)
 - Tutorial: the lost UV line of the day book is now "Six o'clock. Not a word, or A. will hide." The cake is only on the bill.
@@ -123,7 +125,7 @@ So **Nora also has a gap**: she was asleep, and she does not know who was there.
 
 - Adult. We see her small, from behind, or as a small portrait with a very simple face (R7, section 5).
 - **The shape in one sentence: a triangle on top of a square.** Hair: thick, dark, cut straight at the chin, wider at the bottom, with a flat fringe. Body: a short, wide, straight coat. On her back: a square wooden tool case with two straps.
-- Round glasses. A thick knitted scarf hides the mouth and neck. A pencil stands in the hair like a small feather.
+- Round glasses. A thick knitted scarf sits low, at the neck. Her mouth may show, so that her expressions can be told apart (decided by the director). A pencil stands in the hair like a small feather.
 - Colours: plum coat, mustard scarf. The artist decides the final colours. **Never mint:** mint is only for ghosts.
 - Not: a long coat with a hat, a cape, a yellow raincoat, a blue coat, a red coat. These belong to other characters (general knowledge, unchecked, except the blue coat of Ghost Case, which is in R7).
 
@@ -397,7 +399,7 @@ Each case becomes a full plan in `06_CASES.md`. Here is the heart of each. All m
 ### T. The Quiet Clerk (tutorial)
 
 - **Place:** Nora's new office, back room and stairs.
-- **Ghost:** Ambrose Tilley (1897–1968), clerk of Tarn & Pell for 17 years. Extremely shy. He hides behind the coat stand. Shape: a high collar and sleeve bands. 2 beats.
+- **Ghost:** Ambrose Tilley (1897–1968), clerk of Tarn & Pell for 17 years. Extremely shy. He hides behind the coat stand. Shape: a high collar and sleeve bands. He wears spectacles and a waistcoat, and he holds the day book. 2 beats.
 - **He believes:** on Friday 28 June 1968, his last working day, everybody forgot him. "They all left at five. Nobody said goodbye."
 - **The truth:** he sat down in the back room, fell asleep and died quietly, 71 years old. The others had left only to fetch his cake. Water damaged one line in the day book. UV shows it: "A.'s last day. Six o'clock. Not a word, or A. will hide." The line does not speak of a cake. The torn bill does, so the player joins the two. (G6: the message never reached him.)
 - **The three people to choose from:** Ambrose Tilley, Alma Tarn, Jory Pell. So the player hears the two big names on the first evening, without knowing why they matter. **Alma's apron and Jory's cap are silent.** This is correct (law 6) and will matter in chapter 12.

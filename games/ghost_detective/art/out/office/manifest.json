@@ -1,0 +1,516 @@
+{
+ "version": 1,
+ "room": "r_office_a",
+ "stage": {
+  "w": 2400,
+  "h": 1080
+ },
+ "webpQuality": 88,
+ "testOnly": true,
+ "roomPicture": {
+  "id": "r_office_a",
+  "shell": "office",
+  "age": 1930,
+  "mirrored": false,
+  "base": "r_office_a.webp",
+  "swaps": [],
+  "states": [
+   {
+    "id": "drawer_open",
+    "group": "desk_drawer",
+    "file": "r_office_a__drawer_open.webp",
+    "x": 1390,
+    "y": 677,
+    "w": 256,
+    "h": 202
+   },
+   {
+    "id": "lamp_off",
+    "group": "lamp",
+    "file": "r_office_a__lamp_off.webp",
+    "x": 1051,
+    "y": 397,
+    "w": 198,
+    "h": 132
+   },
+   {
+    "id": "key_taken",
+    "group": "key",
+    "file": "r_office_a__key_taken.webp",
+    "x": 1488,
+    "y": 184,
+    "w": 96,
+    "h": 195
+   },
+   {
+    "id": "letter_taken",
+    "group": "letter",
+    "file": "r_office_a__letter_taken.webp",
+    "x": 1778,
+    "y": 929,
+    "w": 215,
+    "h": 115
+   },
+   {
+    "id": "box_open",
+    "group": "red_box",
+    "file": "r_office_a__box_open.webp",
+    "x": 1273,
+    "y": 437,
+    "w": 244,
+    "h": 221
+   }
+  ],
+  "slots": [],
+  "moods": {
+   "evening": {
+    "matrix": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "lights": [
+     {
+      "x": 1150,
+      "y": 452,
+      "radius": 600,
+      "colour": "#FFC76B",
+      "strength": 0.5
+     }
+    ],
+    "glow": 1.0
+   }
+  }
+ },
+ "layers": [
+  {
+   "id": "front_chair",
+   "kind": "front",
+   "file": "r_office_a__front_chair.webp",
+   "x": 896,
+   "y": 692,
+   "w": 252,
+   "h": 388,
+   "scale": 1,
+   "offWhen": null
+  },
+  {
+   "id": "ghost_shy",
+   "kind": "ghost",
+   "file": "r_office_a__ghost_shy.webp",
+   "x": 1620,
+   "y": 156,
+   "w": 452,
+   "h": 774,
+   "scale": 1,
+   "offWhen": null
+  },
+  {
+   "id": "glow_lamp",
+   "kind": "glow",
+   "file": "r_office_a__glow_lamp.webp",
+   "x": 592,
+   "y": 80,
+   "w": 1116,
+   "h": 818,
+   "scale": 2,
+   "offWhen": "lamp_off"
+  }
+ ],
+ "hotspotShapes": [
+  {
+   "id": "painting",
+   "kind": "story",
+   "when": null,
+   "goneWhen": null,
+   "mask": "r_office_a__mask_painting.webp",
+   "visible": {
+    "x": 1056,
+    "y": 134,
+    "w": 288,
+    "h": 203
+   },
+   "tapArea": {
+    "x": 1056,
+    "y": 134,
+    "w": 288,
+    "h": 203
+   },
+   "tapAreaEasy": {
+    "x": 1056,
+    "y": 134,
+    "w": 288,
+    "h": 203
+   }
+  },
+  {
+   "id": "key",
+   "kind": "item",
+   "when": null,
+   "goneWhen": "key_taken",
+   "mask": "r_office_a__mask_key.webp",
+   "visible": {
+    "x": 1496,
+    "y": 206,
+    "w": 71,
+    "h": 152
+   },
+   "tapArea": {
+    "x": 1456,
+    "y": 206,
+    "w": 150,
+    "h": 152
+   },
+   "tapAreaEasy": {
+    "x": 1436,
+    "y": 187,
+    "w": 190,
+    "h": 190
+   }
+  },
+  {
+   "id": "lamp",
+   "kind": "switchKind",
+   "when": null,
+   "goneWhen": null,
+   "mask": "r_office_a__mask_lamp.webp",
+   "visible": {
+    "x": 1057,
+    "y": 403,
+    "w": 186,
+    "h": 246
+   },
+   "tapArea": {
+    "x": 1057,
+    "y": 403,
+    "w": 186,
+    "h": 246
+   },
+   "tapAreaEasy": {
+    "x": 1055,
+    "y": 403,
+    "w": 190,
+    "h": 246
+   }
+  },
+  {
+   "id": "lamp",
+   "kind": "switchKind",
+   "when": "lamp_off",
+   "goneWhen": null,
+   "mask": "r_office_a__mask_lamp__lamp_off.webp",
+   "visible": {
+    "x": 1057,
+    "y": 403,
+    "w": 186,
+    "h": 246
+   },
+   "tapArea": {
+    "x": 1057,
+    "y": 403,
+    "w": 186,
+    "h": 246
+   },
+   "tapAreaEasy": {
+    "x": 1055,
+    "y": 403,
+    "w": 190,
+    "h": 246
+   }
+  },
+  {
+   "id": "red_box",
+   "kind": "lock",
+   "when": null,
+   "goneWhen": null,
+   "mask": "r_office_a__mask_red_box.webp",
+   "visible": {
+    "x": 1281,
+    "y": 493,
+    "w": 194,
+    "h": 156
+   },
+   "tapArea": {
+    "x": 1281,
+    "y": 493,
+    "w": 194,
+    "h": 156
+   },
+   "tapAreaEasy": {
+    "x": 1281,
+    "y": 476,
+    "w": 194,
+    "h": 190
+   }
+  },
+  {
+   "id": "red_box",
+   "kind": "lock",
+   "when": "box_open",
+   "goneWhen": null,
+   "mask": "r_office_a__mask_red_box__box_open.webp",
+   "visible": {
+    "x": 1285,
+    "y": 445,
+    "w": 185,
+    "h": 204
+   },
+   "tapArea": {
+    "x": 1285,
+    "y": 445,
+    "w": 185,
+    "h": 204
+   },
+   "tapAreaEasy": {
+    "x": 1282,
+    "y": 445,
+    "w": 190,
+    "h": 204
+   }
+  },
+  {
+   "id": "framed_photo",
+   "kind": "story",
+   "when": null,
+   "goneWhen": null,
+   "mask": "r_office_a__mask_framed_photo.webp",
+   "visible": {
+    "x": 1524,
+    "y": 485,
+    "w": 132,
+    "h": 162
+   },
+   "tapArea": {
+    "x": 1515,
+    "y": 485,
+    "w": 150,
+    "h": 162
+   },
+   "tapAreaEasy": {
+    "x": 1495,
+    "y": 471,
+    "w": 190,
+    "h": 190
+   }
+  },
+  {
+   "id": "desk_drawer",
+   "kind": "container",
+   "when": null,
+   "goneWhen": null,
+   "mask": "r_office_a__mask_desk_drawer.webp",
+   "visible": {
+    "x": 1411,
+    "y": 691,
+    "w": 214,
+    "h": 154
+   },
+   "tapArea": {
+    "x": 1411,
+    "y": 691,
+    "w": 214,
+    "h": 154
+   },
+   "tapAreaEasy": {
+    "x": 1411,
+    "y": 673,
+    "w": 214,
+    "h": 190
+   }
+  },
+  {
+   "id": "desk_drawer",
+   "kind": "container",
+   "when": "drawer_open",
+   "goneWhen": null,
+   "mask": "r_office_a__mask_desk_drawer__drawer_open.webp",
+   "visible": {
+    "x": 1398,
+    "y": 685,
+    "w": 240,
+    "h": 165
+   },
+   "tapArea": {
+    "x": 1398,
+    "y": 685,
+    "w": 240,
+    "h": 165
+   },
+   "tapAreaEasy": {
+    "x": 1398,
+    "y": 672,
+    "w": 240,
+    "h": 190
+   }
+  },
+  {
+   "id": "radio",
+   "kind": "machine",
+   "when": null,
+   "goneWhen": null,
+   "mask": "r_office_a__mask_radio.webp",
+   "visible": {
+    "x": 698,
+    "y": 535,
+    "w": 204,
+    "h": 158
+   },
+   "tapArea": {
+    "x": 698,
+    "y": 535,
+    "w": 204,
+    "h": 158
+   },
+   "tapAreaEasy": {
+    "x": 698,
+    "y": 519,
+    "w": 204,
+    "h": 190
+   }
+  },
+  {
+   "id": "letter",
+   "kind": "item",
+   "when": null,
+   "goneWhen": "letter_taken",
+   "mask": "r_office_a__mask_letter.webp",
+   "visible": {
+    "x": 1786,
+    "y": 938,
+    "w": 186,
+    "h": 82
+   },
+   "tapArea": {
+    "x": 1786,
+    "y": 904,
+    "w": 186,
+    "h": 150
+   },
+   "tapAreaEasy": {
+    "x": 1784,
+    "y": 884,
+    "w": 190,
+    "h": 190
+   }
+  }
+ ],
+ "files": [
+  {
+   "file": "r_office_a.webp",
+   "bytes": 263102,
+   "sha256": "eed9d1f51da29e37dda5c0b92470be8ae65c0fcaa0b1c77ecc403e2e084f1d78"
+  },
+  {
+   "file": "r_office_a__box_open.webp",
+   "bytes": 6534,
+   "sha256": "7a19ddc39b7cd70b99d7cd04b0a6be91e749c5e5d9e0aa6737d5c9d2fe4e5e30"
+  },
+  {
+   "file": "r_office_a__drawer_open.webp",
+   "bytes": 7354,
+   "sha256": "b8b17c66b3eb7299acfbd1e28358045cd12c4e03d92f784cdee98567c5a3601a"
+  },
+  {
+   "file": "r_office_a__front_chair.webp",
+   "bytes": 17870,
+   "sha256": "8d3202eed0cdfebf80b2d588cadd58ea24c0b3078c3a18d0e773ee7a126e84eb"
+  },
+  {
+   "file": "r_office_a__ghost_shy.webp",
+   "bytes": 91120,
+   "sha256": "1a8bca097eb83753c020639cf2552b92c6ec5171cce2d09ad322025ada1203a5"
+  },
+  {
+   "file": "r_office_a__glow_lamp.webp",
+   "bytes": 2606,
+   "sha256": "af5cf33339ae1396556308bcb23d1c4ce9e539b2f8d35f91af5ccea41b1feb68"
+  },
+  {
+   "file": "r_office_a__key_taken.webp",
+   "bytes": 1398,
+   "sha256": "153fa0cc6d239e495abbb31b5d699e66f0c470ab41da849ce45ac217c690dd3a"
+  },
+  {
+   "file": "r_office_a__lamp_off.webp",
+   "bytes": 3436,
+   "sha256": "d0f4496976e51539dc3acb9a6d453eedaea40d2ee24e12122b546a6aa8f353ce"
+  },
+  {
+   "file": "r_office_a__letter_taken.webp",
+   "bytes": 3042,
+   "sha256": "9309895e075205395c50b552ae2436a6a67a05ea206b16680ac740325e83b6e5"
+  },
+  {
+   "file": "r_office_a__mask_desk_drawer.webp",
+   "bytes": 102,
+   "sha256": "c2031c650c2ad1c45f4596988ae95b608b794cde6f9724b3a36f472d24f2e1c3"
+  },
+  {
+   "file": "r_office_a__mask_desk_drawer__drawer_open.webp",
+   "bytes": 156,
+   "sha256": "cf175acb121ef66369e0a6d8509d7843327fdb312892668d8313c43a27c81d61"
+  },
+  {
+   "file": "r_office_a__mask_framed_photo.webp",
+   "bytes": 150,
+   "sha256": "b816fa83d82bd58f4a293d983925fa661f0d1be11498f0dc577e425fd1cd8c1e"
+  },
+  {
+   "file": "r_office_a__mask_key.webp",
+   "bytes": 282,
+   "sha256": "e054e7ebc57683a0ad06fd055f6dcbd7510e89f1332e1805fa0db814bdae5cfe"
+  },
+  {
+   "file": "r_office_a__mask_lamp.webp",
+   "bytes": 440,
+   "sha256": "104ee08d119a9bfcb246334e6b825aa9dc7f5588632ab5f2860436307698e8d7"
+  },
+  {
+   "file": "r_office_a__mask_lamp__lamp_off.webp",
+   "bytes": 440,
+   "sha256": "104ee08d119a9bfcb246334e6b825aa9dc7f5588632ab5f2860436307698e8d7"
+  },
+  {
+   "file": "r_office_a__mask_letter.webp",
+   "bytes": 182,
+   "sha256": "8d4543c0a17769695f00bf5b5c0c0f0bbd49961ea8457dab72f5655c8fb93518"
+  },
+  {
+   "file": "r_office_a__mask_painting.webp",
+   "bytes": 160,
+   "sha256": "e56c09ac0a46e8e95968fc4828bdd11a4abd74f209c6f57ff7c6eb4ab139e999"
+  },
+  {
+   "file": "r_office_a__mask_radio.webp",
+   "bytes": 226,
+   "sha256": "0c6001fc67c417b6751355263023ee8a65af70d054a1d24036746539d31a45a0"
+  },
+  {
+   "file": "r_office_a__mask_red_box.webp",
+   "bytes": 222,
+   "sha256": "36a17b178b6328c8df8a180d8bdc201fd5c8d5c72f83cfb899de15a93a7600d4"
+  },
+  {
+   "file": "r_office_a__mask_red_box__box_open.webp",
+   "bytes": 198,
+   "sha256": "d861179a5e7a9063f42ed18267d5c31c54bc0b5fb98fadde7e928924341ccc96"
+  }
+ ]
+}

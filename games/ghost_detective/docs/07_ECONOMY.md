@@ -1,6 +1,8 @@
 # Economy: points, hints, decorations, ads
 
-Version 1, 2026-12-26. Written by the Economy Designer.
+Version 1.1, 2026-12-27. Written by the Economy Designer.
+
+**Change in version 1.1:** section 10 has the missing numbers for patience, hint groups, letters and I1. Second-hand objects and board steps have no skip price (3.1). No other number changed.
 
 **How to read this document**
 - **Every number here is a start value.** It is a careful guess. No real person has played yet. We test, then we change the numbers in the data files.
@@ -153,7 +155,7 @@ Achievements, handbook notes, house histories and keepsakes pay **no points**. T
 | L2 | **30** | **15** |
 | L3 | **80** | **40** |
 | L2 + L3, a full answer | **110** | **55** |
-| Skip a puzzle | **100** | **50** |
+| Skip a puzzle | **100** | **50**, only parcels and cabinet puzzles. Second-hand objects and board steps have no skip. |
 
 **Why these prices**
 - **A story case pays for 3 full answers:** 3 × 110 = 330. The case gives 340 without any seal.
@@ -512,11 +514,11 @@ All numbers are in JSON files that ship with the app. No number is written in Da
 |---|---|
 | `earn_file` | kind, total without seals, points for a card, finding, pane, puzzle, seal |
 | `earn_small` | kind, difficulty (cabinet only), points |
-| `hint_price` | price group (`file`, `small`), L2, L3, skip |
-| `patience` | kind, minutes L2, tries L2, minutes L3, tries L3, seconds until "not active", moves for one try |
+| `hint_price` | price group (`file`, `small`), L2, L3, skip, kinds in each group |
+| `patience` | time group (`long`, `short`), minutes L2, tries L2, minutes L3, tries L3, seconds until "not active", moves for one try, kinds in each group |
 | `catalogue` | id, class, chapter, price, office place, colour sets, is a gift |
 | `ads` | id, places, reward, limit per item, limit per day, hide rule |
-| `forced_ad` | allowed kinds, minutes between ads |
+| `forced_ad` (in the JSON: `ads`, `I1`) | allowed kinds, limit per file, minutes between ads |
 | `letters` | points, number that can wait |
 | `after_all` | price of a colour set, points above which A2 and A3 are hidden |
 
@@ -537,21 +539,46 @@ All numbers are in JSON files that ship with the app. No number is written in Da
   },
   "hint_price": {
     "file":  {"l2": 30, "l3": 80, "skip": 100},
-    "small": {"l2": 15, "l3": 40, "skip": 50}
+    "small": {"l2": 15, "l3": 40, "skip": 50},
+    "kinds": {
+      "file":  ["story", "cold", "odd", "house"],
+      "small": ["parcel", "cabinet", "second_hand", "board_step"],
+      "free":  ["tutorial"]
+    }
   },
   "patience": {
     "long":  {"l2_min": 4, "l2_tries": 3, "l3_min": 10, "l3_tries": 6},
-    "short": {"l2_min": 2, "l2_tries": 3, "l3_min": 5,  "l3_tries": 6}
+    "short": {"l2_min": 2, "l2_tries": 3, "l3_min": 5,  "l3_tries": 6},
+    "active_timeout_s": 60,
+    "moves_per_try": 10,
+    "kinds": {
+      "long":  ["story", "cold"],
+      "short": ["house", "odd", "parcel", "cabinet", "second_hand", "board_step"],
+      "free":  ["tutorial"]
+    }
   },
+  "letters": {"max_waiting": 3},
   "ads": {
     "A1": {"reward": "hint_level", "per_level": 1},
     "A2": {"story": 40, "cold": 30, "odd": 25, "house": 20, "per_file": 1, "per_day": 5},
     "A3": {"points": 20, "per_day": 1},
-    "I1": {"kinds": ["story", "cold", "odd", "house"], "gap_active_min": 20}
+    "I1": {"kinds": ["story", "cold", "odd", "house"], "per_file": 1, "gap_active_min": 20}
   },
   "after_all": {"colour_set": 100, "hide_point_ads_above": 1000}
 }
 ```
+
+**No skip for two kinds.** The skip price of `small` is used only for `parcel` and `cabinet`. `second_hand` and `board_step` have no skip (section 4).
+
+**Catalogue prices** are not in this file. They are in `catalogue.json`, one price for each thing. They follow section 3.2:
+
+| Class | Chapters 1–4 | Chapters 5–8 | Chapters 9–12 |
+|---|---|---|---|
+| Small thing | 250 | 300 | 350 |
+| Lamp | 800 | 900 | 1,000 |
+| Rug or curtains | 1,400 | 1,600 | 1,800 |
+| Wallpaper and floor | 3,000 | 3,200 | 3,400 |
+| Second-hand object | 600 | 600 | 600 |
 
 **The closing bonus** is not in this file. The studio tool calculates it for each case and writes it into the case file: total − 2 × cards − 10 × findings − 20 × panes − 10 × puzzles.
 
@@ -579,7 +606,7 @@ The balance is **calculated**: earned − spent + forgiven debt. It is not a sin
 | T1 | For every kind of content: normal points ÷ planned minutes is between 9.5 and 10.5. Without seals it is at least 9.0. |
 | T2 | Every case file: the parts and the closing bonus add up exactly to the total of its kind. The closing bonus is above 0. |
 | T3 | Story total without seals ≥ 3 full answers. House total ≥ 1 full answer. |
-| T4 | **Nobody is locked out.** Simulated players at three levels (strong: no hints; normal; struggling: an L3 on most panes) and a fourth, "stuck everywhere", play all 12 chapters. **For every goal, L2, L3 and skip become free after a known, limited number of active minutes.** There is never a goal where a needed hint costs too much **and** has no patience clock that is running. |
+| T4 | **Nobody is locked out.** Simulated players at three levels (strong: no hints; normal; struggling: an L3 on most panes) and a fourth, "stuck everywhere", play all 12 chapters. **For every goal, L2, L3 and skip (where there is one) become free after a known, limited number of active minutes.** There is never a goal where a needed hint costs too much **and** has no patience clock that is running. |
 | T5 | The test T4 also passes with 0 points from start to end, offline, and with random purchases. |
 | T6 | The balance is never below 0 in 10,000 random orders of play, buying, restart and merge. |
 | T7 | Highest point-ad day (220) ≤ half of the lowest hour of play (540). |
@@ -641,7 +668,7 @@ The balance is **calculated**: earned − spent + forgiven debt. It is not a sin
 | 2 | 10.2 | Add the prices: L2 30, L3 80 in files; 15 and 40 in small content |
 | 3 | 10.3 table | Add **board steps** to the short group. Say that the first refusal in a pane counts as a try for patience. |
 | 4 | 10.3 last point | "At least 3 Level 3 hints" → "at least 3 full answers (Level 2 and 3)". A house file: about 1.5. |
-| 5 | 10.4 | Skip: 100 in files, 50 in small content |
+| 5 | 10.4 | Skip: 100 in files, 50 in parcels and cabinet puzzles |
 | 6 | 10.5 | Add: the A1 button is hidden when the hint is already free |
 | 7 | 11.3 | Add the classes and prices from 07, section 3.2. Add "new colours" after everything is bought. |
 | 8 | 11.6 | The letter pays 10 points. Old letters pay the same. |

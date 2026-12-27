@@ -1,6 +1,8 @@
 # Game design
 
-Version 2.4, 2026-12-27. Written by the Game Designer. Version 1 was 2026-12-26.
+Version 2.5, 2026-12-27. Written by the Game Designer. Version 1 was 2026-12-26.
+
+**Changes in version 2.5** (from the review of the data model): 7.5 (two proofs of one kind), 9.4 (the meter after the goodbye), 10.4 and 11.1 (no skip for second-hand objects and board steps), 16.2 (two new conditions).
 
 **Changes in version 2.4** (contradictions between the documents, decided by the director)
 - 10.2 and 17.2: puzzle codes are fixed in version 1.0. Hints may be fixed text. Changing codes are a "Later" idea (17.4).
@@ -711,7 +713,7 @@ The lit lantern is then used in the ending. It is the light that leads the ghost
 | The proofs leave more than one answer open | Shows the open plates and one reason | **The first time in each pane: no.** After that: yes. |
 | Only one wrong answer is open, and it needs **one more witness** (for example: only the ghost knows if it asked for help). The case file marks these answers. | Shows one fixed line that names the missing point: "Did the owner ask for this? One witness knows." | **Never,** also not the second time. The Clear Mind seal is safe. |
 | The proofs cross out the chosen answer itself | "This card speaks against Tobin himself." The card is shown. | Yes |
-| Both proofs of one kind | "Both are meter strips. Bring one other kind of proof." The missing icon place blinks. | No |
+| Both proofs of one kind | "Both are meter strips. Bring one other kind of proof." The missing icon place blinks. And the note of the card, if it has one. | No |
 | The two proofs are the halves of one finding | They fold into the finding. The open plates are shown. "Add one more proof." | No |
 | The same try again | Not possible. The game remembers it. | No |
 
@@ -1146,6 +1148,7 @@ Every ghost finds peace. **There is no failed ending** (decided by the owner). B
 - **The kind truth** is one hidden fact that nobody asks for. It is not needed to solve the case. It explains something lovely or sad. It needs 2 optional cards and one optional finding. In the example 7.7 it would be the patch on the glove: Nell had sewn it for Ivo, and he came that night to look after her.
 - **The choice about kindness** is also only in story and cold files. Example: "Tell her everything" or "Tell her only that the boat came home." Both are right. The choice changes the ghost's last words, one line in the client's letter and one note in the detective's diary. No choice gives more points. House and odd files skip step 4.
 - The player can replay only the Farewell from the case file, to see the other choice. The kind truth can also be found later. The case file keeps all progress.
+- **The meter after the goodbye.** Every source that is tied to the ghost reads 0, if its strip is already printed. The seven-beat source does the same. A source whose strip was never printed keeps its old reading until the player prints it once. So no evidence can be lost by saying goodbye first. Strips that are already printed stay as they are. Other evidence that was not found yet can still be found. A seal that is found later still pays (07, section 2.2). This rule does not count in odd files with the rule "goodbye first".
 
 ### 9.5 Results screen
 
@@ -1216,7 +1219,7 @@ Nobody ever has to pay or watch an ad. Two ways are always open. Short content h
 ### 10.4 Skip
 
 - Only puzzles can be skipped, not panes. A Level 3 hint already gives the answer to a pane.
-- Costs **100 points** in files and **50** in small content. This is more than a Level 3 hint. **Free with patience** under the same rule as Level 3 (decided by the owner).
+- Costs **100 points** in files and **50** in parcels and cabinet puzzles. Second-hand objects and board steps need no skip (07, section 4). The price is more than a Level 3 hint. **Free with patience** under the same rule as Level 3 (decided by the owner).
 - No ad for a skip. This keeps the number of ad buttons low.
 
 ### 10.5 The rewarded ad
@@ -1275,7 +1278,8 @@ Working name: points. There is only one currency. It cannot be bought with money
 | Sinks | Price in points (07, section 3) |
 |---|---|
 | Hint Level 2 / Level 3 / skip, in files | 30 / 80 / 100 |
-| Hint Level 2 / Level 3 / skip, in small content | 15 / 40 / 50 |
+| Hint Level 2 / Level 3, in small content | 15 / 40 |
+| Skip, in parcels and cabinet puzzles only | 50 |
 | Second-hand objects for the office | 600 each |
 | Decorations: frames, lamps, rugs, wallpaper | 250 to 3,400 (11.3) |
 
@@ -1659,7 +1663,7 @@ This is for the writer and for the architect. It is not code. One case is one fi
 
 ### 16.2 Conditions
 
-"Active when", "needs" and "opens when" use one simple list of facts: has item, has card, has finding, pane lit, puzzle solved, switch is on, room visited, file finished, chapter open, number of finished files at this address, has equipment. They can be combined with AND and OR. No scripts.
+"Active when", "needs" and "opens when" use one simple list of facts: has item, has card, card is stamped (right or wrong), hotspot was tapped, has finding, pane lit, puzzle solved, switch is on, room visited, file finished, chapter open, number of finished files at this address, has equipment. They can be combined with AND and OR. No scripts.
 
 ### 16.3 One example entry
 
