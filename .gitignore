@@ -52,3 +52,8 @@ Thumbs.db
 
 # Local agent worktrees and settings
 .claude/
+
+# Art bake: working files and previews are rebuilt by art/bake/bake.py
+games/*/art/out/**/work/
+games/*/art/out/**/preview/
+__pycache__/
