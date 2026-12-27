@@ -3,7 +3,7 @@
   "game": "Lampwisp: Cozy Ghost Detective",
   "tagline": "Cozy-spooky 2D ghost detective game for Android",
   "updated": "2026-12-27 05:20",
-  "now": "Design documents wait for your review. Code: 8 of 40 foundation tasks are merged. Now: the first cases as real data, and art polish.",
+  "now": "Paused at your request after the running tasks. Design documents wait for your review. Code: 9 of 40 foundation tasks are merged.",
   "phases": [
     {
       "n": 0,
@@ -283,7 +283,14 @@
           "title": "Story case 2 \"The Umbrella Shop\": full written plan",
           "role": "Game designer and writer",
           "state": "review",
-          "note": "Written: 6 rooms, 24 clue cards, 5 puzzles, 3 lantern questions. An independent reader is testing it now."
+          "note": "Written. The independent reader says: ready after fixes (2 serious, 11 medium, 19 small). The fixes are not made yet."
+        },
+        {
+          "id": "C-02b",
+          "title": "Fix story case 2 from the reader's report, and make it lighter",
+          "role": "Game designer and writer",
+          "state": "todo",
+          "note": "Waits until work resumes."
         },
         {
           "id": "C-03",
@@ -458,6 +465,7 @@
     "Content is built in batches: about 50 hours of play first, then 100, 200, 300 and 500. One batch is finished and tested before the next starts."
   ],
   "log": [
+    "27 Dec: Independent reader tested story case 2: ready after fixes.",
     "27 Dec: The data format now holds everything the first two cases need (860 tests).",
     "27 Dec: Story case 2 \"The Umbrella Shop\" is written and in independent testing.",
     "27 Dec: The tutorial and the example case now exist as real game data and load without errors.",
