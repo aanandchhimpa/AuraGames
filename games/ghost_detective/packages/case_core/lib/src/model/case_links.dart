@@ -4,6 +4,7 @@ library;
 
 import '../condition/condition.dart';
 import '../json/json_reader.dart';
+import 'basics.dart';
 import 'case_file.dart';
 import 'deduction.dart';
 import 'goals.dart';
@@ -21,16 +22,21 @@ import 'places.dart';
 /// their patches and slots, picture files, text keys, the address, gestures,
 /// keepsakes, office screens, and the files, chapters and addresses that a
 /// condition names.
+///
+/// [boardStep] says that the case is the puzzle of a step of the big board.
+/// Only there a pane may have `onlyKind`.
 List<JsonDataException> findLinkProblems(
   CaseFile caseFile, {
   required String file,
-}) => (_Links(caseFile, file)..check()).problems;
+  bool boardStep = false,
+}) => (_Links(caseFile, file, boardStep)..check()).problems;
 
 class _Links {
-  _Links(this.c, this.file);
+  _Links(this.c, this.file, this.boardStep);
 
   final CaseFile c;
   final String file;
+  final bool boardStep;
   final List<JsonDataException> problems = [];
 
   final Set<String> people = {};
@@ -249,7 +255,33 @@ class _Links {
     }
   }
 
+  /// A parcel is one workbench and one pane. A second-hand object and a
+  /// step of the big board have the same form.
+  void checkParcel() {
+    if (c.kind != CaseKind.parcel) return;
+    if (c.rooms.length != 1) {
+      problem(
+        'rooms',
+        'has ${c.rooms.length} rooms, but a parcel has exactly one room: '
+            'its workbench',
+      );
+    }
+    if (c.panes.length != 1) {
+      problem(
+        'panes',
+        'has ${c.panes.length} panes, but a parcel has exactly one pane',
+      );
+    }
+    if (c.address != null) {
+      problem('address', 'is given, but a parcel has no address');
+    }
+    if (c.farewell != null) {
+      problem('farewell', 'is given, but a parcel has no Farewell');
+    }
+  }
+
   void checkCase() {
+    checkParcel();
     cond('opensWhen', c.opensWhen);
     cond('askingOpens', c.askingOpens);
     link('startRoom', c.startRoom, rooms, 'room');
@@ -587,6 +619,13 @@ class _Links {
       }
       link('$at.right', pane.right, answers, 'answer in this pane');
       proof('$at.firstProof', pane.firstProof);
+      if (pane.onlyKind != null && !boardStep) {
+        problem(
+          '$at.onlyKind',
+          'is given, but only a step of the big board may use proofs of '
+              'one kind',
+        );
+      }
       for (var j = 0; j < pane.crossOuts.length; j++) {
         final crossOut = pane.crossOuts[j];
         link(

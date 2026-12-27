@@ -484,19 +484,35 @@ void main() {
             'opensWhen': always,
           },
         ],
+        'panes': [
+          {
+            'id': 'P1',
+            'opensWhen': always,
+            'answers': [
+              {'id': 'yes'},
+              {'id': 'no'},
+            ],
+            'right': 'yes',
+          },
+        ],
         'ending': {'kindTruthWhen': always},
         'closingBonus': 0,
       };
       final c = readCase(json);
       expect(c.toJson(), json);
       expect(findLinkProblems(c, file: 'p001.json'), isEmpty);
-      // Without the room the start room points to nothing.
+      // Without the room the start room points to nothing, and a parcel
+      // needs its workbench.
       expect(
         findLinkProblems(
           readCase({...json}..remove('rooms')),
           file: 'p001.json',
-        ).single.toString(),
-        'p001.json: startRoom names "bench", but there is no such room',
+        ).map((p) => p.toString()),
+        [
+          'p001.json: rooms has 0 rooms, but a parcel has exactly one room: '
+              'its workbench',
+          'p001.json: startRoom names "bench", but there is no such room',
+        ],
       );
       expect(c.address, isNull);
       expect(c.farewell, isNull);
@@ -516,6 +532,13 @@ void main() {
           startRoom: 'bench',
           rooms: [
             Room(id: 'bench', picture: 'r_office_bench_a', mapX: 0, mapY: 0),
+          ],
+          panes: [
+            Pane(
+              id: 'P1',
+              answers: [Answer('yes'), Answer('no')],
+              right: 'yes',
+            ),
           ],
           ending: Ending(),
           closingBonus: 0,

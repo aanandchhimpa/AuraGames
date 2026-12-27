@@ -796,7 +796,7 @@ Reading refuses a `CrossOut` whose `needs` has 0 or more than 2 ids. The link ch
 
 **Two rules of 02, version 2.4, and their fields**
 - **One more witness** (02, section 7.5). Some wrong answers can only be crossed out by one more witness, for example "only the ghost knows if it asked for help". The case file marks them: `"needsWitness": true` on the `Answer`. If such an answer is the only wrong answer that is still open, the lantern shows one fixed line that names the missing point. This refusal **never** counts as a try, also not the second time. So the Clear Mind seal is safe.
-- **One kind of proof on the board** (02, section 7.4). Two proofs must cover two kinds of proof. There is one exception: a step of the big board may use proofs of one kind only, and the case file names the kind: `"onlyKind": "meter"` on the `Pane`. `isValid` then accepts two proofs of this kind. The studio tool refuses `onlyKind` in a file that is not a board step (S10).
+- **One kind of proof on the board** (02, section 7.4). Two proofs must cover two kinds of proof. There is one exception: a step of the big board may use proofs of one kind only, and the case file names the kind: `"onlyKind": "meter"` on the `Pane`. `isValid` then accepts two proofs of this kind. The link check refuses `onlyKind` in a file that is not the puzzle of a `BoardStep` (section 5.16).
 
 `firstProof` is for the tutorial: pane 1 opens with M2 already in the first place.
 
@@ -934,16 +934,43 @@ class Address { final String id; final String street; final int number; final in
                 final String? coldFile; }
 class Letter  { final String id; final EmfSource? strip; final UvTrace? trace; final RadioMessage? wave;
                 final List<String> answers; final String right; }
-class SecondHand { final String id; final int chapter; final CaseFile mystery; }   // kind parcel, 1 pane
-class BoardStep  { final String id; final String storyCase; final CaseFile puzzle; }
+class SecondHand { final String id; final int chapter; final int price; final CaseFile mystery; }   // kind parcel, 1 pane
+class BoardStep  { final String id; final String storyCase; final CaseFile puzzle; }   // kind parcel, 1 pane
 class CabinetPuzzle { final String id; final int chapter; final Puzzle puzzle; }
 class Decoration { final String id; final int chapter; final String kind; final String place;
-                   final List<String> colourSets; }
+                   final List<String> colourSets; final int price; final bool isGift; }
+class World { final int format; final List<Chapter> chapters; final List<Address> addresses; }   // world.json
 ```
+
+The code is in `case_core/lib/src/model/world/`: `world.dart` (chapters, addresses, `World`) and `small_content.dart` (the other five). All follow the rules of section 5.1. `World.parse(text, file: 'world.json')` reads the file of section 8.1. Its `format` is 1.
 
 A **parcel** is a `CaseFile` with kind `parcel`: exactly one room (the workbench, which is also `startRoom`), no address, no Farewell, 3–5 objects, one pane. A second-hand object and a board step use the same form. So one engine plays everything except letters and single puzzles.
 
-The order in `houseFiles` is the order on the desk: 6 lie there; after 4 are finished, 4 new ones come (02, 3.3).
+The order in `houseFiles` is the order on the desk: 6 lie there; after 4 are finished, 4 new ones come (02, 3.3). The desk itself (which files lie there now) is state of the profile (F-17), not data.
+
+**Notes on these classes**
+- `Chapter.gives` is a set, like `mainTools`: each tool once, written in the order of the enum. `Chapter.addresses` are the addresses that are *new* in this chapter.
+- `Address.street` is the id of the street. Its name is text. There is no class for a street.
+- `Address.otherAges` has the age as its key: `{"1900": ["r_kl2_parlour_b"]}`. A key that is not a number is an error.
+- **Prices.** `Decoration.price`, `Decoration.isGift` and `SecondHand.price` are new here. 07, section 10 lists them as fields of the catalogue. So the amount is in `catalogue.json`, not in Dart.
+- **A board step is how a case gets a card "after the goodbye"** (story case 1: the bench is silent now). The step has its own file with one room. It uses the room picture of the story case again. The source there has `height` 0 and gives the new card. The cards that the player brings from the story case are entries with `startsKnown`. Its pane has `onlyKind` (section 5.9). So the story case file needs no NOT and no card that "does not count".
+- A `CabinetPuzzle` stands alone. Its puzzle has no `clueCards`, no `clueHotspots` and no `gives`. Its `level` chooses the points (section 5.17).
+- A `Letter` has exactly one reading: a strip, a trace or a wave.
+- The tutorial `t00` is in no chapter. `Chapter.storyCase` holds one id. Where the tutorial is listed (`index.json`, or a field of chapter 1) is open until the profile engine needs it (F-17).
+
+**The checks.** They work like the link check (section 5.16): nothing is thrown, a list comes back, each entry has file and place.
+
+| Function | Refused |
+|---|---|
+| `findWorldProblems(world, file:)` | A chapter number twice, or below 1. An id in a chapter list that is not of its kind (`ContentIdKind`): a story case is `s01`, a house file `h001`, and so on. A file, parcel or puzzle that is listed twice. An address id twice, or not in the form `kl2`. An address that no chapter lists, or that two chapters list. A chapter that names an address that does not exist. A room picture that does not have the form `r_<address>_..._a`. A house file or cold file of an address that no chapter lists, or that two addresses have. A house file or cold file of a chapter that no address has. |
+| `findLetterProblems` | An id that is not `l001`. No reading, or more than one. The same answer twice. `right` is not one of the answers. |
+| `findSecondHandProblems` | An id that is not `g01`. A mystery that is not of kind `parcel`. Every link problem of the mystery, with `mystery.` before the place. |
+| `findBoardStepProblems` | An id that is not `b01`. A `storyCase` that is not `s01`. A puzzle that is not of kind `parcel`. Every link problem of the puzzle, with `puzzle.` before the place. Here, and only here, `onlyKind` is allowed. |
+| `findCabinetProblems` | An id that is not `z001`. `clueCards`, `clueHotspots` or `gives` in the puzzle. |
+
+Not checked: that the files, puzzles and room pictures which the world names exist. They are in other files (S10). A test id such as `small_case` is refused in the world, because the world lists released content only.
+
+**Not built in `case_core`: the studio-only data of section 5.15.** It belongs to the studio tool (F-20). And 5.15 names types that no document defines yet (`CardJob`, `Fact`, `WrongAnswerNote`, `ReaderLine`, `SignOff`, `SeedPerson`, `Tie`). `RoomPicture` (section 5.5) exists since F-05.
 
 ### 5.14 Odd-rule switches
 
@@ -985,7 +1012,7 @@ class Seed {                                    // hand-written, one for each fi
 
 ### 5.16 The link check
 
-`findLinkProblems(caseFile, file: 'h017.json')` in `case_core` checks the ids inside one case. It throws nothing. It gives back a list, so one run shows every problem. Each entry is a `JsonDataException` with file and place, in the same form as an error of reading:
+`findLinkProblems(caseFile, file: 'h017.json')` in `case_core` checks the ids inside one case. For the puzzle of a board step the caller adds `boardStep: true`; `findBoardStepProblems` does this (section 5.13). It throws nothing. It gives back a list, so one run shows every problem. Each entry is a `JsonDataException` with file and place, in the same form as an error of reading:
 
 ```
 h017.json: rooms[1].left names "attic", but there is no such room
@@ -1016,7 +1043,8 @@ A test changes every id of `small_case.json` to `nothing`, one at a time. Each c
 | EMF source | `humCard` or `humHeight` without `humCircuit`. A `feeling` without `ghost` and without `beats`. A strip card that a second source, or the other field of the same source, gives already. |
 | Voice | No `ghost` or no `card` for a voice. A `ghost` for a station. An `order` that misses a piece, or holds a piece twice. A room that is in `rooms` and in `weakRooms`. `weakRooms` for a station. |
 | Ghost | `falseBeliefCard` is given, but is not a card that a voice or an answer of this ghost gives |
-| Pane | A cross-out of the right answer |
+| Pane | A cross-out of the right answer. `onlyKind` in a case that is not the puzzle of a board step. |
+| Parcel (kind `parcel`) | Not exactly one room. Not exactly one pane. An `address`. A `farewell`. |
 | Goal | A goal about a puzzle, finding, pane or belief without `aboutId`. (A goal about a room, hotspot or card may be without.) |
 | Farewell | Neither a ghost nor a `livingPerson`, or both. A ghost named next to a `livingPerson`. Two or more ghosts, and a belief without a ghost. The same option twice in a set-up step. `right` is not one of the options. |
 | Ending | `sevenBeatSource` names an EMF source whose `beats` is not 7 |
@@ -1026,11 +1054,38 @@ A test changes every id of `small_case.json` to `nothing`, one at a time. Each c
 - Names from a library: `GhostInfo.look`, the sign of a ghost sign, sounds behind a voice, handbook pages, the `twist` of a puzzle.
 - Ids inside a puzzle `layout` or `solutions`. Only the class of the puzzle type can read them.
 - Sizes and counts: 150 x 150, at most 8 hotspots, 3–6 answers, 0 or 2 choices, 0–3 beliefs, EMF height 0–5, beats 2–7.
-- Rules that need the kind of the case: `onlyKind` only in a board step, `LimitTaps` only in the tutorial, a parcel has one room and one pane, no set-up in a house file.
+- Other rules that need the kind of the case: `LimitTaps` only in the tutorial, no set-up in a house file, 3–5 objects in a parcel.
 - Things that nobody uses: an item with no use, a card that nothing gives, a close-up that no hotspot opens, a puzzle that no hotspot opens, a circuit without a switch.
 - Loops: card A replaces B and B replaces A. A finding that can only be made from itself over two steps.
 - A `replaces` or `nameChange` whose kind of proof does not fit. A `firstProof` that is not in a valid pair.
 - An item whose partner does not name it back.
+
+### 5.17 The economy numbers
+
+`EconomyConfig.parse(text, file: 'economy.json')` in `case_core/lib/src/economy/economy_config.dart` reads the JSON of 07, section 10. `test/fixtures/economy.json` is that JSON, sign for sign. A test compares the two, so a change in 07 without a change of the fixture fails.
+
+```dart
+class EconomyConfig {
+  final int version;                             // economy_version
+  final Map<CaseKind, FileEarning> earnFile;     // tutorial, story, house, cold, odd
+  final PartPoints earnPart;                     // card, finding, pane, puzzle, seal
+  final SmallPoints earnSmall;                   // parcel, cabinet x 3, second-hand, board step, letter
+  final HintPrice hintFile, hintSmall;           // l2, l3, skip
+  final Patience patienceLong, patienceShort;    // minutes and tries for level 2 and 3
+  final AdRules ads;                             // A1, A2, A3, I1
+  final AfterAll afterAll;                       // colour set, hide point ads above
+}
+class FileEarning { final int total; final List<Seal> seals; }
+enum Seal { sharpEye, clearMind, kindHeart }     // in the file: sharp_eye, clear_mind, kind_heart
+```
+
+- **No amount is written in Dart.** A test reads the source of `lib/src/economy/` and finds no number but the zero that no amount may be below.
+- **This file has its own two rules.** Its keys are those of 07, with `_` between the words, not `lowerCamelCase` (section 2.2). And **every key must be in the file**, also an empty list: nothing may be missing, and `toJson()` writes everything. So a number can never be lost without an error. An unknown key is an error, as everywhere.
+- An amount is a whole number and not below 0.
+- A parcel has no entry in `earn_file`. Its points are `earn_small.parcel`. `SmallPoints.cabinet(level)` gives the points of a cabinet puzzle by its `PuzzleLevel`.
+- The file does not say which kind of content uses `hintFile` or `hintSmall`, and `patienceLong` or `patienceShort`. That is a rule of 07, sections 3.1 and 4, not an amount. The engine task that needs it (F-14) writes it as one function.
+- **Numbers that 07 names but its JSON does not have** (reported to the economy designer, not invented): the 60 seconds after which a player is "not active", the 10 moves that count as one try, the 3 letters that can wait, the "1 forced ad for each finished file", and all prices of the catalogue. Tasks F-14 and F-17 need them. They must come into `economy.json` or `catalogue.json` first.
+- The closing bonus of a case is in its case file (`closingBonus`), written by the studio tool (07, section 10).
 
 ---
 

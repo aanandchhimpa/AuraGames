@@ -1,0 +1,30 @@
+{
+  "economy_version": 1,
+  "earn_file": {
+    "tutorial": {"total": 180, "seals": []},
+    "story": {"total": 340, "seals": ["sharp_eye", "clear_mind", "kind_heart"]},
+    "house": {"total": 170, "seals": ["clear_mind"]},
+    "cold":  {"total": 270, "seals": ["sharp_eye", "clear_mind", "kind_heart"]},
+    "odd":   {"total": 240, "seals": ["clear_mind"]}
+  },
+  "earn_part": {"card": 2, "finding": 10, "pane": 20, "puzzle": 10, "seal": 20},
+  "earn_small": {
+    "parcel": 60, "cabinet_easy": 25, "cabinet_medium": 40, "cabinet_hard": 55,
+    "second_hand": 40, "board_step": 60, "letter": 10
+  },
+  "hint_price": {
+    "file":  {"l2": 30, "l3": 80, "skip": 100},
+    "small": {"l2": 15, "l3": 40, "skip": 50}
+  },
+  "patience": {
+    "long":  {"l2_min": 4, "l2_tries": 3, "l3_min": 10, "l3_tries": 6},
+    "short": {"l2_min": 2, "l2_tries": 3, "l3_min": 5,  "l3_tries": 6}
+  },
+  "ads": {
+    "A1": {"reward": "hint_level", "per_level": 1},
+    "A2": {"story": 40, "cold": 30, "odd": 25, "house": 20, "per_file": 1, "per_day": 5},
+    "A3": {"points": 20, "per_day": 1},
+    "I1": {"kinds": ["story", "cold", "odd", "house"], "gap_active_min": 20}
+  },
+  "after_all": {"colour_set": 100, "hide_point_ads_above": 1000}
+}
