@@ -96,6 +96,32 @@ const closeUp = {
   'id': 'closeup_drawer',
   'picture': 'cu_drawer',
   'parentRoom': 'waiting',
+  'states': [
+    {
+      'id': 'drawer_open',
+      'group': 'drawer',
+      'file': 'cu_drawer_open',
+      'x': 400,
+      'y': 300,
+    },
+    {
+      'id': 'key_gone',
+      'group': 'key',
+      'file': 'cu_drawer_no_key',
+      'x': 700,
+      'y': 500,
+    },
+  ],
+  'statesOn': [
+    {
+      'patch': 'drawer_open',
+      'when': {'puzzleDone': 'Z1'},
+    },
+    {
+      'patch': 'key_gone',
+      'when': {'hasItem': 'small_key'},
+    },
+  ],
   'hotspots': [hotspot],
 };
 
@@ -172,6 +198,16 @@ void main() {
   );
   checkModel('Gain', full: gain, required: {'kind', 'id'}, read: Gain.read);
   checkModel('Item', full: item, required: {'id', 'picture'}, read: Item.read);
+
+  test('a close-up has states of its own, like a room', () {
+    final c = CloseUp.read(node(closeUp));
+    expect(c.states.map((p) => p.id), ['drawer_open', 'key_gone']);
+    expect(c.statesOn.first.patch, 'drawer_open');
+    expect(c.statesOn.first.when, const PuzzleDone('Z1'));
+    expect(c.statesOn.last.when, const HasItem('small_key'));
+    expect(() => c.states.clear(), throwsUnsupportedError);
+    expect(() => c.statesOn.clear(), throwsUnsupportedError);
+  });
 
   test('the fields hold what the file says', () {
     final r = Room.read(node(room));

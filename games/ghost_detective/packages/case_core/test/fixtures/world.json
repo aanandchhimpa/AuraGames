@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "chapters": [
+    {
+      "number": 1,
+      "storyCase": "s01",
+      "houseFiles": ["h001", "h002", "h003"],
+      "oddFiles": ["o01"],
+      "parcels": ["p001", "p002"],
+      "cabinet": ["z001", "z002"],
+      "addresses": ["kl1", "kl2"]
+    },
+    {
+      "number": 2,
+      "storyCase": "s02",
+      "houseFiles": ["h004"],
+      "coldFiles": ["c001"],
+      "parcels": ["p003"],
+      "cabinet": ["z003"],
+      "addresses": ["sm1"],
+      "otherAges": [{"address": "kl2", "age": 1900}],
+      "gives": ["uv", "memoryGlass"]
+    }
+  ],
+  "addresses": [
+    {"id": "kl1", "street": "lane", "number": 1, "built": 1890, "electricSince": 1925,
+     "rooms": ["r_kl1_office_a", "r_kl1_back_room_a"],
+     "plannedFiles": 5, "houseFiles": ["h001", "h002"], "coldFile": "c001"},
+    {"id": "kl2", "street": "lane", "number": 2, "built": 1902, "electricSince": 1931,
+     "rooms": ["r_kl2_parlour_a", "r_kl2_kitchen_a"],
+     "otherAges": {"1900": ["r_kl2_parlour_b", "r_kl2_kitchen_b"]},
+     "plannedFiles": 5, "houseFiles": ["h003"]},
+    {"id": "sm1", "street": "market", "number": 1, "built": 1870, "electricSince": 1927,
+     "rooms": ["r_sm1_shop_a"], "plannedFiles": 2, "houseFiles": ["h004"]}
+  ],
+  "sharedRooms": ["r_town_records_a", "r_story_light_room_a"]
+}

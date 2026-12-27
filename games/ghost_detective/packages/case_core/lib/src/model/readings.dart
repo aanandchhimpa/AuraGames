@@ -216,6 +216,7 @@ class RadioMessage extends ModelData {
     required this.id,
     this.ghost,
     this.rooms = const [],
+    this.weakRooms = const [],
     this.isStation = false,
     this.pieces = const [],
     this.order = const [],
@@ -229,6 +230,7 @@ class RadioMessage extends ModelData {
       id: r.id('id'),
       ghost: r.maybe('ghost')?.id,
       rooms: r.list('rooms', (item) => item.id),
+      weakRooms: r.list('weakRooms', (item) => item.id),
       isStation: r.flag('isStation'),
       pieces: r.list('pieces', VoicePiece.read),
       order: r.list('order', (item) => item.integer),
@@ -242,7 +244,14 @@ class RadioMessage extends ModelData {
 
   /// The ghost that speaks. None for a station.
   final String? ghost;
+
+  /// The rooms where the message is clear. Only there it becomes a card.
   final List<String> rooms;
+
+  /// The rooms where the voice is weak: the same pieces at the same places
+  /// of the dial, but with gaps in the words, and no card. So the player
+  /// learns that the voice is nearer to another room. Not for a station.
+  final List<String> weakRooms;
 
   /// A station is the same in every room. It is not a ghost.
   final bool isStation;
@@ -264,6 +273,7 @@ class RadioMessage extends ModelData {
     'id': id,
     'ghost': ?ghost,
     'rooms': ?unlessEmpty(rooms),
+    'weakRooms': ?unlessEmpty(weakRooms),
     'isStation': ?onlyTrue(isStation),
     'pieces': ?jsonOf(pieces),
     'order': ?unlessEmpty(order),

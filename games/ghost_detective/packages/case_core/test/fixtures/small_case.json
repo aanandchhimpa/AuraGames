@@ -16,7 +16,7 @@
   "askingOpens": {"paneLit": "P1"},
   "startRoom": "hall",
   "people": [
-    {"id": "ada", "portrait": "photo", "facts": [{"id": "wound_clock", "shownByCard": "C3"}]},
+    {"id": "ada", "portrait": "photo", "facts": [{"id": "wound_clock", "shownBy": "C3"}]},
     {"id": "bram", "portrait": "silhouette"},
     {"id": "cole", "portrait": "painting"},
     {"id": "dora", "portrait": "letter"}
@@ -34,7 +34,8 @@
         {"id": "light_switch", "area": {"x": 500, "y": 400, "w": 150, "h": 150}, "kind": "switchKind",
          "target": "hall_light", "activeWhen": {}, "needs": {}},
         {"id": "coat", "area": {"x": 1500, "y": 300, "w": 200, "h": 400}, "kind": "story",
-         "activeWhen": {}, "needs": {}, "gives": [{"kind": "card", "id": "C2"}]},
+         "activeWhen": {}, "needs": {},
+         "gives": [{"kind": "card", "id": "C2"}, {"kind": "item", "id": "torn_note"}]},
         {"id": "key_hook", "area": {"x": 1750, "y": 350, "w": 150, "h": 150}, "kind": "item",
          "activeWhen": {}, "needs": {}, "gives": [{"kind": "item", "id": "small_key"}]},
         {"id": "study_door", "area": {"x": 1950, "y": 250, "w": 200, "h": 600}, "kind": "door",
@@ -60,6 +61,12 @@
   "closeUps": [
     {
       "id": "closeup_clock", "picture": "cu_clock", "parentRoom": "hall",
+      "states": [
+        {"id": "works_open", "group": "works", "file": "cu_clock_works_open", "x": 1000, "y": 400}
+      ],
+      "statesOn": [
+        {"patch": "works_open", "when": {"puzzleDone": "Z2"}}
+      ],
       "hotspots": [
         {"id": "clock_works", "area": {"x": 1000, "y": 400, "w": 400, "h": 400}, "kind": "machine",
          "target": "Z2", "activeWhen": {}, "needs": {"hasItem": "winder"}, "needsItem": "winder"}
@@ -71,7 +78,8 @@
     {"id": "crank", "picture": "obj_crank", "combinesWith": "handle", "makes": "winder",
      "examineGives": [{"kind": "card", "id": "C4"}], "isEvidence": true},
     {"id": "handle", "picture": "obj_handle", "combinesWith": "crank", "makes": "winder"},
-    {"id": "winder", "picture": "obj_winder", "usedAt": ["clock_works"]}
+    {"id": "winder", "picture": "obj_winder", "usedAt": ["clock_works"]},
+    {"id": "torn_note", "picture": "obj_torn_note", "usedAt": ["clock"], "opensPuzzle": "Z3"}
   ],
   "cards": [
     {"id": "C1", "kind": "call", "proof": "thing", "group": 0, "startsKnown": true},
@@ -95,7 +103,9 @@
     {"id": "E2", "place": "study", "x": 400, "y": 700, "reach": 500, "height": 3,
      "feeling": "longing", "beats": 7, "card": "M3", "activeWhen": {}},
     {"id": "E3", "place": "closeup_clock", "x": 1200, "y": 600, "reach": 300, "height": 2,
-     "activeWhen": {"cardStamped": "M2"}}
+     "activeWhen": {"cardStamped": "M2"}},
+    {"id": "E4", "place": "closeup_clock", "x": 1100, "y": 500, "reach": 300, "height": 3,
+     "feeling": "longing", "beats": 7, "card": "M3", "activeWhen": {}}
   ],
   "uv": [
     {"id": "U1", "place": "closeup_clock",
@@ -107,7 +117,7 @@
      "frame": {"x": 1000, "y": 420, "w": 380, "h": 340}, "card": "V1", "activeWhen": {}}
   ],
   "voices": [
-    {"id": "R1", "ghost": "g1", "rooms": ["study"],
+    {"id": "R1", "ghost": "g1", "rooms": ["study"], "weakRooms": ["hall"],
      "pieces": [
        {"id": 1, "dial": 310, "leftEnd": 4, "rightEnd": 0},
        {"id": 2, "dial": 655, "leftEnd": 0, "rightEnd": 4}
@@ -136,7 +146,11 @@
     {"id": "Z2", "type": "levers", "twist": "one_way", "level": "medium",
      "layout": {"levers": 2, "moves": {"a": ["hand"], "b": ["hand", "bell"]}, "goal": {"hand": 12, "bell": true}},
      "solutions": [{"pulls": ["a", "b"]}, {"pulls": ["b", "a"]}],
-     "opensWhen": {"hasItem": "winder"}}
+     "opensWhen": {"hasItem": "winder"}},
+    {"id": "Z3", "type": "tornThing", "level": "easy",
+     "layout": {"pieces": 4, "wide": 2, "high": 2},
+     "solutions": [[1, 2, 3, 4]], "opensWhen": {"hasItem": "torn_note"},
+     "gives": [{"kind": "card", "id": "C4"}]}
   ],
   "findings": [
     {"id": "F1", "stamp": "conflict", "pairs": [["W2", "C3"]], "mainConflict": true},
@@ -206,6 +220,7 @@
   "farewell": {
     "room": "hall",
     "ghost": "g1",
+    "items": ["winder"],
     "setup": [
       {"id": "lamp", "kind": "light", "options": ["lamp_on", "lamp_off"], "right": "lamp_off"},
       {"id": "spot", "kind": "place", "options": ["by_door", "by_clock", "by_stairs"], "right": "by_clock"},

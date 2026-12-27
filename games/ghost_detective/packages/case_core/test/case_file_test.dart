@@ -249,10 +249,13 @@ void main() {
         PortraitKind.letter,
       ]);
       expect(c.ghosts.single.falseBeliefCard, 'W2');
-      expect(c.people.first.facts.single.shownByCard, 'C3');
+      expect(c.people.first.facts.single.shownBy, 'C3');
       expect(c.rooms.map((r) => r.id), ['hall', 'study']);
       expect(c.closeUps.single.parentRoom, 'hall');
-      expect(c.items, hasLength(4));
+      expect(c.items, hasLength(5));
+      expect(c.items.last.opensPuzzle, 'Z3');
+      expect(c.items.last.usedAt, ['clock']);
+      expect(c.items.first.opensPuzzle, isNull);
       expect(c.cards, hasLength(11));
       expect(c.cards[4].nameChange, 'C2');
       expect(c.cards[2].nameChange, 'F1');
@@ -267,6 +270,9 @@ void main() {
       expect(c.uv.single.layers.last.stuff, UvStuff.sugar);
       expect(c.voices.first.order, [2, 1]);
       expect(c.voices.first.ghost, 'g1');
+      expect(c.voices.first.rooms, ['study']);
+      expect(c.voices.first.weakRooms, ['hall']);
+      expect(c.voices.last.weakRooms, isEmpty);
       expect(c.voices.last.isStation, isTrue);
       expect(c.voices.last.ghost, isNull);
       expect(c.voices.last.card, isNull);
@@ -276,9 +282,10 @@ void main() {
       expect(c.puzzles.map((p) => p.type), [
         PuzzleType.numberLock,
         PuzzleType.levers,
+        PuzzleType.tornThing,
       ]);
       expect(c.puzzles.first.layout['code'], [4, 1, 7]);
-      expect(c.puzzles.last.twist, 'one_way');
+      expect(c.puzzles[1].twist, 'one_way');
       expect(c.findings.map((f) => f.stamp), [
         StampRule.conflict,
         StampRule.match,
@@ -306,6 +313,7 @@ void main() {
       expect(box.needs, const HotspotTapped('diary'));
       expect(box.gives.single.equipment, Equipment.uv);
       expect(c.farewell!.ghost, 'g1');
+      expect(c.farewell!.items, ['winder']);
       expect(c.farewell!.beliefs.map((b) => b.ghost), [null, 'g1']);
       expect(c.farewell!.setup.last.kind, SetupKind.door);
       expect(c.goals[4].doneWhen, const FarewellStep(3));
@@ -476,19 +484,35 @@ void main() {
             'opensWhen': always,
           },
         ],
+        'panes': [
+          {
+            'id': 'P1',
+            'opensWhen': always,
+            'answers': [
+              {'id': 'yes'},
+              {'id': 'no'},
+            ],
+            'right': 'yes',
+          },
+        ],
         'ending': {'kindTruthWhen': always},
         'closingBonus': 0,
       };
       final c = readCase(json);
       expect(c.toJson(), json);
       expect(findLinkProblems(c, file: 'p001.json'), isEmpty);
-      // Without the room the start room points to nothing.
+      // Without the room the start room points to nothing, and a parcel
+      // needs its workbench.
       expect(
         findLinkProblems(
           readCase({...json}..remove('rooms')),
           file: 'p001.json',
-        ).single.toString(),
-        'p001.json: startRoom names "bench", but there is no such room',
+        ).map((p) => p.toString()),
+        [
+          'p001.json: rooms has 0 rooms, but a parcel has exactly one room: '
+              'its workbench',
+          'p001.json: startRoom names "bench", but there is no such room',
+        ],
       );
       expect(c.address, isNull);
       expect(c.farewell, isNull);
@@ -508,6 +532,13 @@ void main() {
           startRoom: 'bench',
           rooms: [
             Room(id: 'bench', picture: 'r_office_bench_a', mapX: 0, mapY: 0),
+          ],
+          panes: [
+            Pane(
+              id: 'P1',
+              answers: [Answer('yes'), Answer('no')],
+              right: 'yes',
+            ),
           ],
           ending: Ending(),
           closingBonus: 0,
@@ -545,7 +576,7 @@ void main() {
       'look': 'ghost_ada',
       'falseBeliefCard': 'W2',
     },
-    required: {'id', 'personId', 'beats', 'look', 'falseBeliefCard'},
+    required: {'id', 'personId', 'beats', 'look'},
     read: GhostInfo.read,
   );
   checkModel(
@@ -554,7 +585,7 @@ void main() {
       'id': 'ada',
       'portrait': 'photo',
       'facts': [
-        {'id': 'wound_clock', 'shownByCard': 'C3'},
+        {'id': 'wound_clock', 'shownBy': 'C3'},
       ],
     },
     required: {'id', 'portrait'},
@@ -562,8 +593,8 @@ void main() {
   );
   checkModel(
     'PersonFact',
-    full: {'id': 'wound_clock', 'shownByCard': 'C3'},
-    required: {'id', 'shownByCard'},
+    full: {'id': 'wound_clock', 'shownBy': 'C3'},
+    required: {'id', 'shownBy'},
     read: PersonFact.read,
   );
   checkModel(

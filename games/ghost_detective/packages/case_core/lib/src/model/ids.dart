@@ -6,7 +6,7 @@ enum ContentIdKind {
   tutorial('t', 2),
   story('s', 2),
   house('h', 3),
-  cold('c', 2),
+  cold('c', 3),
   odd('o', 2),
   parcel('p', 3),
   cabinet('z', 3),
@@ -44,6 +44,7 @@ enum ContentIdKind {
 final RegExp _digits = RegExp(r'^[0-9]+$');
 final RegExp _local = RegExp(r'^[A-Za-z0-9_]+$');
 final RegExp _address = RegExp(r'^[a-z]+[0-9]+$');
+final RegExp _sharedPicture = RegExp(r'^r_[a-z]+(_[a-z]+)+_[a-z]$');
 final RegExp _roomPicture = RegExp(r'^r_[a-z]+[0-9]+(_[a-z]+)+_[a-z]$');
 
 /// A short id inside a case, such as `C4` or `wall_light`.
@@ -52,8 +53,14 @@ bool isLocalId(String id) => _local.hasMatch(id);
 /// An address, such as `kl2`.
 bool isAddressId(String id) => _address.hasMatch(id);
 
-/// A room picture, such as `r_kl2_parlour_a`.
+/// A room picture of an address, such as `r_kl2_parlour_a`.
 bool isRoomPictureId(String id) => _roomPicture.hasMatch(id);
+
+/// A room picture that belongs to no address, such as `r_town_records_a`:
+/// `r_`, a group without digits, one or more words, and one letter. The
+/// group is `town` for a shared place, `story` for the special room of a
+/// story case and `office` for the office.
+bool isSharedRoomPictureId(String id) => _sharedPicture.hasMatch(id);
 
 /// The id of a thing outside its case, such as `h017/C4`.
 class FullId {

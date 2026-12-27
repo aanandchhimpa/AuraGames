@@ -269,7 +269,7 @@ class GhostInfo extends ModelData {
     required this.personId,
     required this.beats,
     required this.look,
-    required this.falseBeliefCard,
+    this.falseBeliefCard,
   });
 
   static GhostInfo read(JsonNode node) => node.object(
@@ -278,7 +278,7 @@ class GhostInfo extends ModelData {
       personId: r.id('personId'),
       beats: r.integer('beats'),
       look: r.string('look'),
-      falseBeliefCard: r.id('falseBeliefCard'),
+      falseBeliefCard: r.maybe('falseBeliefCard')?.id,
     ),
   );
 
@@ -292,8 +292,9 @@ class GhostInfo extends ModelData {
   final String look;
 
   /// The radio card with the one thing that this ghost has wrong. A voice
-  /// or an answer of this ghost gives it.
-  final String falseBeliefCard;
+  /// or an answer of this ghost gives it. Null: no radio card of this file
+  /// holds a false belief, as in a file without the radio.
+  final String? falseBeliefCard;
 
   @override
   Map<String, Object?> toJson() => {
@@ -301,7 +302,7 @@ class GhostInfo extends ModelData {
     'personId': personId,
     'beats': beats,
     'look': look,
-    'falseBeliefCard': falseBeliefCard,
+    'falseBeliefCard': ?falseBeliefCard,
   };
 }
 
@@ -333,19 +334,21 @@ class Person extends ModelData {
   };
 }
 
-/// A fact about a person. The journal shows it when the player has the card.
+/// A fact about a person. The journal shows it when the player has the card
+/// or the finding.
 class PersonFact extends ModelData {
-  const PersonFact(this.id, {required this.shownByCard});
+  const PersonFact(this.id, {required this.shownBy});
 
-  static PersonFact read(JsonNode node) => node.object(
-    (r) => PersonFact(r.id('id'), shownByCard: r.id('shownByCard')),
-  );
+  static PersonFact read(JsonNode node) =>
+      node.object((r) => PersonFact(r.id('id'), shownBy: r.id('shownBy')));
 
   final String id;
-  final String shownByCard;
+
+  /// A card or a finding.
+  final String shownBy;
 
   @override
-  Map<String, Object?> toJson() => {'id': id, 'shownByCard': shownByCard};
+  Map<String, Object?> toJson() => {'id': id, 'shownBy': shownBy};
 }
 
 /// An electric circuit with its switch. A condition asks with `switchIs`.

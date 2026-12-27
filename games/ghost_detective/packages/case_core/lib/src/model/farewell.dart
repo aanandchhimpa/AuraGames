@@ -17,6 +17,7 @@ class Farewell extends ModelData {
     required this.room,
     this.livingPerson,
     this.ghost,
+    this.items = const [],
     this.setup = const [],
     this.beliefs = const [],
     this.choices = const [],
@@ -28,6 +29,7 @@ class Farewell extends ModelData {
       room: r.id('room'),
       livingPerson: r.maybe('livingPerson')?.id,
       ghost: r.maybe('ghost')?.id,
+      items: r.list('items', (item) => item.id),
       setup: r.list('setup', SetupStep.read),
       beliefs: r.list('beliefs', Belief.read),
       choices: r.list('choices', KindChoice.read),
@@ -44,6 +46,11 @@ class Farewell extends ModelData {
   /// The ghost that speaks, if the case has more than one. A [Belief] may
   /// name another one.
   final String? ghost;
+
+  /// The items that this scene uses: in the set-up, in an answer or in the
+  /// gesture. Such an item stays in the bag until the Farewell and leaves it
+  /// after the Farewell.
+  final List<String> items;
 
   /// Not in house files.
   final List<SetupStep> setup;
@@ -62,6 +69,7 @@ class Farewell extends ModelData {
     'room': room,
     'livingPerson': ?livingPerson,
     'ghost': ?ghost,
+    'items': ?unlessEmpty(items),
     'setup': ?jsonOf(setup),
     'beliefs': ?jsonOf(beliefs),
     'choices': ?jsonOf(choices),
