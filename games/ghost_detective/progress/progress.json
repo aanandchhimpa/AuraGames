@@ -223,8 +223,15 @@
           "id": "F-08",
           "title": "Write the tutorial case and the example case as real data files",
           "role": "Writer",
+          "state": "done",
+          "note": "Both cases load as real data. 803 tests pass. The test found 17 gaps in the data format and 16 unclear places in the documents."
+        },
+        {
+          "id": "F-08b, D12",
+          "title": "Close the gaps the first real cases found, in the data format and in the documents",
+          "role": "Developer, Game designer",
           "state": "doing",
-          "note": "The first real test of the data model."
+          "note": ""
         },
         {
           "id": "B1",
@@ -451,6 +458,7 @@
     "Content is built in batches: about 50 hours of play first, then 100, 200, 300 and 500. One batch is finished and tested before the next starts."
   ],
   "log": [
+    "27 Dec: The tutorial and the example case now exist as real game data and load without errors.",
     "27 Dec: Art polish accepted: Nora's six expressions, a ghost hiding behind the coat stand, much smaller ghost files.",
     "27 Dec: Case model gaps, town data and economy numbers merged (767 tests).",
     "27 Dec: Owner chose the game name: Lampwisp.",
