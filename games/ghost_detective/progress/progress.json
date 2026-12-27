@@ -209,8 +209,15 @@
           "id": "F-05..06",
           "title": "Case data model: rooms, cards, readings, findings, lantern panes, whole case file",
           "role": "Developer",
+          "state": "done",
+          "note": "Merged after independent review and fixes. 525 tests pass. The tutorial case now fits the model on paper."
+        },
+        {
+          "id": "F-06b, F-07",
+          "title": "Close the last gaps in the case model; add the town, chapters and economy numbers as data",
+          "role": "Developer",
           "state": "doing",
-          "note": "470 tests pass. Review: the model could not yet hold the tutorial case (3 serious points). Being fixed before merge."
+          "note": "On its own branch, reviewed before merge."
         },
         {
           "id": "B1",
@@ -394,6 +401,7 @@
     "Content is built in batches: about 50 hours of play first, then 100, 200, 300 and 500. One batch is finished and tested before the next starts."
   ],
   "log": [
+    "27 Dec: Case data model merged (525 tests). A review first found the tutorial case did not fit; fixed before merge.",
     "27 Dec: Documents cleaned: old engine and art notes removed, 15 contradictions settled, download estimate now about 182 MB.",
     "27 Dec: Batch plan accepted. Batch 1 is the tutorial and chapters 1-4, about 53 hours of play.",
     "27 Dec: UI style document accepted, with a rendered picture of the real buttons, cards and hint window.",
