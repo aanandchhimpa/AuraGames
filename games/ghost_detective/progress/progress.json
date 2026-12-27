@@ -251,8 +251,8 @@
           "id": "F-36c",
           "title": "Art polish: show Nora's mouth so her expressions differ; thicker ghost lines; ghosts that can hide behind furniture",
           "role": "Artist",
-          "state": "todo",
-          "note": ""
+          "state": "done",
+          "note": "Nora has six clear expressions. Ghosts have stronger lines and can hide behind furniture. A ghost file went from 90 KB to 16 KB. All 58 art checks pass."
         }
       ]
     },
@@ -451,6 +451,7 @@
     "Content is built in batches: about 50 hours of play first, then 100, 200, 300 and 500. One batch is finished and tested before the next starts."
   ],
   "log": [
+    "27 Dec: Art polish accepted: Nora's six expressions, a ghost hiding behind the coat stand, much smaller ghost files.",
     "27 Dec: Case model gaps, town data and economy numbers merged (767 tests).",
     "27 Dec: Owner chose the game name: Lampwisp.",
     "27 Dec: New ghost design and Nora's adult portrait accepted. The office picture now shows the tutorial ghost, Ambrose.",

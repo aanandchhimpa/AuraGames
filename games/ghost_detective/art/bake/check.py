@@ -28,6 +28,12 @@ MAX_HOTSPOTS = 8
 BASE_KB_MAX = 400            # 03 8.3: 0.4 MB for each room picture
 PATCH_KB_EACH = 25           # 03 8.3: 6 patches of 25 KB for each room
 PATCH_COUNT_BUDGET = 6
+# Ghosts (F-36c). The reasons for these numbers are in docs/evidence/F-36c_art.md and in check_ghost below.
+GHOST_MASS_MIN = 12.0        # L*: the figure against the room behind it, over head or body
+GHOST_PART_MIN = 1500        # px: at least this much of head or body must show, or the part counts as hidden
+GHOST_WEBP_QUALITY = 80
+GHOST_KB_MAX = 25            # proposed budget for one ghost pose (sprite stored at 2/3 size, q80, no baked glow)
+GHOST_GLOW_KB_MAX = 8        # shared glow sprites, one for the whole game
 
 # UI columns in stage pixels (x0, y0, x1, y1), from 09 section 5.1.
 # view = the part of the 2400 px picture that the phone shows. Buttons are 150 wide; the tray is 182 (162 on 16:9).
@@ -144,6 +150,76 @@ def check_taps(taps, masks, pictures):
                         f'Plain averages: {obj_mean:.1f} and {back_mean:.1f}'))
         in_mid = a['x'] >= MIDDLE[0] and a['x'] + a['w'] <= MIDDLE[1]
         out.append((f'{key} in the middle 1600', in_mid, f"tap area x {a['x']}..{a['x'] + a['w']} (allowed {MIDDLE[0]}..{MIDDLE[1]})"))
+    return out
+
+
+def check_front_cut(key, base_rgb, over_rgb):
+    """A front layer cut from the room is laid over the base picture. Nothing may change that an eye can see."""
+    d = np.abs(base_rgb.astype(int) - over_rgb.astype(int)).max(axis=-1)
+    share = 100 * float((d > 24).mean())
+    return [(f'front layer {key} lies exactly on the room', share < 0.05 and float(d.mean()) < 1.0,
+             f'laid over the base: average change {float(d.mean()):.2f} of 255, largest {int(d.max())}, '
+             f'{share:.3f}% of pixels change by more than 24 (limit 0.05%; the rest is WebP noise at the edges)')]
+
+
+def check_ghost(key, look_rgb, behind_rgb, figure, parts, hidden='nothing'):
+    """Can a ghost be seen where it stands? Rule added in F-36c.
+
+    look_rgb   the room as the app shows it WITH this ghost (see-through 90 %, its glow, lamp glow, vignette)
+    behind_rgb the same room WITHOUT the ghost
+    figure     where the solid figure shows (not its fade, not the part behind a front layer)
+    parts      {'head': (x0, y0, x1, y1), 'body': ...} from the ghost kit
+
+    Everything is measured in L*, which is the grey picture: so a pass is also a pass without colour.
+    Two numbers for head and for body:
+      mass  = | middle L* of the figure  -  middle L* of the room at the same pixels without the ghost |
+              Does the ghost change the place where it stands? A pale face on pale glass gives almost 0.
+      edge  = | middle L* of the outer 7 px of the figure (its line)  -  middle L* of the 12 px outside it |
+              Does its outline stand out? Printed for information only.
+    A part passes when mass >= 12.
+      Why the mass and not the edge: looked at in F-36c, full size and phone size, colour and grey.
+        - body on the dark door: mass 16, edge 18 -> clear. The pale shape does the work, the line is near the ground.
+        - head on the bright door glass: mass 16, edge 42 -> clear.
+        - body in front of radio, window sill and cabinet: mass 10, edge 8 -> can be found, but weak; lost in grey.
+        - the F-36b head (almost white face on cream glass): edge high, mass about 7 -> an empty outline, weak.
+      So a strong line alone does not hold a figure at phone size (the line is 2.5 px there), and a figure with
+      enough mass reads even where its line does not. 12 lies between the weak cases (7, 10) and the clear ones (16+).
+      R7's 20 is for things that must be found and tapped; a ghost is larger, glows and moves, so less is enough.
+    A part of which less than 1500 px show (a ghost that hides) is listed, not tested; at least one part must be tested.
+    """
+    L, B = lstar(look_rgb), lstar(behind_rgb)
+    out, tested = [], 0
+    ring_all = _grow(figure, 14) & ~_grow(figure, 2)
+    line_all = figure & _grow(~figure, 7)
+    for name, (x0, y0, x1, y1) in parts.items():
+        box = np.zeros(figure.shape, bool)
+        box[max(y0, 0):y1, max(x0, 0):x1] = True
+        m = figure & box
+        px = int(m.sum())
+        if px < GHOST_PART_MIN:
+            out.append((f'ghost {key}: {name} can be seen', True, f'not tested: only {px} px show (hidden: {hidden})'))
+            continue
+        tested += 1
+        big = np.zeros(figure.shape, bool)
+        big[max(y0 - 16, 0):y1 + 16, max(x0 - 16, 0):x1 + 16] = True
+        mass = abs(float(np.median(L[m])) - float(np.median(B[m])))
+        ln_, rg = line_all & box, ring_all & big
+        edge = abs(float(np.median(L[ln_])) - float(np.median(L[rg]))) if ln_.any() and rg.any() else 0.0
+        ok = mass >= GHOST_MASS_MIN
+        out.append((f'ghost {key}: {name} can be seen', ok,
+                    f'figure L* {float(np.median(L[m])):.1f}, room behind it L* {float(np.median(B[m])):.1f}, mass {mass:.1f} (at least {GHOST_MASS_MIN:.0f}); '
+                    f'its line L* {float(np.median(L[ln_])):.1f}, just outside L* {float(np.median(L[rg])):.1f}, edge {edge:.1f} (for information); '
+                    f'{px} px show; hidden: {hidden}'))
+    out.append((f'ghost {key}: something of it shows', tested > 0, f'{tested} of {len(parts)} parts large enough to test'))
+    return out
+
+
+def check_ghost_sizes(ghost_bytes, glow_bytes):
+    out = []
+    for k, v in ghost_bytes.items():
+        out.append((f'size of ghost sprite {k}', v / 1024 <= GHOST_KB_MAX, f'{v / 1024:.1f} KB (proposed budget {GHOST_KB_MAX} KB for one pose)'))
+    for k, v in glow_bytes.items():
+        out.append((f'size of shared sprite {k}', v / 1024 <= GHOST_GLOW_KB_MAX, f'{v / 1024:.1f} KB (proposed budget {GHOST_GLOW_KB_MAX} KB, once for the whole game)'))
     return out
 
 

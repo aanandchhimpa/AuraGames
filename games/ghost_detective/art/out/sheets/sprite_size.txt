@@ -1,0 +1,7 @@
+A  glow baked in, full size, q88 (the F-36b way)      450 x  773 px    89.6 KB
+B  no glow, full size, q88                            265 x  530 px    26.2 KB
+C  no glow, full size, q80                            265 x  530 px    22.3 KB
+D  no glow, 2/3 size, q80  << chosen                  177 x  353 px    16.2 KB
+E  no glow, 1/2 size, q80                             132 x  265 px    11.6 KB
+F  no glow, 2/3 size, q60                             177 x  353 px    13.8 KB
+G  no glow, 1/3 size, q80                              88 x  177 px     7.2 KB

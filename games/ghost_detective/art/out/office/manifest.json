@@ -109,18 +109,112 @@
    "w": 252,
    "h": 388,
    "scale": 1,
-   "offWhen": null
+   "offWhen": null,
+   "behind": null,
+   "cutFrom": null,
+   "shared": false,
+   "who": null,
+   "pose": null,
+   "anchor": null
+  },
+  {
+   "id": "front_coat_stand",
+   "kind": "front",
+   "file": "r_office_a__front_coat_stand.webp",
+   "x": 390,
+   "y": 216,
+   "w": 230,
+   "h": 694,
+   "scale": 1,
+   "offWhen": null,
+   "behind": null,
+   "cutFrom": "coat_stand",
+   "shared": false,
+   "who": null,
+   "pose": null,
+   "anchor": null
   },
   {
    "id": "ghost_shy",
    "kind": "ghost",
    "file": "r_office_a__ghost_shy.webp",
-   "x": 1620,
-   "y": 156,
-   "w": 452,
-   "h": 774,
-   "scale": 1,
-   "offWhen": null
+   "x": 1704,
+   "y": 366,
+   "w": 266,
+   "h": 530,
+   "scale": 1.5,
+   "offWhen": null,
+   "behind": null,
+   "cutFrom": null,
+   "shared": false,
+   "who": "ambrose",
+   "pose": "lost",
+   "anchor": [
+    1846,
+    470,
+    1.04
+   ]
+  },
+  {
+   "id": "ghost_hide",
+   "kind": "ghost",
+   "file": "r_office_a__ghost_hide.webp",
+   "x": 464,
+   "y": 320,
+   "w": 276,
+   "h": 532,
+   "scale": 1.5,
+   "offWhen": null,
+   "behind": "front_coat_stand",
+   "cutFrom": null,
+   "shared": false,
+   "who": "ambrose",
+   "pose": "hide",
+   "anchor": [
+    606,
+    426,
+    1.04
+   ]
+  },
+  {
+   "id": "ghost_glow",
+   "kind": "ghostGlow",
+   "file": "shared__ghost_glow.webp",
+   "x": 984,
+   "y": 198,
+   "w": 432,
+   "h": 744,
+   "scale": 4,
+   "offWhen": null,
+   "behind": null,
+   "cutFrom": null,
+   "shared": true,
+   "who": null,
+   "pose": null,
+   "anchor": [
+    1200,
+    500
+   ]
+  },
+  {
+   "id": "ghost_peace_light",
+   "kind": "ghostGlow",
+   "file": "shared__ghost_peace_light.webp",
+   "x": 996,
+   "y": 152,
+   "w": 408,
+   "h": 678,
+   "scale": 4,
+   "offWhen": null,
+   "behind": null,
+   "cutFrom": null,
+   "shared": true,
+   "who": null,
+   "pose": null,
+   "anchor": [
+    1200,
+    500
+   ]
   },
   {
    "id": "glow_lamp",
@@ -131,7 +225,13 @@
    "w": 1116,
    "h": 818,
    "scale": 2,
-   "offWhen": "lamp_off"
+   "offWhen": "lamp_off",
+   "behind": null,
+   "cutFrom": null,
+   "shared": false,
+   "who": null,
+   "pose": null,
+   "anchor": null
   }
  ],
  "hotspotShapes": [
@@ -433,9 +533,19 @@
    "sha256": "8d3202eed0cdfebf80b2d588cadd58ea24c0b3078c3a18d0e773ee7a126e84eb"
   },
   {
+   "file": "r_office_a__front_coat_stand.webp",
+   "bytes": 32128,
+   "sha256": "207f406949bdae6f8b3399c3d603acad2ea1a04a497d01e02fe712aa23858d09"
+  },
+  {
+   "file": "r_office_a__ghost_hide.webp",
+   "bytes": 16798,
+   "sha256": "8f83771f3371095b1863599e3916f247636228e1467557c3d2208cc65bb16fc7"
+  },
+  {
    "file": "r_office_a__ghost_shy.webp",
-   "bytes": 91120,
-   "sha256": "1a8bca097eb83753c020639cf2552b92c6ec5171cce2d09ad322025ada1203a5"
+   "bytes": 16446,
+   "sha256": "bc6de39aeebbd6f7f2026c261d06eb6d13b18f79c089aee4a3920fb4bbb80518"
   },
   {
    "file": "r_office_a__glow_lamp.webp",
@@ -511,6 +621,16 @@
    "file": "r_office_a__mask_red_box__box_open.webp",
    "bytes": 198,
    "sha256": "d861179a5e7a9063f42ed18267d5c31c54bc0b5fb98fadde7e928924341ccc96"
+  },
+  {
+   "file": "shared__ghost_glow.webp",
+   "bytes": 5872,
+   "sha256": "6ede4912834ddd8bb59b84df1a74d344623e9261118fbae11581442773d687e0"
+  },
+  {
+   "file": "shared__ghost_peace_light.webp",
+   "bytes": 5122,
+   "sha256": "342f25dc701f59e6d13809b2cad737958120c02106833872013bc287f2279435"
   }
  ]
 }

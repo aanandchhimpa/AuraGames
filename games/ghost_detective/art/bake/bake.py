@@ -28,7 +28,6 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import threading
 import time
 from pathlib import Path
 
@@ -49,23 +48,64 @@ PHONE_W = 870                # a 14 cm wide phone picture on this screen (R7 rul
 
 
 # ---------------------------------------------------------------- Chrome, one at a time
+# The bake waits only for the Chrome IT started (F-36c). Each headless Chrome is started inside its own Windows
+# "job object": every helper process that this Chrome starts belongs to the same job, and the job can be asked
+# how many of its processes are still alive. The owner's own browser is never counted, never waited for and
+# never stopped. (Before, the bake counted every chrome.exe on the PC and waited 10 s per render whenever the
+# owner's browser opened a tab.) On other systems the bake simply waits for the process it started.
 
-def chrome_count():
-    """Number of chrome.exe processes on this PC (ours and the user's own)."""
-    out = subprocess.run(['tasklist', '/FI', 'IMAGENAME eq chrome.exe', '/FO', 'CSV', '/NH'], capture_output=True, text=True).stdout
-    return sum(1 for line in out.splitlines() if line.lower().startswith('"chrome.exe"'))
+class _Job:
+    """A Windows job object round one process tree. Standard library only (ctypes)."""
+
+    def __init__(self):
+        import ctypes
+        from ctypes import wintypes
+        self.c = ctypes
+        self.k = ctypes.WinDLL('kernel32', use_last_error=True)
+        self.k.CreateJobObjectW.restype = wintypes.HANDLE
+        self.k.CreateJobObjectW.argtypes = [ctypes.c_void_p, wintypes.LPCWSTR]
+        self.k.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
+        self.k.QueryInformationJobObject.argtypes = [wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD, ctypes.c_void_p]
+        self.k.TerminateJobObject.argtypes = [wintypes.HANDLE, wintypes.UINT]
+        self.k.CloseHandle.argtypes = [wintypes.HANDLE]
+        self.h = self.k.CreateJobObjectW(None, None)
+        if not self.h:
+            raise OSError('CreateJobObjectW failed')
+
+    def add(self, proc):
+        if not self.k.AssignProcessToJobObject(self.h, int(proc._handle)):
+            raise OSError('AssignProcessToJobObject failed')
+
+    def alive(self):
+        """Number of processes of this job that still run."""
+        c = self.c
+
+        class Info(c.Structure):                 # JOBOBJECT_BASIC_ACCOUNTING_INFORMATION
+            _fields_ = [('a', c.c_longlong), ('b', c.c_longlong), ('c1', c.c_longlong), ('d', c.c_longlong),
+                        ('faults', c.c_ulong), ('total', c.c_ulong), ('active', c.c_ulong), ('terminated', c.c_ulong)]
+        info = Info()
+        if not self.k.QueryInformationJobObject(self.h, 1, c.byref(info), c.sizeof(info), None):
+            return 0
+        return int(info.active)
+
+    def kill(self):
+        self.k.TerminateJobObject(self.h, 1)     # only the processes of this job: the Chrome we started
+
+    def close(self):
+        self.k.CloseHandle(self.h)
 
 
 class Renderer:
     def __init__(self):
         self.profile = Path(tempfile.mkdtemp(prefix='ghost_bake_chrome_'))
-        self.baseline = chrome_count()
         self.peak = 0
         self.seconds = []
+        self.waits = []                           # seconds spent waiting for our helpers after each render
         self.left_over = 0
+        self.pids = []
 
-    def shot(self, svg: Path, png: Path, see_through=False):
-        cmd = [CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', f'--window-size={W},{H}',
+    def shot(self, svg: Path, png: Path, see_through=False, size=(W, H)):
+        cmd = [CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', f'--window-size={size[0]},{size[1]}',
                '--force-device-scale-factor=1', '--no-first-run', '--no-default-browser-check', '--disable-extensions',
                '--disable-background-networking', '--disable-component-update', '--disable-sync', '--disable-default-apps',
                '--mute-audio', '--in-process-gpu',
@@ -75,38 +115,51 @@ class Renderer:
         cmd.append(svg.resolve().as_uri())
         if png.exists():
             png.unlink()
-        stop = threading.Event()
-
-        def watch():
-            while not stop.is_set():
-                self.peak = max(self.peak, chrome_count() - self.baseline)
-                stop.wait(0.4)
         t0 = time.perf_counter()
-        proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        th = threading.Thread(target=watch, daemon=True)
-        th.start()
+        job = None
+        if os.name == 'nt':
+            import ctypes
+            job = _Job()
+            # started asleep, put into the job, then woken: so no helper can be born outside the job
+            proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=0x00000004)
+            try:
+                job.add(proc)
+            finally:
+                ctypes.WinDLL('ntdll').NtResumeProcess(ctypes.c_void_p(int(proc._handle)))
+        else:
+            proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.pids.append(proc.pid)
         try:
-            proc.wait(timeout=180)
-        except subprocess.TimeoutExpired:
-            subprocess.run(['taskkill', '/PID', str(proc.pid), '/T', '/F'], capture_output=True)   # only the one we started
-            raise SystemExit(f'Chrome did not finish {svg.name} in 180 s')
+            while True:
+                try:
+                    proc.wait(timeout=0.3)
+                    break
+                except subprocess.TimeoutExpired:
+                    if job:
+                        self.peak = max(self.peak, job.alive())
+                    if time.perf_counter() - t0 > 180:
+                        job.kill() if job else proc.kill()                     # only the one we started
+                        raise SystemExit(f'Chrome did not finish {svg.name} in 180 s')
+            self.seconds.append(time.perf_counter() - t0)
+            t1 = time.perf_counter()
+            if job:                                # wait until every helper process of THIS Chrome is gone
+                while job.alive() and time.perf_counter() - t1 < 10:
+                    time.sleep(0.05)
+                if job.alive():
+                    self.left_over += job.alive()
+                    job.kill()
+            self.waits.append(time.perf_counter() - t1)
         finally:
-            stop.set()
-            th.join()
-        self.seconds.append(time.perf_counter() - t0)
-        for _ in range(40):                       # wait until every helper process of this Chrome is gone
-            if chrome_count() <= self.baseline:
-                break
-            time.sleep(0.25)
+            if job:
+                job.close()
         if not png.exists():
             raise SystemExit(f'Chrome wrote no picture for {svg.name}')
         im = Image.open(png)
-        if im.size != (W, H):
-            raise SystemExit(f'{png.name} is {im.size}, expected {(W, H)}')
+        if im.size != tuple(size):
+            raise SystemExit(f'{png.name} is {im.size}, expected {tuple(size)}')
         return im
 
     def close(self):
-        self.left_over = max(0, chrome_count() - self.baseline)
         shutil.rmtree(self.profile, ignore_errors=True)
 
 
@@ -268,6 +321,8 @@ def bake(name, quality=88):
     times['masks'] = time.perf_counter() - lap
     lap = time.perf_counter()
     # 5. sprites -------------------------------------------------------------
+    # sprite_img holds what the APP would draw: for a sprite that is stored smaller (scale > 1) the shipped file,
+    # opened again and scaled up. So previews and checks see the real quality.
     sprites, sprite_img = [], {}
     for s in room.SPRITES:
         im = png[s['id']]
@@ -276,8 +331,13 @@ def bake(name, quality=88):
             a = np.asarray(im)[..., 3]
             if a.min() == 255:
                 raise SystemExit(f"sprite {s['id']}: Chrome gave no see-through background")
-            bb = bbox_of(a > 2)
-            scale = 1
+            bb = bbox_of(a > 2)                  # cut tight
+            if s.get('cutFrom'):
+                # A front layer cut from the room: the SHAPE comes from the thing painted alone, the COLOUR from the
+                # base picture itself. So it carries the light and the shadows that fall on it in the room, and laid
+                # over the base it changes nothing. (Limit: nothing else may stand in front of the thing in the base.)
+                im = Image.merge('RGBA', (*png['base'].convert('RGB').split(), im.getchannel('A')))
+            scale = s.get('scale', 1)
         else:                                    # glow on a dark page: kept at half size, the app adds it ("screen")
             im = im.convert('RGB')
             bb = bbox_of(np.asarray(im).max(axis=-1) > 3)
@@ -286,11 +346,19 @@ def bake(name, quality=88):
         x0, y0 = x0 - x0 % 2, y0 - y0 % 2
         x1, y1 = min(x1 + (x1 - x0) % 2, W), min(y1 + (y1 - y0) % 2, H)
         crop = im.crop((x0, y0, x1, y1))
+        small = crop.resize((round((x1 - x0) / scale), round((y1 - y0) / scale)), Image.LANCZOS) if scale != 1 else crop
+        fname = f"shared__{s['id']}.webp" if s.get('shared') else f"{rid}__{s['id']}.webp"
+        q = quality if s['alpha'] and s['kind'] != 'ghostGlow' else 80
+        if s['kind'] == 'ghost':
+            q = CK.GHOST_WEBP_QUALITY
+        f = ship(small, fname, quality=q)
+        if scale != 1 and s['alpha']:
+            crop = Image.open(out / f).convert('RGBA').resize(crop.size, Image.BICUBIC)
         sprite_img[s['id']] = (crop, x0, y0)
-        small = crop.resize(((x1 - x0) // scale, (y1 - y0) // scale), Image.LANCZOS) if scale > 1 else crop
-        f = ship(small, f"{rid}__{s['id']}.webp", quality=quality if s['alpha'] else 80)
         sprites.append({'id': s['id'], 'kind': s['kind'], 'file': f, 'x': x0, 'y': y0, 'w': x1 - x0, 'h': y1 - y0, 'scale': scale,
-                        'offWhen': s.get('offWhen'), 'important': bool(s.get('important'))})
+                        'offWhen': s.get('offWhen'), 'important': bool(s.get('important')), 'behind': s.get('behind'),
+                        'cutFrom': s.get('cutFrom'), 'shared': bool(s.get('shared')), 'who': s.get('who'), 'pose': s.get('pose'),
+                        'anchor': list(s['at']) if s.get('at') else None})
 
     times['sprites'] = time.perf_counter() - lap
     lap = time.perf_counter()
@@ -331,7 +399,10 @@ def bake(name, quality=88):
             'slots': [],
             'moods': room.MOODS,
         },
-        'layers': [{k: s[k] for k in ('id', 'kind', 'file', 'x', 'y', 'w', 'h', 'scale', 'offWhen')} for s in sprites],
+        # behind: this ghost is drawn UNDER the front layer of that id. cutFrom: the front layer is also part of the base picture.
+        # anchor: x, y, scale of a ghost placement (x = middle, y = base of the neck); the shared glow is painted round its own anchor.
+        'layers': [{k: s[k] for k in ('id', 'kind', 'file', 'x', 'y', 'w', 'h', 'scale', 'offWhen', 'behind', 'cutFrom', 'shared', 'who', 'pose', 'anchor')}
+                   for s in sprites],
         'hotspotShapes': [{k: t[k] for k in ('id', 'kind', 'when', 'goneWhen', 'mask', 'visible', 'tapArea', 'tapAreaEasy')} for t in taps],
         'files': [{'file': f, 'bytes': b, 'sha256': sha(out / f)} for f, b in sorted(files.items())],
     }
@@ -354,8 +425,37 @@ def bake(name, quality=88):
     results += CK.check_brightness(np.asarray(Image.open(out / base_file).convert('RGB')), 'the base picture')
     results += CK.check_brightness(np.asarray(Image.open(prev / 'app_look.png').convert('RGB')), 'the room with glow, ghost and vignette (as the app shows it)')
     results += CK.check_taps(taps, masks, pictures)
+    # front layers cut from the room: laid over the base they must change nothing that can be seen
+    shipped_base = Image.open(out / base_file).convert('RGB')
+    for s in sprites:
+        if s['kind'] == 'front' and s['cutFrom']:
+            crop, x, y = sprite_img[s['id']]
+            over = shipped_base.convert('RGBA')
+            over.alpha_composite(crop, (x, y))
+            results += CK.check_front_cut(s['id'], np.asarray(shipped_base), np.asarray(over.convert('RGB')))
+    # ghosts: can each one be seen where it stands?
+    base_look = app_look(shipped_base, sprite_img, sprites, ghost=None)
+    for s in sprites:
+        if s['kind'] == 'ghost':
+            crop, x, y = sprite_img[s['id']]
+            fig = np.zeros((H, W), bool)
+            a = np.asarray(crop)[..., 3]
+            fig[y:y + a.shape[0], x:x + a.shape[1]] = a >= 200
+            hidden = 'nothing'
+            if s['behind']:
+                fc, fx, fy = sprite_img[s['behind']]
+                fa = np.asarray(fc)[..., 3]
+                cover = np.zeros((H, W), bool)
+                cover[fy:fy + fa.shape[0], fx:fx + fa.shape[1]] = fa > 128
+                fig_all = int(fig.sum())
+                fig &= ~cover
+                hidden = f"{100 - 100 * int(fig.sum()) / max(fig_all, 1):.0f}% of the figure is behind {s['behind']}"
+            look = app_look(shipped_base, sprite_img, sprites, ghost=s['id'])
+            results += CK.check_ghost(s['id'], np.asarray(look), np.asarray(base_look), fig, room.ghost_parts(s['id']), hidden)
+    results += CK.check_ghost_sizes({s['id']: files[s['file']] for s in sprites if s['kind'] == 'ghost'},
+                                    {s['id']: files[s['file']] for s in sprites if s['kind'] == 'ghostGlow'})
     things = [dict(key=t['key'], **t['visible']) for t in taps]
-    for s in sprites:                            # of the ghost only the solid body counts, not its faint halo
+    for s in sprites:                            # of the ghost only the solid body counts, not its faint fade
         if s['important']:
             crop, x, y = sprite_img[s['id']]
             bx0, by0, bx1, by1 = bbox_of(np.asarray(crop)[..., 3] > 128)
@@ -375,9 +475,10 @@ def bake(name, quality=88):
         f'(patches {times["patches"]:.1f}, masks {times["masks"]:.1f}, sprites {times["sprites"]:.1f}, proof {times["proof"]:.1f}, manifest {times["manifest"]:.1f})\n'
         f'  previews {times["previews"]:.1f} s, checks {times["checks"]:.1f} s (not part of the bake time)\n\n'
         f'CHROME\n  one Chrome program at a time ({len(jobs)} runs, one after the other)\n'
-        f'  chrome.exe processes before the bake: {r.baseline} (not ours)\n'
-        f'  most chrome.exe processes of ours at one moment: {r.peak} (one headless Chrome = main process + its helpers)\n'
-        f'  processes of ours left after the bake: {r.left_over}\n')
+        f'  only the Chrome that the bake started is counted and waited for (its own job object); other Chrome windows are ignored\n'
+        f'  most processes of ours at one moment: {r.peak} (one headless Chrome = main process + its helpers)\n'
+        f'  waiting for our helpers to end after a render: {sum(r.waits):.1f} s in all, longest {max(r.waits):.2f} s\n'
+        f'  processes of ours that had to be stopped after 10 s: {r.left_over}\n')
     (work / 'check_report.txt').write_text(summary, encoding='utf-8')
     (work / 'bake_report.json').write_text(json.dumps({
         'room': rid, 'quality': quality, 'bakeSeconds': round(t_bake, 2), 'steps': {k: round(v, 2) for k, v in times.items()},
@@ -398,19 +499,44 @@ def phone(im):
     return im.resize((PHONE_W, round(im.height * PHONE_W / im.width)), Image.LANCZOS)
 
 
-def app_look(room_rgb, sprite_img, sprites, off=frozenset(), ghost=True, vignette=True):
-    """Imitates the layers of 03 section 3.3 that the app draws: front object, ghost, lamp glow, soft corner shade."""
+def app_look(room_rgb, sprite_img, sprites, off=frozenset(), ghost='first', vignette=True):
+    """Imitates the layers of 03 section 3.3 that the app draws: front objects, one ghost with its glow, lamp glow, soft corner shade.
+
+    ghost: the id of the ghost placement to show, 'first' = the first one of the room, None = no ghost.
+    A ghost with `behind` is drawn UNDER that front layer (and its glow under both); every other ghost is above all fronts.
+    """
     im = room_rgb.convert('RGBA')
-    order = [s for s in sprites if s['kind'] == 'front'] + [s for s in sprites if s['kind'] == 'ghost']
-    for s in order:
-        if s['kind'] == 'ghost' and not ghost:
-            continue
-        crop, x, y = sprite_img[s['id']]
-        layer = crop
-        if s['kind'] == 'ghost':                  # the app makes the ghost a little see-through
-            layer = crop.copy()
-            layer.putalpha(layer.getchannel('A').point(lambda v: int(v * .9)))
+    by_id = {s['id']: s for s in sprites}
+    ghosts = [s for s in sprites if s['kind'] == 'ghost']
+    gs = None
+    if ghost == 'first' or ghost is True:
+        gs = ghosts[0] if ghosts else None
+    elif ghost:
+        gs = by_id[ghost]
+
+    def put_ghost():
+        glow = by_id.get('ghost_glow')
+        if glow and gs.get('anchor'):             # the shared glow, moved to this ghost and scaled like it
+            crop, x, y = sprite_img[glow['id']]
+            ax, ay, sc = gs['anchor']
+            gx, gy = glow['anchor'][0], glow['anchor'][1]
+            g2 = crop.resize((round(crop.width * sc), round(crop.height * sc)), Image.BICUBIC)
+            layer = Image.new('RGBA', im.size, (0, 0, 0, 0))
+            layer.paste(g2, (round(ax + (x - gx) * sc), round(ay + (y - gy) * sc)))
+            im.alpha_composite(layer)
+        crop, x, y = sprite_img[gs['id']]
+        layer = crop.copy()                       # the app makes the ghost a little see-through
+        layer.putalpha(layer.getchannel('A').point(lambda v: int(v * .9)))
         im.alpha_composite(layer, (x, y))
+
+    if gs and gs.get('behind'):
+        put_ghost()
+    for s in sprites:
+        if s['kind'] == 'front':
+            crop, x, y = sprite_img[s['id']]
+            im.alpha_composite(crop, (x, y))
+    if gs and not gs.get('behind'):
+        put_ghost()
     a = np.asarray(im.convert('RGB')).astype(np.float32)
     for s in sprites:
         if s['kind'] == 'glow' and s['offWhen'] not in off:
@@ -433,7 +559,7 @@ def previews(prev, shipped_base, patches, out, sprite_img, sprites, taps, shippe
         st = shipped_base.copy()
         st.paste(Image.open(out / p['file']).convert('RGB'), (p['x'], p['y']))
         st.save(prev / f"state_{p['id']}.png")
-        look = app_look(st, sprite_img, sprites, off=frozenset([p['id']]), ghost=False)
+        look = app_look(st, sprite_img, sprites, off=frozenset([p['id']]), ghost=None)
         phone(look).save(prev / f"state_{p['id']}_{PHONE_W}.png")
         m = 60
         box = (max(p['x'] - m, 0), max(p['y'] - m, 0), min(p['x'] + p['w'] + m, W), min(p['y'] + p['h'] + m, H))
@@ -449,6 +575,26 @@ def previews(prev, shipped_base, patches, out, sprite_img, sprites, taps, shippe
     look.save(prev / 'app_look.png')
     phone(look).save(prev / f'app_look_{PHONE_W}.png')
     phone(look.convert('L')).save(prev / f'app_look_grey_{PHONE_W}.png')
+    for s in sprites:                             # every other ghost placement: whole room, and a close look in colour and grey
+        if s['kind'] != 'ghost':
+            continue
+        lk = look if s is [q for q in sprites if q['kind'] == 'ghost'][0] else app_look(shipped_base, sprite_img, sprites, ghost=s['id'])
+        tag = s['id']
+        if lk is not look:
+            lk.save(prev / f'app_look_{tag}.png')
+            phone(lk).save(prev / f'app_look_{tag}_{PHONE_W}.png')
+            phone(lk.convert('L')).save(prev / f'app_look_{tag}_grey_{PHONE_W}.png')
+        cx, cy = s['x'] + s['w'] // 2, s['y'] + s['h'] // 2
+        box = (max(cx - 330, 0), max(cy - 330, 0), min(cx + 330, W), min(cy + 330, H))
+        near = lk.crop(box)
+        k = PHONE_W / W
+        small = near.resize((round(near.width * k), round(near.height * k)), Image.LANCZOS)
+        pair = Image.new('RGB', (near.width * 2 + 12 + small.width * 2 + 24, near.height), '#F6E7C8')
+        pair.paste(near, (0, 0))
+        pair.paste(near.convert('L').convert('RGB'), (near.width + 12, 0))
+        pair.paste(small, (near.width * 2 + 24, 0))
+        pair.paste(small.convert('L').convert('RGB'), (near.width * 2 + 36 + small.width, 0))
+        pair.save(prev / f'ghost_{tag}_close.png')
     phone(app_look(shipped_all, sprite_img, sprites, off=frozenset(p['id'] for p in patches))).save(prev / f'app_look_all_patches_on_{PHONE_W}.png')
     # 16:9 phone: the middle 1920 px, with the places of the UI columns, the tap areas and the patch rectangles
     z = look.convert('RGBA')

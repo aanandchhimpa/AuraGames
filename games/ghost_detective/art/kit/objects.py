@@ -347,10 +347,12 @@ def leaf_plant(x, y, s=1.0):
 # The ghost is no longer drawn here: see kit/ghosts.py (task F-36b replaced the mint blob by a kit of people).
 
 
-def coat_stand(x, y, s=1.0):
+def coat_stand(x, y, s=1.0, shadows=True):
+    """shadows=False draws the thing alone, pixel for pixel the same: for a "front" layer cut from the room (bake)."""
     with at(x, y, s):
-        cast('M-8 -590L14 -590L14 0L-8 0Z', 34, 10, 9, .4)
-        contact(0, 0, 170, 20)
+        if shadows:
+            cast('M-8 -590L14 -590L14 0L-8 0Z', 34, 10, 9, .4)
+            contact(0, 0, 170, 20)
         for d in ('M0 -40C-30 -34 -60 -22 -78 -4', 'M0 -40C30 -34 60 -22 78 -4', 'M0 -40C4 -20 6 -6 8 10'):
             line(d, 27, INK)
             line(d, 16, WOOD[1])
@@ -369,7 +371,8 @@ def coat_stand(x, y, s=1.0):
         d = ('M-60 -520C-86 -510 -104 -486 -112 -440C-122 -370 -128 -300 -122 -226C-116 -214 -100 -214 -92 -224L-90 -300'
              'C-92 -240 -98 -180 -100 -128C-70 -112 -20 -110 34 -124C32 -190 28 -250 26 -310L34 -226C42 -214 58 -216 62 -228'
              'C64 -310 56 -400 40 -450C28 -488 -4 -512 -30 -520Z')
-        cast(d, 26, 16, 10, .4)
+        if shadows:
+            cast(d, 26, 16, 10, .4)
 
         def folds():
             for f in ('M-70 -470C-84 -380 -82 -240 -78 -110', 'M-30 -400C-24 -300 -26 -200 -34 -110', 'M4 -440C14 -330 10 -220 14 -110', 'M-104 -420C-112 -350 -108 -290 -108 -220', 'M46 -400C54 -330 50 -280 50 -220'):

@@ -8,13 +8,16 @@ The look (05 section 3, R7 section 5, 02 section 9.1):
   - Below the hips the figure fades like an old photograph that was never fully developed: the cloth thins
     out into a few hanging threads of light and some slow specks. No legs, no feet, no bedsheet hem.
   - Small quiet face: two small dark eyes, brows, a nose line, a small mouth. No blush, no big eyes.
-  - "At peace": the line and the halo turn warm (05: "the mint light becomes warm at the edges").
+  - "At peace": warm at the edges (05). The figure stays mint; a warm rim, a soft warm light from above, a small smile.
+  - Line: the outer shapes carry a 7 px sea-green line and the whole figure one more line round its outside,
+    so a ghost is as heavy on the page as the furniture. Sleeves bend at the elbow, hands have a thumb.
 
 A ghost is a dictionary, see AMBROSE below. Pieces are looked up by name in HAIR, HATS, NECK, OVER, OBJECTS,
 so a new ghost normally needs no new drawing code, and a new kind of hat or object is one small function.
 
     ghost(x, y, s, spec, pose)      x = middle, y = base of the neck (shoulder line), s = scale
-    poses: 'lost' (stage 2-3 of 02 9.1), 'upset' (a wrong card, a conflict), 'peace' (the Farewell)
+    poses: 'lost' (stage 2-3 of 02 9.1), 'upset' (a wrong card, a conflict), 'peace' (the Farewell);
+           a ghost may add its own, as Ambrose adds 'hide'
     detail=False draws stage 2 "Outline": the figure and its shape sign, no face yet.
 
 Standard library only. The picture is solid (so it reads at phone size); the app adds see-through,
@@ -29,7 +32,49 @@ from .draw import _def
 
 COOL = {'white': '#FBFFFD', 'lite': '#E6FFF7', 'pale': '#C9FCEE', 'mint': '#A8F4E2', 'mid': '#8CE6D5', 'deep': '#66CFC0',
         'dark': '#45AEA3', 'line': '#22757A', 'ink': '#1C4F63', 'halo': MINT, 'rim': '#FFFFFF'}
-WARM = dict(COOL, line='#9A6A2C', ink='#4A4350', halo='#FFD98C', rim='#FFF3C4', white='#FFFDF2', lite='#F4FFF2')
+# "At peace" (05: "the mint light becomes warm at the edges"): the figure STAYS mint. Only the light on it changes:
+# the small lit edges inside the shapes turn warm, a warm rim lies round the whole figure, strongest at the top,
+# and a soft warm light falls from above. The line stays sea-green.
+WARM = dict(COOL, rim='#FFE3A0', halo='#FFD98C')
+AMBER = '#FFB84D'
+ORDER = ('white', 'lite', 'pale', 'mint', 'mid', 'deep', 'dark')
+LW = 1.42          # line weight of the outer shapes: 5 x 1.42 = 7 px, the weight of the furniture (6 px at their scale .8-1)
+LD = 1.3           # the same for the small lines inside
+
+
+def _silhouette(colour, grow, soften=0.0):
+    """Filter: the flat shape of everything in the group, grown by `grow` px, in one colour."""
+    def make(i):
+        b = f'<feGaussianBlur stdDeviation="{soften}"/>' if soften else ''
+        return (f'<filter id="{i}" filterUnits="userSpaceOnUse" x="-420" y="-420" width="840" height="1300">'
+                f'<feMorphology in="SourceAlpha" operator="dilate" radius="{grow}" result="m"/>'
+                f'<feFlood flood-color="{colour}" result="f"/><feComposite in="f" in2="m" operator="in"/>{b}</filter>')
+    return _def(('ghostsil', colour, grow, soften), make)
+
+
+def _top_mask(y0, y1, lo=0.0):
+    """Mask: full at y0 and above, `lo` at y1 and below. For light that comes from above."""
+    def make(i):
+        return (f'<linearGradient id="{i}g" gradientUnits="userSpaceOnUse" x1="0" y1="{y0}" x2="0" y2="{y1}">'
+                f'<stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="{lo}"/></linearGradient>'
+                f'<mask id="{i}" maskUnits="userSpaceOnUse" x="-420" y="-420" width="840" height="1300">'
+                f'<rect x="-420" y="-420" width="840" height="1300" fill="url(#{i}g)"/></mask>')
+    return _def(('ghosttop', y0, y1, lo), make)
+
+
+def _outside(d):
+    """Clip: everywhere except inside the shape d."""
+    return _def(('ghostout', d), lambda i: f'<clipPath id="{i}"><path clip-rule="evenodd" d="M-600 -600H600V1400H-600Z{d}"/></clipPath>')
+
+
+def _limb(p0, p1, r0, r1):
+    """A sleeve piece: round at both ends, r0 wide at p0 and r1 wide at p1."""
+    ux, uy = p1[0] - p0[0], p1[1] - p0[1]
+    ln_ = math.hypot(ux, uy) or 1
+    nx, ny = -uy / ln_, ux / ln_
+    return (f'M{p0[0] + nx * r0:.1f} {p0[1] + ny * r0:.1f}L{p1[0] + nx * r1:.1f} {p1[1] + ny * r1:.1f}'
+            f'A{r1:.1f} {r1:.1f} 0 0 0 {p1[0] - nx * r1:.1f} {p1[1] - ny * r1:.1f}'
+            f'L{p0[0] - nx * r0:.1f} {p0[1] - ny * r0:.1f}A{r0:.1f} {r0:.1f} 0 0 0 {p0[0] + nx * r0:.1f} {p0[1] + ny * r0:.1f}Z')
 
 
 def _mask(y0, y1, half_w, strands):
@@ -63,19 +108,24 @@ class Fig:
     # ---- paint helpers
     def body(self, d, tone, sw=5, hi=.55, lo=.3, tex=None):
         T = self.T
-        path(d, T[tone] if tone in T else tone)
+        if tone in ORDER:                   # form: the light comes from the top left, as on the furniture
+            i = ORDER.index(tone)
+            fill = lin(((0, T[ORDER[max(i - 1, 0)]]), (.5, T[tone]), (1, T[ORDER[min(i + 1, 6)]])), 0, 0, .45, 1)
+        else:
+            fill = T.get(tone, tone)
+        path(d, fill)
         with clip(d):
             if tex:
                 tex()
             if lo:
-                path(d, stroke=T['dark'], stroke_width=20, opacity=lo, transform='translate(-5 -6)', stroke_linejoin='round')
+                path(d, stroke=T['dark'], stroke_width=24, opacity=lo * 1.25, transform='translate(-5 -6)', stroke_linejoin='round')
             if hi:
-                path(d, stroke=T['rim'], stroke_width=6, opacity=hi, transform='translate(4 4)', stroke_linejoin='round')
+                path(d, stroke=T['rim'], stroke_width=7, opacity=hi, transform='translate(5 5)', stroke_linejoin='round')
         if sw:
-            path(d, stroke=T['line'], stroke_width=sw * 1.22, stroke_linejoin='round')
+            path(d, stroke=T['line'], stroke_width=sw * LW, stroke_linejoin='round')
 
     def ln(self, d, w=3.5, tone='line', op=1.0):
-        line(d, w, self.T[tone] if tone in self.T else tone, op)
+        line(d, w * LD, self.T[tone] if tone in self.T else tone, op)
 
     # ---- skeleton
     def shoulder(self, side):
@@ -138,64 +188,102 @@ def _arm_geo(f, side):
     return S, E, Hd, (ux / ul, uy / ul)
 
 
+def _sleeve_tone(f):
+    return f.spec.get('sleeve_tone', f.spec.get('torso_tone', 'pale'))
+
+
 def _upper_arm(f, side):
-    """Shoulder to elbow. Drawn BEFORE the torso, so the shoulder joint is hidden and the arm grows out of the body."""
+    """Shoulder to elbow: a sleeve that is wide at the shoulder and narrower at the elbow.
+    Drawn BEFORE the torso, so the shoulder joint is hidden and the arm grows out of the body."""
     T, spec, w = f.T, f.spec, f.b['arm_w']
     S, E, Hd, u = _arm_geo(f, side)
-    tone = spec.get('sleeve_tone', spec.get('torso_tone', 'pale'))
-    d = f'M{S[0]:.1f} {S[1]:.1f}L{E[0]:.1f} {E[1]:.1f}'
-    path(d, stroke=T['line'], stroke_width=w + 12, stroke_linecap='round')
-    path(d, stroke=T[tone], stroke_width=w, stroke_linecap='round')
-    path(d, stroke=T['rim'], stroke_width=w * .2, stroke_linecap='round', opacity=.38, transform='translate(-5 -3)')
-    if spec.get('sleeves') == 'bands':      # sleeve bands of a clerk: a dark ring round the upper arm
-        ax, ay = E[0] - S[0], E[1] - S[1]
-        al = math.hypot(ax, ay) or 1
-        mx, my = S[0] + ax * .62, S[1] + ay * .62
-        px, py = -ay / al * w / 2, ax / al * w / 2
-        line(f'M{mx - px:.1f} {my - py:.1f}L{mx + px:.1f} {my + py:.1f}', 9.5, T['line'])
-        line(f'M{mx - px * .8:.1f} {my - py * .8:.1f}L{mx + px * .8:.1f} {my + py * .8:.1f}', 4.5, T['deep'])
+    d = _limb(S, E, w / 2 + 3, w / 2)
+    path(d, T[_sleeve_tone(f)], stroke=T['line'], stroke_width=5 * LW, stroke_linejoin='round')
+    ax, ay = E[0] - S[0], E[1] - S[1]
+    al = math.hypot(ax, ay) or 1
+    ax, ay = ax / al, ay / al
+    nx, ny = -ay, ax
+    with clip(d):
+        path(d, stroke=T['dark'], stroke_width=16, opacity=.3, transform='translate(-5 -5)')
+        path(d, stroke=T['rim'], stroke_width=6, opacity=.5, transform='translate(5 4)')
+    if spec.get('sleeves') == 'bands':
+        # sleeve garter of a clerk: a broad dark band that pinches the sleeve, the cloth puffs out above it
+        t = al * .56
+        mx, my = S[0] + ax * t, S[1] + ay * t
+        hw = w / 2 + 1
+        puff = (f'M{mx - nx * hw - ax * 22:.1f} {my - ny * hw - ay * 22:.1f}Q{mx - nx * (hw + 9) - ax * 8:.1f} {my - ny * (hw + 9) - ay * 8:.1f} {mx - nx * (hw - 2):.1f} {my - ny * (hw - 2):.1f}'
+                f'L{mx + nx * (hw - 2):.1f} {my + ny * (hw - 2):.1f}Q{mx + nx * (hw + 9) - ax * 8:.1f} {my + ny * (hw + 9) - ay * 8:.1f} {mx + nx * hw - ax * 22:.1f} {my + ny * hw - ay * 22:.1f}Z')
+        path(puff, T[_sleeve_tone(f)], stroke=T['line'], stroke_width=5 * LW, stroke_linejoin='round')
+        f.ln(f'M{mx - ax * 16:.1f} {my - ay * 16:.1f}l{ax * 10:.1f} {ay * 10:.1f}', 2.5, 'mid')
+        band = f'M{mx - nx * (hw - 1):.1f} {my - ny * (hw - 1):.1f}L{mx + nx * (hw - 1):.1f} {my + ny * (hw - 1):.1f}'
+        path(band, stroke=T['line'], stroke_width=20, stroke_linecap='round')
+        path(band, stroke=T['dark'], stroke_width=10, stroke_linecap='round')
 
 
 def _fore_arm(f, side):
-    """Elbow to wrist, in front of the body. Returns the hand point and the direction of the forearm."""
+    """Elbow to wrist, in front of the body: narrower towards the wrist, with a round elbow and cloth folds
+    in the bend. Returns the hand point and the direction of the forearm."""
     T, spec, w = f.T, f.spec, f.b['arm_w']
     S, E, Hd, (ux, uy) = _arm_geo(f, side)
-    tone = spec.get('sleeve_tone', spec.get('torso_tone', 'pale'))
+    tone = _sleeve_tone(f)
     style = spec.get('sleeves', 'plain')
-    px, py = -uy * w / 2, ux * w / 2
-    if style == 'rolled':                   # sleeve ends below the elbow, bare forearm
-        cut = (E[0] + ux * 20, E[1] + uy * 20)
-        d_arm = f'M{cut[0]:.1f} {cut[1]:.1f}L{Hd[0]:.1f} {Hd[1]:.1f}'
-        path(d_arm, stroke=T['line'], stroke_width=w - 6 + 9, stroke_linecap='round')
-        path(d_arm, stroke=T['lite'], stroke_width=w - 6, stroke_linecap='round')
-        end = cut
+    px, py = -uy, ux
+    r0, r1 = w / 2, w / 2 - 3.5
+    wrist = (Hd[0] - ux * 12, Hd[1] - uy * 12)
+    d = _limb(E, wrist, r0, r1)
+    path(d, T['line'], stroke=T['line'], stroke_width=10 * LW, stroke_linejoin='round')          # the line, as a darker shape behind
+    # the upper sleeve runs on into the elbow without a line across it
+    ax, ay = E[0] - S[0], E[1] - S[1]
+    al = math.hypot(ax, ay) or 1
+    back = (E[0] - ax / al * min(al * .3, 30), E[1] - ay / al * min(al * .3, 30))
+    with g(clip_path=_outside(_torso(f))):
+        path(_limb(back, E, r0, r0), T[tone])
+    bare = style == 'rolled'
+    path(d, T['lite' if bare else tone])
+    with clip(d):
+        path(d, stroke=T['dark'], stroke_width=14, opacity=.32, transform='translate(-4 -5)')
+        path(d, stroke=T['rim'], stroke_width=6, opacity=.5, transform='translate(4 4)')
+    # folds in the bend of the elbow: the sharper the bend, the more of them
+    bend = abs(math.degrees(math.acos(max(-1, min(1, (ax / al) * ux + (ay / al) * uy)))))
+    if not bare:
+        for i in range(1 + (bend > 50) + (bend > 100)):
+            q = 7 + i * 9
+            f.ln(f'M{E[0] + ux * q - px * r0 * .75:.1f} {E[1] + uy * q - py * r0 * .75:.1f}'
+                 f'q{px * r0 * .6 + ux * 5:.1f} {py * r0 * .6 + uy * 5:.1f} {px * r0 * 1.1:.1f} {py * r0 * 1.1:.1f}', 2.6, 'dark', .85)
+    if bare:                                 # rolled sleeve: a thick roll just below the elbow
+        c = (E[0] + ux * 16, E[1] + uy * 16)
+        roll = f'M{c[0] - px * (r0 + 1):.1f} {c[1] - py * (r0 + 1):.1f}L{c[0] + px * (r0 + 1):.1f} {c[1] + py * (r0 + 1):.1f}'
+        path(_limb(E, c, r0, r0), T[tone])
+        path(roll, stroke=T['line'], stroke_width=21, stroke_linecap='round')
+        path(roll, stroke=T['white'], stroke_width=11, stroke_linecap='round')
     else:
-        end = (Hd[0] - ux * 10, Hd[1] - uy * 10)
-    d = f'M{E[0]:.1f} {E[1]:.1f}L{end[0]:.1f} {end[1]:.1f}'
-    # the line starts flat at the elbow (no ring round the joint): the forearm grows out of the upper arm
-    path(f'M{E[0] + ux * 2:.1f} {E[1] + uy * 2:.1f}L{end[0]:.1f} {end[1]:.1f}', stroke=T['line'], stroke_width=w + 12)
-    el('circle', cx=end[0], cy=end[1], r=w / 2 + 6, fill=T['line'])
-    path(d, stroke=T[tone], stroke_width=w, stroke_linecap='round')
-    path(d, stroke=T['rim'], stroke_width=w * .2, stroke_linecap='round', opacity=.38, transform='translate(-4 -4)')
-    f.ln(f'M{E[0] + ux * 6 - px * .5:.1f} {E[1] + uy * 6 - py * .5:.1f}l{px * .8:.1f} {py * .8:.1f}', 3, 'dark', .8)   # fold at the elbow
-    if style == 'rolled':
-        line(f'M{end[0] - px:.1f} {end[1] - py:.1f}L{end[0] + px:.1f} {end[1] + py:.1f}', 15, T['line'])
-        line(f'M{end[0] - px:.1f} {end[1] - py:.1f}L{end[0] + px:.1f} {end[1] + py:.1f}', 8, T['white'])
-    else:
-        wx, wy = Hd[0] - ux * 12, Hd[1] - uy * 12
-        line(f'M{wx - px:.1f} {wy - py:.1f}L{wx + px:.1f} {wy + py:.1f}', 13, T['line'])
-        line(f'M{wx - px:.1f} {wy - py:.1f}L{wx + px:.1f} {wy + py:.1f}', 6.5, T['white'] if style != 'plain' else T[tone])
+        if spec.get('ink_cuffs'):            # over-sleeves of a clerk, wrist to mid forearm, dark with ink
+            fl = math.dist(E, wrist)
+            c0 = (wrist[0] - ux * fl * .5, wrist[1] - uy * fl * .5)
+            dc = _limb(c0, wrist, r1 + 2.5, r1 + 1.5)
+            path(dc, T['deep'], stroke=T['line'], stroke_width=4.5 * LW, stroke_linejoin='round')
+            with clip(dc):
+                path(dc, stroke=T['rim'], stroke_width=5, opacity=.4, transform='translate(4 4)')
+        cuff = f'M{wrist[0] - px * r1:.1f} {wrist[1] - py * r1:.1f}L{wrist[0] + px * r1:.1f} {wrist[1] + py * r1:.1f}'
+        path(cuff, stroke=T['line'], stroke_width=17, stroke_linecap='round')
+        path(cuff, stroke=T['white'] if style != 'plain' else T[tone], stroke_width=8, stroke_linecap='round')
     return Hd, (ux, uy)
 
 
-def _hand(f, Hd, u):
+def _hand(f, Hd, u, side=1):
+    """A simple hand: a palm, a thumb on the side of the body, and the fingers as three short lines."""
     T = f.T
     ang = math.degrees(math.atan2(u[1], u[0])) - 90
+    t = -side
     with at(Hd[0] + u[0] * 5, Hd[1] + u[1] * 5, 1, ang):
-        d = 'M-11 -8C-12 -15 12 -15 11 -8L12 8C12 19 -12 19 -12 8Z'
-        path(d, T['lite'], stroke=T['line'], stroke_width=4.5, stroke_linejoin='round')
+        thumb = f'M{t * 8} -9C{t * 20} -11 {t * 23} 2 {t * 19} 8C{t * 16} 12 {t * 11} 10 {t * 9} 4Z'
+        path(thumb, T['lite'], stroke=T['line'], stroke_width=4.6 * LW, stroke_linejoin='round')
+        d = 'M-11 -9C-12 -16 12 -16 11 -9L12.5 8C12.5 21 -12.5 21 -12.5 8Z'
+        path(d, T['lite'], stroke=T['line'], stroke_width=4.6 * LW, stroke_linejoin='round')
+        with clip(d):
+            path(d, stroke=T['rim'], stroke_width=5, opacity=.6, transform='translate(4 4)')
         if f.detail:
-            line('M-3 6L-3 14M4 6L4 14', 2.5, T['mid'])
+            line('M-5 7L-5 16M1 8L1 17M7 7L7 16', 2.6, T['mid'])
 
 
 # ------------------------------------------------------------------ pieces: neck, over-clothes
@@ -247,8 +335,9 @@ def o_waistcoat(f):
     if f.detail:
         f.ln('M0 80L0 190', 3.5)
         for yy in (100, 128, 156):
-            el('circle', cx=7, cy=yy, r=4.5, fill=T['white'], stroke=T['line'], stroke_width=3)
-        f.ln(f'M9 130Q{ww * .45:.0f} 152 {ww * .72:.0f} 136', 3, 'white')           # watch chain
+            el('circle', cx=8, cy=yy, r=6, fill=T['white'], stroke=T['line'], stroke_width=3.6)
+        f.ln(f'M9 130Q{ww * .45:.0f} 156 {ww * .72:.0f} 136', 5.5, 'line')
+        f.ln(f'M9 130Q{ww * .45:.0f} 156 {ww * .72:.0f} 136', 2.6, 'white')           # watch chain
         f.ln(f'M{ww * .45:.0f} 134l{ww * .4:.0f} -3', 3.5)                              # pocket
         f.ln(f'M{-ww * .85:.0f} 134l{ww * .4:.0f} 3', 3.5)
 
@@ -390,7 +479,7 @@ HATS = {'peaked_cap': hat_peaked_cap, 'baker_cap': hat_baker_cap, 'eyeshade': ha
 FACES = {
     'lost':  {'brow': (-5, 2), 'open': .85, 'mouth': 'flat', 'gaze': (-2.5, 2)},
     'upset': {'brow': (-8, 4), 'open': .55, 'mouth': 'down', 'gaze': (0, 3)},
-    'peace': {'brow': (0, 0), 'open': .8, 'mouth': 'smile', 'gaze': (0, 0)},
+    'peace': {'brow': (-2, 0), 'open': .86, 'mouth': 'smile', 'gaze': (0, 0)},
     'speak': {'brow': (-3, 1), 'open': 1, 'mouth': 'open', 'gaze': (0, 0)},
 }
 
@@ -404,7 +493,7 @@ def _face(f, H, Wd):
     for k in (-1, 1):
         # eye: small, a little taller than wide. The upper lid comes down when it is half closed.
         ry = 6.2 * m['open']
-        el('ellipse', cx=k * ex + gx, cy=ey + gy + (6.2 - ry) * .6, rx=4.6, ry=max(ry, 1.6), fill=ink)
+        el('ellipse', cx=k * ex + gx, cy=ey + gy + (6.2 - ry) * .6, rx=5.2, ry=max(ry * 1.08, 1.8), fill=ink)
         if m['open'] > .7:
             el('circle', cx=k * ex + gx - 1.6, cy=ey + gy - 2.2, r=1.5, fill=T['white'])
         else:
@@ -412,7 +501,7 @@ def _face(f, H, Wd):
         bi, bo = m['brow']
         by = ey - 14 - sp.get('brow_up', 0)
         line(f'M{k * (ex - 9):.1f} {by + bi:.1f}Q{k * ex:.1f} {by + (bi + bo) / 2 - 3:.1f} {k * (ex + 10):.1f} {by + bo:.1f}',
-             sp.get('brow_w', 4), T['white'] if sp.get('white_brows') else ink)
+             sp.get('brow_w', 4) * LD, T['white'] if sp.get('white_brows') else ink)
         if sp.get('white_brows'):
             line(f'M{k * (ex - 9):.1f} {by + bi:.1f}Q{k * ex:.1f} {by + (bi + bo) / 2 - 3:.1f} {k * (ex + 10):.1f} {by + bo:.1f}', 1.6, T['line'], .9,
                  transform='translate(0 3)')
@@ -426,17 +515,20 @@ def _face(f, H, Wd):
         my += 3
     mo = m['mouth']
     if mo == 'flat':
-        line(f'M-7 {my:.1f}q7 -1.5 13 .5', 3.2, ink)
+        line(f'M-7 {my:.1f}q7 -1.5 13 .5', 4, ink)
     elif mo == 'down':
-        line(f'M-8 {my + 2:.1f}q8 -6 16 0', 3.2, ink)
-    elif mo == 'smile':
-        line(f'M-9 {my - 2:.1f}q9 7 18 0', 3.2, ink)
+        line(f'M-8 {my + 2:.1f}q8 -6 16 0', 4, ink)
+    elif mo == 'smile':                       # a small real smile: the corners go up and push the cheeks
+        line(f'M-10.5 {my - 3:.1f}q10.5 9.5 21 0', 4, ink)
+        for k in (-1, 1):
+            line(f'M{k * 11.5:.1f} {my - 6:.1f}q{k * 3} 2.5 {k * .5} 5.5', 2.6, T['dark'])
+            line(f'M{k * (ex - 6):.1f} {ey + 13:.1f}q{k * 6} -4.5 {k * 12} 0', 2.6, T['dark'])        # cheeks lift under the eyes
     elif mo == 'open':
         el('ellipse', cx=0, cy=my + 1, rx=5.5, ry=4.5, fill=ink)
     if sp.get('glasses'):                     # small oval office spectacles, low on the nose
         gy2 = ey + 5
         for k in (-1, 1):
-            el('ellipse', cx=k * ex, cy=gy2, rx=11.5, ry=9, fill=T['white'], fill_opacity=.28, stroke=T['line'], stroke_width=3)
+            el('ellipse', cx=k * ex, cy=gy2, rx=12.5, ry=10, fill=T['white'], fill_opacity=.28, stroke=T['line'], stroke_width=4.2)
         f.ln(f'M{-ex + 11.5:.1f} {gy2 - 2:.1f}q{ex - 11.5:.1f} -5 {2 * ex - 23:.1f} 0', 3)
         for k in (-1, 1):
             f.ln(f'M{k * (ex + 11.5):.1f} {gy2 - 2:.1f}L{k * (Wd / 2 - 1):.1f} {gy2 - 6:.1f}', 2.5)
@@ -472,19 +564,22 @@ def _head_draw(f, H, Wd, cx, cy, tilt):
 # ------------------------------------------------------------------ objects (drawn round 0,0; about 80-110 px)
 
 def ob_ledger(f):
-    """The day book of an office: thick, cloth spine, corner pieces, a ribbon."""
+    """The day book of an office: thick, pale cloth cover, dark spine and corner pieces, a label, a ribbon."""
     T = f.T
-    path(box(-34, -46, 74, 96, 5, 0, 0), T['white'], stroke=T['line'], stroke_width=4)       # pages
+    path(box(-34, -46, 74, 96, 5, 0, 0), T['white'], stroke=T['line'], stroke_width=4 * LW)    # pages
     for q in (-36, -24, -12):
         f.ln(f'M38 {q + 80}l-3 0', 2, 'mid')
     d = box(-40, -50, 74, 96, 6, 0, 0)
-    f.body(d, 'deep', 5, hi=.45, lo=.25)
-    path(box(-40, -50, 17, 96, 5, 0, 0), T['dark'], stroke=T['line'], stroke_width=4)       # spine
-    path(box(-12, -30, 34, 22, 3, 0, 0), T['white'], stroke=T['line'], stroke_width=3.5)    # label
-    f.ln('M-6 -19l22 0', 2.5, 'mid')
-    for a, b2 in ((34, -50), (34, 46)):
-        path(f'M{a} {b2}l-16 0l16 {16 if b2 < 0 else -16}Z', T['pale'], stroke=T['line'], stroke_width=3, stroke_linejoin='round')
-    path('M10 46l0 22l6 -6l6 6l0 -22Z', T['white'], stroke=T['line'], stroke_width=3, stroke_linejoin='round')
+    f.body(d, 'pale', 5, hi=.45, lo=.25)
+    with clip(d):
+        path(box(-40, -50, 19, 96, 0, 0, 0), T['dark'])                                         # spine
+        for a_, b2 in ((34, -50), (34, 46)):
+            path(f'M{a_ + 4} {b2 + (-4 if b2 < 0 else 4)}l-24 0l24 {24 if b2 < 0 else -24}Z', T['dark'], stroke=T['line'], stroke_width=3.5, stroke_linejoin='round')
+    f.ln('M-21 -50L-21 46', 3.2)
+    path(d, stroke=T['line'], stroke_width=5 * LW, stroke_linejoin='round')
+    path(box(-12, -28, 36, 24, 3, 0, 0), T['white'], stroke=T['line'], stroke_width=4)       # label
+    f.ln('M-5 -19l22 0M-5 -12l14 0', 2.2, 'mid')
+    path('M6 46l0 22l6 -6l6 6l0 -22Z', T['white'], stroke=T['line'], stroke_width=3.6, stroke_linejoin='round')
 
 
 def ob_lantern(f):
@@ -535,12 +630,51 @@ POSES = {
 }
 
 
-def ghost(x, y, s=1.0, spec=None, pose='lost', detail=True, halo=True):
-    """Draws one ghost. spec: see AMBROSE. pose: a name from POSES (the spec may change each pose under 'poses')."""
+def _spec_pose(spec, pose):
     spec = spec or AMBROSE
-    p = dict(POSES[pose])
+    p = dict(POSES[pose if pose in POSES else 'lost'])
     p.update(spec.get('poses', {}).get(pose, {}))
-    T = WARM if p.get('warm') else COOL
+    return spec, p
+
+
+def glow(x, y, s=1.0, spec=None, warm=False):
+    """The soft light round a ghost. It is NOT part of the ghost picture: the app owns it as one shared sprite
+    (`ghost_glow`) that it scales and tints, so no ghost sprite carries a big soft edge (F-36c, sprite size).
+    The proof sheets call it to show the ghost as the app would."""
+    b = dict(shoulders=150)
+    b.update((spec or AMBROSE).get('build', {}))
+    c = '#FFD98C' if warm else MINT
+    with at(x, y, s):
+        el('ellipse', cx=0, cy=70, rx=b['shoulders'] * 1.6, ry=380, fill=rad(((0, c, .5), (.55, c, .2), (1, c, 0))))
+        el('ellipse', cx=0, cy=40, rx=b['shoulders'] * .95, ry=250, fill=rad(((0, '#FFFFFF', .5), (.6, c, .22), (1, c, 0))))
+
+
+def peace_light(x, y, s=1.0):
+    """The soft warm light that falls on a ghost at peace, from above. Like glow(): a shared sprite of the app."""
+    with at(x, y, s):
+        path('M-70 -330L70 -330L190 330L-190 330Z', lin(((0, '#FFE2A0', .0), (.25, '#FFD98C', .5), (1, '#FFD98C', 0))), filter=blur(26))
+        el('ellipse', cx=0, cy=-70, rx=150, ry=130, fill=rad(((0, '#FFE9B8', .6), (1, '#FFD98C', 0))))
+
+
+def parts(x, y, s=1.0, spec=None, pose='lost'):
+    """Where head and body of a placed ghost are, in stage pixels (x0, y0, x1, y1). Used by the contrast check."""
+    spec, p = _spec_pose(spec, pose)
+    f = Fig(spec, p, COOL, True)
+    b = f.b
+    cx, cy, _ = f.head_centre()
+    hw, hh = b['head_w'] / 2, b['head_h'] / 2
+    r = lambda q: [round(x + q[0] * s), round(y + q[1] * s), round(x + q[2] * s), round(y + q[3] * s)]   # noqa: E731
+    return {'head': r((cx - hw, cy - hh, cx + hw, cy + hh)), 'body': r((-b['shoulders'] / 2, f.sh_y, b['shoulders'] / 2, 200))}
+
+
+def ghost(x, y, s=1.0, spec=None, pose='lost', detail=True, halo=True):
+    """Draws one ghost. spec: see AMBROSE. pose: a name from POSES (the spec may change each pose under 'poses').
+
+    halo=False draws the figure alone, for a sprite: no soft light round it (the app adds `ghost_glow`).
+    """
+    spec, p = _spec_pose(spec, pose)
+    warm = bool(p.get('warm'))
+    T = WARM if warm else COOL
     f = Fig(spec, p, T, detail)
     b = f.b
     fade0 = spec.get('fade', (205, 340))
@@ -548,21 +682,15 @@ def ghost(x, y, s=1.0, spec=None, pose='lost', detail=True, halo=True):
     strands = [(R.uniform(-half * .8, half * .8), R.uniform(5, 12), R.uniform(-30, 50)) for _ in range(8)]
     obj = spec.get('object')
     hold = p.get('hold', 'low')
+    if halo:
+        glow(x, y, s, spec)
+        if warm:
+            peace_light(x, y, s)
     with at(x, y, s):
-        if halo:
-            el('ellipse', cx=0, cy=70, rx=b['shoulders'] * 1.6, ry=380, fill=rad(((0, T['halo'], .5), (.55, T['halo'], .2), (1, T['halo'], 0))))
         # stage 2 "Outline": not in focus yet, like a photograph that is still developing. Soft, so no blank face stares.
         soft_focus = {} if detail else {'filter': blur(2.2), 'opacity': .85}
         with g(transform=f'rotate({p.get("lean", 0)} 0 200)', mask=_mask(fade0[0], fade0[1], half, strands)), g(**soft_focus):
-            # the light the figure gives off: a soft bright copy of its mass behind it
-            hc = f.head_centre()
-            with g(filter=blur(15), opacity=.8):
-                path(_torso(f), T['lite'], stroke=T['lite'], stroke_width=30)
-                path(ell(hc[0], hc[1], b['head_w'] / 2 + 6, b['head_h'] / 2 + 6), T['lite'], stroke=T['lite'], stroke_width=22)
-            # a thin darker rim inside that light, so the pale figure also stands out in front of a bright window
-            with g(filter=blur(5), opacity=.5, style=MULT):
-                path(_torso(f), T['dark'], stroke=T['dark'], stroke_width=16)
-                path(ell(hc[0], hc[1], b['head_w'] / 2 + 3, b['head_h'] / 2 + 2), T['dark'], stroke=T['dark'], stroke_width=14)
+            start = len(body)
             _lower(f)
             for k in (-1, 1):
                 _upper_arm(f, k)
@@ -576,7 +704,7 @@ def ghost(x, y, s=1.0, spec=None, pose='lost', detail=True, halo=True):
 
             def put(ox, oy, rot, sc=1.0):
                 if obj:
-                    with at(ox, oy, sc, rot):
+                    with at(ox, oy, sc * spec.get('object_scale', 1.0), rot):
                         OBJECTS[obj](f)
             hands = {}
             if hold.startswith('under_'):
@@ -595,11 +723,30 @@ def ghost(x, y, s=1.0, spec=None, pose='lost', detail=True, halo=True):
                 my = (hands[-1][0][1] + hands[1][0][1]) / 2
                 put(mx + p.get('obj_dx', 0), my + p.get('obj_dy', 6), p.get('obj_rot', 0))
             for k in (-1, 1):
-                _hand(f, *hands[k])
+                _hand(f, *hands[k], k)
+            # ---- the whole figure once more, as flat shapes BEHIND itself:
+            fig = body[start:]
+            del body[start:]
+            if warm:                             # "warm at the edges": an amber rim, wide and bright at the top, thin below
+                body.append(f'<g mask="{_top_mask(-140, 230, .0)}"><g filter="{_silhouette(AMBER, 9, 2.5)}">')
+                body.extend(fig)
+                body.append('</g></g>')
+                body.append(f'<g filter="{_silhouette("#FFD98C", 5.5, 1)}" opacity=".9">')
+                body.extend(fig)
+                body.append('</g>')
+            # one heavy line round the outside of the figure, like the outline of the furniture
+            body.append(f'<g filter="{_silhouette(T["line"], 3 if not warm else 2.4)}">')
+            body.extend(fig)
+            body.append('</g>')
+            body.extend(fig)
+            if warm:                             # the warm light from above lies on head and shoulders
+                body.append(f'<g mask="{_top_mask(-150, 110, .0)}" opacity=".34"><g filter="{_silhouette("#FFE9B8", 0)}">')
+                body.extend(fig)
+                body.append('</g></g>')
         # slow specks where the figure thins out
         for _ in range(16):
             a, c = R.uniform(-half * 1.1, half * 1.1), R.uniform(fade0[0] + 50, fade0[1] + 70)
-            el('circle', cx=a, cy=c, r=R.uniform(1.6, 4), fill=T['white'], opacity=R.uniform(.3, .8))
+            el('circle', cx=a, cy=c, r=R.uniform(1.6, 4), fill='#FFE9B8' if warm else T['white'], opacity=R.uniform(.3, .8))
 
 
 # ------------------------------------------------------------------ the ghosts
@@ -609,8 +756,11 @@ def ghost(x, y, s=1.0, spec=None, pose='lost', detail=True, halo=True):
 AMBROSE = {
     'name': 'Ambrose Tilley',
     'build': {'head_h': 94, 'head_w': 66, 'jaw': .8, 'shoulders': 138, 'chest': 112, 'waist': 96, 'hips': 106, 'arm_w': 30, 'neck': 20, 'neck_w': 24},
-    'torso_tone': 'lite', 'lower': 'trousers', 'lower_tone': 'deep',
-    'over': ['waistcoat'], 'over_tone': 'mid', 'neck': 'high_collar', 'sleeves': 'bands',
+    # What says "clerk" at phone size (F-36c): white shirt sleeves against a dark waistcoat, broad sleeve garters,
+    # dark ink cuffs on the forearms, and a big pale day book with a dark spine.
+    'torso_tone': 'lite', 'lower': 'trousers', 'lower_tone': 'mid',
+    'over': ['waistcoat'], 'over_tone': 'deep', 'neck': 'high_collar', 'sleeves': 'bands', 'ink_cuffs': True,
+    'object_scale': 1.22,
     'hair': 'bald_tufts', 'face': {'glasses': True, 'age': True, 'white_brows': False, 'brow_w': 3.5},
     'object': 'ledger',
     'poses': {
@@ -620,6 +770,9 @@ AMBROSE = {
         'upset': {'hold': 'under_R', 'armL': (20, -158), 'armR': (16, -34), 'hunch': 15, 'head': (-13, -10, 11), 'lean': -5},
         # at peace: stands straight for once, the closed book held low in both hands, a small bow of the head
         'peace': {'hold': 'low', 'armL': (10, -34), 'armR': (10, -34), 'hunch': 0, 'head': (4, 0, 3), 'obj_dy': 20, 'obj_rot': 3},
+        # hiding (05: "he hides behind the coat stand"): as 'lost', but he leans out to the side and peeps at us
+        'hide': {'hold': 'chest', 'armL': (30, -116), 'armR': (27, -112), 'hunch': 14, 'head': (9, 9, 6), 'obj_y': 98, 'obj_rot': -5,
+                 'lean': 3, 'face': 'lost', 'gaze': (2.5, .5)},
     },
 }
 
