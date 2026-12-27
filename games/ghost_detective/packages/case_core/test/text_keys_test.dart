@@ -373,7 +373,6 @@ void main() {
             'askingOpens': <String, Object?>{},
             'startRoom': 'bench',
             'ending': {'kindTruthWhen': <String, Object?>{}},
-            'closingBonus': 0,
           }),
           file: 'p001.json',
         ),

@@ -6,7 +6,9 @@ import '../json/json_reader.dart';
 import 'basics.dart';
 import 'data.dart';
 
-enum PairResult { knownAlready, seemsToFit, toLantern }
+/// What the table does with a pair that is not a finding. `ownLine`: it
+/// says a line of its own. The pair is not folded away, and nothing opens.
+enum PairResult { knownAlready, seemsToFit, toLantern, ownLine }
 
 /// Two cards or findings. In JSON it is a list of two ids: `["M4", "C8"]`.
 class Pair extends ModelData {
@@ -83,7 +85,8 @@ class PairNote extends ModelData {
   final Pair pair;
   final PairResult result;
 
-  /// The key of the line in the text file.
+  /// The key of the line in the text file. A note with the result
+  /// `ownLine` must have one.
   final String? line;
 
   @override

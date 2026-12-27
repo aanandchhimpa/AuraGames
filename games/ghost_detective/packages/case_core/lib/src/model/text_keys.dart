@@ -6,6 +6,7 @@
 library;
 
 import '../condition/condition.dart';
+import '../json/json_reader.dart';
 import 'basics.dart';
 import 'case_file.dart';
 import 'goals.dart';
@@ -171,6 +172,8 @@ TextKeys expectedTextKeys(CaseFile c) {
     for (final piece in voice.pieces) {
       required.add('voices.${voice.id}.pieces.${piece.id}');
     }
+    // What the voice says when it answers no more questions for now.
+    if (voice.askLimit != null) required.add('voices.${voice.id}.rest');
   }
   for (final answer in c.answers) {
     required.add(
@@ -203,17 +206,39 @@ TextKeys expectedTextKeys(CaseFile c) {
       optional.add('$at.notes.$proof');
     }
     optional.add('$at.note');
+    // The line of the detective for two proofs together.
+    for (var i = 0; i < proofs.length; i++) {
+      for (var j = i + 1; j < proofs.length; j++) {
+        optional.add('$at.pairs.${proofs[i]}_${proofs[j]}');
+      }
+    }
   }
 
   for (final goal in c.goals) {
     required.add('goals.${goal.id}.line');
-    // The hints of a goal about a belief are those of the belief.
-    if (goal.about != GoalFor.belief) _hints(required, 'goals.${goal.id}');
+    switch (goal.about) {
+      // The hints of a goal about a belief are those of the belief.
+      case GoalFor.belief:
+        break;
+      // In the Farewell the belief that is open gives the hints. The goal
+      // may have its own for the time before the first belief.
+      case GoalFor.farewell:
+        _hints(optional, 'goals.${goal.id}');
+      default:
+        _hints(required, 'goals.${goal.id}');
+    }
   }
   for (final trigger in c.triggers) {
     for (final effect in trigger.effects) {
       if (effect is ShowDialogue) required.add('dialogue.${effect.id}');
+      // A free line exists only if an effect says it.
+      if (effect is Say) required.add('lines.${effect.line}');
     }
+  }
+  for (final page in c.handbookPages) {
+    required
+      ..add('handbook.${page.id}.title')
+      ..add('handbook.${page.id}.body');
   }
 
   final farewell = c.farewell;
@@ -256,4 +281,66 @@ TextKeys expectedTextKeys(CaseFile c) {
   }
 
   return TextKeys._(required, optional);
+}
+
+/// The text key of the lantern line for the two proofs [a] and [b] in the
+/// pane [pane]: `panes.<p>.pairs.<a>_<b>`. The two ids stand in the order
+/// of the file: cards before findings, each in the order of its list.
+/// Null if one of them is not a card or finding of [c], or if both are the
+/// same.
+String? pairLineKey(CaseFile c, String pane, String a, String b) {
+  final proofs = [
+    for (final card in c.cards) card.id,
+    for (final finding in c.findings) finding.id,
+  ];
+  final i = proofs.indexOf(a), j = proofs.indexOf(b);
+  if (i < 0 || j < 0 || i == j) return null;
+  return i < j ? 'panes.$pane.pairs.${a}_$b' : 'panes.$pane.pairs.${b}_$a';
+}
+
+/// All problems of the keys of a text file of [c]: a required key that is
+/// missing, and a key that the case does not have. [textKeys] are the keys
+/// of the text file, [file] is its name. Nothing is thrown. Each entry has
+/// file and place, like a link problem (03, section 5.16), and the place is
+/// the key.
+List<JsonDataException> findTextProblems(
+  CaseFile c,
+  Iterable<String> textKeys, {
+  required String file,
+}) {
+  final keys = expectedTextKeys(c);
+  final given = textKeys.toSet();
+  final problems = <JsonDataException>[];
+  void problem(String key, String text) =>
+      problems.add(JsonDataException(file, key, text));
+
+  for (final key in keys.required) {
+    if (given.contains(key)) continue;
+    final part = key.split('.');
+    problem(key, switch (part.first) {
+      'lines' => 'is missing: a say effect names the line "${part[1]}"',
+      'handbook' => 'is missing: the case has the handbook page "${part[1]}"',
+      _ => 'is missing',
+    });
+  }
+  final panes = {for (final pane in c.panes) pane.id};
+  for (final key in given) {
+    if (keys.allows(key)) continue;
+    final part = key.split('.');
+    if (part.first == 'lines') {
+      problem(key, 'is a free line, but no say effect names it');
+    } else if (part.length == 4 && part[0] == 'panes' && part[2] == 'pairs') {
+      problem(
+        key,
+        panes.contains(part[1])
+            ? 'is not the line of a pair: the name must be two different '
+                  'card or finding ids of the case, joined by _, in the '
+                  'order of the file'
+            : 'names "${part[1]}", but there is no such pane',
+      );
+    } else {
+      problem(key, 'is not a text key of this case');
+    }
+  }
+  return problems;
 }

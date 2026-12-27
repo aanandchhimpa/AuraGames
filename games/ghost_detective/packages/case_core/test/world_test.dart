@@ -81,7 +81,6 @@ Map<String, Object?> parcel(
     },
   ],
   'ending': {'kindTruthWhen': always},
-  'closingBonus': 0,
   ...parts,
 };
 

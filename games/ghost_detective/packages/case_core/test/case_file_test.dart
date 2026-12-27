@@ -146,6 +146,7 @@ final effects = <(Map<String, Object?>, Effect)>[
     const LimitTaps(['clock', 'coat']),
   ),
   ({'freeTaps': true}, const FreeTaps()),
+  ({'say': 'a_cold_room'}, const Say('a_cold_room')),
 ];
 
 void main() {
@@ -198,6 +199,7 @@ void main() {
         'panes',
         'goals',
         'triggers',
+        'handbookPages',
         'farewell',
         'ending',
         'closingBonus',
@@ -317,8 +319,24 @@ void main() {
       expect(c.farewell!.beliefs.map((b) => b.ghost), [null, 'g1']);
       expect(c.farewell!.setup.last.kind, SetupKind.door);
       expect(c.goals[4].doneWhen, const FarewellStep(3));
-      expect(c.goals.last.doneWhen, const CardStamped('M2'));
-      expect(c.goals.last.about, GoalFor.card);
+      expect(c.goals[6].doneWhen, const CardStamped('M2'));
+      expect(c.goals[6].about, GoalFor.card);
+      expect(c.goals[6].optional, isTrue);
+      expect(c.goals.last.about, GoalFor.farewell);
+      expect(c.goals.last.aboutId, isNull);
+      expect(c.goals.last.activeWhen, const FindingsAtLeast(2));
+      expect(c.goals.last.doneWhen, const FarewellDone());
+      expect(c.rooms.map((r) => r.mood), [null, Mood.morning]);
+      expect(c.cards[3].when, const [
+        When('1934-03-02', hour: 20),
+        When('1934-03-03'),
+      ]);
+      expect(c.cards[2].when, const [When('1934-03-02', hour: 21)]);
+      expect(c.cards[0].when, isEmpty);
+      expect(c.voices.map((v) => v.askLimit), [3, null]);
+      expect(c.pairNotes.last.result, PairResult.ownLine);
+      expect(c.handbookPages.map((p) => p.id), ['strips', 'silence']);
+      expect(c.handbookPages.last.opensWhen, const HasCard('M3'));
       expect(c.triggers.first.effects.first, const ShowDialogue('first_step'));
       expect(c.farewell!.setup.first.kind, SetupKind.light);
       expect(c.farewell!.beliefs.last.showWith, ShowWith.uv);
@@ -496,7 +514,6 @@ void main() {
           },
         ],
         'ending': {'kindTruthWhen': always},
-        'closingBonus': 0,
       };
       final c = readCase(json);
       expect(c.toJson(), json);
@@ -563,7 +580,6 @@ void main() {
       'askingOpens',
       'startRoom',
       'ending',
-      'closingBonus',
     },
     read: CaseFile.read,
   );

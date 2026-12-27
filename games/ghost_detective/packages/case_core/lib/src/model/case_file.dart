@@ -69,9 +69,10 @@ class CaseFile extends ModelData {
     this.panes = const [],
     this.goals = const [],
     this.triggers = const [],
+    this.handbookPages = const [],
     this.farewell,
     required this.ending,
-    required this.closingBonus,
+    this.closingBonus = 0,
     this.retired = const [],
   });
 
@@ -88,12 +89,23 @@ class CaseFile extends ModelData {
       );
     }
     final farewell = r.maybe('farewell');
+    final kind = r.oneOf('kind', CaseKind.values);
+    // Chapter 0 is "in no chapter". Only the tutorial may say so.
+    final chapter = r.node('chapter');
+    if (chapter.integer < 0) {
+      chapter.fail('is ${chapter.integer}, but must be 0 or more');
+    }
+    if (chapter.integer == 0 && kind != CaseKind.tutorial) {
+      chapter.fail(
+        'is 0, but only a case of kind tutorial may be in no chapter',
+      );
+    }
     return CaseFile(
       format: format.integer,
       id: r.id('id'),
       rev: r.integer('rev'),
-      kind: r.oneOf('kind', CaseKind.values),
-      chapter: r.integer('chapter'),
+      kind: kind,
+      chapter: chapter.integer,
       address: r.maybe('address')?.id,
       year: r.integer('year'),
       mood: r.oneOf('mood', Mood.values),
@@ -122,9 +134,10 @@ class CaseFile extends ModelData {
       panes: r.list('panes', Pane.read),
       goals: r.list('goals', Goal.read),
       triggers: r.list('triggers', Trigger.read),
+      handbookPages: r.list('handbookPages', HandbookPage.read),
       farewell: farewell == null ? null : Farewell.read(farewell),
       ending: Ending.read(r.node('ending')),
-      closingBonus: r.integer('closingBonus'),
+      closingBonus: r.maybe('closingBonus')?.integer ?? 0,
       retired: r.list('retired', Retired.read),
     );
   });
@@ -168,6 +181,8 @@ class CaseFile extends ModelData {
   /// Goes up with every content fix.
   final int rev;
   final CaseKind kind;
+
+  /// 0: in no chapter. Only the tutorial.
   final int chapter;
 
   /// None for a parcel.
@@ -210,11 +225,15 @@ class CaseFile extends ModelData {
   final List<Goal> goals;
   final List<Trigger> triggers;
 
+  /// The pages that this case adds to the handbook of the journal.
+  final List<HandbookPage> handbookPages;
+
   /// None for a parcel.
   final Farewell? farewell;
   final Ending ending;
 
-  /// Written by the studio tool.
+  /// Written by the studio tool. 0 until then. A 0 may be missing in the
+  /// file, and is left out when written.
   final int closingBonus;
 
   /// Ids that a content fix removed (03, section 5.12).
@@ -255,9 +274,10 @@ class CaseFile extends ModelData {
     'panes': ?jsonOf(panes),
     'goals': ?jsonOf(goals),
     'triggers': ?jsonOf(triggers),
+    'handbookPages': ?jsonOf(handbookPages),
     'farewell': ?farewell?.toJson(),
     'ending': ending.toJson(),
-    'closingBonus': closingBonus,
+    'closingBonus': ?(closingBonus == 0 ? null : closingBonus),
     'retired': ?jsonOf(retired),
   };
 }
@@ -276,16 +296,23 @@ class GhostInfo extends ModelData {
     (r) => GhostInfo(
       id: r.id('id'),
       personId: r.id('personId'),
-      beats: r.integer('beats'),
+      beats: _beats(r.node('beats')),
       look: r.string('look'),
       falseBeliefCard: r.maybe('falseBeliefCard')?.id,
     ),
   );
 
+  static int _beats(JsonNode node) {
+    if (node.integer < 0) {
+      node.fail('is ${node.integer}, but must be 0 or more');
+    }
+    return node.integer;
+  }
+
   final String id;
   final String personId;
 
-  /// The beats of its strips.
+  /// The beats of its strips. 0: the case shows no beats.
   final int beats;
 
   /// The set of pictures of this ghost.
@@ -304,6 +331,24 @@ class GhostInfo extends ModelData {
     'look': look,
     'falseBeliefCard': ?falseBeliefCard,
   };
+}
+
+/// A page that the case adds to the handbook. Its title and its text are
+/// in the text file: `handbook.<id>.title` and `handbook.<id>.body`.
+class HandbookPage extends ModelData {
+  const HandbookPage(this.id, {this.opensWhen = const Always()});
+
+  static HandbookPage read(JsonNode node) => node.object(
+    (r) => HandbookPage(r.id('id'), opensWhen: Cond.read(r.node('opensWhen'))),
+  );
+
+  final String id;
+
+  /// The page can be read from then on. `{}`: from the start of the case.
+  final Cond opensWhen;
+
+  @override
+  Map<String, Object?> toJson() => {'id': id, 'opensWhen': opensWhen.toJson()};
 }
 
 /// A person of the case. The name is in the text file.

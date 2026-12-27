@@ -44,7 +44,7 @@
     },
     {
       "id": "study", "picture": "r_kl2_study_a", "mapX": 1, "mapY": 0, "left": "hall",
-      "opensWhen": {"hasCard": "C2"},
+      "opensWhen": {"hasCard": "C2"}, "mood": "morning",
       "hotspots": [
         {"id": "desk_lock", "area": {"x": 900, "y": 600, "w": 250, "h": 200}, "kind": "lock",
          "target": "Z1", "activeWhen": {}, "needs": {}, "needsItem": "small_key"},
@@ -86,7 +86,8 @@
     {"id": "C2", "kind": "object", "proof": "thing", "picture": "card_coat", "room": "hall", "group": 1},
     {"id": "C3", "kind": "paper", "proof": "thing", "picture": "card_note", "room": "study",
      "when": {"day": "1934-03-02", "hour": 21}, "group": 2, "nameChange": "F1"},
-    {"id": "C4", "kind": "object", "proof": "thing", "picture": "card_crank", "group": 2, "optional": true},
+    {"id": "C4", "kind": "object", "proof": "thing", "picture": "card_crank",
+     "when": [{"day": "1934-03-02", "hour": 20}, {"day": "1934-03-03"}], "group": 2, "optional": true},
     {"id": "M1", "kind": "strip", "proof": "meter", "room": "hall", "group": 1, "nameChange": "C2"},
     {"id": "M2", "kind": "strip", "proof": "meter", "room": "hall", "group": 1, "replaces": "M1"},
     {"id": "V1", "kind": "uvPhoto", "proof": "light", "picture": "uv_clock_door", "room": "hall", "group": 2},
@@ -119,14 +120,14 @@
   "voices": [
     {"id": "R1", "ghost": "g1", "rooms": ["study"], "weakRooms": ["hall"],
      "pieces": [
-       {"id": 1, "dial": 310, "leftEnd": 4, "rightEnd": 0},
-       {"id": 2, "dial": 655, "leftEnd": 0, "rightEnd": 4}
+       {"id": 1, "dial": 31, "leftEnd": 4, "rightEnd": 0},
+       {"id": 2, "dial": 65, "leftEnd": 0, "rightEnd": 4}
      ],
      "order": [2, 1],
      "behind": [{"sound": "bells", "times": 3}, {"sound": "rain"}],
-     "card": "W1", "activeWhen": {"roomVisited": "study"}},
+     "card": "W1", "askLimit": 3, "activeWhen": {"roomVisited": "study"}},
     {"id": "R2", "rooms": ["hall", "study"], "isStation": true,
-     "pieces": [{"id": 1, "dial": 880, "leftEnd": 0, "rightEnd": 0}], "order": [1], "activeWhen": {}}
+     "pieces": [{"id": 1, "dial": 88, "leftEnd": 0, "rightEnd": 0}], "order": [1], "activeWhen": {}}
   ],
   "answers": [
     {"ghost": "g1", "about": "C2", "question": "whose", "card": "W2", "activeWhen": {}},
@@ -160,7 +161,8 @@
   "pairNotes": [
     {"pair": ["C1", "C2"], "result": "knownAlready"},
     {"pair": ["C2", "V1"], "result": "seemsToFit", "line": "coat_and_prints"},
-    {"pair": ["M2", "W1"], "result": "toLantern"}
+    {"pair": ["M2", "W1"], "result": "toLantern"},
+    {"pair": ["C2", "C3"], "result": "ownLine", "line": "look_at_the_date"}
   ],
   "panes": [
     {"id": "P1", "opensWhen": {"any": [{"hasFinding": "F2"}, {"hasCard": "W1"}]},
@@ -198,7 +200,10 @@
      "about": "belief", "aboutId": "B1", "placeRoom": "hall"},
     {"id": "G_lamp", "activeWhen": {}, "doneWhen": {"hotspotTapped": "light_switch"}, "about": "hotspot",
      "aboutId": "light_switch"},
-    {"id": "G_strip", "activeWhen": {}, "doneWhen": {"cardStamped": "M2"}, "about": "card", "aboutId": "M2"}
+    {"id": "G_strip", "activeWhen": {}, "doneWhen": {"cardStamped": "M2"}, "about": "card", "aboutId": "M2",
+     "optional": true},
+    {"id": "G_farewell", "activeWhen": {"findingsAtLeast": 2}, "doneWhen": {"farewellDone": true},
+     "about": "farewell", "placeRoom": "hall"}
   ],
   "triggers": [
     {"id": "T_first_step", "when": {"roomVisited": "study"},
@@ -215,7 +220,11 @@
        {"limitTaps": ["clock", "coat"]}
      ]},
     {"id": "T_free", "when": {"all": [{"triggerFired": "T_first_step"}, {"hasCard": "C2"}]},
-     "effects": [{"freeTaps": true}]}
+     "effects": [{"freeTaps": true}, {"say": "a_cold_room"}]}
+  ],
+  "handbookPages": [
+    {"id": "strips", "opensWhen": {}},
+    {"id": "silence", "opensWhen": {"hasCard": "M3"}}
   ],
   "farewell": {
     "room": "hall",

@@ -4,7 +4,9 @@
 ///
 /// What the design needs and the model cannot hold is listed in
 /// `docs/evidence/F-08_findings.md`. What was invented is listed in
-/// `docs/evidence/F-08_invented.md`.
+/// `docs/evidence/F-08_invented.md`. Task F-08b closed most of these gaps;
+/// `docs/evidence/F-08b_closed_gaps.md` says which forms the two files use
+/// now, and what is still a workaround.
 library;
 
 import 'dart:convert';
@@ -108,6 +110,10 @@ void sharedChecks(String name, {required int todos}) {
     expect(keys.required.difference(text.keys.toSet()), isEmpty);
     expect(text.keys.where((key) => !keys.allows(key)), isEmpty);
     expect(text.values.where((line) => line.trim().isEmpty), isEmpty);
+    expect(
+      findTextProblems(readCase(name), text.keys, file: '$name.text.json'),
+      isEmpty,
+    );
   });
 
   test('the text file has $todos placeholders', () {
@@ -143,7 +149,7 @@ void sharedChecks(String name, {required int todos}) {
 void main() {
   group('the Ferry House (02, section 7.7):', () {
     const name = 'ferry_house';
-    sharedChecks(name, todos: 41);
+    sharedChecks(name, todos: 46);
 
     test('it is a test case, never released content', () {
       final c = readCase(name);
@@ -195,6 +201,58 @@ void main() {
       );
       expect(c.findings.where((f) => f.mainConflict).single.id, 'F4');
       expect(c.pairNotes, hasLength(11));
+      // "Look at the days" is a line of its own, not "known already".
+      expect(
+        c.pairNotes.where((n) => n.result == PairResult.ownLine).single.line,
+        'look_at_days',
+      );
+    });
+
+    test('the office opens after the first finding, whichever', () {
+      final c = readCase(name);
+      expect(c.rooms[1].opensWhen, const FindingsAtLeast(1));
+      final door = c.rooms[0].hotspots.singleWhere(
+        (h) => h.kind == HotspotKind.door,
+      );
+      expect(door.needs, const FindingsAtLeast(1));
+    });
+
+    test('7 lantern lines of 02 are lines of a pair of proofs', () {
+      final c = readCase(name);
+      final text = readText(name);
+      // The pairs of the tables of 02, 7.7, in the order of 02. The other
+      // two of the nine (W2 + W3, C0 + C1) get the standard line for one
+      // kind of proof.
+      const offered = {
+        'P1': [
+          ['C1', 'M2'],
+          ['C5', 'M5'],
+          ['C2', 'W1'],
+          ['C1', 'V2'],
+        ],
+        'P2': [
+          ['C9', 'V1'],
+          ['W2', 'C1'],
+        ],
+        'P3': [
+          ['W3', 'V2'],
+        ],
+      };
+      final keys = {
+        for (final pane in offered.entries)
+          for (final pair in pane.value)
+            pairLineKey(c, pane.key, pair[0], pair[1])!,
+      };
+      expect(text.keys.where((k) => k.contains('.pairs.')).toSet(), keys);
+      expect(keys, hasLength(7));
+      expect(
+        text['panes.P1.pairs.C1_V2'],
+        startsWith('Ivo locked up on Friday.'),
+      );
+      // No line of one card says what is true only with its partner.
+      expect(text.keys.where((k) => k.contains('.notes.')), [
+        'panes.P1.notes.F2',
+      ]);
     });
 
     test('3 panes with the right answers and the valid pairs', () {
@@ -272,7 +330,9 @@ void main() {
       );
       expect(c.answers.singleWhere((a) => a.card == 'W2').about, 'M2');
       expect(c.askingOpens, const PaneLit('P1'));
+      // The case shows no beats (02, 7.7), so the ghost has none.
       expect(c.showBeats, isFalse);
+      expect(ghost.beats, 0);
       expect(c.voices.single.pieces, hasLength(3));
     });
 
@@ -304,7 +364,11 @@ void main() {
       expect(ContentIdKind.of(c.id), ContentIdKind.tutorial);
       expect(c.kind, CaseKind.tutorial);
       expect(c.minutes, 18);
+      // The tutorial is in no chapter (03, section 5.13).
+      expect(c.chapter, 0);
       expect(c.mood, Mood.evening);
+      // R3 is "early night" (06, 1.4).
+      expect(c.rooms.map((r) => r.mood), [null, null, Mood.night]);
       expect(c.mainTools, [ToolId.emf, ToolId.uv, ToolId.radio]);
     });
 
@@ -414,6 +478,73 @@ void main() {
       expect(c.answers.every((a) => a.question == Question.whose), isTrue);
       expect(c.answers.where((a) => a.card != null).single.about, 'M3');
       expect(c.answers, hasLength(12));
+      // It answers 3 questions, then it needs a rest (06, 1.10).
+      expect(voice.askLimit, 3);
+      expect(
+        readText(name)['voices.W1v.rest'],
+        '...enough... I am not used to this...',
+      );
+    });
+
+    test('the letter C0 names two times (06, 1.7)', () {
+      final c = readCase(name);
+      expect(c.cards.first.when, const [When('2005-10-03'), When('1968-06')]);
+      expect(c.cards.where((card) => card.when.length > 1), hasLength(1));
+    });
+
+    test('7 handbook pages, two of them open later (06, 1.21)', () {
+      final c = readCase(name);
+      final text = readText(name);
+      expect(c.handbookPages.map((p) => p.id), [
+        'house_hum',
+        'longing',
+        'beats',
+        'silence',
+        'fresh_and_old',
+        'voice',
+        'table',
+      ]);
+      expect(
+        {
+          for (final page in c.handbookPages)
+            if (page.opensWhen is! Always) page.id: page.opensWhen,
+        },
+        {
+          'house_hum': const HasCard('M1h'),
+          'silence': const AnyOf([HasCard('M2'), HasCard('M4')]),
+        },
+      );
+      // The triggers open the journal at these two pages at the same time.
+      for (final page in ['house_hum', 'silence']) {
+        final trigger = c.triggers.singleWhere(
+          (t) => t.effects.contains(OpenHandbook(page)),
+        );
+        expect(
+          trigger.when,
+          c.handbookPages.singleWhere((p) => p.id == page).opensWhen,
+        );
+      }
+      expect(text['handbook.silence.body'], contains('\n'));
+    });
+
+    test('the free lines, and the line of the folded pair', () {
+      final c = readCase(name);
+      final text = readText(name);
+      expect(
+        {
+          for (final t in c.triggers)
+            for (final e in t.effects)
+              if (e is Say) e.line: t.when,
+        },
+        {
+          'silence_answers': const FarewellDone(),
+          'alma_note': const FarewellDone(),
+        },
+      );
+      expect(text['lines.silence_answers'], 'Silence is also an answer.');
+      // W1 + V1 fold into F3 in pane 2 (06, 1.17).
+      expect(pairLineKey(c, 'P2', 'W1', 'V1'), 'panes.P2.pairs.V1_W1');
+      expect(text['panes.P2.pairs.V1_W1'], startsWith('They did not forget.'));
     });
 
     test('the two puzzles and what they give', () {
@@ -440,6 +571,15 @@ void main() {
       expect(c.findings[2].pairs, hasLength(2));
       expect(c.findings[2].mainConflict, isTrue);
       expect(c.pairNotes, hasLength(46));
+      // 9 go to the lantern, 11 are known, 1 seems to fit, 25 say a line
+      // of their own.
+      expect(
+        [
+          for (final result in PairResult.values)
+            c.pairNotes.where((n) => n.result == result).length,
+        ],
+        [11, 1, 9, 25],
+      );
       // No pair is listed twice, and no finding pair has a note.
       final seen = <String>{};
       for (final note in c.pairNotes) {
@@ -487,6 +627,17 @@ void main() {
       for (final goal in c.goals) {
         expect(text['goals.${goal.id}.line']!.length, lessThanOrEqualTo(45));
       }
+      // G7b is an open question, not a must. The goal line shows G8.
+      expect(c.goals.where((g) => g.optional).single.id, 'G7b');
+      expect(c.goals[7].activeWhen, c.goals[8].activeWhen);
+      // G16 is about the whole Farewell, so both beliefs give their hints.
+      final last = c.goals.last;
+      expect(last.about, GoalFor.farewell);
+      expect(last.aboutId, isNull);
+      expect(last.doneWhen, const FarewellDone());
+      expect(text.keys.where((k) => k.startsWith('goals.G16.')), [
+        'goals.G16.line',
+      ]);
       for (final entry in text.entries) {
         if (RegExp(r'\.hint[123]$').hasMatch(entry.key)) {
           expect(entry.value.length, lessThanOrEqualTo(90), reason: entry.key);

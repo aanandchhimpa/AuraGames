@@ -10,7 +10,7 @@
   "opensWhen": {},
   "mainTools": ["emf", "uv", "radio"],
   "ghosts": [
-    {"id": "g1", "personId": "nell", "beats": 3, "look": "ghost_nell", "falseBeliefCard": "W3"}
+    {"id": "g1", "personId": "nell", "beats": 0, "look": "ghost_nell", "falseBeliefCard": "W3"}
   ],
   "askingOpens": {"paneLit": "P1"},
   "startRoom": "waiting",
@@ -26,9 +26,9 @@
       {"id": "coat", "area": {"x": 1100, "y": 300, "w": 200, "h": 400}, "kind": "story", "activeWhen": {}, "needs": {}, "gives": [{"kind": "card", "id": "C4"}]},
       {"id": "notice_board", "area": {"x": 1400, "y": 250, "w": 300, "h": 300}, "kind": "story", "activeWhen": {}, "needs": {}, "gives": [{"kind": "card", "id": "C2"}]},
       {"id": "tool_shelf", "area": {"x": 1750, "y": 600, "w": 300, "h": 200}, "kind": "story", "activeWhen": {}, "needs": {}, "gives": [{"kind": "card", "id": "C5"}]},
-      {"id": "office_door", "area": {"x": 2100, "y": 200, "w": 200, "h": 600}, "kind": "door", "target": "office", "activeWhen": {}, "needs": {"any": [{"hasFinding": "F1"}, {"hasFinding": "F2"}, {"hasFinding": "F3"}, {"hasFinding": "F4"}]}}
+      {"id": "office_door", "area": {"x": 2100, "y": 200, "w": 200, "h": 600}, "kind": "door", "target": "office", "activeWhen": {}, "needs": {"findingsAtLeast": 1}}
     ]},
-    {"id": "office", "picture": "r_town_ferry_office_a", "mapX": 1, "mapY": 0, "left": "waiting", "opensWhen": {"any": [{"hasFinding": "F1"}, {"hasFinding": "F2"}, {"hasFinding": "F3"}, {"hasFinding": "F4"}]}, "hotspots": [
+    {"id": "office", "picture": "r_town_ferry_office_a", "mapX": 1, "mapY": 0, "left": "waiting", "opensWhen": {"findingsAtLeast": 1}, "hotspots": [
       {"id": "duty_sheet", "area": {"x": 300, "y": 250, "w": 200, "h": 300}, "kind": "story", "activeWhen": {}, "needs": {}, "gives": [{"kind": "card", "id": "C1"}]},
       {"id": "pay_book", "area": {"x": 625, "y": 650, "w": 250, "h": 200}, "kind": "story", "activeWhen": {}, "needs": {}, "gives": [{"kind": "card", "id": "C8"}]},
       {"id": "letter_rack", "area": {"x": 975, "y": 275, "w": 250, "h": 250}, "kind": "story", "activeWhen": {}, "needs": {}, "gives": [{"kind": "card", "id": "C9"}]},
@@ -100,7 +100,7 @@
     {"pair": ["C8", "V2"], "result": "knownAlready", "line": "fits_known"},
     {"pair": ["C9", "V1"], "result": "knownAlready", "line": "fits_known"},
     {"pair": ["C1", "F3"], "result": "knownAlready", "line": "ivo_helped"},
-    {"pair": ["C2", "V2"], "result": "knownAlready", "line": "look_at_days"},
+    {"pair": ["C2", "V2"], "result": "ownLine", "line": "look_at_days"},
     {"pair": ["C6", "W3"], "result": "seemsToFit", "line": "empty_line"},
     {"pair": ["W2", "C9"], "result": "toLantern"},
     {"pair": ["W2", "V1"], "result": "toLantern"},
@@ -124,6 +124,5 @@
     ],
     "gesture": "turn_down_wick"
   },
-  "ending": {"kindTruthWhen": {}},
-  "closingBonus": 0
+  "ending": {"kindTruthWhen": {}}
 }

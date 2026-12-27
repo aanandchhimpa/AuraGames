@@ -26,7 +26,16 @@ abstract interface class CondFacts {
   bool switchOn(String id);
   bool roomVisited(String id);
   bool triggerFired(String id);
+
+  /// The step of the Farewell that has been reached: it has started. 0
+  /// before the Farewell.
   int get farewellStep;
+
+  /// The whole Farewell is over: its gesture is done.
+  bool get farewellDone;
+
+  /// How many findings of the case the player has.
+  int get findingsCount;
   bool fileFinished(String id);
   bool chapterOpen(int number);
   int finishedAtAddress(String address);
@@ -80,6 +89,15 @@ sealed class Cond {
         return TriggerFired(value.id);
       case 'farewellStep':
         return FarewellStep(value.integer);
+      case 'farewellDone':
+        // There is no NOT, so there is no "not done yet".
+        if (!value.boolean) value.fail('must be true');
+        return const FarewellDone();
+      case 'findingsAtLeast':
+        if (value.integer < 1) {
+          value.fail('is ${value.integer}, but must be at least 1');
+        }
+        return FindingsAtLeast(value.integer);
       case 'fileFinished':
         return FileFinished(value.id);
       case 'chapterOpen':
@@ -267,6 +285,8 @@ final class TriggerFired extends Cond {
   Map<String, Object?> toJson() => {'triggerFired': id};
 }
 
+/// Step [atLeast] of the Farewell has been reached, or a later one. A step
+/// is reached when it starts, not when it is done.
 final class FarewellStep extends Cond {
   const FarewellStep(this.atLeast);
 
@@ -277,6 +297,30 @@ final class FarewellStep extends Cond {
 
   @override
   Map<String, Object?> toJson() => {'farewellStep': atLeast};
+}
+
+/// The whole Farewell is over: its gesture is done.
+final class FarewellDone extends Cond {
+  const FarewellDone();
+
+  @override
+  bool holds(CondFacts facts) => facts.farewellDone;
+
+  @override
+  Map<String, Object?> toJson() => {'farewellDone': true};
+}
+
+/// The player has at least this many findings of the case, whichever.
+final class FindingsAtLeast extends Cond {
+  const FindingsAtLeast(this.atLeast);
+
+  final int atLeast;
+
+  @override
+  bool holds(CondFacts facts) => facts.findingsCount >= atLeast;
+
+  @override
+  Map<String, Object?> toJson() => {'findingsAtLeast': atLeast};
 }
 
 final class FileFinished extends Cond {

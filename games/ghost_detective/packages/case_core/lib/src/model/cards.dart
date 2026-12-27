@@ -13,7 +13,7 @@ class EvidenceCard extends ModelData {
     required this.proof,
     this.picture,
     this.room,
-    this.when,
+    this.when = const [],
     required this.group,
     this.replaces,
     this.nameChange,
@@ -23,13 +23,19 @@ class EvidenceCard extends ModelData {
 
   static EvidenceCard read(JsonNode node) => node.object((r) {
     final when = r.maybe('when');
+    // One time is an object. More than one is a list.
+    final times = when == null
+        ? const <When>[]
+        : List<When>.unmodifiable(
+            when.value is List ? when.list.map(When.read) : [When.read(when)],
+          );
     return EvidenceCard(
       id: r.id('id'),
       kind: r.oneOf('kind', CardKind.values),
       proof: r.oneOf('proof', ProofKind.values),
       picture: r.maybe('picture')?.string,
       room: r.maybe('room')?.id,
-      when: when == null ? null : When.read(when),
+      when: times,
       group: r.integer('group'),
       replaces: r.maybe('replaces')?.id,
       nameChange: r.maybe('nameChange')?.id,
@@ -43,7 +49,10 @@ class EvidenceCard extends ModelData {
   final ProofKind proof;
   final String? picture;
   final String? room;
-  final When? when;
+
+  /// The times in the story that the card names. Most cards have none or
+  /// one. In JSON one time is an object, and two or more are a list.
+  final List<When> when;
 
   /// The group of new cards that this card comes with (CR11).
   final int group;
@@ -68,7 +77,11 @@ class EvidenceCard extends ModelData {
     'proof': proof.name,
     'picture': ?picture,
     'room': ?room,
-    'when': ?when?.toJson(),
+    'when': ?switch (when) {
+      [] => null,
+      [final one] => one.toJson(),
+      _ => [for (final time in when) time.toJson()],
+    },
     'group': group,
     'replaces': ?replaces,
     'nameChange': ?nameChange,
