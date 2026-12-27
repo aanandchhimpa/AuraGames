@@ -1,0 +1,19 @@
+Task F-08, package case_core. Run on 2026-12-27 in the worktree of the writer, after a fast-forward to main (d864456).
+
+$ dart analyze
+Analyzing case_core...
+No issues found!
+
+$ dart test -r expanded   (the last 12 lines)
+00:04 +792: test\world_test.dart: a letter a letter has no ghost, circuit, person or room
+00:04 +793: test\world_test.dart: a letter the reading itself is checked as in a case
+00:04 +794: test\world_test.dart: a letter the right answer is one of the answers, each listed once
+00:04 +795: test\world_test.dart: a letter its id is that of a letter
+00:04 +796: test\world_test.dart: a cabinet puzzle a board that stands alone is good
+00:04 +797: test\world_test.dart: a cabinet puzzle it names nothing of a case
+00:04 +798: test\world_test.dart: a cabinet puzzle it is always open
+00:04 +799: test\world_test.dart: a cabinet puzzle its id is that of a cabinet puzzle
+00:04 +800: test\world_test.dart: things with a price a decoration has one of the classes of the catalogue
+00:04 +801: test\world_test.dart: things with a price a price is not negative
+00:04 +802: test\world_test.dart: things with a price the ids of the catalogue are used once
+00:04 +803: All tests passed!
