@@ -47,6 +47,11 @@ const links = <String, String>{
   'rooms[0].hotspots[3].gives[0].id': 'item',
   'closeUps[0].parentRoom': 'room',
   'items[0].usedAt[0]': 'hotspot',
+  'items[4].usedAt[0]': 'hotspot',
+  'items[4].opensPuzzle': 'puzzle',
+  'rooms[0].hotspots[2].gives[1].id': 'item',
+  'voices[0].weakRooms[0]': 'room',
+  'farewell.items[0]': 'item',
   'items[1].combinesWith': 'item',
   'items[1].makes': 'item',
   'items[1].examineGives[0].id': 'card',
@@ -315,8 +320,11 @@ void main() {
           ),
         );
         // A copy of a room or close-up also has copies of its hotspots.
+        // A copy of an EMF source also gives the same strip cards again.
         final others = problems.where(
-          (p) => list.endsWith('hotspots') || !p.contains('.hotspots['),
+          (p) =>
+              (list.endsWith('hotspots') || !p.contains('.hotspots[')) &&
+              !p.contains('gives this card already'),
         );
         expect(others, hasLength(1));
       });
@@ -795,6 +803,47 @@ void main() {
     check('the false belief may be the card of a voice', (j) {
       setAt(j, 'ghosts[0].falseBeliefCard', 'W1');
     }, []);
+    check(
+      'a ghost may be without a false belief card',
+      (j) => setAt(j, 'ghosts[0].falseBeliefCard', null),
+      [],
+    );
+    check(
+      'an item that opens a puzzle needs a hotspot for it',
+      (j) => setAt(j, 'items[4].usedAt', null),
+      [
+        'items[4].opensPuzzle is given, but usedAt is empty: the item opens '
+            'the puzzle at a hotspot',
+      ],
+    );
+    check(
+      'a voice is clear or weak in a room, not both',
+      (j) => setAt(j, 'voices[0].weakRooms', ['hall', 'study']),
+      [
+        'voices[0].weakRooms[1] is "study", but the voice is clear in this '
+            'room',
+      ],
+    );
+    check(
+      'a station is not weak anywhere',
+      (j) => setAt(j, 'voices[1].weakRooms', ['hall']),
+      ['voices[1].weakRooms is given, but a station is the same in every room'],
+    );
+    check(
+      'a strip card comes from one source',
+      (j) => setAt(j, 'emf[1].card', 'M2'),
+      ['emf[1].card is "M2", but emf[0].card gives this card already'],
+    );
+    check(
+      'the clean strip and the hum strip are two cards',
+      (j) => setAt(j, 'emf[0].humCard', 'M2'),
+      ['emf[0].humCard is "M2", but emf[0].card gives this card already'],
+    );
+    check(
+      'an item of the Farewell must be an item of the case',
+      (j) => setAt(j, 'farewell.items', ['winder', 'C2']),
+      ['farewell.items[1] names "C2", but there is no such item'],
+    );
 
     test('with two ghosts each belief names the ghost that speaks', () {
       void secondGhost(Map<String, Object?> j) {

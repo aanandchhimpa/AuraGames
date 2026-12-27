@@ -495,6 +495,7 @@ class Item extends ModelData {
     required this.id,
     required this.picture,
     this.usedAt = const [],
+    this.opensPuzzle,
     this.combinesWith,
     this.makes,
     this.examineGives = const [],
@@ -506,6 +507,7 @@ class Item extends ModelData {
       id: r.id('id'),
       picture: r.string('picture'),
       usedAt: r.list('usedAt', (item) => item.id),
+      opensPuzzle: r.maybe('opensPuzzle')?.id,
       combinesWith: r.maybe('combinesWith')?.id,
       makes: r.maybe('makes')?.id,
       examineGives: r.list('examineGives', Gain.read),
@@ -516,8 +518,14 @@ class Item extends ModelData {
   final String id;
   final String picture;
 
-  /// Hotspot ids. The item leaves the bag after the last one.
+  /// Hotspot ids. The item leaves the bag after the last one. An item that
+  /// the Farewell uses stays until the Farewell (`Farewell.items`).
   final List<String> usedAt;
+
+  /// A puzzle that the item opens when it is used at one of [usedAt], such
+  /// as torn paper on a table. The hotspot keeps its own kind for a tap.
+  /// The item leaves the bag when the puzzle is solved or skipped.
+  final String? opensPuzzle;
 
   /// The other item, and the item that the two make.
   final String? combinesWith, makes;
@@ -529,6 +537,7 @@ class Item extends ModelData {
     'id': id,
     'picture': picture,
     'usedAt': ?unlessEmpty(usedAt),
+    'opensPuzzle': ?opensPuzzle,
     'combinesWith': ?combinesWith,
     'makes': ?makes,
     'examineGives': ?jsonOf(examineGives),

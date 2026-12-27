@@ -269,7 +269,7 @@ class GhostInfo extends ModelData {
     required this.personId,
     required this.beats,
     required this.look,
-    required this.falseBeliefCard,
+    this.falseBeliefCard,
   });
 
   static GhostInfo read(JsonNode node) => node.object(
@@ -278,7 +278,7 @@ class GhostInfo extends ModelData {
       personId: r.id('personId'),
       beats: r.integer('beats'),
       look: r.string('look'),
-      falseBeliefCard: r.id('falseBeliefCard'),
+      falseBeliefCard: r.maybe('falseBeliefCard')?.id,
     ),
   );
 
@@ -292,8 +292,9 @@ class GhostInfo extends ModelData {
   final String look;
 
   /// The radio card with the one thing that this ghost has wrong. A voice
-  /// or an answer of this ghost gives it.
-  final String falseBeliefCard;
+  /// or an answer of this ghost gives it. Null: no radio card of this file
+  /// holds a false belief, as in a file without the radio.
+  final String? falseBeliefCard;
 
   @override
   Map<String, Object?> toJson() => {
@@ -301,7 +302,7 @@ class GhostInfo extends ModelData {
     'personId': personId,
     'beats': beats,
     'look': look,
-    'falseBeliefCard': falseBeliefCard,
+    'falseBeliefCard': ?falseBeliefCard,
   };
 }
 

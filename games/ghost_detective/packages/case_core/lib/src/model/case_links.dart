@@ -261,7 +261,7 @@ class _Links {
       final said =
           c.voices.any((v) => v.ghost == ghost.id && v.card == belief) ||
           c.answers.any((a) => a.ghost == ghost.id && a.card == belief);
-      if (cards.contains(belief) && !said) {
+      if (belief != null && cards.contains(belief) && !said) {
         problem(
           'ghosts[$i].falseBeliefCard',
           'is "$belief", but no voice and no answer of this ghost gives '
@@ -315,6 +315,14 @@ class _Links {
       final item = c.items[i];
       final at = 'items[$i]';
       linkAll('$at.usedAt', item.usedAt, hotspots, 'hotspot');
+      link('$at.opensPuzzle', item.opensPuzzle, puzzles, 'puzzle');
+      if (item.opensPuzzle != null && item.usedAt.isEmpty) {
+        problem(
+          '$at.opensPuzzle',
+          'is given, but usedAt is empty: the item opens the puzzle at a '
+              'hotspot',
+        );
+      }
       link('$at.combinesWith', item.combinesWith, items, 'item');
       link('$at.makes', item.makes, items, 'item');
       gains('$at.examineGives', item.examineGives);
@@ -397,9 +405,24 @@ class _Links {
         problem('$at.nameChange', 'is "${card.id}", the card itself');
       }
     }
+    // A strip card comes from one source. So what a right stamp says is
+    // known (stripTruth).
+    final stripFrom = <String, String>{};
+    void strip(String place, String? card) {
+      if (card == null) return;
+      final first = stripFrom[card];
+      if (first != null) {
+        problem(place, 'is "$card", but $first gives this card already');
+      } else {
+        stripFrom[card] = place;
+      }
+    }
+
     for (var i = 0; i < c.emf.length; i++) {
       final source = c.emf[i];
       final at = 'emf[$i]';
+      strip('$at.card', source.card);
+      strip('$at.humCard', source.humCard);
       link('$at.place', source.place, places, 'room or close-up');
       link('$at.ghost', source.ghost, ghosts, 'ghost');
       link('$at.humCircuit', source.humCircuit, circuits, 'circuit');
@@ -453,6 +476,22 @@ class _Links {
         );
       }
       linkAll('$at.rooms', voice.rooms, rooms, 'room');
+      linkAll('$at.weakRooms', voice.weakRooms, rooms, 'room');
+      for (var j = 0; j < voice.weakRooms.length; j++) {
+        if (voice.isStation) {
+          problem(
+            '$at.weakRooms',
+            'is given, but a station is the same in every room',
+          );
+          break;
+        }
+        if (voice.rooms.contains(voice.weakRooms[j])) {
+          problem(
+            '$at.weakRooms[$j]',
+            'is "${voice.weakRooms[j]}", but the voice is clear in this room',
+          );
+        }
+      }
       final pieces = <int, String>{};
       for (var j = 0; j < voice.pieces.length; j++) {
         final id = voice.pieces[j].id;
@@ -651,6 +690,7 @@ class _Links {
               'ghost or with one living person, not with both',
         );
       }
+      linkAll('farewell.items', farewell.items, items, 'item');
       link('farewell.ghost', farewell.ghost, ghosts, 'ghost');
       if (living != null && farewell.ghost != null) {
         problem(

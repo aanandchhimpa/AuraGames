@@ -15,3 +15,5 @@ export 'src/model/ids.dart';
 export 'src/model/places.dart';
 export 'src/model/puzzle.dart';
 export 'src/model/readings.dart';
+export 'src/model/strips.dart';
+export 'src/model/text_keys.dart';
