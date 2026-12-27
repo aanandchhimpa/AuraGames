@@ -3,7 +3,7 @@
   "game": "Lampwisp: Cozy Ghost Detective",
   "tagline": "Cozy-spooky 2D ghost detective game for Android",
   "updated": "2026-12-27 05:20",
-  "now": "Design documents are complete and wait for your review. Code: the case data model. Art: the room picture pipeline.",
+  "now": "Design documents wait for your review. Code: 8 of 40 foundation tasks are merged. Now: the first cases as real data, and art polish.",
   "phases": [
     {
       "n": 0,
@@ -216,8 +216,15 @@
           "id": "F-06b, F-07",
           "title": "Close the last gaps in the case model; add the town, chapters and economy numbers as data",
           "role": "Developer",
+          "state": "done",
+          "note": "Merged after independent review and fixes. 767 tests pass."
+        },
+        {
+          "id": "F-08",
+          "title": "Write the tutorial case and the example case as real data files",
+          "role": "Writer",
           "state": "doing",
-          "note": "691 tests pass. With an independent reviewer; not merged yet."
+          "note": "The first real test of the data model."
         },
         {
           "id": "B1",
@@ -415,6 +422,7 @@
     "Content is built in batches: about 50 hours of play first, then 100, 200, 300 and 500. One batch is finished and tested before the next starts."
   ],
   "log": [
+    "27 Dec: Case model gaps, town data and economy numbers merged (767 tests).",
     "27 Dec: Owner chose the game name: Lampwisp.",
     "27 Dec: New ghost design and Nora's adult portrait accepted. The office picture now shows the tutorial ghost, Ambrose.",
     "27 Dec: Art pipeline built. The office room is baked to shipping files (349 KB) with 5 state patches.",
