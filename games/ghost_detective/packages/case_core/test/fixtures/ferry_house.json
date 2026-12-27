@@ -124,6 +124,5 @@
     ],
     "gesture": "turn_down_wick"
   },
-  "ending": {"kindTruthWhen": {}},
-  "closingBonus": 0
+  "ending": {"kindTruthWhen": {}}
 }

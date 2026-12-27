@@ -498,7 +498,10 @@ void main() {
       final problems = problemsAfter((j) {
         j.remove('farewell');
         j.remove('ghosts');
-        setAt(j, 'goals[4].aboutId', null);
+        // The two goals about the Farewell go with it.
+        (j['goals'] as List<Object?>)
+          ..removeAt(7)
+          ..removeAt(4);
       });
       expect(problems.where((p) => p.contains('farewell')), isEmpty);
     });
@@ -521,12 +524,14 @@ void main() {
       'items[].picture',
       'cards[].picture',
       'cards[].when.day',
+      'cards[].when[].day',
       'uv[].layers[].file',
       'voices[].behind[].sound',
       'glass[].picture',
       'puzzles[].twist',
       'pairNotes[].line',
       'triggers[].effects[].showDialogue',
+      'triggers[].effects[].say',
       'triggers[].effects[].showStoryPicture',
       'triggers[].effects[].openHandbook',
       'triggers[].effects[].openScreen',
@@ -540,6 +545,7 @@ void main() {
       'voices[].id',
       'glass[].id',
       'goals[].id',
+      'handbookPages[].id',
       'farewell.setup[].id',
       'farewell.choices[].id',
       'retired[].id',

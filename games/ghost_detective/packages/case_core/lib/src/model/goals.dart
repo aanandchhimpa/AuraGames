@@ -6,7 +6,7 @@ import '../json/json_reader.dart';
 import 'basics.dart';
 import 'data.dart';
 
-enum GoalFor { room, hotspot, card, puzzle, finding, pane, belief }
+enum GoalFor { room, hotspot, card, puzzle, finding, pane, belief, farewell }
 
 /// What the player should do next. The text and the three hints are in the
 /// text file.
@@ -18,6 +18,7 @@ class Goal extends ModelData {
     required this.about,
     this.aboutId,
     this.placeRoom,
+    this.optional = false,
   });
 
   static Goal read(JsonNode node) => node.object(
@@ -28,16 +29,24 @@ class Goal extends ModelData {
       about: r.oneOf('about', GoalFor.values),
       aboutId: r.maybe('aboutId')?.id,
       placeRoom: r.maybe('placeRoom')?.id,
+      optional: r.flag('optional'),
     ),
   );
 
   final String id;
   final Cond activeWhen, doneWhen;
   final GoalFor about;
+
+  /// An id of the kind that [about] says. A goal about the whole Farewell
+  /// has none.
   final String? aboutId;
 
   /// Shown on the map if the player knows the room.
   final String? placeRoom;
+
+  /// An open question, not a must. The goal line shows the first active
+  /// goal that is not optional. An optional goal shows only in the journal.
+  final bool optional;
 
   @override
   Map<String, Object?> toJson() => {
@@ -47,6 +56,7 @@ class Goal extends ModelData {
     'about': about.name,
     'aboutId': ?aboutId,
     'placeRoom': ?placeRoom,
+    'optional': ?onlyTrue(optional),
   };
 }
 
@@ -103,6 +113,8 @@ sealed class Effect extends ModelData {
         return SetSwitch(pair[0].id, pair[1].boolean);
       case 'showDialogue':
         return ShowDialogue(value.id);
+      case 'say':
+        return Say(value.id);
       case 'showStoryPicture':
         return ShowStoryPicture(value.string);
       case 'openHandbook':
@@ -175,6 +187,17 @@ final class ShowDialogue extends Effect {
 
   @override
   Map<String, Object?> toJson() => {'showDialogue': id};
+}
+
+/// Shows one free line of the case. [line] is its id: the text file has it
+/// as `lines.<line>`.
+final class Say extends Effect {
+  const Say(this.line);
+
+  final String line;
+
+  @override
+  Map<String, Object?> toJson() => {'say': line};
 }
 
 final class ShowStoryPicture extends Effect {

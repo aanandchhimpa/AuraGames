@@ -265,6 +265,7 @@ class Room extends ModelData {
     this.left,
     this.right,
     this.opensWhen = const Always(),
+    this.mood,
     this.swapsOn = const [],
     this.statesOn = const [],
     this.objects = const [],
@@ -280,6 +281,7 @@ class Room extends ModelData {
       left: r.maybe('left')?.id,
       right: r.maybe('right')?.id,
       opensWhen: Cond.read(r.node('opensWhen')),
+      mood: r.maybe('mood')?.oneOf(Mood.values),
       swapsOn: r.list('swapsOn', (item) => item.id),
       statesOn: r.list('statesOn', StateRule.read),
       objects: r.list('objects', PlacedObject.read),
@@ -296,6 +298,9 @@ class Room extends ModelData {
   /// The rooms for the side arrows.
   final String? left, right;
   final Cond opensWhen;
+
+  /// The light of this room. Null: the mood of the case.
+  final Mood? mood;
 
   /// Ids of the swap patches that are on.
   final List<String> swapsOn;
@@ -314,6 +319,7 @@ class Room extends ModelData {
     'left': ?left,
     'right': ?right,
     'opensWhen': opensWhen.toJson(),
+    'mood': ?mood?.name,
     'swapsOn': ?unlessEmpty(swapsOn),
     'statesOn': ?jsonOf(statesOn),
     'objects': ?jsonOf(objects),

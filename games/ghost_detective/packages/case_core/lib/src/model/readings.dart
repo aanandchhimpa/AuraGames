@@ -222,6 +222,7 @@ class RadioMessage extends ModelData {
     this.order = const [],
     this.behind = const [],
     this.card,
+    this.askLimit,
     this.activeWhen = const Always(),
   });
 
@@ -236,9 +237,17 @@ class RadioMessage extends ModelData {
       order: r.list('order', (item) => item.integer),
       behind: r.list('behind', SoundSign.read),
       card: r.maybe('card')?.id,
+      askLimit: _askLimit(r.maybe('askLimit')),
       activeWhen: Cond.read(r.node('activeWhen')),
     ),
   );
+
+  static int? _askLimit(JsonNode? node) {
+    if (node != null && node.integer < 1) {
+      node.fail('is ${node.integer}, but must be at least 1');
+    }
+    return node?.integer;
+  }
 
   final String id;
 
@@ -266,6 +275,11 @@ class RadioMessage extends ModelData {
   /// The radio card of the whole message. A voice must have one. A station
   /// may have none.
   final String? card;
+
+  /// How many questions the voice answers in one visit of a room. Then it
+  /// needs a rest, and says its `rest` line, until the player has a new
+  /// card or comes into the room again. Null: no limit. Not for a station.
+  final int? askLimit;
   final Cond activeWhen;
 
   @override
@@ -279,6 +293,7 @@ class RadioMessage extends ModelData {
     'order': ?unlessEmpty(order),
     'behind': ?jsonOf(behind),
     'card': ?card,
+    'askLimit': ?askLimit,
     'activeWhen': activeWhen.toJson(),
   };
 }
@@ -295,16 +310,32 @@ class VoicePiece extends ModelData {
   static VoicePiece read(JsonNode node) => node.object(
     (r) => VoicePiece(
       id: r.integer('id'),
-      dial: r.integer('dial'),
-      leftEnd: r.integer('leftEnd'),
-      rightEnd: r.integer('rightEnd'),
+      dial: _onDial(r.node('dial')),
+      leftEnd: _onDial(r.node('leftEnd')),
+      rightEnd: _onDial(r.node('rightEnd')),
     ),
   );
 
+  /// The dial and the wave ends have one unit: a whole number from 0 to
+  /// [dialMax].
+  static int _onDial(JsonNode node) {
+    final value = node.integer;
+    if (value < 0 || value > dialMax) {
+      node.fail('is $value, but must be from 0 to $dialMax');
+    }
+    return value;
+  }
+
+  /// The highest place on the dial, and the highest shape of a wave end.
+  static const int dialMax = 100;
+
   final int id;
+
+  /// The place on the dial, 0 to [dialMax].
   final int dial;
 
-  /// The shapes of the wave ends. An end fits one partner.
+  /// The shapes of the wave ends, 0 to [dialMax]. 0 is flat. An end fits
+  /// one partner.
   final int leftEnd, rightEnd;
 
   @override

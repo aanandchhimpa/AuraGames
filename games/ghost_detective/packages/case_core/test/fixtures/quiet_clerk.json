@@ -223,6 +223,5 @@
     ],
     "gesture": "light_candle"
   },
-  "ending": {"keepsake": "sign_back_in_5", "kindTruthWhen": {}, "registerLine": "kl1_ambrose"},
-  "closingBonus": 0
+  "ending": {"keepsake": "sign_back_in_5", "kindTruthWhen": {}, "registerLine": "kl1_ambrose"}
 }

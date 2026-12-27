@@ -346,6 +346,7 @@ List<JsonDataException> findLetterProblems(
     none('wave.ghost', wave.ghost, 'ghost');
     none('wave.rooms', unlessEmpty(wave.rooms), 'rooms');
     none('wave.weakRooms', unlessEmpty(wave.weakRooms), 'rooms');
+    none('wave.askLimit', wave.askLimit, 'questions');
     open('wave', wave.activeWhen);
     checkVoiceAlone(wave, 'wave', problem);
   }

@@ -57,7 +57,7 @@ const uvTrace = {
   'activeWhen': paneLit,
 };
 
-const voicePiece = {'id': 1, 'dial': 340, 'leftEnd': 5, 'rightEnd': 2};
+const voicePiece = {'id': 1, 'dial': 34, 'leftEnd': 5, 'rightEnd': 2};
 
 const soundSign = {'sound': 'bells', 'times': 7};
 
@@ -68,7 +68,7 @@ const radioMessage = {
   'isStation': true,
   'pieces': [
     voicePiece,
-    {'id': 2, 'dial': 610, 'leftEnd': 2, 'rightEnd': 9},
+    {'id': 2, 'dial': 61, 'leftEnd': 2, 'rightEnd': 9},
   ],
   'order': [2, 1],
   'behind': [
@@ -156,7 +156,7 @@ void main() {
     final c = EvidenceCard.read(node(card));
     expect(c.kind, CardKind.uvPhoto);
     expect(c.proof, ProofKind.light);
-    expect(c.when, const When('1934-11-08', hour: 22));
+    expect(c.when, const [When('1934-11-08', hour: 22)]);
     expect(c.replaces, 'C2');
     expect(c.startsKnown, isTrue);
 

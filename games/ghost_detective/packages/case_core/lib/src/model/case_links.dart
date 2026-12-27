@@ -148,8 +148,19 @@ class _Links {
       case HotspotTapped(:final id):
         link('$place.hotspotTapped', id, hotspots, 'hotspot');
       // These ask about the case as a whole or about the world.
+      case FarewellStep() || FarewellDone():
+        if (c.farewell == null) {
+          final key = cond is FarewellDone ? 'farewellDone' : 'farewellStep';
+          problem('$place.$key', 'is asked, but the case has no Farewell');
+        }
+      case FindingsAtLeast(:final atLeast):
+        if (atLeast > findings.length) {
+          problem(
+            '$place.findingsAtLeast',
+            'is $atLeast, but the case has only ${findings.length} findings',
+          );
+        }
       case Always() ||
-          FarewellStep() ||
           FileFinished() ||
           ChapterOpen() ||
           FinishedAtAddress() ||
@@ -231,6 +242,7 @@ class _Links {
     defineList('panes', c.panes.map((x) => x.id), panes);
     defineList('goals', c.goals.map((x) => x.id));
     defineList('triggers', c.triggers.map((x) => x.id), triggers);
+    defineList('handbookPages', c.handbookPages.map((x) => x.id));
     final farewell = c.farewell;
     if (farewell != null) {
       defineList('farewell.setup', farewell.setup.map((x) => x.id));
@@ -290,6 +302,13 @@ class _Links {
     for (var i = 0; i < c.ghosts.length; i++) {
       final ghost = c.ghosts[i];
       link('ghosts[$i].personId', ghost.personId, people, 'person');
+      if (ghost.beats == 0 && c.showBeats) {
+        problem(
+          'ghosts[$i].beats',
+          'is 0, but showBeats is true: a ghost without beats is for a '
+              'case that shows none',
+        );
+      }
       final belief = ghost.falseBeliefCard;
       link('ghosts[$i].falseBeliefCard', belief, cards, 'card');
       final said =
@@ -416,11 +435,21 @@ class _Links {
         HotspotKind.door => (rooms, 'room'),
         HotspotKind.switchKind => (circuits, 'circuit'),
         // The target of a screen is an office screen. A story thing and an
-        // item have no target.
+        // item have no target: see above.
         HotspotKind.screen ||
         HotspotKind.story ||
         HotspotKind.item => (null, ''),
       };
+      if (hotspot.target != null &&
+          (hotspot.kind == HotspotKind.story ||
+              hotspot.kind == HotspotKind.item)) {
+        problem(
+          '$at.target',
+          'is "${hotspot.target}", but a hotspot of kind '
+              '${hotspot.kind.name} has no target. A tap that does '
+              'something is a trigger with hotspotTapped',
+        );
+      }
       if (known != null) {
         if (hotspot.target != null) {
           link('$at.target', hotspot.target, known, what);
@@ -576,6 +605,9 @@ class _Links {
       }
       checkVoiceAlone(voice, at, problem);
       link('$at.card', voice.card, cards, 'card');
+      if (voice.isStation && voice.askLimit != null) {
+        problem('$at.askLimit', 'is given, but a station answers no questions');
+      }
       cond('$at.activeWhen', voice.activeWhen);
     }
     final asked = <String, String>{};
@@ -635,8 +667,17 @@ class _Links {
       }
     }
     for (var i = 0; i < c.pairNotes.length; i++) {
-      pair('pairNotes[$i].pair', c.pairNotes[i].pair);
+      final note = c.pairNotes[i];
+      pair('pairNotes[$i].pair', note.pair);
+      if (note.result == PairResult.ownLine && note.line == null) {
+        problem(
+          'pairNotes[$i].line',
+          'is missing: a pair note with the result ownLine must name its '
+              'line',
+        );
+      }
     }
+    checkPairNames();
     for (var i = 0; i < c.panes.length; i++) {
       final pane = c.panes[i];
       final at = 'panes[$i]';
@@ -693,6 +734,35 @@ class _Links {
     }
   }
 
+  /// The text key of a pair line joins two ids with `_` (03, section 8.4).
+  /// Two pairs must not give the same name, as `a_b` + `c` and `a` + `b_c`
+  /// would.
+  void checkPairNames() {
+    final ids = [
+      for (final card in c.cards) card.id,
+      for (final finding in c.findings) finding.id,
+    ];
+    if (!ids.any((id) => id.contains('_'))) return;
+    final seen = <String, String>{};
+    for (var i = 0; i < ids.length; i++) {
+      for (var j = i + 1; j < ids.length; j++) {
+        if (ids[i] == ids[j]) continue;
+        final name = '${ids[i]}_${ids[j]}';
+        final pair = '"${ids[i]}" with "${ids[j]}"';
+        final first = seen[name];
+        if (first != null) {
+          problem(
+            'cards',
+            'has two pairs with the same text key "$name": $first, and '
+                '$pair',
+          );
+        } else {
+          seen[name] = pair;
+        }
+      }
+    }
+  }
+
   void checkGoalsAndEnd() {
     for (var i = 0; i < c.goals.length; i++) {
       final goal = c.goals[i];
@@ -707,8 +777,23 @@ class _Links {
         GoalFor.finding => (findings, 'finding', true),
         GoalFor.pane => (panes, 'pane', true),
         GoalFor.belief => (beliefs, 'belief', true),
+        // The whole Farewell. There is one, so nothing is named.
+        GoalFor.farewell => (const <String>{}, 'Farewell', false),
       };
-      link('$at.aboutId', goal.aboutId, known, what);
+      if (goal.about == GoalFor.farewell) {
+        if (goal.aboutId != null) {
+          problem(
+            '$at.aboutId',
+            'is "${goal.aboutId}", but a goal about the Farewell names '
+                'nothing',
+          );
+        }
+        if (c.farewell == null) {
+          problem('$at.about', 'is farewell, but the case has no Farewell');
+        }
+      } else {
+        link('$at.aboutId', goal.aboutId, known, what);
+      }
       if (mustName && goal.aboutId == null) {
         problem('$at.aboutId', 'is missing: a goal about a $what must name it');
       }
@@ -732,6 +817,7 @@ class _Links {
             linkAll('$at.limitTaps', ids, hotspots, 'hotspot');
           // These name text, pictures, screens or equipment.
           case ShowDialogue() ||
+              Say() ||
               ShowStoryPicture() ||
               OpenHandbook() ||
               OpenScreen() ||
@@ -740,6 +826,9 @@ class _Links {
             break;
         }
       }
+    }
+    for (var i = 0; i < c.handbookPages.length; i++) {
+      cond('handbookPages[$i].opensWhen', c.handbookPages[i].opensWhen);
     }
     final farewell = c.farewell;
     if (farewell != null) {

@@ -25,6 +25,12 @@ class Facts implements CondFacts {
   int farewellStep = 0;
 
   @override
+  bool farewellDone = false;
+
+  @override
+  int findingsCount = 0;
+
+  @override
   bool hasItem(String id) => items.contains(id);
   @override
   bool hasCard(String id) => cards.contains(id);
@@ -87,6 +93,12 @@ final growing = <(Map<String, Object?>, Cond, void Function(Facts))>[
     {'farewellStep': 2},
     const FarewellStep(2),
     (f) => f.farewellStep = max(f.farewellStep, 2),
+  ),
+  ({'farewellDone': true}, const FarewellDone(), (f) => f.farewellDone = true),
+  (
+    {'findingsAtLeast': 2},
+    const FindingsAtLeast(2),
+    (f) => f.findingsCount = max(f.findingsCount, 2),
   ),
   (
     {'fileFinished': 'h017'},
