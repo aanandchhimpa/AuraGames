@@ -231,7 +231,7 @@
           "title": "Close the gaps the first real cases found, in the data format and in the documents",
           "role": "Developer, Game designer",
           "state": "doing",
-          "note": ""
+          "note": "Data format: merged after an independent review with no serious findings, 860 tests pass. Documents: a designer is fixing them now."
         },
         {
           "id": "B1",
@@ -458,6 +458,7 @@
     "Content is built in batches: about 50 hours of play first, then 100, 200, 300 and 500. One batch is finished and tested before the next starts."
   ],
   "log": [
+    "27 Dec: The data format now holds everything the first two cases need (860 tests).",
     "27 Dec: Story case 2 \"The Umbrella Shop\" is written and in independent testing.",
     "27 Dec: The tutorial and the example case now exist as real game data and load without errors.",
     "27 Dec: Art polish accepted: Nora's six expressions, a ghost hiding behind the coat stand, much smaller ghost files.",
