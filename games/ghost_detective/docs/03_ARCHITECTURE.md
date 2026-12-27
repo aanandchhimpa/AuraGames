@@ -863,6 +863,8 @@ Example, pane 1:
 5. More than one answer is open: show the open plates. Free the first time in this pane, then it counts. If the only wrong answer left has `needsWitness`: show its fixed line. Always free.
 6. Otherwise the pane is lit.
 
+**The line of a pair** (02, section 7.7: "Ivo locked up on Friday. But Tobin landed at 11.40 at night."). A line that is true only for two proofs together is not the line of an open answer and not the note of one card. It has its own optional text key, `panes.<p>.pairs.<a>_<b>` (section 8.4). In step 5 it stands in place of the open-answer line. In step 2 it is the case's own words for the fold. The case file has no field for it: the key follows from the ids, and `pairLineKey` gives it.
+
 *One gap in the design:* what if the player puts the two halves of a finding into the lantern before they made this finding on the table? Folding would give it away. **Decision:** if the finding is unknown, the lantern says "Take these two to the table first." It is free. The big CONFLICT is then never lost. The designer should confirm this.
 
 ### 5.10 Goals, hints, triggers
@@ -1480,7 +1482,7 @@ This is close to the limit. If we pass 200 MB, we act in this order: WebP qualit
 | `panes.<p>.witness.<a>` | if the answer has `needsWitness` | `<a>` is the only wrong answer that is still open |
 | `panes.<p>.notes.<c>` | may | The note under card `<c>` in this pane. Shown if the card crosses out nobody and two or more wrong answers are open. Also shown when the pane refuses the two proofs because they are of one kind. |
 | `panes.<p>.note` | may | The same, for a card without its own note |
-| `panes.<p>.pairs.<a>_<b>` | may | The line of the detective for the two proofs `<a>` and `<b>` together in this pane, when one or more wrong answers are still open. **If it exists, it is shown instead of the open-answer line `panes.<p>.open.<a>`.** `<a>` and `<b>` are two different card or finding ids, in the order of the file: cards in the order of `cards`, then findings in the order of `findings`. `pairLineKey(caseFile, pane, a, b)` gives the key for either order. |
+| `panes.<p>.pairs.<a>_<b>` | may | The line of the detective for the two proofs `<a>` and `<b>` together in this pane, when they do not light it. **If it exists, it is shown instead of the open-answer line `panes.<p>.open.<a>`** (step 5 of section 5.9). It is also shown when the two fold into a finding (step 2), before the standard "Add one more proof": "They did not forget." A pair of one kind (step 3) gets the standard line and the notes of its cards, never this key. `<a>` and `<b>` are two different card or finding ids, in the order of the file: cards in the order of `cards`, then findings in the order of `findings`. `pairLineKey(caseFile, pane, a, b)` gives the key for either order. |
 | `panes.<p>.lit` | may | The pane was lit |
 | `goals.<g>.line` | yes | Goal line |
 | `goals.<g>.hint1`, `hint2`, `hint3` | yes. Not for a goal about a belief. May, for a goal about the Farewell. | Hints. A goal about a belief uses the hints of the belief. In the Farewell the belief that is open gives the hints. |

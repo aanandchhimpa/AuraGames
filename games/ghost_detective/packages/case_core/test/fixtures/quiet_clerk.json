@@ -3,7 +3,7 @@
   "id": "t00",
   "rev": 1,
   "kind": "tutorial",
-  "chapter": 1,
+  "chapter": 0,
   "address": "kl1",
   "year": 2005,
   "mood": "evening",
@@ -43,7 +43,7 @@
       {"id": "H15", "area": {"x": 1888, "y": 298, "w": 160, "h": 160}, "kind": "machine", "target": "Z2", "activeWhen": {}, "needs": {"paneLit": "P1"}},
       {"id": "H16", "area": {"x": 2128, "y": 460, "w": 160, "h": 160}, "kind": "door", "target": "R3", "activeWhen": {}, "needs": {"paneLit": "P2"}}
     ]},
-    {"id": "R3", "picture": "r_kl1_back_stairs_a", "mapX": 2, "mapY": 0, "left": "R2", "opensWhen": {"paneLit": "P2"}, "hotspots": [
+    {"id": "R3", "picture": "r_kl1_back_stairs_a", "mapX": 2, "mapY": 0, "left": "R2", "opensWhen": {"paneLit": "P2"}, "mood": "night", "hotspots": [
       {"id": "H17", "area": {"x": 1072, "y": 590, "w": 160, "h": 160}, "kind": "container", "target": "K4", "activeWhen": {}, "needs": {}},
       {"id": "H18", "area": {"x": 688, "y": 406, "w": 160, "h": 160}, "kind": "story", "activeWhen": {}, "needs": {}},
       {"id": "H19", "area": {"x": 400, "y": 568, "w": 160, "h": 160}, "kind": "story", "activeWhen": {}, "needs": {}},
@@ -75,7 +75,7 @@
     {"id": "I4", "picture": "obj_candle_stub"}
   ],
   "cards": [
-    {"id": "C0", "kind": "call", "proof": "thing", "room": "R1", "when": {"day": "2005-10-03"}, "group": 1},
+    {"id": "C0", "kind": "call", "proof": "thing", "room": "R1", "when": [{"day": "2005-10-03"}, {"day": "1968-06"}], "group": 1},
     {"id": "M1h", "kind": "strip", "proof": "meter", "room": "R1", "group": 1},
     {"id": "M1", "kind": "strip", "proof": "meter", "room": "R1", "group": 1, "replaces": "M1h"},
     {"id": "C1", "kind": "object", "proof": "thing", "room": "R2", "group": 2},
@@ -104,7 +104,7 @@
     {"id": "V2t", "place": "K4", "layers": [{"form": "ring", "old": true, "file": "ring_cake_sugar", "stuff": "sugar"}, {"form": "drops", "old": true, "file": "drops_candle_wax", "stuff": "wax"}, {"form": "writing", "old": true, "person": "jory", "file": "writing_wall_pencil", "stuff": "pencil"}, {"form": "wipe", "person": "cora", "file": "wipe_broom_stripe", "stuff": "dust"}], "frame": {"x": 700, "y": 250, "w": 900, "h": 600}, "card": "V2", "activeWhen": {}}
   ],
   "voices": [
-    {"id": "W1v", "ghost": "g1", "rooms": ["R2"], "pieces": [{"id": 1, "dial": 34, "leftEnd": 0, "rightEnd": 2}, {"id": 2, "dial": 71, "leftEnd": 2, "rightEnd": 0}], "order": [1, 2], "card": "W1", "activeWhen": {}}
+    {"id": "W1v", "ghost": "g1", "rooms": ["R2"], "pieces": [{"id": 1, "dial": 34, "leftEnd": 0, "rightEnd": 2}, {"id": 2, "dial": 71, "leftEnd": 2, "rightEnd": 0}], "order": [1, 2], "card": "W1", "askLimit": 3, "activeWhen": {}}
   ],
   "answers": [
     {"ghost": "g1", "about": "M3", "question": "whose", "card": "W2", "activeWhen": {}},
@@ -131,25 +131,25 @@
   ],
   "pairNotes": [
     {"pair": ["C1", "M2"], "result": "knownAlready", "line": "apron_known"},
-    {"pair": ["M1", "C2"], "result": "knownAlready", "line": "jp_is_jory"},
-    {"pair": ["M1", "C3"], "result": "knownAlready", "line": "jp_is_jory"},
+    {"pair": ["M1", "C2"], "result": "ownLine", "line": "jp_is_jory"},
+    {"pair": ["M1", "C3"], "result": "ownLine", "line": "jp_is_jory"},
     {"pair": ["C2", "C3"], "result": "knownAlready", "line": "all_jorys"},
     {"pair": ["C2", "M4"], "result": "knownAlready", "line": "all_jorys"},
     {"pair": ["C3", "M4"], "result": "knownAlready", "line": "all_jorys"},
     {"pair": ["M2", "C2"], "result": "toLantern"},
     {"pair": ["M2", "V1"], "result": "toLantern"},
     {"pair": ["M2", "F2"], "result": "toLantern"},
-    {"pair": ["M2", "M4"], "result": "knownAlready", "line": "two_silent"},
-    {"pair": ["M1", "M2"], "result": "knownAlready", "line": "only_different"},
-    {"pair": ["M1", "M4"], "result": "knownAlready", "line": "only_different"},
-    {"pair": ["M3", "M2"], "result": "knownAlready", "line": "only_different"},
-    {"pair": ["M3", "M4"], "result": "knownAlready", "line": "only_different"},
-    {"pair": ["V1", "C1"], "result": "knownAlready", "line": "a_can_be_alma"},
+    {"pair": ["M2", "M4"], "result": "ownLine", "line": "two_silent"},
+    {"pair": ["M1", "M2"], "result": "ownLine", "line": "only_different"},
+    {"pair": ["M1", "M4"], "result": "ownLine", "line": "only_different"},
+    {"pair": ["M3", "M2"], "result": "ownLine", "line": "only_different"},
+    {"pair": ["M3", "M4"], "result": "ownLine", "line": "only_different"},
+    {"pair": ["V1", "C1"], "result": "ownLine", "line": "a_can_be_alma"},
     {"pair": ["V1", "C0"], "result": "knownAlready", "line": "same_friday"},
     {"pair": ["C3", "C0"], "result": "knownAlready", "line": "same_friday"},
-    {"pair": ["V1", "C2"], "result": "knownAlready", "line": "two_facts_jory"},
+    {"pair": ["V1", "C2"], "result": "ownLine", "line": "two_facts_jory"},
     {"pair": ["W1", "C3"], "result": "seemsToFit", "line": "cake_not_goodbye"},
-    {"pair": ["M3", "V2"], "result": "knownAlready", "line": "this_sign"},
+    {"pair": ["M3", "V2"], "result": "ownLine", "line": "this_sign"},
     {"pair": ["W2", "M3"], "result": "knownAlready", "line": "own_evening"},
     {"pair": ["W1", "W2"], "result": "knownAlready", "line": "own_evening"},
     {"pair": ["W2", "V1"], "result": "toLantern"},
@@ -161,21 +161,21 @@
     {"pair": ["V2", "V1"], "result": "knownAlready", "line": "six_and_half_past"},
     {"pair": ["V2", "C3"], "result": "knownAlready", "line": "cake_on_stairs"},
     {"pair": ["V2", "F2"], "result": "knownAlready", "line": "cake_on_stairs"},
-    {"pair": ["F2", "F3"], "result": "knownAlready", "line": "a_secret"},
-    {"pair": ["F1", "C0"], "result": "knownAlready", "line": "f1_nothing_new"},
-    {"pair": ["F1", "C1"], "result": "knownAlready", "line": "f1_nothing_new"},
-    {"pair": ["F1", "C2"], "result": "knownAlready", "line": "f1_nothing_new"},
-    {"pair": ["F1", "C3"], "result": "knownAlready", "line": "f1_nothing_new"},
-    {"pair": ["F1", "M1"], "result": "knownAlready", "line": "f1_nothing_new"},
-    {"pair": ["F1", "M2"], "result": "knownAlready", "line": "f1_nothing_new"},
-    {"pair": ["F1", "M3"], "result": "knownAlready", "line": "f1_nothing_new"},
-    {"pair": ["F1", "M4"], "result": "knownAlready", "line": "f1_nothing_new"},
-    {"pair": ["F1", "V1"], "result": "knownAlready", "line": "f1_nothing_new"},
-    {"pair": ["F1", "V2"], "result": "knownAlready", "line": "f1_nothing_new"},
-    {"pair": ["F1", "W1"], "result": "knownAlready", "line": "f1_nothing_new"},
-    {"pair": ["F1", "W2"], "result": "knownAlready", "line": "f1_nothing_new"},
-    {"pair": ["F1", "F2"], "result": "knownAlready", "line": "f1_nothing_new"},
-    {"pair": ["F1", "F3"], "result": "knownAlready", "line": "f1_nothing_new"}
+    {"pair": ["F2", "F3"], "result": "ownLine", "line": "a_secret"},
+    {"pair": ["F1", "C0"], "result": "ownLine", "line": "f1_nothing_new"},
+    {"pair": ["F1", "C1"], "result": "ownLine", "line": "f1_nothing_new"},
+    {"pair": ["F1", "C2"], "result": "ownLine", "line": "f1_nothing_new"},
+    {"pair": ["F1", "C3"], "result": "ownLine", "line": "f1_nothing_new"},
+    {"pair": ["F1", "M1"], "result": "ownLine", "line": "f1_nothing_new"},
+    {"pair": ["F1", "M2"], "result": "ownLine", "line": "f1_nothing_new"},
+    {"pair": ["F1", "M3"], "result": "ownLine", "line": "f1_nothing_new"},
+    {"pair": ["F1", "M4"], "result": "ownLine", "line": "f1_nothing_new"},
+    {"pair": ["F1", "V1"], "result": "ownLine", "line": "f1_nothing_new"},
+    {"pair": ["F1", "V2"], "result": "ownLine", "line": "f1_nothing_new"},
+    {"pair": ["F1", "W1"], "result": "ownLine", "line": "f1_nothing_new"},
+    {"pair": ["F1", "W2"], "result": "ownLine", "line": "f1_nothing_new"},
+    {"pair": ["F1", "F2"], "result": "ownLine", "line": "f1_nothing_new"},
+    {"pair": ["F1", "F3"], "result": "ownLine", "line": "f1_nothing_new"}
   ],
   "panes": [
     {"id": "P1", "opensWhen": {"all": [{"hasFinding": "F1"}, {"hasCard": "C1"}, {"hasCard": "M2"}, {"any": [{"hasCard": "C2"}, {"hasCard": "V1"}]}]}, "answers": [{"id": "alma", "personId": "alma"}, {"id": "ambrose", "personId": "ambrose"}, {"id": "jory", "personId": "jory"}], "right": "ambrose", "firstProof": "M2", "crossOuts": [{"answer": "alma", "needs": ["M2"]}, {"answer": "jory", "needs": ["C2"]}, {"answer": "jory", "needs": ["V1"]}, {"answer": "jory", "needs": ["F2"]}], "validPairs": [["M2", "C2"], ["M2", "V1"], ["M2", "F2"]], "natural": [{"pair": ["M2", "V1"], "forAnswer": "ambrose"}, {"pair": ["M2", "M1"], "forAnswer": "jory"}, {"pair": ["M2", "F1"], "forAnswer": "jory"}, {"pair": ["M2", "C2"], "forAnswer": "ambrose"}, {"pair": ["M2", "M4"], "forAnswer": "ambrose"}]},
@@ -190,7 +190,7 @@
     {"id": "G5", "activeWhen": {"cardStamped": "M1"}, "doneWhen": {"hasFinding": "F1"}, "about": "finding", "aboutId": "F1", "placeRoom": "R2"},
     {"id": "G6", "activeWhen": {"hasFinding": "F1"}, "doneWhen": {"puzzleDone": "Z1"}, "about": "puzzle", "aboutId": "Z1", "placeRoom": "R2"},
     {"id": "G7", "activeWhen": {"puzzleDone": "Z1"}, "doneWhen": {"hasCard": "V1"}, "about": "card", "aboutId": "V1", "placeRoom": "R2"},
-    {"id": "G7b", "activeWhen": {"hasCard": "V1"}, "doneWhen": {"hasFinding": "F2"}, "about": "finding", "aboutId": "F2"},
+    {"id": "G7b", "activeWhen": {"hasCard": "V1"}, "doneWhen": {"hasFinding": "F2"}, "about": "finding", "aboutId": "F2", "optional": true},
     {"id": "G8", "activeWhen": {"hasCard": "V1"}, "doneWhen": {"paneLit": "P1"}, "about": "pane", "aboutId": "P1"},
     {"id": "G9", "activeWhen": {"paneLit": "P1"}, "doneWhen": {"puzzleDone": "Z2"}, "about": "puzzle", "aboutId": "Z2", "placeRoom": "R2"},
     {"id": "G10", "activeWhen": {"puzzleDone": "Z2"}, "doneWhen": {"hasCard": "W1"}, "about": "card", "aboutId": "W1", "placeRoom": "R2"},
@@ -199,7 +199,7 @@
     {"id": "G13", "activeWhen": {"hasFinding": "F3"}, "doneWhen": {"paneLit": "P2"}, "about": "pane", "aboutId": "P2"},
     {"id": "G14", "activeWhen": {"paneLit": "P2"}, "doneWhen": {"hasCard": "V2"}, "about": "card", "aboutId": "V2", "placeRoom": "R3"},
     {"id": "G15", "activeWhen": {"hasCard": "V2"}, "doneWhen": {"paneLit": "P3"}, "about": "pane", "aboutId": "P3"},
-    {"id": "G16", "activeWhen": {"paneLit": "P3"}, "doneWhen": {"farewellStep": 5}, "about": "belief", "aboutId": "B1", "placeRoom": "R2"}
+    {"id": "G16", "activeWhen": {"paneLit": "P3"}, "doneWhen": {"farewellDone": true}, "about": "farewell", "placeRoom": "R2"}
   ],
   "triggers": [
     {"id": "T1", "when": {"hotspotTapped": "H1"}, "effects": [{"setSwitch": ["front", true]}, {"ghostSign": ["R1", "lamp_flicker"]}]},
@@ -207,7 +207,18 @@
     {"id": "T3", "when": {"cardStamped": "M1"}, "effects": [{"ghostSign": ["R1", "mint_light"]}, {"showDialogue": "map_eye"}]},
     {"id": "T4", "when": {"any": [{"hasCard": "M2"}, {"hasCard": "M4"}]}, "effects": [{"openHandbook": "silence"}]},
     {"id": "T5", "when": {"paneLit": "P1"}, "effects": [{"ghostSign": ["R1", "ghost_behind_stand"]}]},
-    {"id": "T6", "when": {"hasFinding": "F3"}, "effects": [{"ghostSign": ["R1", "coat_stand_turns"]}]}
+    {"id": "T6", "when": {"hasFinding": "F3"}, "effects": [{"ghostSign": ["R1", "coat_stand_turns"]}]},
+    {"id": "T7", "when": {"farewellDone": true}, "effects": [{"say": "silence_answers"}]},
+    {"id": "T8", "when": {"farewellDone": true}, "effects": [{"say": "alma_note"}]}
+  ],
+  "handbookPages": [
+    {"id": "house_hum", "opensWhen": {"hasCard": "M1h"}},
+    {"id": "longing", "opensWhen": {}},
+    {"id": "beats", "opensWhen": {}},
+    {"id": "silence", "opensWhen": {"any": [{"hasCard": "M2"}, {"hasCard": "M4"}]}},
+    {"id": "fresh_and_old", "opensWhen": {}},
+    {"id": "voice", "opensWhen": {}},
+    {"id": "table", "opensWhen": {}}
   ],
   "farewell": {
     "room": "R2",
