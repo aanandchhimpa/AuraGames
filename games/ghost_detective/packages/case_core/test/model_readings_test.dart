@@ -29,7 +29,9 @@ const emfSource = {
   'height': 4,
   'feeling': 'longing',
   'ghost': 'g1',
+  'beats': 7,
   'humCircuit': 'wall_light',
+  'humHeight': 5,
   'card': 'M2',
   'humCard': 'M1',
   'activeWhen': paneLit,
@@ -82,7 +84,6 @@ const radioAnswer = {
   'about': 'C5',
   'question': 'whose',
   'card': 'W2',
-  'isTheFalseBelief': true,
   'activeWhen': paneLit,
 };
 
@@ -105,16 +106,7 @@ void main() {
   checkModel(
     'EmfSource',
     full: emfSource,
-    required: {
-      'id',
-      'place',
-      'x',
-      'y',
-      'reach',
-      'height',
-      'card',
-      'activeWhen',
-    },
+    required: {'id', 'place', 'x', 'y', 'reach', 'height', 'activeWhen'},
     read: EmfSource.read,
   );
   checkModel(
@@ -132,7 +124,7 @@ void main() {
   checkModel(
     'RadioMessage',
     full: radioMessage,
-    required: {'id', 'ghost', 'card', 'activeWhen'},
+    required: {'id', 'activeWhen'},
     read: RadioMessage.read,
   );
   checkModel(
@@ -189,7 +181,7 @@ void main() {
 
     final a = RadioAnswer.read(node(radioAnswer));
     expect(a.question, Question.whose);
-    expect(a.isTheFalseBelief, isTrue);
+    expect(a.card, 'W2');
 
     expect(GlassView.read(node(glassView)).picture, 'r_kl2_parlour_a__1900');
   });
@@ -254,8 +246,10 @@ void main() {
     };
     expect(
       errorOf(() => UvTrace.read(node(badLayer))),
-      'f.json: layers[1].stuff is "jam", but must be one of: '
-      'hand, ink, glue, soap, dust',
+      startsWith(
+        'f.json: layers[1].stuff is "jam", but must be one of: '
+        'hand, ink, glue, soap, dust, sugar, wax,',
+      ),
     );
     final badOrder = {
       ...radioMessage,

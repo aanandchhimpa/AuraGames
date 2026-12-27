@@ -8,10 +8,34 @@ import 'basics.dart';
 import 'data.dart';
 
 /// The shape of a UV mark.
-enum UvForm { print, glove, wipe, cleanShape, glue, ink, footprint, smoke }
+enum UvForm {
+  print,
+  glove,
+  wipe,
+  cleanShape,
+  glue,
+  ink,
+  footprint,
+  smoke,
+  ring,
+  drops,
+  writing,
+}
 
 /// What a UV mark is made of. The light filters use it.
-enum UvStuff { hand, ink, glue, soap, dust }
+enum UvStuff {
+  hand,
+  ink,
+  glue,
+  soap,
+  dust,
+  sugar,
+  wax,
+  pencil,
+  chalk,
+  smoke,
+  flour,
+}
 
 /// A thing that moves the needle of the EMF meter.
 class EmfSource extends ModelData {
@@ -24,8 +48,10 @@ class EmfSource extends ModelData {
     required this.height,
     this.feeling,
     this.ghost,
+    this.beats,
     this.humCircuit,
-    required this.card,
+    this.humHeight,
+    this.card,
     this.humCard,
     this.activeWhen = const Always(),
   });
@@ -40,8 +66,10 @@ class EmfSource extends ModelData {
       height: r.integer('height'),
       feeling: r.maybe('feeling')?.oneOf(Feeling.values),
       ghost: r.maybe('ghost')?.id,
+      beats: r.maybe('beats')?.integer,
       humCircuit: r.maybe('humCircuit')?.id,
-      card: r.id('card'),
+      humHeight: r.maybe('humHeight')?.integer,
+      card: r.maybe('card')?.id,
       humCard: r.maybe('humCard')?.id,
       activeWhen: Cond.read(r.node('activeWhen')),
     ),
@@ -60,11 +88,20 @@ class EmfSource extends ModelData {
   /// The ghost gives the beats.
   final String? ghost;
 
+  /// The beats of this source, if they are not those of [ghost]. The thing
+  /// with seven beats has 7 here, and no ghost of the case.
+  final int? beats;
+
   /// The strip has square teeth while this circuit is on.
   final String? humCircuit;
 
-  /// The card of the clean strip.
-  final String card;
+  /// The height of the strip while the hum is on. Null: the same as
+  /// [height].
+  final int? humHeight;
+
+  /// The card of the clean strip. Null: the needle moves, but no strip
+  /// becomes a card.
+  final String? card;
 
   /// The card of the strip with hum.
   final String? humCard;
@@ -80,8 +117,10 @@ class EmfSource extends ModelData {
     'height': height,
     'feeling': ?feeling?.name,
     'ghost': ?ghost,
+    'beats': ?beats,
     'humCircuit': ?humCircuit,
-    'card': card,
+    'humHeight': ?humHeight,
+    'card': ?card,
     'humCard': ?humCard,
     'activeWhen': activeWhen.toJson(),
   };
@@ -175,56 +214,61 @@ class UvLayer extends ModelData {
 class RadioMessage extends ModelData {
   const RadioMessage({
     required this.id,
-    required this.ghost,
+    this.ghost,
     this.rooms = const [],
     this.isStation = false,
     this.pieces = const [],
     this.order = const [],
     this.behind = const [],
-    required this.card,
+    this.card,
     this.activeWhen = const Always(),
   });
 
   static RadioMessage read(JsonNode node) => node.object(
     (r) => RadioMessage(
       id: r.id('id'),
-      ghost: r.id('ghost'),
+      ghost: r.maybe('ghost')?.id,
       rooms: r.list('rooms', (item) => item.id),
       isStation: r.flag('isStation'),
       pieces: r.list('pieces', VoicePiece.read),
       order: r.list('order', (item) => item.integer),
       behind: r.list('behind', SoundSign.read),
-      card: r.id('card'),
+      card: r.maybe('card')?.id,
       activeWhen: Cond.read(r.node('activeWhen')),
     ),
   );
 
   final String id;
-  final String ghost;
+
+  /// The ghost that speaks. None for a station.
+  final String? ghost;
   final List<String> rooms;
 
   /// A station is the same in every room. It is not a ghost.
   final bool isStation;
   final List<VoicePiece> pieces;
 
-  /// The ids of the pieces in the right order.
+  /// The ids of all pieces in the right order, each once.
   final List<int> order;
 
   /// Sounds behind the voice.
   final List<SoundSign> behind;
-  final String card;
+
+  /// The radio card of the whole message. A voice must have one. A station
+  /// may have none.
+  final String? card;
   final Cond activeWhen;
 
   @override
   Map<String, Object?> toJson() => {
     'id': id,
-    'ghost': ghost,
+    'ghost': ?ghost,
     'rooms': ?unlessEmpty(rooms),
     'isStation': ?onlyTrue(isStation),
     'pieces': ?jsonOf(pieces),
     'order': ?unlessEmpty(order),
     'behind': ?jsonOf(behind),
-    'card': card,
+    'card': ?card,
     'activeWhen': activeWhen.toJson(),
   };
 }
@@ -287,7 +331,6 @@ class RadioAnswer extends ModelData {
     required this.about,
     required this.question,
     this.card,
-    this.isTheFalseBelief = false,
     this.activeWhen = const Always(),
   });
 
@@ -297,7 +340,6 @@ class RadioAnswer extends ModelData {
       about: r.id('about'),
       question: r.oneOf('question', Question.values),
       card: r.maybe('card')?.id,
-      isTheFalseBelief: r.flag('isTheFalseBelief'),
       activeWhen: Cond.read(r.node('activeWhen')),
     ),
   );
@@ -308,11 +350,9 @@ class RadioAnswer extends ModelData {
   final String about;
   final Question question;
 
-  /// The radio card. Null: only a line of text.
+  /// The radio card. Null: only a line of text. Two answers may give the
+  /// same card.
   final String? card;
-
-  /// Exactly one for each ghost. The studio tool checks the number.
-  final bool isTheFalseBelief;
   final Cond activeWhen;
 
   @override
@@ -321,7 +361,6 @@ class RadioAnswer extends ModelData {
     'about': about,
     'question': question.name,
     'card': ?card,
-    'isTheFalseBelief': ?onlyTrue(isTheFalseBelief),
     'activeWhen': activeWhen.toJson(),
   };
 }

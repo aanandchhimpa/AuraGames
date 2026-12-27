@@ -14,7 +14,7 @@ import 'puzzle.dart';
 import 'readings.dart';
 
 /// How the picture of a person looks in the journal.
-enum PortraitKind { photo, silhouette, painting }
+enum PortraitKind { photo, silhouette, painting, letter, voice }
 
 /// A switch of an odd file that changes a normal rule (03, section 5.14).
 enum OddRule {
@@ -99,7 +99,7 @@ class CaseFile extends ModelData {
       mood: r.oneOf('mood', Mood.values),
       minutes: r.integer('minutes'),
       opensWhen: Cond.read(r.node('opensWhen')),
-      mainTools: r.list('mainTools', (item) => item.oneOf(ToolId.values)),
+      mainTools: _mainTools(r),
       showBeats: r.flag('showBeats'),
       ghosts: r.list('ghosts', GhostInfo.read),
       oddRules: _oddRules(r),
@@ -131,12 +131,29 @@ class CaseFile extends ModelData {
 
   static Set<OddRule> _oddRules(JsonReader r) {
     final rules = <OddRule>{};
-    for (final item in r.maybe('oddRules')?.list ?? const <JsonNode>[]) {
+    for (final item in r.nodes('oddRules')) {
       if (!rules.add(item.oneOf(OddRule.values))) {
         item.fail('is listed twice: "${item.string}"');
       }
     }
     return Set.unmodifiable(rules);
+  }
+
+  static List<ToolId> _mainTools(JsonReader r) {
+    final tools = <ToolId>[];
+    for (final item in r.nodes('mainTools')) {
+      final tool = item.oneOf(ToolId.values);
+      if (tools.contains(tool)) item.fail('is listed twice: "${tool.name}"');
+      tools.add(tool);
+    }
+    return List.unmodifiable(tools);
+  }
+
+  /// The names of [values] in the order of their enum, whatever order they
+  /// were given in. So the same set is always written the same.
+  static List<String>? _inEnumOrder(Iterable<Enum> values) {
+    final sorted = values.toList()..sort((a, b) => a.index - b.index);
+    return unlessEmpty([for (final value in sorted) value.name]);
   }
 
   /// The file layout that this code reads and writes.
@@ -164,7 +181,7 @@ class CaseFile extends ModelData {
   final int minutes;
   final Cond opensWhen;
 
-  /// For rule CR5.
+  /// For rule CR5. The order has no meaning. Each tool at most once.
   final List<ToolId> mainTools;
   final bool showBeats;
 
@@ -215,10 +232,10 @@ class CaseFile extends ModelData {
     'mood': mood.name,
     'minutes': minutes,
     'opensWhen': opensWhen.toJson(),
-    'mainTools': ?unlessEmpty([for (final tool in mainTools) tool.name]),
+    'mainTools': ?_inEnumOrder(mainTools),
     'showBeats': ?onlyTrue(showBeats),
     'ghosts': ?jsonOf(ghosts),
-    'oddRules': ?unlessEmpty([for (final rule in oddRules) rule.name]),
+    'oddRules': ?_inEnumOrder(oddRules),
     'askingOpens': askingOpens.toJson(),
     'startRoom': startRoom,
     'people': ?jsonOf(people),
@@ -252,6 +269,7 @@ class GhostInfo extends ModelData {
     required this.personId,
     required this.beats,
     required this.look,
+    required this.falseBeliefCard,
   });
 
   static GhostInfo read(JsonNode node) => node.object(
@@ -260,6 +278,7 @@ class GhostInfo extends ModelData {
       personId: r.id('personId'),
       beats: r.integer('beats'),
       look: r.string('look'),
+      falseBeliefCard: r.id('falseBeliefCard'),
     ),
   );
 
@@ -272,12 +291,17 @@ class GhostInfo extends ModelData {
   /// The set of pictures of this ghost.
   final String look;
 
+  /// The radio card with the one thing that this ghost has wrong. A voice
+  /// or an answer of this ghost gives it.
+  final String falseBeliefCard;
+
   @override
   Map<String, Object?> toJson() => {
     'id': id,
     'personId': personId,
     'beats': beats,
     'look': look,
+    'falseBeliefCard': falseBeliefCard,
   };
 }
 

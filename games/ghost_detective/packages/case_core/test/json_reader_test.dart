@@ -83,9 +83,22 @@ void main() {
     );
   });
 
-  test('an empty list or map may be missing or null', () {
+  test('an empty list or map may be missing, but not null', () {
     expect(readPanes('{}'), isEmpty);
-    expect(readPanes('{"panes": null}'), isEmpty);
+    expect(readPanes('{"panes": []}'), isEmpty);
+    expect(
+      errorOf(() => readPanes('{"panes": null}')),
+      'h017.json: panes must be a list, but is null',
+    );
+    expect(
+      errorOf(
+        () => JsonNode.parse(
+          '{"m": null}',
+          file: 'f.json',
+        ).object((r) => r.map('m', (v) => v.integer)),
+      ),
+      'f.json: m must be an object, but is null',
+    );
     final map = JsonNode.parse(
       '{}',
       file: 'f.json',
@@ -153,6 +166,10 @@ void main() {
     expect(read('{}'), isFalse);
     expect(read('{"optional": false}'), isFalse);
     expect(read('{"optional": true}'), isTrue);
+    expect(
+      errorOf(() => read('{"optional": null}')),
+      'f.json: optional must be true or false, but is null',
+    );
     expect(
       errorOf(() => read('{"optional": "yes"}')),
       'f.json: optional must be true or false, but is a string',

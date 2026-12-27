@@ -51,7 +51,8 @@ class EvidenceCard extends ModelData {
   /// The card whose older view moves to the back of this card.
   final String? replaces;
 
-  /// The finding that changes the name of the card.
+  /// The card or finding that changes the name and text of this card. An
+  /// apron is "An apron" until the card with its owner's name is read.
   final String? nameChange;
 
   /// The player has it from the start, such as the call.

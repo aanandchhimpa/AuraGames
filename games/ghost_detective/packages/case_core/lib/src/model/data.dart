@@ -12,11 +12,15 @@ abstract class ModelData {
   Object? toJson();
 
   /// Two parts are equal if they are of the same class and written the same.
+  ///
+  /// This writes both parts as text, so it is slow for a large part. It is
+  /// for tests and tools. The engine compares ids, never whole parts.
   @override
   bool operator ==(Object other) =>
+      identical(this, other) ||
       other is ModelData &&
-      other.runtimeType == runtimeType &&
-      jsonEncode(other.toJson()) == jsonEncode(toJson());
+          other.runtimeType == runtimeType &&
+          jsonEncode(other.toJson()) == jsonEncode(toJson());
 
   @override
   int get hashCode => jsonEncode(toJson()).hashCode;

@@ -101,6 +101,8 @@ class Pane extends ModelData {
     this.opensWhen = const Always(),
     this.answers = const [],
     required this.right,
+    this.firstProof,
+    this.onlyKind,
     this.crossOuts = const [],
     this.validPairs = const [],
     this.natural = const [],
@@ -112,6 +114,8 @@ class Pane extends ModelData {
       opensWhen: Cond.read(r.node('opensWhen')),
       answers: r.list('answers', Answer.read),
       right: r.id('right'),
+      firstProof: r.maybe('firstProof')?.id,
+      onlyKind: r.maybe('onlyKind')?.oneOf(ProofKind.values),
       crossOuts: r.list('crossOuts', CrossOut.read),
       validPairs: r.list('validPairs', Pair.read),
       natural: r.list('natural', NaturalPair.read),
@@ -126,6 +130,14 @@ class Pane extends ModelData {
 
   /// The id of the right answer.
   final String right;
+
+  /// A card or finding that already lies in the first proof place when the
+  /// pane opens. The tutorial uses it.
+  final String? firstProof;
+
+  /// Both proofs may be of this one kind, against the rule of two kinds.
+  /// Only for a step of the big board (02, section 7.4).
+  final ProofKind? onlyKind;
   final List<CrossOut> crossOuts;
 
   /// Written by the solver.
@@ -140,6 +152,8 @@ class Pane extends ModelData {
     'opensWhen': opensWhen.toJson(),
     'answers': ?jsonOf(answers),
     'right': right,
+    'firstProof': ?firstProof,
+    'onlyKind': ?onlyKind?.name,
     'crossOuts': ?jsonOf(crossOuts),
     'validPairs': ?jsonOf(validPairs),
     'natural': ?jsonOf(natural),
@@ -148,16 +162,30 @@ class Pane extends ModelData {
 
 /// One answer of a pane. Its words are in the text file.
 class Answer extends ModelData {
-  const Answer(this.id, {this.personId});
+  const Answer(this.id, {this.personId, this.needsWitness = false});
 
-  static Answer read(JsonNode node) =>
-      node.object((r) => Answer(r.id('id'), personId: r.maybe('personId')?.id));
+  static Answer read(JsonNode node) => node.object(
+    (r) => Answer(
+      r.id('id'),
+      personId: r.maybe('personId')?.id,
+      needsWitness: r.flag('needsWitness'),
+    ),
+  );
 
   final String id;
   final String? personId;
 
+  /// A wrong answer that only one more witness can cross out. If it is the
+  /// only wrong answer left open, the refusal never counts as a try (02,
+  /// section 7.5).
+  final bool needsWitness;
+
   @override
-  Map<String, Object?> toJson() => {'id': id, 'personId': ?personId};
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'personId': ?personId,
+    'needsWitness': ?onlyTrue(needsWitness),
+  };
 }
 
 /// With these proofs in the two places, this answer is impossible.

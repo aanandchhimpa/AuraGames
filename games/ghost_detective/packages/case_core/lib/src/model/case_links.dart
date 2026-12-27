@@ -9,7 +9,9 @@ import 'deduction.dart';
 import 'goals.dart';
 import 'places.dart';
 
-/// All id problems of [caseFile]. Empty if there is none.
+/// All id problems of [caseFile]. Empty if there is none. It also checks a
+/// few rules about fields that belong together, such as: a finding has at
+/// least one pair, and a voice that is not a station has a ghost.
 ///
 /// Each problem names [file] and the place, in the same form as an error of
 /// reading: `h017.json: rooms[1].left names "attic", but there is no such
@@ -87,6 +89,9 @@ class _Links {
   void pair(String place, Pair pair) {
     proof('$place[0]', pair.a);
     proof('$place[1]', pair.b);
+    if (pair.a == pair.b) {
+      problem(place, 'pairs "${pair.a}" with itself');
+    }
   }
 
   void gains(String place, List<Gain> gives) {
@@ -97,6 +102,9 @@ class _Links {
           link('$place[$i].id', gain.id, items, 'item');
         case GainKind.card:
           link('$place[$i].id', gain.id, cards, 'card');
+        // Reading has checked that it is a name of Equipment.
+        case GainKind.equipment:
+          break;
       }
     }
   }
@@ -127,6 +135,10 @@ class _Links {
         link('$place.roomVisited', id, rooms, 'room');
       case TriggerFired(:final id):
         link('$place.triggerFired', id, triggers, 'trigger');
+      case CardStamped(:final id):
+        link('$place.cardStamped', id, cards, 'card');
+      case HotspotTapped(:final id):
+        link('$place.hotspotTapped', id, hotspots, 'hotspot');
       // These ask about the case as a whole or about the world.
       case Always() ||
           FarewellStep() ||
@@ -242,7 +254,20 @@ class _Links {
     cond('askingOpens', c.askingOpens);
     link('startRoom', c.startRoom, rooms, 'room');
     for (var i = 0; i < c.ghosts.length; i++) {
-      link('ghosts[$i].personId', c.ghosts[i].personId, people, 'person');
+      final ghost = c.ghosts[i];
+      link('ghosts[$i].personId', ghost.personId, people, 'person');
+      final belief = ghost.falseBeliefCard;
+      link('ghosts[$i].falseBeliefCard', belief, cards, 'card');
+      final said =
+          c.voices.any((v) => v.ghost == ghost.id && v.card == belief) ||
+          c.answers.any((a) => a.ghost == ghost.id && a.card == belief);
+      if (cards.contains(belief) && !said) {
+        problem(
+          'ghosts[$i].falseBeliefCard',
+          'is "$belief", but no voice and no answer of this ghost gives '
+              'this card',
+        );
+      }
     }
     for (var i = 0; i < c.people.length; i++) {
       final facts = c.people[i].facts;
@@ -293,6 +318,27 @@ class _Links {
       link('$at.combinesWith', item.combinesWith, items, 'item');
       link('$at.makes', item.makes, items, 'item');
       gains('$at.examineGives', item.examineGives);
+      final partnerId = item.combinesWith;
+      if (partnerId == null && item.makes != null) {
+        problem('$at.makes', 'is given, but combinesWith is missing');
+      } else if (partnerId != null && item.makes == null) {
+        problem('$at.combinesWith', 'is given, but makes is missing');
+      } else if (partnerId == item.id) {
+        problem('$at.combinesWith', 'combines "${item.id}" with itself');
+      } else if (partnerId != null) {
+        // If the partner names this item back, both must make the same.
+        final j = c.items.indexWhere((other) => other.id == partnerId);
+        if (j > i &&
+            c.items[j].combinesWith == item.id &&
+            c.items[j].makes != null &&
+            c.items[j].makes != item.makes) {
+          problem(
+            'items[$j].makes',
+            'is "${c.items[j].makes}", but the partner at $at.makes says '
+                '"${item.makes}"',
+          );
+        }
+      }
     }
   }
 
@@ -312,14 +358,23 @@ class _Links {
         HotspotKind.item => (null, ''),
       };
       if (known != null) {
-        if (hotspot.target == null) {
+        if (hotspot.target != null) {
+          link('$at.target', hotspot.target, known, what);
+        } else if (hotspot.kind != HotspotKind.lock) {
           problem(
             '$at.target',
             'is missing: a hotspot of kind ${hotspot.kind.name} must name '
                 'a $what',
           );
+        } else if (hotspot.needsItem == null && hotspot.needs is Always) {
+          // A lock opens with a puzzle, with a key, or when something
+          // has happened.
+          problem(
+            at,
+            'is a lock that nothing opens: it needs a target puzzle, '
+            'a needsItem or a needs condition',
+          );
         }
-        link('$at.target', hotspot.target, known, what);
       }
       cond('$at.activeWhen', hotspot.activeWhen);
       cond('$at.needs', hotspot.needs);
@@ -334,7 +389,13 @@ class _Links {
       final at = 'cards[$i]';
       link('$at.room', card.room, rooms, 'room');
       link('$at.replaces', card.replaces, cards, 'card');
-      link('$at.nameChange', card.nameChange, findings, 'finding');
+      proof('$at.nameChange', card.nameChange);
+      if (card.replaces == card.id) {
+        problem('$at.replaces', 'is "${card.id}", the card itself');
+      }
+      if (card.nameChange == card.id) {
+        problem('$at.nameChange', 'is "${card.id}", the card itself');
+      }
     }
     for (var i = 0; i < c.emf.length; i++) {
       final source = c.emf[i];
@@ -344,6 +405,23 @@ class _Links {
       link('$at.humCircuit', source.humCircuit, circuits, 'circuit');
       link('$at.card', source.card, cards, 'card');
       link('$at.humCard', source.humCard, cards, 'card');
+      if (source.humCircuit == null) {
+        if (source.humCard != null) {
+          problem('$at.humCard', 'is given, but humCircuit is missing');
+        }
+        if (source.humHeight != null) {
+          problem('$at.humHeight', 'is given, but humCircuit is missing');
+        }
+      }
+      // A feeling needs beats: those of a ghost, or its own.
+      if (source.feeling != null &&
+          source.ghost == null &&
+          source.beats == null) {
+        problem(
+          '$at.feeling',
+          'is given, but both ghost and beats are missing',
+        );
+      }
       cond('$at.activeWhen', source.activeWhen);
     }
     for (var i = 0; i < c.uv.length; i++) {
@@ -360,6 +438,20 @@ class _Links {
       final voice = c.voices[i];
       final at = 'voices[$i]';
       link('$at.ghost', voice.ghost, ghosts, 'ghost');
+      if (voice.isStation && voice.ghost != null) {
+        problem('$at.ghost', 'is given, but a station is not a ghost');
+      } else if (!voice.isStation && voice.ghost == null) {
+        problem(
+          '$at.ghost',
+          'is missing: a voice that is not a station needs one',
+        );
+      }
+      if (!voice.isStation && voice.card == null) {
+        problem(
+          '$at.card',
+          'is missing: a voice that is not a station needs one',
+        );
+      }
       linkAll('$at.rooms', voice.rooms, rooms, 'room');
       final pieces = <int, String>{};
       for (var j = 0; j < voice.pieces.length; j++) {
@@ -374,12 +466,25 @@ class _Links {
           pieces[id] = '$at.pieces[$j].id';
         }
       }
+      // The order holds every piece exactly once.
+      final ordered = <int, int>{};
       for (var j = 0; j < voice.order.length; j++) {
-        if (!pieces.containsKey(voice.order[j])) {
+        final id = voice.order[j];
+        final first = ordered[id];
+        if (!pieces.containsKey(id)) {
+          problem('$at.order[$j]', 'names $id, but there is no such piece');
+        } else if (first != null) {
           problem(
             '$at.order[$j]',
-            'names ${voice.order[j]}, but there is no such piece',
+            'is $id, but this piece is already at $at.order[$first]',
           );
+        } else {
+          ordered[id] = j;
+        }
+      }
+      for (final id in pieces.keys) {
+        if (!ordered.containsKey(id)) {
+          problem('$at.order', 'does not hold piece $id');
         }
       }
       link('$at.card', voice.card, cards, 'card');
@@ -404,6 +509,7 @@ class _Links {
       final puzzle = c.puzzles[i];
       final at = 'puzzles[$i]';
       linkAll('$at.clueCards', puzzle.clueCards, cards, 'card');
+      linkAll('$at.clueHotspots', puzzle.clueHotspots, hotspots, 'hotspot');
       cond('$at.opensWhen', puzzle.opensWhen);
       gains('$at.gives', puzzle.gives);
     }
@@ -411,9 +517,19 @@ class _Links {
 
   void checkDeduction() {
     for (var i = 0; i < c.findings.length; i++) {
-      final pairs = c.findings[i].pairs;
+      final finding = c.findings[i];
+      final pairs = finding.pairs;
+      if (pairs.isEmpty) {
+        problem('findings[$i].pairs', 'is empty: nothing makes this finding');
+      }
       for (var j = 0; j < pairs.length; j++) {
         pair('findings[$i].pairs[$j]', pairs[j]);
+        if (pairs[j].has(finding.id)) {
+          problem(
+            'findings[$i].pairs[$j]',
+            'holds "${finding.id}", the finding itself',
+          );
+        }
       }
     }
     for (var i = 0; i < c.pairNotes.length; i++) {
@@ -431,6 +547,7 @@ class _Links {
         link('$at.answers[$j].personId', answer.personId, people, 'person');
       }
       link('$at.right', pane.right, answers, 'answer in this pane');
+      proof('$at.firstProof', pane.firstProof);
       for (var j = 0; j < pane.crossOuts.length; j++) {
         final crossOut = pane.crossOuts[j];
         link(
@@ -439,6 +556,12 @@ class _Links {
           answers,
           'answer in this pane',
         );
+        if (crossOut.answer == pane.right) {
+          problem(
+            '$at.crossOuts[$j].answer',
+            'is "${pane.right}", the right answer of this pane',
+          );
+        }
         linkAll(
           '$at.crossOuts[$j].needs',
           crossOut.needs,
@@ -467,14 +590,19 @@ class _Links {
       final at = 'goals[$i]';
       cond('$at.activeWhen', goal.activeWhen);
       cond('$at.doneWhen', goal.doneWhen);
-      final (known, what) = switch (goal.about) {
-        GoalFor.room => (rooms, 'room'),
-        GoalFor.puzzle => (puzzles, 'puzzle'),
-        GoalFor.finding => (findings, 'finding'),
-        GoalFor.pane => (panes, 'pane'),
-        GoalFor.belief => (beliefs, 'belief'),
+      final (known, what, mustName) = switch (goal.about) {
+        GoalFor.room => (rooms, 'room', false),
+        GoalFor.hotspot => (hotspots, 'hotspot', false),
+        GoalFor.card => (cards, 'card', false),
+        GoalFor.puzzle => (puzzles, 'puzzle', true),
+        GoalFor.finding => (findings, 'finding', true),
+        GoalFor.pane => (panes, 'pane', true),
+        GoalFor.belief => (beliefs, 'belief', true),
       };
       link('$at.aboutId', goal.aboutId, known, what);
+      if (mustName && goal.aboutId == null) {
+        problem('$at.aboutId', 'is missing: a goal about a $what must name it');
+      }
       link('$at.placeRoom', goal.placeRoom, rooms, 'room');
     }
     for (var i = 0; i < c.triggers.length; i++) {
@@ -523,8 +651,41 @@ class _Links {
               'ghost or with one living person, not with both',
         );
       }
+      link('farewell.ghost', farewell.ghost, ghosts, 'ghost');
+      if (living != null && farewell.ghost != null) {
+        problem(
+          'farewell.ghost',
+          'is given, but this Farewell is with a living person',
+        );
+      }
+      for (var i = 0; i < farewell.beliefs.length; i++) {
+        final belief = farewell.beliefs[i];
+        final at = 'farewell.beliefs[$i].ghost';
+        link(at, belief.ghost, ghosts, 'ghost');
+        if (living != null && belief.ghost != null) {
+          problem(at, 'is given, but this Farewell is with a living person');
+        } else if (c.ghosts.length > 1 &&
+            belief.ghost == null &&
+            farewell.ghost == null) {
+          problem(
+            at,
+            'is missing: the case has ${c.ghosts.length} ghosts, so the '
+            'belief or the Farewell must name the ghost that speaks',
+          );
+        }
+      }
       for (var i = 0; i < farewell.setup.length; i++) {
         final step = farewell.setup[i];
+        final seen = <String>{};
+        for (var j = 0; j < step.options.length; j++) {
+          if (!seen.add(step.options[j])) {
+            problem(
+              'farewell.setup[$i].options[$j]',
+              'is "${step.options[j]}", but this option is already in the '
+                  'list',
+            );
+          }
+        }
         link(
           'farewell.setup[$i].right',
           step.right,
@@ -542,6 +703,16 @@ class _Links {
       }
     }
     cond('ending.kindTruthWhen', c.ending.kindTruthWhen);
-    link('ending.sevenBeatSource', c.ending.sevenBeatSource, emf, 'EMF source');
+    final seven = c.ending.sevenBeatSource;
+    link('ending.sevenBeatSource', seven, emf, 'EMF source');
+    for (final source in c.emf) {
+      if (source.id == seven && source.beats != 7) {
+        problem(
+          'ending.sevenBeatSource',
+          'names "$seven", but the beats of this EMF source are '
+              '${source.beats ?? 'not given'}, not 7',
+        );
+      }
+    }
   }
 }

@@ -38,6 +38,8 @@ const pane = {
     {'id': 'tobin', 'personId': 'tobin'},
   ],
   'right': 'nell',
+  'firstProof': 'M4',
+  'onlyKind': 'meter',
   'crossOuts': [
     {
       'answer': 'tobin',
@@ -80,6 +82,7 @@ const puzzle = {
     'text',
   ],
   'clueCards': ['C2'],
+  'clueHotspots': ['clocks'],
   'opensWhen': hasCard,
   'gives': [
     {'kind': 'item', 'id': 'crank'},
@@ -89,6 +92,7 @@ const puzzle = {
 const farewell = {
   'room': 'hall',
   'livingPerson': 'bram',
+  'ghost': 'g1',
   'setup': [
     {
       'id': 'lamp',
@@ -238,17 +242,35 @@ void main() {
       expect(c.oddRules, {OddRule.clientIsWrong});
       expect(c.askingOpens, const PaneLit('P1'));
       expect(c.startRoom, 'hall');
-      expect(c.people.map((p) => p.portrait), PortraitKind.values);
+      expect(c.people.map((p) => p.portrait), [
+        PortraitKind.photo,
+        PortraitKind.silhouette,
+        PortraitKind.painting,
+        PortraitKind.letter,
+      ]);
+      expect(c.ghosts.single.falseBeliefCard, 'W2');
       expect(c.people.first.facts.single.shownByCard, 'C3');
       expect(c.rooms.map((r) => r.id), ['hall', 'study']);
       expect(c.closeUps.single.parentRoom, 'hall');
       expect(c.items, hasLength(4));
-      expect(c.cards, hasLength(10));
+      expect(c.cards, hasLength(11));
+      expect(c.cards[4].nameChange, 'C2');
+      expect(c.cards[2].nameChange, 'F1');
       expect(c.circuits.map((x) => x.startsOn), [true, false]);
-      expect(c.emf.single.humCard, 'M1');
-      expect(c.uv.single.layers, hasLength(2));
-      expect(c.voices.single.order, [2, 1]);
-      expect(c.answers.first.isTheFalseBelief, isTrue);
+      expect(c.emf.first.humCard, 'M1');
+      expect(c.emf.first.humHeight, 5);
+      expect(c.emf.first.beats, isNull);
+      expect(c.emf[1].beats, 7);
+      expect(c.emf[1].ghost, isNull);
+      expect(c.emf[2].card, isNull);
+      expect(c.uv.single.layers, hasLength(3));
+      expect(c.uv.single.layers.last.stuff, UvStuff.sugar);
+      expect(c.voices.first.order, [2, 1]);
+      expect(c.voices.first.ghost, 'g1');
+      expect(c.voices.last.isStation, isTrue);
+      expect(c.voices.last.ghost, isNull);
+      expect(c.voices.last.card, isNull);
+      expect(c.answers.map((a) => a.card), ['W2', 'W2', null]);
       expect(c.answers.last.card, isNull);
       expect(c.glass.single.card, 'L1');
       expect(c.puzzles.map((p) => p.type), [
@@ -270,7 +292,25 @@ void main() {
       expect(c.panes.first.crossOuts.last.needs, ['W1', 'C2']);
       expect(c.panes.first.natural.single.forAnswer, 'bram');
       expect(c.panes.last.answers.first.personId, isNull);
-      expect(c.goals.last.doneWhen, const FarewellStep(3));
+      expect(c.panes.first.firstProof, 'M2');
+      expect(c.panes.first.onlyKind, isNull);
+      expect(c.panes.last.answers.map((a) => a.needsWitness), [
+        false,
+        false,
+        true,
+      ]);
+      expect(c.puzzles.first.clueHotspots, ['coat']);
+      final box = c.rooms.last.hotspots.last;
+      expect(box.kind, HotspotKind.lock);
+      expect(box.target, isNull);
+      expect(box.needs, const HotspotTapped('diary'));
+      expect(box.gives.single.equipment, Equipment.uv);
+      expect(c.farewell!.ghost, 'g1');
+      expect(c.farewell!.beliefs.map((b) => b.ghost), [null, 'g1']);
+      expect(c.farewell!.setup.last.kind, SetupKind.door);
+      expect(c.goals[4].doneWhen, const FarewellStep(3));
+      expect(c.goals.last.doneWhen, const CardStamped('M2'));
+      expect(c.goals.last.about, GoalFor.card);
       expect(c.triggers.first.effects.first, const ShowDialogue('first_step'));
       expect(c.farewell!.setup.first.kind, SetupKind.light);
       expect(c.farewell!.beliefs.last.showWith, ShowWith.uv);
@@ -359,7 +399,62 @@ void main() {
       );
     });
 
-    test('the smallest case: a parcel without rooms of its own', () {
+    test('a set is written in the order of its enum', () {
+      final json = smallCaseJson()
+        ..['oddRules'] = ['noNames', 'clientIsWrong', 'noGhost']
+        ..['mainTools'] = ['radio', 'emf'];
+      final c = readCase(json);
+      expect(c.toJson()['oddRules'], ['noGhost', 'clientIsWrong', 'noNames']);
+      expect(c.toJson()['mainTools'], ['emf', 'radio']);
+      // So two files with the same set are equal.
+      json['oddRules'] = ['noGhost', 'noNames', 'clientIsWrong'];
+      json['mainTools'] = ['emf', 'radio'];
+      expect(readCase(json), c);
+      expect(
+        caseErrorOf((j) => j['mainTools'] = ['emf', 'uv', 'emf']),
+        'small_case.json: mainTools[2] is listed twice: "emf"',
+      );
+    });
+
+    test('a null for a list or a true-or-false field is an error', () {
+      expect(
+        caseErrorOf((j) => j['rooms'] = null),
+        'small_case.json: rooms must be a list, but is null',
+      );
+      expect(
+        caseErrorOf((j) => j['oddRules'] = null),
+        'small_case.json: oddRules must be a list, but is null',
+      );
+      expect(
+        caseErrorOf((j) => j['showBeats'] = null),
+        'small_case.json: showBeats must be true or false, but is null',
+      );
+      expect(
+        caseErrorOf(
+          (j) => (valueAt(j, 'cards[0]') as Map<String, Object?>)['optional'] =
+              null,
+        ),
+        'small_case.json: cards[0].optional must be true or false, but is null',
+      );
+      // A null for another optional field is the same as a missing field.
+      final json = smallCaseJson()..['address'] = null;
+      expect(readCase(json).address, isNull);
+    });
+
+    test('a gain of equipment must name a tool', () {
+      expect(
+        caseErrorOf(
+          (j) => setAt(j, 'rooms[1].hotspots[3].gives[0].id', 'torch'),
+        ),
+        startsWith(
+          'small_case.json: rooms[1].hotspots[3].gives[0].id is "torch", '
+          'but must be one of: emf, uv, radio, memoryGlass,',
+        ),
+      );
+      expect(const Gain(GainKind.card, 'uv').equipment, isNull);
+    });
+
+    test('the smallest case: a parcel with one room, its workbench', () {
       final json = {
         'format': 1,
         'id': 'p001',
@@ -372,11 +467,29 @@ void main() {
         'opensWhen': always,
         'askingOpens': always,
         'startRoom': 'bench',
+        'rooms': [
+          {
+            'id': 'bench',
+            'picture': 'r_office_bench_a',
+            'mapX': 0,
+            'mapY': 0,
+            'opensWhen': always,
+          },
+        ],
         'ending': {'kindTruthWhen': always},
         'closingBonus': 0,
       };
       final c = readCase(json);
       expect(c.toJson(), json);
+      expect(findLinkProblems(c, file: 'p001.json'), isEmpty);
+      // Without the room the start room points to nothing.
+      expect(
+        findLinkProblems(
+          readCase({...json}..remove('rooms')),
+          file: 'p001.json',
+        ).single.toString(),
+        'p001.json: startRoom names "bench", but there is no such room',
+      );
       expect(c.address, isNull);
       expect(c.farewell, isNull);
       expect(c.ghosts, isEmpty);
@@ -393,6 +506,9 @@ void main() {
           mood: Mood.evening,
           minutes: 3,
           startRoom: 'bench',
+          rooms: [
+            Room(id: 'bench', picture: 'r_office_bench_a', mapX: 0, mapY: 0),
+          ],
           ending: Ending(),
           closingBonus: 0,
         ),
@@ -422,8 +538,14 @@ void main() {
   );
   checkModel(
     'GhostInfo',
-    full: {'id': 'g1', 'personId': 'ada', 'beats': 3, 'look': 'ghost_ada'},
-    required: {'id', 'personId', 'beats', 'look'},
+    full: {
+      'id': 'g1',
+      'personId': 'ada',
+      'beats': 3,
+      'look': 'ghost_ada',
+      'falseBeliefCard': 'W2',
+    },
+    required: {'id', 'personId', 'beats', 'look', 'falseBeliefCard'},
     read: GhostInfo.read,
   );
   checkModel(
@@ -486,7 +608,7 @@ void main() {
   );
   checkModel(
     'Answer',
-    full: {'id': 'nell', 'personId': 'nell'},
+    full: {'id': 'nell', 'personId': 'nell', 'needsWitness': true},
     required: {'id'},
     read: Answer.read,
   );
@@ -552,6 +674,7 @@ void main() {
     'Belief',
     full: {
       'id': 'B1',
+      'ghost': 'g2',
       'rightCards': ['C3'],
       'showWith': 'radio',
     },

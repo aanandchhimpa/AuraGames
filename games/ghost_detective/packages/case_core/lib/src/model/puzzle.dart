@@ -43,6 +43,7 @@ class Puzzle extends ModelData {
     required this.layout,
     this.solutions = const [],
     this.clueCards = const [],
+    this.clueHotspots = const [],
     this.opensWhen = const Always(),
     this.gives = const [],
   });
@@ -59,6 +60,7 @@ class Puzzle extends ModelData {
       layout: _frozen(layout.value) as Map<String, Json>,
       solutions: r.list('solutions', (item) => _frozen(item.value)),
       clueCards: r.list('clueCards', (item) => item.id),
+      clueHotspots: r.list('clueHotspots', (item) => item.id),
       opensWhen: Cond.read(r.node('opensWhen')),
       gives: r.list('gives', Gain.read),
     );
@@ -83,7 +85,13 @@ class Puzzle extends ModelData {
 
   /// Written and proved by the solver.
   final List<Json> solutions;
+
+  /// The cards that hold the clue.
   final List<String> clueCards;
+
+  /// The hotspots that hold the clue, if it is a thing in a room and not a
+  /// card, such as three clocks on a wall.
+  final List<String> clueHotspots;
   final Cond opensWhen;
   final List<Gain> gives;
 
@@ -96,6 +104,7 @@ class Puzzle extends ModelData {
     'layout': layout,
     'solutions': ?unlessEmpty(solutions),
     'clueCards': ?unlessEmpty(clueCards),
+    'clueHotspots': ?unlessEmpty(clueHotspots),
     'opensWhen': opensWhen.toJson(),
     'gives': ?jsonOf(gives),
   };

@@ -11,14 +11,15 @@
   "opensWhen": {"chapterOpen": 1},
   "mainTools": ["emf", "uv"],
   "showBeats": true,
-  "ghosts": [{"id": "g1", "personId": "ada", "beats": 3, "look": "ghost_ada"}],
+  "ghosts": [{"id": "g1", "personId": "ada", "beats": 3, "look": "ghost_ada", "falseBeliefCard": "W2"}],
   "oddRules": ["clientIsWrong"],
   "askingOpens": {"paneLit": "P1"},
   "startRoom": "hall",
   "people": [
     {"id": "ada", "portrait": "photo", "facts": [{"id": "wound_clock", "shownByCard": "C3"}]},
     {"id": "bram", "portrait": "silhouette"},
-    {"id": "cole", "portrait": "painting"}
+    {"id": "cole", "portrait": "painting"},
+    {"id": "dora", "portrait": "letter"}
   ],
   "rooms": [
     {
@@ -49,7 +50,10 @@
         {"id": "handle_box", "area": {"x": 1300, "y": 700, "w": 150, "h": 150}, "kind": "item",
          "activeWhen": {"puzzleDone": "Z1"}, "needs": {}, "gives": [{"kind": "item", "id": "handle"}]},
         {"id": "diary", "area": {"x": 600, "y": 300, "w": 200, "h": 200}, "kind": "screen",
-         "target": "journal", "activeWhen": {}, "needs": {}}
+         "target": "journal", "activeWhen": {}, "needs": {}},
+        {"id": "violet_box", "area": {"x": 1600, "y": 750, "w": 200, "h": 150}, "kind": "lock",
+         "activeWhen": {}, "needs": {"hotspotTapped": "diary"},
+         "gives": [{"kind": "equipment", "id": "uv"}]}
       ]
     }
   ],
@@ -75,24 +79,30 @@
     {"id": "C3", "kind": "paper", "proof": "thing", "picture": "card_note", "room": "study",
      "when": {"day": "1934-03-02", "hour": 21}, "group": 2, "nameChange": "F1"},
     {"id": "C4", "kind": "object", "proof": "thing", "picture": "card_crank", "group": 2, "optional": true},
-    {"id": "M1", "kind": "strip", "proof": "meter", "room": "hall", "group": 1},
+    {"id": "M1", "kind": "strip", "proof": "meter", "room": "hall", "group": 1, "nameChange": "C2"},
     {"id": "M2", "kind": "strip", "proof": "meter", "room": "hall", "group": 1, "replaces": "M1"},
     {"id": "V1", "kind": "uvPhoto", "proof": "light", "picture": "uv_clock_door", "room": "hall", "group": 2},
     {"id": "W1", "kind": "radioLine", "proof": "radio", "room": "study", "group": 2},
     {"id": "W2", "kind": "radioLine", "proof": "radio", "group": 3},
-    {"id": "L1", "kind": "glassView", "proof": "glass", "room": "study", "group": 3}
+    {"id": "L1", "kind": "glassView", "proof": "glass", "room": "study", "group": 3},
+    {"id": "M3", "kind": "strip", "proof": "meter", "room": "study", "group": 2}
   ],
   "circuits": [{"id": "hall_light", "startsOn": true}, {"id": "study_light"}],
   "emf": [
     {"id": "E1", "place": "hall", "x": 1150, "y": 500, "reach": 700, "height": 4,
-     "feeling": "promise", "ghost": "g1", "humCircuit": "hall_light", "card": "M2", "humCard": "M1",
-     "activeWhen": {}}
+     "feeling": "promise", "ghost": "g1", "humCircuit": "hall_light", "humHeight": 5, "card": "M2",
+     "humCard": "M1", "activeWhen": {}},
+    {"id": "E2", "place": "study", "x": 400, "y": 700, "reach": 500, "height": 3,
+     "feeling": "longing", "beats": 7, "card": "M3", "activeWhen": {}},
+    {"id": "E3", "place": "closeup_clock", "x": 1200, "y": 600, "reach": 300, "height": 2,
+     "activeWhen": {"cardStamped": "M2"}}
   ],
   "uv": [
     {"id": "U1", "place": "closeup_clock",
      "layers": [
        {"form": "print", "old": true, "person": "ada", "file": "print_thin", "stuff": "hand"},
-       {"form": "wipe", "person": "bram", "file": "wipe_round", "stuff": "soap"}
+       {"form": "wipe", "person": "bram", "file": "wipe_round", "stuff": "soap"},
+       {"form": "ring", "file": "ring_small", "stuff": "sugar"}
      ],
      "frame": {"x": 1000, "y": 420, "w": 380, "h": 340}, "card": "V1", "activeWhen": {}}
   ],
@@ -104,11 +114,13 @@
      ],
      "order": [2, 1],
      "behind": [{"sound": "bells", "times": 3}, {"sound": "rain"}],
-     "card": "W1", "activeWhen": {"roomVisited": "study"}}
+     "card": "W1", "activeWhen": {"roomVisited": "study"}},
+    {"id": "R2", "rooms": ["hall", "study"], "isStation": true,
+     "pieces": [{"id": 1, "dial": 880, "leftEnd": 0, "rightEnd": 0}], "order": [1], "activeWhen": {}}
   ],
   "answers": [
-    {"ghost": "g1", "about": "C2", "question": "whose", "card": "W2", "isTheFalseBelief": true,
-     "activeWhen": {}},
+    {"ghost": "g1", "about": "C2", "question": "whose", "card": "W2", "activeWhen": {}},
+    {"ghost": "g1", "about": "V1", "question": "whose", "card": "W2", "activeWhen": {}},
     {"ghost": "g1", "about": "F1", "question": "whatHappened", "activeWhen": {"hasFinding": "F1"}}
   ],
   "glass": [
@@ -119,7 +131,7 @@
   "puzzles": [
     {"id": "Z1", "type": "numberLock", "level": "easy",
      "layout": {"wheels": 3, "signs": "0123456789", "code": [4, 1, 7]},
-     "solutions": [[4, 1, 7]], "clueCards": ["C2"], "opensWhen": {},
+     "solutions": [[4, 1, 7]], "clueCards": ["C2"], "clueHotspots": ["coat"], "opensWhen": {},
      "gives": [{"kind": "card", "id": "C3"}, {"kind": "item", "id": "crank"}]},
     {"id": "Z2", "type": "levers", "twist": "one_way", "level": "medium",
      "layout": {"levers": 2, "moves": {"a": ["hand"], "b": ["hand", "bell"]}, "goal": {"hand": 12, "bell": true}},
@@ -142,6 +154,7 @@
        {"id": "ada", "personId": "ada"}, {"id": "bram", "personId": "bram"}, {"id": "cole", "personId": "cole"}
      ],
      "right": "ada",
+     "firstProof": "M2",
      "crossOuts": [
        {"answer": "bram", "needs": ["M2"]},
        {"answer": "cole", "needs": ["V1"]},
@@ -150,7 +163,7 @@
      "validPairs": [["M2", "V1"]],
      "natural": [{"pair": ["C2", "W1"], "forAnswer": "bram"}]},
     {"id": "P2", "opensWhen": {"all": [{"paneLit": "P1"}, {"hasFinding": "F1"}]},
-     "answers": [{"id": "stopped_it"}, {"id": "kept_it_going"}, {"id": "never_touched_it"}],
+     "answers": [{"id": "stopped_it"}, {"id": "kept_it_going"}, {"id": "never_touched_it", "needsWitness": true}],
      "right": "kept_it_going",
      "crossOuts": [
        {"answer": "stopped_it", "needs": ["F1"]},
@@ -168,7 +181,10 @@
     {"id": "G_who", "activeWhen": {"hasFinding": "F2"}, "doneWhen": {"paneLit": "P1"}, "about": "pane",
      "aboutId": "P1"},
     {"id": "G_goodbye", "activeWhen": {"paneLit": "P2"}, "doneWhen": {"farewellStep": 3},
-     "about": "belief", "aboutId": "B1", "placeRoom": "hall"}
+     "about": "belief", "aboutId": "B1", "placeRoom": "hall"},
+    {"id": "G_lamp", "activeWhen": {}, "doneWhen": {"hotspotTapped": "light_switch"}, "about": "hotspot",
+     "aboutId": "light_switch"},
+    {"id": "G_strip", "activeWhen": {}, "doneWhen": {"cardStamped": "M2"}, "about": "card", "aboutId": "M2"}
   ],
   "triggers": [
     {"id": "T_first_step", "when": {"roomVisited": "study"},
@@ -189,13 +205,15 @@
   ],
   "farewell": {
     "room": "hall",
+    "ghost": "g1",
     "setup": [
       {"id": "lamp", "kind": "light", "options": ["lamp_on", "lamp_off"], "right": "lamp_off"},
-      {"id": "spot", "kind": "place", "options": ["by_door", "by_clock", "by_stairs"], "right": "by_clock"}
+      {"id": "spot", "kind": "place", "options": ["by_door", "by_clock", "by_stairs"], "right": "by_clock"},
+      {"id": "way_in", "kind": "door", "options": ["door_open", "door_shut"], "right": "door_open"}
     ],
     "beliefs": [
       {"id": "B1", "rightCards": ["C3", "F1"], "showWith": "hand"},
-      {"id": "B2", "rightCards": ["V1"], "showWith": "uv"}
+      {"id": "B2", "ghost": "g1", "rightCards": ["V1"], "showWith": "uv"}
     ],
     "choices": [{"id": "tell_all"}, {"id": "tell_little"}],
     "gesture": "wind_clock"
@@ -204,7 +222,7 @@
     "keepsake": "clock_key",
     "hasKindTruth": true,
     "kindTruthWhen": {"hasFinding": "F3"},
-    "sevenBeatSource": "E1",
+    "sevenBeatSource": "E2",
     "housePage": "kl2_page_3",
     "registerLine": "kl2_ada"
   },

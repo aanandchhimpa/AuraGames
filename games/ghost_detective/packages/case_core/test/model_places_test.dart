@@ -256,7 +256,7 @@ void main() {
     expect(
       errorOf(() => Room.read(node(badGain))),
       'f.json: hotspots[1].gives[1].kind is "coin", but must be one of: '
-      'item, card',
+      'item, card, equipment',
     );
     final badCond = {
       ...closeUp,
@@ -291,6 +291,26 @@ void main() {
       'f.json: moods.noon is not a mood. The key must be one of: '
       'evening, night, morning',
     );
+  });
+
+  test('the colour of a light is 6 hex digits', () {
+    for (final good in ['ffd9a0', 'FFD9A0', '000000']) {
+      expect(SoftLight.read(node({...softLight, 'colour': good})).colour, good);
+    }
+    for (final bad in ['ffd9a', 'ffd9a0f', '#ffd9a0', 'yellow', '']) {
+      expect(
+        errorOf(() => SoftLight.read(node({...softLight, 'colour': bad}))),
+        'f.json: colour must be 6 hex digits such as ffd9a0, but is "$bad"',
+        reason: bad,
+      );
+    }
+  });
+
+  test('a model is equal to itself without being written', () {
+    final r = Room.read(node(room));
+    expect(r == r, isTrue);
+    expect(identical(r, Room.read(node(room))), isFalse);
+    expect(r, Room.read(node(room)));
   });
 
   test('a colour matrix must have 20 numbers', () {

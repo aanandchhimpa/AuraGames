@@ -1,6 +1,6 @@
 # Architecture
 
-Version 1, 2026-12-26. Written by the Lead Engineer. Updated 2026-12-27: code exists. Tasks F-01 to F-04 are done.
+Version 1, 2026-12-26. Written by the Lead Engineer. Updated 2026-12-27: code exists. Tasks F-01 to F-06 are built; F-05 and F-06 are in review.
 
 **How to read this document**
 - `STUDIO_LOOP.md` section 2 is fixed. This document follows it.
@@ -343,10 +343,11 @@ Screens listen only to the part that they show, with a small `Select` widget. So
 
 1. Writers edit **YAML** in `content/`. The app reads **JSON** in `app/assets/content/`. The packer translates.
 2. In the YAML, text stands next to its card, because this is easy to write. The packer moves all player text into text files (section 8.4).
-3. **The Dart classes below are the schema.** The JSON key is the field name. A field with `?` may be missing. A list or map that is empty may be missing. A true-or-false field that is `false` may be missing. Everything else is required, also a condition that is `{}`. An unknown key is an error.
+3. **The Dart classes below are the schema.** The JSON key is the field name. A field with `?` may be missing. A list or map that is empty may be missing. A true-or-false field that is `false` may be missing. Everything else is required, also a condition that is `{}`. An unknown key is an error. **Missing is not the same as `null`:** a `null` for a list, a map or a true-or-false field is an error. A `null` for another optional field (`?`) is read like a missing field.
 4. Reading is written by hand with a small `JsonReader`. No code generator. Every error names the file and the place: `h017.json: panes[1].answers[2].id is missing`.
-5. Every class has `static read(JsonNode)` and `toJson()`. `toJson()` leaves out what may be missing: an empty list, an empty map, a `null` and a `false`. So a file that is read and written again does not grow.
-6. The classes extend `ModelData`. They cannot be changed after they are made. A list or map that was read cannot be changed. Two objects are equal if they are of the same class and are written the same.
+5. Every class has `static read(JsonNode)` and `toJson()`. `toJson()` leaves out what may be missing: an empty list, an empty map, a `null` and a `false`. So a file that is read and written again does not grow. A list that is a set (`oddRules`, `mainTools`) is written in the order of its enum, whatever order the file had. So the same set is always written the same. Every other list keeps its order.
+6. The classes extend `ModelData`. All fields are `final`. **What cannot be changed:** everything that `read` gives back. That is the object, every list, map and set in it, at every depth, also the parts of `all` and `any` in a condition and the inside of a puzzle `layout`. **What can be changed:** a list that a caller hands to a constructor in Dart code is not copied. If the caller keeps it and changes it, the object changes too. Only tests build objects this way. The app and the studio tool always use `read`.
+   Two objects are equal (`==`) if they are of the same class and are written the same. This writes both as JSON text, so it is slow. It is for tests and tools. **The engine never uses `==` on a whole model object.** It compares ids, and it uses `pair.sameAs(other)` for pairs.
 7. Studio-only data (truth, jobs, reader list) is in separate classes. The packer removes it. A test proves that it is not in the app.
 
 ### 5.2 Conditions
@@ -369,6 +370,8 @@ class FileFinished extends Cond { final String id; }
 class ChapterOpen extends Cond { final int number; }
 class FinishedAtAddress extends Cond { final String address; final int atLeast; }
 class HasEquipment extends Cond { final Equipment id; }
+class CardStamped extends Cond { final String id; }    // the player stamped this card, right or wrong
+class HotspotTapped extends Cond { final String id; }  // tapped once while active. For a lock or door: opened.
 ```
 
 ```json
@@ -399,8 +402,11 @@ class HasEquipment extends Cond { final Equipment id; }
 | `ChapterOpen` | `{"chapterOpen": 3}` | a whole number |
 | `FinishedAtAddress` | `{"finishedAtAddress": ["kl2", 4]}` | a list of two: the address, and at least this many files |
 | `HasEquipment` | `{"hasEquipment": "uv"}` | a name of `Equipment` |
+| `CardStamped` | `{"cardStamped": "M1"}` | an id |
+| `HotspotTapped` | `{"hotspotTapped": "desk_lamp"}` | an id |
 
 - Two keys in one object are an error. An unknown key is an error. So is a list that does not have exactly two values, for `switchIs` and `finishedAtAddress`.
+- `CardStamped` and `HotspotTapped` were added for the written cases (06): "the back room opens after M1 is stamped", "the desk is active after the lamp was tapped". Both only grow, like all others. 02, section 16.2 does not list them yet.
 - **Empty lists.** `{"all": []}` is always true, the same as `{}`. `{"any": []}` is never true. Both load without an error. A writer should use `{}` for "always".
 - `all` and `any` may hold each other, to any depth.
 - Two conditions are equal if they are written the same. `{"all": [a, b]}` and `{"all": [b, a]}` are not equal, but they hold in the same cases.
@@ -443,7 +449,7 @@ class CaseFile {
   final Mood mood;
   final int minutes;             // length label
   final Cond opensWhen;
-  final List<ToolId> mainTools;  // CR5
+  final List<ToolId> mainTools;  // CR5. A set: each tool once.
   final bool showBeats;
   final List<GhostInfo> ghosts;  // 0, 1 or more
   final Set<OddRule> oddRules;
@@ -472,9 +478,10 @@ class CaseFile {
   final List<Retired> retired;   // section 5.12
 }
 
-class GhostInfo { final String id; final String personId; final int beats; final String look; }
+class GhostInfo { final String id; final String personId; final int beats; final String look;
+                  final String falseBeliefCard; }   // the radio card with the one thing it has wrong
 class Person { final String id; final PortraitKind portrait; final List<PersonFact> facts; }
-enum PortraitKind { photo, silhouette, painting }
+enum PortraitKind { photo, silhouette, painting, letter, voice }   // letter, voice: known only by that
 class PersonFact { final String id; final String shownByCard; }
 class Circuit { final String id; final bool startsOn; }
 class Retired { final String id; final String? becomes; }    // section 5.12
@@ -482,9 +489,10 @@ class Retired { final String id; final String? becomes; }    // section 5.12
 
 - `format` is 1 now (`CaseFile.currentFormat`). A file with another number is refused, with a clear message.
 - `CaseFile.parse(text, file: 'h017.json')` reads the text of a whole file.
-- `oddRules` is a list in JSON. A rule that is listed twice is an error. The values of `OddRule` are in section 5.14.
+- `oddRules` and `mainTools` are lists in JSON. An entry that is listed twice is an error. They are written in the order of the enum. The values of `OddRule` are in section 5.14.
+- **The one false belief of a ghost** is a fact about the ghost: `falseBeliefCard`. It is a card that a voice or an answer of this ghost gives. In the tutorial it is the card of a voice (W1). In the Ferry House two answers give it (W3). So it cannot be a mark on one answer.
 - A switch and a circuit are the same thing. `switchIs`, `setSwitch`, `humCircuit` and the target of a `switchKind` hotspot all name a `Circuit.id`.
-- `startRoom` must be a room of the case. So a parcel has one room for its workbench, until F-07 decides something else.
+- `startRoom` must be a room of the case. **A parcel has exactly one room: its workbench** (section 5.13).
 - A complete small example is `packages/case_core/test/fixtures/small_case.json`. It has every field at least once.
 
 A person's name is text, so it is in the text file. **"Is this the ghost" is only in `ghosts`.** No screen may read it before pane 1 is lit. Only the engine gives it out.
@@ -538,7 +546,7 @@ class Hotspot {
   final List<Gain> gives;
 }
 class Gain { final GainKind kind; final String id; }
-enum GainKind { item, card }
+enum GainKind { item, card, equipment }   // equipment: id is a name of Equipment, such as "uv"
 
 class Item {
   final String id; final String picture;
@@ -551,7 +559,9 @@ class Item {
 
 Notes on the JSON of these classes:
 - The keys of `moods` are the names of `Mood`: `{"evening": {...}, "night": {...}}`. Another key is an error.
-- `MoodLight.matrix` has exactly 20 numbers: 4 rows of 5. `SoftLight` is in stage pixels. Its `colour` is written like `ffd9a0`.
+- `MoodLight.matrix` has exactly 20 numbers: 4 rows of 5. `SoftLight` is in stage pixels. Its `colour` is exactly 6 hex digits, such as `ffd9a0`. Anything else is an error.
+- **A lock** opens in one of three ways: a puzzle (`target`), a key (`needsItem`), or something that happened (`needs` is not `{}`). A key lock has no `target`. A lock with none of the three is an error of the link check. A `machine` always needs its puzzle.
+- **A tool in a box:** `{"kind": "equipment", "id": "uv"}` in `gives`. Reading refuses an id that is not a name of `Equipment`.
 - `PlacedObject.object` is the picture of the object. `slot` is a slot of the room picture. `state` is the form that is shown, such as `open`. The object is seen while `when` holds.
 - `StateRule.patch` is a state patch of the room picture. It is on while `when` holds.
 - The model does not check sizes and counts (150 x 150, at most 8 hotspots, height 0–5). The studio tool does that (section 7.5, S10).
@@ -570,7 +580,7 @@ class EvidenceCard {
   final When? when;
   final int group;               // CR11
   final String? replaces;        // the old view moves to the back
-  final String? nameChange;      // finding that changes the name of the card
+  final String? nameChange;      // card or finding that changes the name and text of the card
   final bool startsKnown;        // the call
   final bool optional;           // kind truth, seven beats
 }
@@ -579,8 +589,10 @@ class EmfSource {
   final String id; final String place; final int x, y, reach;
   final int height;              // 0-5. 0 is a silent thing.
   final Feeling? feeling; final String? ghost;
+  final int? beats;              // if not those of the ghost. The seven-beat thing has 7 and no ghost.
   final String? humCircuit;      // square teeth while this circuit is on
-  final String card;             // the clean strip
+  final int? humHeight;          // height while the hum is on. Null: the same.
+  final String? card;            // the clean strip. Null: the needle moves, but there is no card.
   final String? humCard;         // the strip with hum
   final Cond activeWhen;
 }
@@ -593,15 +605,18 @@ class UvTrace {
   final Cond activeWhen;
 }
 class UvLayer { final UvForm form; final bool old; final String? person; final String file; final UvStuff stuff; }
-enum UvForm { print, glove, wipe, cleanShape, glue, ink, footprint, smoke }   // 02, section 6.3
-enum UvStuff { hand, ink, glue, soap, dust }                                  // used by the light filters
+enum UvForm { print, glove, wipe, cleanShape, glue, ink, footprint, smoke, ring, drops, writing }   // 02, 6.3; 06
+enum UvStuff { hand, ink, glue, soap, dust, sugar, wax, pencil, chalk, smoke, flour }   // used by the light filters
 
 class RadioMessage {
-  final String id; final String ghost; final List<String> rooms;
+  final String id; final String? ghost;     // a voice has a ghost. A station has none.
+  final List<String> rooms;
   final bool isStation;          // the same in every room
-  final List<VoicePiece> pieces; final List<int> order;
+  final List<VoicePiece> pieces;
+  final List<int> order;         // every piece id, exactly once
   final List<SoundSign> behind;  // bells x 7, train, rain
-  final String card; final Cond activeWhen;
+  final String? card;            // a voice has a card. A station may have none.
+  final Cond activeWhen;
 }
 class VoicePiece { final int id; final int dial; final int leftEnd, rightEnd; }
 class SoundSign { final String sound; final int? times; }    // {"sound": "bells", "times": 7}
@@ -609,8 +624,7 @@ class SoundSign { final String sound; final int? times; }    // {"sound": "bells
 class RadioAnswer {
   final String ghost; final String about;   // card or finding
   final Question question;
-  final String? card;            // null: only a line of text
-  final bool isTheFalseBelief;   // exactly one for each ghost
+  final String? card;            // null: only a line of text. Two answers may give the same card.
   final Cond activeWhen;
 }
 
@@ -623,6 +637,13 @@ class GlassView {
   final Cond activeWhen;
 }
 ```
+
+Rules that the link check holds (section 5.16):
+- `nameChange` may name a card or a finding. In the tutorial M2 is "An apron" until card C1 is read.
+- A voice (`isStation` false) must have a `ghost` and a `card`. A station must not have a `ghost`.
+- `humCard` and `humHeight` need a `humCircuit`. Tutorial lamp: `height` 3, `humHeight` 5.
+- A `feeling` needs beats: a `ghost`, or `beats` of its own.
+- **The hum strip is its own `EvidenceCard`.** The clean strip names it with `replaces`. So the Ferry House file has 17 card entries for the 16 cards of the design. A rule such as "all evidence found" must skip a card that another card replaces.
 
 A question without a `RadioAnswer` gets one of the standard lines ("I never saw this"). The lines rotate. They are never chosen at random.
 
@@ -649,7 +670,8 @@ class Puzzle {
   final PuzzleLevel level;       // easy, medium, hard
   final Map<String, Json> layout;   // an object. Read by the class of this type.
   final List<Json> solutions;    // written and proved by the solver
-  final List<String> clueCards;
+  final List<String> clueCards;  // cards that hold the clue
+  final List<String> clueHotspots;   // or things in a room, such as three clocks on a wall
   final Cond opensWhen;
   final List<Gain> gives;
 }
@@ -720,16 +742,24 @@ class Pane {
   final Cond opensWhen;
   final List<Answer> answers;    // 3-6, in the shown order
   final String right;
+  final String? firstProof;      // already lies in the first proof place when the pane opens (tutorial)
+  final ProofKind? onlyKind;     // board step only: both proofs may be of this one kind
   final List<CrossOut> crossOuts;
   final List<Pair> validPairs;   // written by the solver
   final List<NaturalPair> natural;    // CR15
 }
-class Answer { final String id; final String? personId; }
+class Answer { final String id; final String? personId; final bool needsWitness; }
 class CrossOut { final String answer; final List<String> needs; }   // 1 or 2 card or finding ids
 class NaturalPair { final Pair pair; final String forAnswer; }
 ```
 
-Reading refuses a `CrossOut` whose `needs` has 0 or more than 2 ids.
+Reading refuses a `CrossOut` whose `needs` has 0 or more than 2 ids. The link check refuses a `CrossOut` of the right answer.
+
+**Two rules of 02, version 2.4, and their fields**
+- **One more witness** (02, section 7.5). Some wrong answers can only be crossed out by one more witness, for example "only the ghost knows if it asked for help". The case file marks them: `"needsWitness": true` on the `Answer`. If such an answer is the only wrong answer that is still open, the lantern shows one fixed line that names the missing point. This refusal **never** counts as a try, also not the second time. So the Clear Mind seal is safe.
+- **One kind of proof on the board** (02, section 7.4). Two proofs must cover two kinds of proof. There is one exception: a step of the big board may use proofs of one kind only, and the case file names the kind: `"onlyKind": "meter"` on the `Pane`. `isValid` then accepts two proofs of this kind. The studio tool refuses `onlyKind` in a file that is not a board step (S10).
+
+`firstProof` is for the tutorial: pane 1 opens with M2 already in the first place.
 
 **This is the heart of the deduction.** A `CrossOut` says: "with these proofs in the two places, this answer is impossible." Two needs are for proofs that work only together, such as V1 with W2 in pane 2.
 
@@ -739,6 +769,7 @@ Set<String> openAnswers(Pane p, String a, String b)
 
 bool isValid(CaseFile c, Pane p, String a, String b)
 //  = openAnswers == {p.right}  and  a and b together have 2 kinds of proof
+//    (or both are of p.onlyKind, if the pane has one)
 ```
 
 The phone, the solver and the robots call these two functions. The open plates in 02, section 7.5 are exactly `openAnswers`. So check 33 (every pair has a known list) is true by design.
@@ -762,7 +793,7 @@ Example, pane 1:
 2. The two halves of one finding: fold them. Free.
 3. Only one kind of proof: say which icon is missing. Free.
 4. The proofs cross out the chosen answer: show the card. Counts as a try.
-5. More than one answer is open: show the open plates. Free the first time in this pane, then it counts.
+5. More than one answer is open: show the open plates. Free the first time in this pane, then it counts. If the only wrong answer left has `needsWitness`: show its fixed line. Always free.
 6. Otherwise the pane is lit.
 
 *One gap in the design:* what if the player puts the two halves of a finding into the lantern before they made this finding on the table? Folding would give it away. **Decision:** if the finding is unknown, the lantern says "Take these two to the table first." It is free. The big CONFLICT is then never lost. The designer should confirm this.
@@ -773,7 +804,7 @@ Example, pane 1:
 class Goal {
   final String id;
   final Cond activeWhen, doneWhen;
-  final GoalFor about;           // room, puzzle, finding, pane, belief
+  final GoalFor about;           // room, hotspot, card, puzzle, finding, pane, belief
   final String? aboutId;         // an id of that kind
   final String? placeRoom;       // shown on the map if known
 }
@@ -807,6 +838,8 @@ In JSON an effect is an object with exactly one key, like a condition:
 
 No key, two keys or an unknown key is an error.
 
+`GoalFor.hotspot` and `GoalFor.card` are for goals of the written cases such as "Switch on the light" (a thing to tap) and "Measure the lamp" (a card to get). A goal about a puzzle, finding, pane or belief must have an `aboutId`.
+
 Triggers make small events: a lamp that goes out, a door that opens, the guided steps of the tutorial. Every effect works for every case. `LimitTaps` is allowed only in the tutorial. A check looks for this.
 
 ### 5.11 Farewell and ending
@@ -815,14 +848,15 @@ Triggers make small events: a lamp that goes out, a door that opens, the guided 
 class Farewell {
   final String room;
   final String? livingPerson;        // a Person.id. Only when the case has no ghost (02, section 9.3).
+  final String? ghost;               // the ghost that speaks. Needed only with two or more ghosts.
   final List<SetupStep> setup;       // choose place, light, object. Not in house files.
   final List<Belief> beliefs;        // 0-3
   final List<KindChoice> choices;    // 0 or 2. Story and cold files only.
   final String gesture;              // id from the gesture library
 }
 class SetupStep { final String id; final SetupKind kind; final List<String> options; final String right; }
-enum SetupKind { place, light, object, window }
-class Belief { final String id; final List<String> rightCards; final ShowWith showWith; }
+enum SetupKind { place, light, object, window, door }
+class Belief { final String id; final String? ghost; final List<String> rightCards; final ShowWith showWith; }
 enum ShowWith { hand, emf, uv, radio, glass }
 class KindChoice { final String id; }      // both are right. The words are in the text file.
 class Ending { final String? keepsake; final bool hasKindTruth; final Cond kindTruthWhen;
@@ -834,7 +868,8 @@ A Farewell is with a ghost or with one living person. With a living person, the 
 The link check (section 5.16) refuses a case with a Farewell that has no ghost and no `livingPerson`, and a case that has a ghost and a `livingPerson`.
 
 - A `SetupStep` is one thing that the player sets: `{"id": "lamp", "kind": "light", "options": ["lamp_on", "lamp_off"], "right": "lamp_off"}`. It has at least 2 options. `right` is one of them.
-- `rightCards` may hold cards and findings.
+- **Two ghosts.** `Farewell.ghost` names the ghost that speaks. A `Belief` may name another one with its own `ghost`. With one ghost both may be missing. With two or more ghosts every belief must have a ghost, its own or that of the Farewell. With a `livingPerson` none may be given.
+- `rightCards` may hold cards and findings. The first is the main one.
 - `sevenBeatSource` is the id of an `EmfSource`. `keepsake`, `housePage` and `registerLine` point out of the case.
 
 Each gesture (turn down, close, ring, open, lift...) is one small widget in `app/screens/farewell/gestures/`. About 20 shared ones, plus one for each story case. A gesture gets only pictures and texts from data.
@@ -865,7 +900,7 @@ class Decoration { final String id; final int chapter; final String kind; final 
                    final List<String> colourSets; }
 ```
 
-A **parcel** is a `CaseFile` with kind `parcel`: no rooms, one workbench, 3–5 objects, one pane. A second-hand object and a board step use the same form. So one engine plays everything except letters and single puzzles.
+A **parcel** is a `CaseFile` with kind `parcel`: exactly one room (the workbench, which is also `startRoom`), no address, no Farewell, 3–5 objects, one pane. A second-hand object and a board step use the same form. So one engine plays everything except letters and single puzzles.
 
 The order in `houseFiles` is the order on the desk: 6 lie there; after 4 are finished, 4 new ones come (02, 3.3).
 
@@ -924,11 +959,37 @@ h017.json: rooms[0].hotspots[2].target is missing: a hotspot of kind door must n
 
 A retired id must not be the id of a card, item or finding that still exists.
 
-**The Farewell.** A case with a Farewell has a ghost or a `livingPerson`, never both and never neither (section 5.11).
+**An id that points to nothing.** Every field that names a person, ghost, room, close-up, hotspot, item, card, finding, circuit, puzzle, pane, trigger, belief, answer or EMF source is checked, and the kind must be right. A door must name a room. A `container` must name a close-up. A `machine` must name a puzzle. A `switchKind` must name a circuit. A `lock` names a puzzle, or it has a `needsItem` or a `needs` (section 5.5). All conditions are checked too: `hasItem`, `hasCard`, `hasFinding`, `paneLit`, `puzzleDone`, `switchIs`, `roomVisited`, `triggerFired`, `cardStamped` and `hotspotTapped`.
 
-**An id that points to nothing.** Every field that names a person, ghost, room, close-up, hotspot, item, card, finding, circuit, puzzle, pane, trigger, belief, answer or EMF source is checked, and the kind must be right. A door must name a room. A `container` must name a close-up. A `lock` or `machine` must name a puzzle. A `switchKind` must name a circuit. These four kinds must have a target. All conditions are checked too: `hasItem`, `hasCard`, `hasFinding`, `paneLit`, `puzzleDone`, `switchIs`, `roomVisited` and `triggerFired`.
+A test changes every id of `small_case.json` to `nothing`, one at a time. Each change must give a problem or an error of reading. The only exceptions are the places listed under "left to S10" below, and they are written down in the test.
 
-**Not checked here**, because they point out of the case: room pictures with their patches and slots, picture files, text keys, the address, gestures, keepsakes, office screens, and the files, chapters and addresses that a condition names. The studio tool checks them when it has the world data (S10).
+**Fields that belong together.** These are not ids that point to nothing, but they are cheap to check here:
+
+| Part | Refused |
+|---|---|
+| Pair | A pair of one card with itself (in findings, pair notes, valid pairs, natural pairs) |
+| Finding | No pairs. A pair that holds the finding itself. |
+| Card | `replaces` or `nameChange` names the card itself |
+| Item | `combinesWith` without `makes`, and the reverse. An item combined with itself. Two partners that name each other but make different things. |
+| Hotspot | A lock that nothing opens |
+| EMF source | `humCard` or `humHeight` without `humCircuit`. A `feeling` without `ghost` and without `beats`. |
+| Voice | No `ghost` or no `card` for a voice. A `ghost` for a station. An `order` that misses a piece, or holds a piece twice. |
+| Ghost | `falseBeliefCard` is not a card that a voice or an answer of this ghost gives |
+| Pane | A cross-out of the right answer |
+| Goal | A goal about a puzzle, finding, pane or belief without `aboutId`. (A goal about a room, hotspot or card may be without.) |
+| Farewell | Neither a ghost nor a `livingPerson`, or both. A ghost named next to a `livingPerson`. Two or more ghosts, and a belief without a ghost. The same option twice in a set-up step. `right` is not one of the options. |
+| Ending | `sevenBeatSource` names an EMF source whose `beats` is not 7 |
+
+**Left to S10** (the studio tool, section 7.5). The link check does not look at these:
+- What points out of the case: room pictures with their patches and slots, picture files, text keys, the address, gestures, keepsakes, office screens, and the files, chapters and addresses that a condition names.
+- Names from a library: `GhostInfo.look`, the sign of a ghost sign, sounds behind a voice, handbook pages, the `twist` of a puzzle.
+- Ids inside a puzzle `layout` or `solutions`. Only the class of the puzzle type can read them.
+- Sizes and counts: 150 x 150, at most 8 hotspots, 3–6 answers, 0 or 2 choices, 0–3 beliefs, EMF height 0–5, beats 2–7.
+- Rules that need the kind of the case: `onlyKind` only in a board step, `LimitTaps` only in the tutorial, a parcel has one room and one pane, no set-up in a house file.
+- Things that nobody uses: an item with no use, a card that nothing gives, a close-up that no hotspot opens, a puzzle that no hotspot opens, a circuit without a switch.
+- Loops: card A replaces B and B replaces A. A finding that can only be made from itself over two steps.
+- A `replaces` or `nameChange` whose kind of proof does not fit. A `firstProof` that is not in a valid pair.
+- An item whose partner does not name it back.
 
 ---
 
@@ -1489,7 +1550,7 @@ tool/fl.sh <who> shots strip <scene>
 `<who>` is the name of the caller, such as `developer`, `qa` or `director`. It is required. Only `apk` and `aab` count as a build in the rules below.
 
 **The lock**
-1. It takes the lock by making the folder `D:\games\tools\.flutter-build-lock` (`mkdir` can succeed only once). It writes three small files into it: `pid` (its own process number), `owner` (who, and the command) and later `child` (the process number of the Flutter command that it started).
+1. It takes the lock by making the folder `D:\games\tools\.flutter-build-lock` (`mkdir` can succeed only once). In the end the lock holds four small files: `pid` (its own process number), `owner` (who, and the command), `sampler` (the process number of the helper that measures the free memory) and `child` (the process number of the Flutter command that it started). `pid` and `owner` are written at once. The other two are written when the command starts. Only `pid`, `owner` and `child` are read again. All four are removed with the lock.
 2. If the lock is taken, it looks again every 5 seconds, up to 9 minutes. Then it stops with code 75: "busy", and names the owner.
 3. A lock is dead only if **both** processes are gone: the script and its Flutter command. The command can live on after the script was killed hard, so the script alone is not enough. A lock without a `pid` file is dead after one minute. Before that, its owner may still be writing the file.
 4. A waiting caller removes a dead lock and takes it. Only one caller at a time may remove it. For this it first makes a second folder, `.flutter-build-lock.takeover`. Without it, two waiting callers could both remove the lock, and the second would remove the new lock of the first.

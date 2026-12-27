@@ -6,7 +6,7 @@ import '../json/json_reader.dart';
 import 'data.dart';
 
 /// What the player sets in the first step of the Farewell.
-enum SetupKind { place, light, object, window }
+enum SetupKind { place, light, object, window, door }
 
 /// How the player shows a card to the ghost.
 enum ShowWith { hand, emf, uv, radio, glass }
@@ -16,6 +16,7 @@ class Farewell extends ModelData {
   const Farewell({
     required this.room,
     this.livingPerson,
+    this.ghost,
     this.setup = const [],
     this.beliefs = const [],
     this.choices = const [],
@@ -26,6 +27,7 @@ class Farewell extends ModelData {
     (r) => Farewell(
       room: r.id('room'),
       livingPerson: r.maybe('livingPerson')?.id,
+      ghost: r.maybe('ghost')?.id,
       setup: r.list('setup', SetupStep.read),
       beliefs: r.list('beliefs', Belief.read),
       choices: r.list('choices', KindChoice.read),
@@ -38,6 +40,10 @@ class Farewell extends ModelData {
   /// The person to whom the player says goodbye, if the case has no ghost.
   /// A Farewell is with a ghost or with one living person, never with both.
   final String? livingPerson;
+
+  /// The ghost that speaks, if the case has more than one. A [Belief] may
+  /// name another one.
+  final String? ghost;
 
   /// Not in house files.
   final List<SetupStep> setup;
@@ -55,6 +61,7 @@ class Farewell extends ModelData {
   Map<String, Object?> toJson() => {
     'room': room,
     'livingPerson': ?livingPerson,
+    'ghost': ?ghost,
     'setup': ?jsonOf(setup),
     'beliefs': ?jsonOf(beliefs),
     'choices': ?jsonOf(choices),
@@ -109,6 +116,7 @@ class SetupStep extends ModelData {
 class Belief extends ModelData {
   const Belief({
     required this.id,
+    this.ghost,
     this.rightCards = const [],
     required this.showWith,
   });
@@ -116,6 +124,7 @@ class Belief extends ModelData {
   static Belief read(JsonNode node) => node.object(
     (r) => Belief(
       id: r.id('id'),
+      ghost: r.maybe('ghost')?.id,
       rightCards: r.list('rightCards', (item) => item.id),
       showWith: r.oneOf('showWith', ShowWith.values),
     ),
@@ -123,13 +132,17 @@ class Belief extends ModelData {
 
   final String id;
 
-  /// Ids of cards or findings.
+  /// The ghost that says this belief, if it is not the one of the Farewell.
+  final String? ghost;
+
+  /// Ids of cards or findings. The first is the main one.
   final List<String> rightCards;
   final ShowWith showWith;
 
   @override
   Map<String, Object?> toJson() => {
     'id': id,
+    'ghost': ?ghost,
     'rightCards': ?unlessEmpty(rightCards),
     'showWith': showWith.name,
   };

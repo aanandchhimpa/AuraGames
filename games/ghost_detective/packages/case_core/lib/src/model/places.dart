@@ -19,7 +19,7 @@ enum HotspotKind {
   screen,
 }
 
-enum GainKind { item, card }
+enum GainKind { item, card, equipment }
 
 /// A dressed room as one picture with its parts. It is in the world data and
 /// is used by many cases.
@@ -224,14 +224,24 @@ class SoftLight extends ModelData {
       x: r.integer('x'),
       y: r.integer('y'),
       radius: r.integer('radius'),
-      colour: r.string('colour'),
+      colour: _colour(r.node('colour')),
       strength: r.number('strength'),
     ),
   );
 
+  static final RegExp _hex = RegExp(r'^[0-9a-fA-F]{6}$');
+
+  static String _colour(JsonNode node) {
+    final text = node.string;
+    if (!_hex.hasMatch(text)) {
+      node.fail('must be 6 hex digits such as ffd9a0, but is "$text"');
+    }
+    return text;
+  }
+
   final int x, y, radius;
 
-  /// Such as `ffd9a0`.
+  /// 6 hex digits: red, green, blue. Such as `ffd9a0`.
   final String colour;
   final double strength;
 
@@ -431,7 +441,8 @@ class Hotspot extends ModelData {
   final HotspotKind kind;
 
   /// A close-up (container), a puzzle (lock, machine), a room (door), a
-  /// circuit (switchKind) or an office screen (screen).
+  /// circuit (switchKind) or an office screen (screen). A lock that opens
+  /// with a key has no puzzle: it has [needsItem] or [needs] instead.
   final String? target;
   final Cond activeWhen;
 
@@ -453,15 +464,26 @@ class Hotspot extends ModelData {
   };
 }
 
-/// An item or a card that the player gets.
+/// An item, a card or a tool that the player gets.
 class Gain extends ModelData {
   const Gain(this.kind, this.id);
 
-  static Gain read(JsonNode node) =>
-      node.object((r) => Gain(r.oneOf('kind', GainKind.values), r.id('id')));
+  static Gain read(JsonNode node) => node.object((r) {
+    final kind = r.oneOf('kind', GainKind.values);
+    final id = r.node('id');
+    // A tool is not a thing of the case. Its id is a name of [Equipment].
+    if (kind == GainKind.equipment) id.oneOf(Equipment.values);
+    return Gain(kind, id.id);
+  });
 
   final GainKind kind;
+
+  /// An item or a card of the case, or a name of [Equipment].
   final String id;
+
+  /// The tool, if this gain is one.
+  Equipment? get equipment =>
+      kind == GainKind.equipment ? Equipment.values.byName(id) : null;
 
   @override
   Map<String, Object?> toJson() => {'kind': kind.name, 'id': id};

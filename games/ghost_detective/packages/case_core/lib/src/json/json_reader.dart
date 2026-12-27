@@ -148,25 +148,29 @@ class JsonReader {
   bool boolean(String key) => node(key).boolean;
 
   /// A true-or-false field. A field that is false may be missing in the file.
-  bool flag(String key) => maybe(key)?.boolean ?? false;
+  /// A `null` is an error.
+  bool flag(String key) => _entries.containsKey(key) && node(key).boolean;
+
+  /// The entries of a list, each with its place. An empty list may be
+  /// missing in the file. A `null` is an error.
+  List<JsonNode> nodes(String key) =>
+      _entries.containsKey(key) ? node(key).list : const [];
   T object<T>(String key, T Function(JsonReader r) read) =>
       node(key).object(read);
   E oneOf<E extends Enum>(String key, List<E> values) =>
       node(key).oneOf(values);
 
-  /// A list. An empty list may be missing in the file. The result cannot be
-  /// changed.
+  /// A list. An empty list may be missing in the file. A `null` is an error.
+  /// The result cannot be changed.
   List<T> list<T>(String key, T Function(JsonNode item) read) =>
-      List.unmodifiable([
-        for (final item in maybe(key)?.list ?? const <JsonNode>[]) read(item),
-      ]);
+      List.unmodifiable([for (final item in nodes(key)) read(item)]);
 
-  /// A map with free keys. An empty map may be missing in the file. The
-  /// result cannot be changed.
+  /// A map with free keys. An empty map may be missing in the file. A `null`
+  /// is an error. The result cannot be changed.
   Map<String, T> map<T>(String key, T Function(JsonNode value) read) =>
       Map.unmodifiable({
-        for (final e in (maybe(key)?.map ?? const <String, JsonNode>{}).entries)
-          e.key: read(e.value),
+        if (_entries.containsKey(key))
+          for (final e in node(key).map.entries) e.key: read(e.value),
       });
 
   /// An error about this object as a whole.

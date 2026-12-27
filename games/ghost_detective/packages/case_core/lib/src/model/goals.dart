@@ -6,7 +6,7 @@ import '../json/json_reader.dart';
 import 'basics.dart';
 import 'data.dart';
 
-enum GoalFor { room, puzzle, finding, pane, belief }
+enum GoalFor { room, hotspot, card, puzzle, finding, pane, belief }
 
 /// What the player should do next. The text and the three hints are in the
 /// text file.
