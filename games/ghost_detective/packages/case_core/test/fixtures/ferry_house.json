@@ -1,0 +1,129 @@
+{
+  "format": 1,
+  "id": "ferry_house",
+  "rev": 1,
+  "kind": "cold",
+  "chapter": 2,
+  "year": 1930,
+  "mood": "night",
+  "minutes": 15,
+  "opensWhen": {},
+  "mainTools": ["emf", "uv", "radio"],
+  "ghosts": [
+    {"id": "g1", "personId": "nell", "beats": 3, "look": "ghost_nell", "falseBeliefCard": "W3"}
+  ],
+  "askingOpens": {"paneLit": "P1"},
+  "startRoom": "waiting",
+  "people": [
+    {"id": "ivo", "portrait": "silhouette"},
+    {"id": "nell", "portrait": "silhouette"},
+    {"id": "tobin", "portrait": "silhouette"}
+  ],
+  "rooms": [
+    {"id": "waiting", "picture": "r_town_ferry_waiting_a", "mapX": 0, "mapY": 0, "right": "office", "opensWhen": {}, "hotspots": [
+      {"id": "window_lamp", "area": {"x": 350, "y": 250, "w": 300, "h": 400}, "kind": "container", "target": "closeup_lamp_key", "activeWhen": {}, "needs": {}},
+      {"id": "wall_switch", "area": {"x": 820, "y": 370, "w": 160, "h": 160}, "kind": "switchKind", "target": "wall_light", "activeWhen": {}, "needs": {}},
+      {"id": "coat", "area": {"x": 1100, "y": 300, "w": 200, "h": 400}, "kind": "story", "activeWhen": {}, "needs": {}, "gives": [{"kind": "card", "id": "C4"}]},
+      {"id": "notice_board", "area": {"x": 1400, "y": 250, "w": 300, "h": 300}, "kind": "story", "activeWhen": {}, "needs": {}, "gives": [{"kind": "card", "id": "C2"}]},
+      {"id": "tool_shelf", "area": {"x": 1750, "y": 600, "w": 300, "h": 200}, "kind": "story", "activeWhen": {}, "needs": {}, "gives": [{"kind": "card", "id": "C5"}]},
+      {"id": "office_door", "area": {"x": 2100, "y": 200, "w": 200, "h": 600}, "kind": "door", "target": "office", "activeWhen": {}, "needs": {"any": [{"hasFinding": "F1"}, {"hasFinding": "F2"}, {"hasFinding": "F3"}, {"hasFinding": "F4"}]}}
+    ]},
+    {"id": "office", "picture": "r_town_ferry_office_a", "mapX": 1, "mapY": 0, "left": "waiting", "opensWhen": {"any": [{"hasFinding": "F1"}, {"hasFinding": "F2"}, {"hasFinding": "F3"}, {"hasFinding": "F4"}]}, "hotspots": [
+      {"id": "duty_sheet", "area": {"x": 300, "y": 250, "w": 200, "h": 300}, "kind": "story", "activeWhen": {}, "needs": {}, "gives": [{"kind": "card", "id": "C1"}]},
+      {"id": "pay_book", "area": {"x": 625, "y": 650, "w": 250, "h": 200}, "kind": "story", "activeWhen": {}, "needs": {}, "gives": [{"kind": "card", "id": "C8"}]},
+      {"id": "letter_rack", "area": {"x": 975, "y": 275, "w": 250, "h": 250}, "kind": "story", "activeWhen": {}, "needs": {}, "gives": [{"kind": "card", "id": "C9"}]},
+      {"id": "price_list", "area": {"x": 1375, "y": 175, "w": 250, "h": 350}, "kind": "story", "activeWhen": {}, "needs": {}},
+      {"id": "poster", "area": {"x": 1725, "y": 175, "w": 250, "h": 350}, "kind": "story", "activeWhen": {}, "needs": {}},
+      {"id": "drawer", "area": {"x": 1150, "y": 700, "w": 300, "h": 200}, "kind": "lock", "target": "Z1", "activeWhen": {}, "needs": {}},
+      {"id": "drawer_inside", "area": {"x": 1150, "y": 700, "w": 300, "h": 200}, "kind": "container", "target": "closeup_log", "activeWhen": {"puzzleDone": "Z1"}, "needs": {}}
+    ]}
+  ],
+  "closeUps": [
+    {"id": "closeup_lamp_key", "picture": "cu_lamp_key", "parentRoom": "waiting"},
+    {"id": "closeup_log", "picture": "cu_landing_log", "parentRoom": "office", "hotspots": [
+      {"id": "log_page", "area": {"x": 800, "y": 240, "w": 800, "h": 600}, "kind": "story", "activeWhen": {}, "needs": {}, "gives": [{"kind": "card", "id": "C6"}]}
+    ]}
+  ],
+  "cards": [
+    {"id": "C0", "kind": "call", "proof": "thing", "group": 0, "startsKnown": true},
+    {"id": "C2", "kind": "paper", "proof": "thing", "room": "waiting", "group": 1},
+    {"id": "C4", "kind": "object", "proof": "thing", "room": "waiting", "group": 1},
+    {"id": "C5", "kind": "object", "proof": "thing", "room": "waiting", "group": 1},
+    {"id": "M2h", "kind": "strip", "proof": "meter", "room": "waiting", "group": 1},
+    {"id": "M2", "kind": "strip", "proof": "meter", "room": "waiting", "group": 1, "replaces": "M2h"},
+    {"id": "M4", "kind": "strip", "proof": "meter", "room": "waiting", "group": 1},
+    {"id": "M5", "kind": "strip", "proof": "meter", "room": "waiting", "group": 1},
+    {"id": "V1", "kind": "uvPhoto", "proof": "light", "picture": "uv_lamp_key", "room": "waiting", "group": 1},
+    {"id": "W1", "kind": "radioLine", "proof": "radio", "room": "waiting", "group": 1},
+    {"id": "C1", "kind": "paper", "proof": "thing", "room": "office", "group": 2},
+    {"id": "C6", "kind": "paper", "proof": "thing", "room": "office", "group": 2},
+    {"id": "C8", "kind": "paper", "proof": "thing", "room": "office", "group": 2},
+    {"id": "C9", "kind": "paper", "proof": "thing", "room": "office", "group": 2},
+    {"id": "V2", "kind": "uvPhoto", "proof": "light", "picture": "uv_landing_log", "room": "office", "group": 2, "replaces": "C6"},
+    {"id": "W2", "kind": "radioLine", "proof": "radio", "group": 3},
+    {"id": "W3", "kind": "radioLine", "proof": "radio", "group": 3}
+  ],
+  "circuits": [
+    {"id": "wall_light", "startsOn": true}
+  ],
+  "emf": [
+    {"id": "E_lamp", "place": "waiting", "x": 500, "y": 450, "reach": 500, "height": 4, "feeling": "guilt", "ghost": "g1", "humCircuit": "wall_light", "humHeight": 5, "card": "M2", "humCard": "M2h", "activeWhen": {}},
+    {"id": "E_coat", "place": "waiting", "x": 1200, "y": 500, "reach": 300, "height": 0, "card": "M4", "activeWhen": {}},
+    {"id": "E_glove", "place": "waiting", "x": 1900, "y": 700, "reach": 300, "height": 2, "feeling": "longing", "ghost": "g1", "card": "M5", "activeWhen": {}}
+  ],
+  "uv": [
+    {"id": "V1t", "place": "closeup_lamp_key", "layers": [{"form": "print", "old": true, "person": "nell", "file": "print_small", "stuff": "hand"}, {"form": "print", "person": "ivo", "file": "print_patch", "stuff": "hand"}, {"form": "smoke", "file": "lamp_smoke", "stuff": "dust"}], "frame": {"x": 900, "y": 380, "w": 420, "h": 360}, "card": "V1", "activeWhen": {}},
+    {"id": "V2t", "place": "closeup_log", "layers": [{"form": "ink", "old": true, "file": "ink_log_lines", "stuff": "ink"}], "frame": {"x": 900, "y": 400, "w": 700, "h": 300}, "card": "V2", "activeWhen": {}}
+  ],
+  "voices": [
+    {"id": "W1v", "ghost": "g1", "rooms": ["waiting"], "pieces": [{"id": 1, "dial": 58, "leftEnd": 0, "rightEnd": 3}, {"id": 2, "dial": 22, "leftEnd": 3, "rightEnd": 5}, {"id": 3, "dial": 81, "leftEnd": 5, "rightEnd": 0}], "order": [1, 2, 3], "card": "W1", "activeWhen": {}}
+  ],
+  "answers": [
+    {"ghost": "g1", "about": "M2", "question": "whatHappened", "card": "W2", "activeWhen": {}},
+    {"ghost": "g1", "about": "C1", "question": "whatHappened", "card": "W3", "activeWhen": {}},
+    {"ghost": "g1", "about": "C6", "question": "whatHappened", "card": "W3", "activeWhen": {}},
+    {"ghost": "g1", "about": "V2", "question": "whatHappened", "card": "W3", "activeWhen": {}}
+  ],
+  "puzzles": [
+    {"id": "Z1", "type": "numberLock", "level": "easy", "layout": {"wheels": 3, "signs": "0123456789", "code": [3, 5, 2]}, "solutions": [[3, 5, 2]], "clueHotspots": ["price_list", "poster"], "opensWhen": {}}
+  ],
+  "findings": [
+    {"id": "F1", "stamp": "both", "pairs": [["C4", "M4"]]},
+    {"id": "F2", "stamp": "match", "pairs": [["C1", "M2"]]},
+    {"id": "F3", "stamp": "match", "pairs": [["V1", "C5"]]},
+    {"id": "F4", "stamp": "conflict", "pairs": [["W3", "V2"]], "mainConflict": true}
+  ],
+  "pairNotes": [
+    {"pair": ["C4", "C1"], "result": "knownAlready", "line": "fits_known"},
+    {"pair": ["C5", "C1"], "result": "knownAlready", "line": "fits_known"},
+    {"pair": ["C5", "M5"], "result": "knownAlready", "line": "fits_known"},
+    {"pair": ["C8", "V2"], "result": "knownAlready", "line": "fits_known"},
+    {"pair": ["C9", "V1"], "result": "knownAlready", "line": "fits_known"},
+    {"pair": ["C1", "F3"], "result": "knownAlready", "line": "ivo_helped"},
+    {"pair": ["C2", "V2"], "result": "knownAlready", "line": "look_at_days"},
+    {"pair": ["C6", "W3"], "result": "seemsToFit", "line": "empty_line"},
+    {"pair": ["W2", "C9"], "result": "toLantern"},
+    {"pair": ["W2", "V1"], "result": "toLantern"},
+    {"pair": ["W2", "F3"], "result": "toLantern"}
+  ],
+  "panes": [
+    {"id": "P1", "opensWhen": {"hasFinding": "F1"}, "answers": [{"id": "ivo", "personId": "ivo"}, {"id": "nell", "personId": "nell"}, {"id": "tobin", "personId": "tobin"}], "right": "nell", "crossOuts": [{"answer": "tobin", "needs": ["M4"]}, {"answer": "tobin", "needs": ["F1"]}, {"answer": "ivo", "needs": ["C8"]}, {"answer": "ivo", "needs": ["V2"]}], "validPairs": [["M4", "C8"], ["M4", "V2"], ["F1", "C8"], ["F1", "V2"]], "natural": [{"pair": ["C1", "M2"], "forAnswer": "nell"}, {"pair": ["C5", "M5"], "forAnswer": "ivo"}, {"pair": ["C2", "W1"], "forAnswer": "tobin"}, {"pair": ["C1", "V2"], "forAnswer": "nell"}]},
+    {"id": "P2", "opensWhen": {"all": [{"paneLit": "P1"}, {"hasCard": "W2"}, {"hasFinding": "F4"}]}, "answers": [{"id": "a"}, {"id": "b"}, {"id": "c"}], "right": "c", "crossOuts": [{"answer": "a", "needs": ["W2"]}, {"answer": "b", "needs": ["C9"]}, {"answer": "b", "needs": ["V1", "W2"]}, {"answer": "b", "needs": ["F3", "W2"]}], "validPairs": [["W2", "C9"], ["W2", "V1"], ["W2", "F3"]], "natural": [{"pair": ["C9", "V1"], "forAnswer": "c"}, {"pair": ["W2", "W3"], "forAnswer": "b"}, {"pair": ["W2", "C1"], "forAnswer": "c"}]},
+    {"id": "P3", "opensWhen": {"paneLit": "P2"}, "answers": [{"id": "a"}, {"id": "b"}, {"id": "c"}], "right": "b", "crossOuts": [{"answer": "a", "needs": ["V2"]}, {"answer": "a", "needs": ["F4"]}, {"answer": "c", "needs": ["M2"]}, {"answer": "c", "needs": ["F2"]}], "validPairs": [["M2", "V2"], ["M2", "F4"], ["F2", "V2"], ["F2", "F4"]], "natural": [{"pair": ["W3", "V2"], "forAnswer": "b"}, {"pair": ["C0", "C1"], "forAnswer": "c"}]}
+  ],
+  "farewell": {
+    "room": "waiting",
+    "setup": [
+      {"id": "wall_light", "kind": "light", "options": ["light_off", "light_on"], "right": "light_off"},
+      {"id": "log", "kind": "object", "options": ["log_open", "log_closed"], "right": "log_open"},
+      {"id": "glove", "kind": "object", "options": ["glove_by_lamp", "glove_on_shelf"], "right": "glove_by_lamp"}
+    ],
+    "beliefs": [
+      {"id": "B1", "rightCards": ["F3"], "showWith": "hand"},
+      {"id": "B2", "rightCards": ["V2"], "showWith": "uv"}
+    ],
+    "gesture": "turn_down_wick"
+  },
+  "ending": {"kindTruthWhen": {}},
+  "closingBonus": 0
+}
