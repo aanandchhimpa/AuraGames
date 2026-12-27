@@ -22,6 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from kit import ghosts as GH          # noqa: E402
 from kit import light as LT            # noqa: E402
 from kit import objects as O           # noqa: E402
 from kit import shell as S             # noqa: E402
@@ -40,8 +41,8 @@ ROOM = {
 DESK = (1330, 906)
 LAMP = (1150, 642, .9)
 BOX = (1378, 646, .8)
-CHAIR = (1128, 1014, .96)
-GHOST = (1846, 600, .92)
+CHAIR = (1004, 1052, .96)      # left of the knee hole: no drawer is covered, top rail clear below the desk top
+GHOST = (1846, 470, 1.04)       # Ambrose Tilley: x = middle, y = base of his neck
 
 # State patches (all invented for the test). `group`: patches of one group replace each other,
 # so they may overlap. Patches of different groups can be on together and must not overlap.
@@ -58,7 +59,7 @@ PATCHES = [
 TAPS = [
     {'id': 'painting', 'kind': 'story'},
     {'id': 'key', 'kind': 'item', 'goneWhen': 'key_taken'},
-    {'id': 'lamp', 'kind': 'switchKind'},
+    {'id': 'lamp', 'kind': 'switchKind', 'shapeWhen': 'lamp_off', 'light': True},
     {'id': 'red_box', 'kind': 'lock', 'shapeWhen': 'box_open'},
     {'id': 'framed_photo', 'kind': 'story'},
     {'id': 'desk_drawer', 'kind': 'container', 'shapeWhen': 'drawer_open'},
@@ -98,7 +99,7 @@ def paint(layer='base', on=frozenset()):
         _put('chair', O.chair, *CHAIR)
         return finish()
     if layer == 'ghost_shy':
-        _put('ghost', O.ghost, *GHOST)
+        _put('ghost', GH.ghost, *GHOST, GH.AMBROSE, 'lost')
         return finish()
     if layer == 'glow_lamp':
         _put('glow', LT.lamp_glow, LAMP[0], LAMP[1] - 190 * LAMP[2], LAMP[2])

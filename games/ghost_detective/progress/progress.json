@@ -217,7 +217,7 @@
           "title": "Close the last gaps in the case model; add the town, chapters and economy numbers as data",
           "role": "Developer",
           "state": "doing",
-          "note": "On its own branch, reviewed before merge."
+          "note": "691 tests pass. With an independent reviewer; not merged yet."
         },
         {
           "id": "B1",
@@ -237,8 +237,15 @@
           "id": "F-36b",
           "title": "Art fixes: lamp and open-drawer contrast, a real ghost design, Nora's portrait as an adult",
           "role": "Artist",
+          "state": "done",
+          "note": "Ghosts are now real people in mint light, built from one function. Nora is drawn as an adult. All 47 art checks pass."
+        },
+        {
+          "id": "F-36c",
+          "title": "Art polish: show Nora's mouth so her expressions differ; thicker ghost lines; ghosts that can hide behind furniture",
+          "role": "Artist",
           "state": "todo",
-          "note": "The test ghost looks like a toy; Nora looks too young for 13+."
+          "note": ""
         }
       ]
     },
@@ -408,6 +415,7 @@
     "Content is built in batches: about 50 hours of play first, then 100, 200, 300 and 500. One batch is finished and tested before the next starts."
   ],
   "log": [
+    "27 Dec: New ghost design and Nora's adult portrait accepted. The office picture now shows the tutorial ghost, Ambrose.",
     "27 Dec: Art pipeline built. The office room is baked to shipping files (349 KB) with 5 state patches.",
     "27 Dec: Case data model merged (525 tests). A review first found the tutorial case did not fit; fixed before merge.",
     "27 Dec: Documents cleaned: old engine and art notes removed, 15 contradictions settled, download estimate now about 182 MB.",

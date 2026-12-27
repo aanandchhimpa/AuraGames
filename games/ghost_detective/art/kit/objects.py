@@ -344,33 +344,7 @@ def leaf_plant(x, y, s=1.0):
                 line(f'M0 -4Q{bend * .1:.0f} {-ln * .55:.0f} {bend * .9:.0f} {-ln * .9:.0f}', 4, c[2])
 
 
-def ghost(x, y, s=1.0):
-    """The shy ghost as a solid sprite on a see-through page. x = centre, y = middle of the body.
-
-    Mint is used only here. The lowest third fades out, so there are no legs. The app adds the
-    see-through, the mist and the slow movement (03, 3.3); the picture itself is solid so it reads at phone size.
-    """
-    with at(x, y, s):
-        el('ellipse', cx=0, cy=0, rx=230, ry=280, fill=rad(((0, MINT, .6), (.5, MINT, .28), (1, MINT, 0))))
-        d = ('M0 -190C70 -190 112 -140 112 -70C112 0 104 70 124 150C104 176 86 150 66 170C46 190 30 158 6 176'
-             'C-18 194 -34 160 -58 172C-82 184 -98 158 -122 150C-104 70 -112 0 -112 -70C-112 -140 -70 -190 0 -190Z')
-        path(d, lin(((0, '#F6FFFC', .98), (.5, '#CFFFF1', .95), (.74, MINT, .8), (1, '#4FD6C2', 0))))
-        with clip(d):
-            el('ellipse', cx=70, cy=10, rx=70, ry=190, fill=lin(((0, '#4FD6C2', .45), (.8, '#4FD6C2', 0))), filter=blur(14))
-            el('ellipse', cx=-52, cy=-120, rx=34, ry=48, fill='#FFFFFF', opacity=.7, filter=blur(10))
-        path(d, stroke=lin(((0, '#2F8F86', .95), (.62, '#2F8F86', .7), (.95, '#2F8F86', 0))), stroke_width=5, stroke_linejoin='round')
-        line('M-6 -188C-10 -214 12 -222 22 -208', 5, '#2F8F86', .9)          # curl of hair
-        for ex in (-40, 36):
-            el('ellipse', cx=ex, cy=-86, rx=10, ry=15, fill='#26506A')
-            el('circle', cx=ex - 3, cy=-92, r=3.6, fill='#FFFFFF')
-        line('M-60 -116Q-44 -126 -26 -118', 5, '#26506A')                   # brows, a little worried
-        line('M22 -118Q40 -126 56 -116', 5, '#26506A')
-        for ex in (-62, 58):
-            el('ellipse', cx=ex, cy=-56, rx=14, ry=7, fill='#FF9D9A', opacity=.4, filter=blur(2))
-        line('M-12 -50Q-2 -42 8 -50', 5, '#26506A')
-        for k in (-1, 1):                                                     # old-fashioned collar: an adult
-            path(f'M0 -6L{k * 44} -20L{k * 34} 14Z', '#F6FFFC', stroke='#2F8F86', stroke_width=4, stroke_linejoin='round', opacity=.9)
-        el('circle', cx=0, cy=-4, r=7, fill='#2F8F86', opacity=.9)
+# The ghost is no longer drawn here: see kit/ghosts.py (task F-36b replaced the mint blob by a kit of people).
 
 
 def coat_stand(x, y, s=1.0):
@@ -561,14 +535,20 @@ def desk(x, y, s=1.0, drawer_open=False):
         with part('cavity'):
             if drawer_open:
                 el('rect', x=L + 404, y=-h + 48, width=208, height=152, fill=INK, opacity=.75, rx=5)
+                el('ellipse', cx=L + 514, cy=-h + 206, rx=104, ry=10, fill=INK, opacity=.7, filter=blur(5), style=MULT)
         with part('drawer'), tap('desk_drawer'):
             if drawer_open:
-                path(poly([(L + 440, -h + 62), (L + 500, -h + 38), (L + 556, -h + 50), (L + 548, -h + 80)], 3), '#FFFBEF', stroke=INK, stroke_width=4)
-                path(poly([(L + 470, -h + 70), (L + 530, -h + 44), (L + 588, -h + 60), (L + 580, -h + 86)], 3), '#F3DDB2', stroke=INK, stroke_width=4)
-                el('ellipse', cx=L + 514, cy=-h + 204, rx=100, ry=10, fill=INK, opacity=.7, filter=blur(5), style=MULT)
-                plank(L + 394, -h + 60, 228, 140, DR, 6, 9)
-                panel(L + 418, -h + 80, 180, 100, DR)
-                hy = -132
+                # pulled out towards us: we look into it from above. Pale lining and papers make the light top
+                # edge, the front is in the lamp light, so the whole thing is lighter than the desk round it.
+                DO = ('#FAD29C', '#EBB278', '#A0664F')
+                inside = poly([(L + 410, -h + 44), (L + 606, -h + 44), (L + 622, -h + 76), (L + 394, -h + 76)], 4)
+                solid(inside, lin(((0, '#C9A27C'), (.5, '#F0D8B0'), (1, '#FAE8C6'))), 5, hi=0, lo=.25)
+                for a, b, c in ((426, 58, '#FFFBEF'), (474, 52, '#F1DFA8'), (518, 60, '#FFFBEF'), (560, 54, '#DCEBE4')):
+                    path(poly([(L + a, -h + b), (L + a + 40, -h + b - 2), (L + a + 42, -h + 78), (L + a - 2, -h + 78)], 3),
+                         c, stroke=INK, stroke_width=3.5)
+                plank(L + 392, -h + 72, 232, 130, DO, 6, 9)
+                panel(L + 416, -h + 90, 184, 94, DO)
+                hy = -128
             else:
                 plank(L + 404, -h + 50, 208, 148, DR, 5, 8, edge=.7)
                 panel(L + 424, -h + 70, 168, 108, DR)
@@ -605,11 +585,11 @@ def desk_lamp(x, y, s=1.0, on=True):
                         line(f'M-104 {yy}Q0 {yy + 10} 104 {yy}', 1.3, '#A8692F', .3)
                     if on:
                         el('ellipse', cx=0, cy=-172, rx=84, ry=66, fill=rad(((0, '#FFFFF2', .98), (.5, '#FFF0B8', .6), (1, '#FFE08A', 0))))
-                fill = lin(((0, '#FFC978'), (.5, '#FFE3A0'), (1, '#FFD07C'))) if on else lin(((0, '#DDB98E'), (.5, '#C29A78'), (1, '#96706C')))
+                fill = lin(((0, '#FFC978'), (.5, '#FFE3A0'), (1, '#FFD07C'))) if on else lin(((0, '#B08A7C'), (.5, '#94706E'), (1, '#6E5264')))
                 solid(d, fill, 6, tex=fab, lo=.12 if on else .3)
                 for b in ('M-54 -254Q0 -264 54 -254', 'M-97 -150Q0 -132 97 -150'):
                     line(b, 6, '#C9573E' if on else '#8B3A4A')
-                path('M-94 -143Q0 -124 94 -143Q0 -134 -94 -143Z', '#FFFBE0' if on else '#8E6E72', stroke=INK, stroke_width=3)
+                path('M-94 -143Q0 -124 94 -143Q0 -134 -94 -143Z', '#FFFBE0' if on else '#6E5468', stroke=INK, stroke_width=3)
 
 
 def red_box(x, y, s=1.0, opened=False):

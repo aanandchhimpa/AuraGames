@@ -260,7 +260,7 @@ def bake(name, quality=88):
             f = ship(Image.fromarray((m[y0:y1, x0:x1] * 255).astype(np.uint8)), f'{rid}__mask_{key}.webp', lossless=True)
             masks[key] = m
             pictures[key] = np.asarray(base) if which == 'base' else all_rgb
-            taps.append({'id': t['id'], 'key': key, 'kind': t['kind'], 'when': when, 'goneWhen': t.get('goneWhen'),
+            taps.append({'id': t['id'], 'key': key, 'kind': t['kind'], 'when': when, 'goneWhen': t.get('goneWhen'), 'light': bool(t.get('light')),
                          'mask': f, 'visible': {'x': x0, 'y': y0, 'w': x1 - x0, 'h': y1 - y0}, 'visiblePixels': int(m.sum()),
                          'tapArea': grow_area(x0, y0, x1, y1, CK.TAP_MIN, *CK.MIDDLE),
                          'tapAreaEasy': grow_area(x0, y0, x1, y1, CK.TAP_EASY, *CK.MIDDLE)})

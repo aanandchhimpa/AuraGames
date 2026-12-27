@@ -19,10 +19,10 @@
     "id": "drawer_open",
     "group": "desk_drawer",
     "file": "r_office_a__drawer_open.webp",
-    "x": 1392,
-    "y": 673,
-    "w": 251,
-    "h": 204
+    "x": 1390,
+    "y": 677,
+    "w": 256,
+    "h": 202
    },
    {
     "id": "lamp_off",
@@ -104,10 +104,10 @@
    "id": "front_chair",
    "kind": "front",
    "file": "r_office_a__front_chair.webp",
-   "x": 1020,
-   "y": 654,
+   "x": 896,
+   "y": 692,
    "w": 252,
-   "h": 414,
+   "h": 388,
    "scale": 1,
    "offWhen": null
   },
@@ -115,10 +115,10 @@
    "id": "ghost_shy",
    "kind": "ghost",
    "file": "r_office_a__ghost_shy.webp",
-   "x": 1638,
-   "y": 346,
-   "w": 416,
-   "h": 508,
+   "x": 1620,
+   "y": 156,
+   "w": 452,
+   "h": 774,
    "scale": 1,
    "offWhen": null
   },
@@ -191,6 +191,31 @@
    "when": null,
    "goneWhen": null,
    "mask": "r_office_a__mask_lamp.webp",
+   "visible": {
+    "x": 1057,
+    "y": 403,
+    "w": 186,
+    "h": 246
+   },
+   "tapArea": {
+    "x": 1057,
+    "y": 403,
+    "w": 186,
+    "h": 246
+   },
+   "tapAreaEasy": {
+    "x": 1055,
+    "y": 403,
+    "w": 190,
+    "h": 246
+   }
+  },
+  {
+   "id": "lamp",
+   "kind": "switchKind",
+   "when": "lamp_off",
+   "goneWhen": null,
+   "mask": "r_office_a__mask_lamp__lamp_off.webp",
    "visible": {
     "x": 1057,
     "y": 403,
@@ -317,21 +342,21 @@
    "goneWhen": null,
    "mask": "r_office_a__mask_desk_drawer__drawer_open.webp",
    "visible": {
-    "x": 1400,
-    "y": 682,
-    "w": 235,
+    "x": 1398,
+    "y": 685,
+    "w": 240,
     "h": 165
    },
    "tapArea": {
-    "x": 1400,
-    "y": 682,
-    "w": 235,
+    "x": 1398,
+    "y": 685,
+    "w": 240,
     "h": 165
    },
    "tapAreaEasy": {
-    "x": 1400,
-    "y": 670,
-    "w": 235,
+    "x": 1398,
+    "y": 672,
+    "w": 240,
     "h": 190
    }
   },
@@ -399,18 +424,18 @@
   },
   {
    "file": "r_office_a__drawer_open.webp",
-   "bytes": 6824,
-   "sha256": "cfa474fbc5f4a679abaf2fcc1ced1f435f76f7f2a4aeb3d0a3fa5ce895de8a32"
+   "bytes": 7354,
+   "sha256": "b8b17c66b3eb7299acfbd1e28358045cd12c4e03d92f784cdee98567c5a3601a"
   },
   {
    "file": "r_office_a__front_chair.webp",
-   "bytes": 20058,
-   "sha256": "7399d4cc6945adf72c9d6059bfbd5dc6b96cb6f0caf9270455de2fa5d96eac4e"
+   "bytes": 17870,
+   "sha256": "8d3202eed0cdfebf80b2d588cadd58ea24c0b3078c3a18d0e773ee7a126e84eb"
   },
   {
    "file": "r_office_a__ghost_shy.webp",
-   "bytes": 47586,
-   "sha256": "b0f3c80ce324f9ad7b4c770271f6b83009b174083a918ce2f366153806b5fbdc"
+   "bytes": 91120,
+   "sha256": "1a8bca097eb83753c020639cf2552b92c6ec5171cce2d09ad322025ada1203a5"
   },
   {
    "file": "r_office_a__glow_lamp.webp",
@@ -424,8 +449,8 @@
   },
   {
    "file": "r_office_a__lamp_off.webp",
-   "bytes": 4012,
-   "sha256": "ec2d6b6866c6dc37706174744fc23c6f9317f6687215b39abe4edbe8a763f90c"
+   "bytes": 3436,
+   "sha256": "d0f4496976e51539dc3acb9a6d453eedaea40d2ee24e12122b546a6aa8f353ce"
   },
   {
    "file": "r_office_a__letter_taken.webp",
@@ -439,8 +464,8 @@
   },
   {
    "file": "r_office_a__mask_desk_drawer__drawer_open.webp",
-   "bytes": 180,
-   "sha256": "b376f84c7e1deeeaf805cda0ac5c0fdcac523f47f01d3d8c9ae56c9d63ec0fbd"
+   "bytes": 156,
+   "sha256": "cf175acb121ef66369e0a6d8509d7843327fdb312892668d8313c43a27c81d61"
   },
   {
    "file": "r_office_a__mask_framed_photo.webp",
@@ -454,6 +479,11 @@
   },
   {
    "file": "r_office_a__mask_lamp.webp",
+   "bytes": 440,
+   "sha256": "104ee08d119a9bfcb246334e6b825aa9dc7f5588632ab5f2860436307698e8d7"
+  },
+  {
+   "file": "r_office_a__mask_lamp__lamp_off.webp",
    "bytes": 440,
    "sha256": "104ee08d119a9bfcb246334e6b825aa9dc7f5588632ab5f2860436307698e8d7"
   },

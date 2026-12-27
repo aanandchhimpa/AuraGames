@@ -19,6 +19,7 @@ MEAN_L_MAX = 70.0
 DARK_L = 15.0
 DARK_SHARE_MAX = 5.0         # percent
 CONTRAST_MIN = 20.0          # L* between a tappable thing and what is behind it
+LIGHT_ABOVE_ROOM = 20.0      # a switched-on light source: L* above the average of the room (rule added in F-36b, see check_taps)
 VISIBLE_MIN = 100            # px, long side
 TAP_MIN = 150
 TAP_EASY = 190
@@ -105,21 +106,42 @@ def edge_contrast(mask, L, band=20, gap=3, ink_l=24.0):
 
 
 def check_taps(taps, masks, pictures):
-    """taps: manifest entries. masks: {mask key: bool array}. pictures: {mask key: rgb array of the state it is seen in}."""
+    """taps: manifest entries. masks: {mask key: bool array}. pictures: {mask key: rgb array of the state it is seen in}.
+
+    Light sources (tap has 'light': True), rule added in F-36b. Reason: a lamp that is on lights the wall beside it,
+    so its rim and the wall have almost the same brightness by nature (and the app's glow layer makes them more
+    equal still). The edge rule would force a dark shade on a lit lamp, which is wrong painting. So:
+      - switched OFF, the lamp must pass the normal edge rule like every other thing (no light helps it then);
+      - switched ON, its body (middle L*, outline left out) must be at least 20 L* brighter than the average of
+        the whole room picture: it has to be a clear bright spot. The edge number is still printed.
+    A light source without a measured off state fails.
+    """
     out = []
     out.append(('hotspot count', len({t['id'] for t in taps}) <= MAX_HOTSPOTS, f"{len({t['id'] for t in taps})} (limit {MAX_HOTSPOTS})"))
+    has_off_state = {t['id'] for t in taps if t.get('when')}
     for t in taps:
         key = t['key']
-        obj, back, obj_mean, back_mean = edge_contrast(masks[key], lstar(pictures[key]))
+        L = lstar(pictures[key])
+        obj, back, obj_mean, back_mean = edge_contrast(masks[key], L)
         d = abs(obj - back)
         v = t['visible']
         long_side = max(v['w'], v['h'])
         a = t['tapArea']
         ok_size = long_side >= VISIBLE_MIN and a['w'] >= TAP_MIN and a['h'] >= TAP_MIN and t['tapAreaEasy']['w'] >= TAP_EASY and t['tapAreaEasy']['h'] >= TAP_EASY
         out.append((f'size of {key}', ok_size, f"visible {v['w']}x{v['h']} (long side at least {VISIBLE_MIN}), tap area {a['w']}x{a['h']} (at least {TAP_MIN}), easy {t['tapAreaEasy']['w']}x{t['tapAreaEasy']['h']}"))
-        out.append((f'contrast of {key}', d >= CONTRAST_MIN,
-                    f'at its edge: thing L* {obj:.1f}, behind it L* {back:.1f}, difference {d:.1f} (at least {CONTRAST_MIN:.0f}). '
-                    f'Plain averages: {obj_mean:.1f} and {back_mean:.1f}'))
+        if t.get('light') and not t.get('when'):
+            m = masks[key]
+            body = L[m & (L >= 24.0)]
+            body_l, room_l = float(np.median(body)), float(L.mean())
+            ok = body_l - room_l >= LIGHT_ABOVE_ROOM and t['id'] in has_off_state
+            out.append((f'contrast of {key} (light source, switched on)', ok,
+                        f'its body L* {body_l:.1f}, room average L* {room_l:.1f}, difference {body_l - room_l:.1f} (at least {LIGHT_ABOVE_ROOM:.0f}); '
+                        f'off state measured with the edge rule: {"yes" if t["id"] in has_off_state else "NO"}. '
+                        f'For information, at its edge: thing L* {obj:.1f}, behind it L* {back:.1f}, difference {d:.1f}'))
+        else:
+            out.append((f'contrast of {key}', d >= CONTRAST_MIN,
+                        f'at its edge: thing L* {obj:.1f}, behind it L* {back:.1f}, difference {d:.1f} (at least {CONTRAST_MIN:.0f}). '
+                        f'Plain averages: {obj_mean:.1f} and {back_mean:.1f}'))
         in_mid = a['x'] >= MIDDLE[0] and a['x'] + a['w'] <= MIDDLE[1]
         out.append((f'{key} in the middle 1600', in_mid, f"tap area x {a['x']}..{a['x'] + a['w']} (allowed {MIDDLE[0]}..{MIDDLE[1]})"))
     return out
